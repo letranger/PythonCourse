@@ -1388,6 +1388,61 @@ print(b)
 #+RESULTS:
 : 6.0
 
+** 參數(parameter)與引數(argument)
+:PROPERTIES:
+:CUSTOM_ID: py-parameter-argument
+:END:
+前面一直說函數可以「接受參數」，例如 =math.sqrt(a)= 括號裡的 =a= 。其實括號裡的東西有兩個名字，取決於你站在哪一邊看：
+- *參數(parameter)* ：寫函數的人在 *定義* 函數時，放在括號裡的變數名稱。它只是個空位，等著接收資料。
+- *引數(argument)* ：用函數的人在 *呼叫* 函數時，放在括號裡實際傳進去的值。
+
+下面這支程式自己定義了一個計算長方形面積的函數（ =def= 的寫法會在[[file:PythonAdvanced.org][進階教材]]的 FUNCTION 一章詳細介紹，這裡先看得懂就好）：
+#+begin_src python -r -n :results output :exports both
+def calculate_rectangle_area(width, height):
+    return width * height
+
+area = calculate_rectangle_area(5, 3)
+print(area)
+#+end_src
+
+#+RESULTS:
+: 15
+
+#+CAPTION: 參數與引數：呼叫時，引數依照順序傳給參數
+#+name: fig:param-arg
+#+ATTR_LATEX: :width 400
+#+ATTR_ORG: :width 500
+#+ATTR_HTML: :width 600
+[[file:images/param-arg.png]]
+
+- 第 1 行的 =width= 、 =height= 是參數：函數被定義時，還不知道它們的值是多少。
+- 第 4 行的 =5= 、 =3= 是引數：呼叫的那一刻， =5= 傳給 =width= 、 =3= 傳給 =height= ，函數才真的開始計算。
+
+| | 參數 parameter | 引數 argument |
+|-+----------------+---------------|
+| 出現在哪裡 | 定義函數的那一行（ =def= ） | 呼叫函數的那一行 |
+| 是什麼 | 變數名稱 | 實際的值 |
+| 誰決定 | 寫函數的人 | 用函數的人 |
+| 上例 | =width= 、 =height= | =5= 、 =3= |
+
+引數不一定要是寫死的數字，只要算得出一個值就可以：變數、運算式都行。引數的變數名稱也不需要和參數一樣，Python 是依照 *順序* 把引數交給參數的；如果在呼叫時寫出參數的名字，順序就可以不同。
+#+begin_src python -r -n :results output :exports both
+def calculate_rectangle_area(width, height):
+    return width * height
+
+w = 5
+print(calculate_rectangle_area(w, 3))               # 引數是變數 w 和數字 3
+print(calculate_rectangle_area(w + 1, 2 * 4))       # 引數是運算式，先算出 6 和 8 再傳進去
+print(calculate_rectangle_area(height=3, width=5))  # 指名要傳給哪個參數
+#+end_src
+
+#+RESULTS:
+: 15
+: 48
+: 15
+
+中文裡常把兩者都叫做「參數」，平常這樣講沒有問題；但看到錯誤訊息或文件裡出現 argument 和 parameter 時，要知道它們分別指的是「傳進去的值」和「接收值的變數」。
+
 * 字串
 :PROPERTIES:
 :CUSTOM_ID: py-string
