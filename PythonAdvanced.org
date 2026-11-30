@@ -77,6 +77,61 @@ print('半徑%d的圓面積：%.2f' %(r, circle(r)))
   #+RESULTS:
   : 半徑 10 的圓面積：314.00
 
+*** 參數(parameter)與引數(argument)
+:PROPERTIES:
+:CUSTOM_ID: py-parameter-argument
+:END:
+函式括號裡的東西有兩個名字，取決於你站在哪一邊看：
+- *參數(parameter)* ：寫函式的人在 *定義* 函式時，放在括號裡的變數名稱。它只是個空位，等著接收資料。
+- *引數(argument)* ：用函式的人在 *呼叫* 函式時，放在括號裡實際傳進去的值。
+
+以下面這支計算長方形面積的程式為例：
+#+begin_src python -r -n :results output :exports both
+def calculate_rectangle_area(width, height):
+    return width * height
+
+area = calculate_rectangle_area(5, 3)
+print(area)
+#+end_src
+
+#+RESULTS:
+: 15
+
+#+CAPTION: 參數與引數：呼叫時，引數依照順序傳給參數
+#+name: fig:param-arg
+#+ATTR_LATEX: :width 400
+#+ATTR_ORG: :width 500
+#+ATTR_HTML: :width 600
+[[file:images/param-arg.png]]
+
+- 第 1 行的 =width= 、 =height= 是參數：函式被定義時，還不知道它們的值是多少。
+- 第 4 行的 =5= 、 =3= 是引數：呼叫的那一刻， =5= 傳給 =width= 、 =3= 傳給 =height= ，函式才真的開始計算。
+
+| | 參數 parameter | 引數 argument |
+|-+----------------+---------------|
+| 出現在哪裡 | 定義函式的那一行（ =def= ） | 呼叫函式的那一行 |
+| 是什麼 | 變數名稱 | 實際的值 |
+| 誰決定 | 寫函式的人 | 用函式的人 |
+| 上例 | =width= 、 =height= | =5= 、 =3= |
+
+引數不一定要是寫死的數字，只要算得出一個值就可以：變數、運算式都行。引數的變數名稱也不需要和參數一樣，Python 是依照 *順序* 把引數交給參數的；如果在呼叫時寫出參數的名字，順序就可以不同。
+#+begin_src python -r -n :results output :exports both
+def calculate_rectangle_area(width, height):
+    return width * height
+
+w = 5
+print(calculate_rectangle_area(w, 3))               # 引數是變數 w 和數字 3
+print(calculate_rectangle_area(w + 1, 2 * 4))       # 引數是運算式，先算出 6 和 8 再傳進去
+print(calculate_rectangle_area(height=3, width=5))  # 指名要傳給哪個參數
+#+end_src
+
+#+RESULTS:
+: 15
+: 48
+: 15
+
+中文裡常把兩者都叫做「參數」，平常這樣講沒有問題；但看到錯誤訊息或文件裡出現 argument 和 parameter 時，要知道它們分別指的是「傳進去的值」和「接收值的變數」。
+
 *** 多參數函式
 - 呼叫函式時引數(argument)個數
 - 自定義函式的參數(parameter)個數
@@ -729,7 +784,7 @@ one(11, 22, 33, 44, 55)
 : b 的 type 為: <class 'tuple'>
 : b 的 value 為: (22, 33, 44, 55)
 
-由執行結果可以看出，第 1 個參數(11)對映到 function one 的第一個引數(a)，至於剩下的 4 個參數(22, 33, 44, 55)則全都被引數(b)接收了，原因就是 b 前面的星號，這個單星號代表這個位置接收任意多個非關鍵字參數，接收後的所有資料會被轉成一個 tuple。
+由執行結果可以看出，第 1 個引數(11)對映到 function one 的第一個參數(a)，至於剩下的 4 個引數(22, 33, 44, 55)則全都被參數(b)接收了，原因就是 b 前面的星號，這個單星號代表這個位置接收任意多個非關鍵字引數，接收後的所有資料會被轉成一個 tuple。
 *** 單星號使用情境
 例如，我們想寫個 function 計算某學生成績，這個 function 會傳若干成績，成績數不確定，最後傳回該生總分、平均。
 #+begin_src python -r -n :results output :exports both
@@ -761,7 +816,7 @@ two(a=3, b=2, c=3, d=4, e=5, f=6)
 : a 的 value 為: 3
 : b 的 type 為: <class 'dict'>
 : b 的 value 為: {'b': 2, 'c': 3, 'd': 4, 'e': 5, 'f': 6}
-由執行結果可以看出：第 1 個參數(3)的值被 assign 給引數 a，至於其他的 5 個參數(b, c, d, e, f)則都被第 2 個引數(b)接收了，原因是雙星號代表這個位置接收任意多個關鍵字參數，至於接收後的值，其類型變為 dict。
+由執行結果可以看出：第 1 個引數(3)的值被 assign 給參數 a，至於其他的 5 個引數(b, c, d, e, f)則都被第 2 個參數(b)接收了，原因是雙星號代表這個位置接收任意多個關鍵字引數，至於接收後的值，其類型變為 dict。
 *** 雙星號使用情境
 例如，我們想寫個 function 計算某學生成績，這個 function 會傳入各科成績，學科數不確定，最後傳回該生總分、平均。
 #+begin_src python -r -n :results output :exports both
