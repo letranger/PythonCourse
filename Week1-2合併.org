@@ -1,0 +1,1661 @@
+#+TITLE: Vibe Coding 第 1～2 週合併：從第一次接力到照規格重做
+#+AUTHOR: 顏永進
+#+SUBTITLE: 分工 → 設定 → SPEC → TASKS → 小步實作 → 交叉驗收
+#+LANGUAGE: zh-TW
+#+OPTIONS: toc:2 ^:nil num:t
+#+PROPERTY: header-args :eval never-export
+#+HTML_HEAD: <link rel="stylesheet" type="text/css" href="../css/muse.css" />
+#+HTML_HEAD_EXTRA: <script src="../css/copy_code.js"></script>
+
+* 老師用：本週流程 :noexport:
+這份是兩節課跑完 [[file:Week1.org][第 1 週]]「六、實作暖身」到 [[file:Week2.org][第 2 週]] 全部的合併版，前提是第 1 週一～五已經上過。
+跟原版比，拿掉的部分：
+- 第 1 週的暖身接力（點單畫面暖身規格）：第 2 週「開工前三個人各推一次」練的是同一件事，直接當第一次接力。
+- 第 1 週的回家作業：SPEC 改在課堂上寫，用 ChatGPT 當 PM 問 5 個問題、再整理成 SPEC。
+- 第 2 週的 SPEC 點評與「回到上週的 repo」：同一天連著上，不需要。
+- 小步實作只排 1 輪，時間夠的組才做第 2 輪；回顧從三題縮成一題。
+- 學生沒有規格、git 的概念，所以每份文件、每個 git 動作都先講觀念再操作。
+
+| 節次    | 時間   | 段落                                                       | 對應章節   |
+|---------+--------+------------------------------------------------------------+------------|
+| 第 1 節 | 0–5   | 今天的目標、分工                                           | 一、二     |
+|         | 5–30  | git 觀念；一次性設定（老師投影，全班同步一步一步做）       | 三         |
+|         | 30–38 | SPEC 觀念：訂班服、五欄、驗收條件（講解可用附錄 C 的例子） | 四、附錄 C |
+|         | 38–50 | ChatGPT 當 PM 問 5 題 → 整理成 SPEC → 自我檢查           | 四         |
+| 第 2 節 | 0–5   | 自我檢查收尾，PM 推 SPEC.md                                | 四         |
+|         | 5–15  | 四份文件的觀念；開發者、PM、QA 各推一次                    | 五         |
+|         | 15–33 | Round 1（做 T1＋部署）；做完還沒到 33 分的組接著跑 Round 2 | 六         |
+|         | 33–45 | 交叉驗收（全班 33 分一起開始）                             | 七         |
+|         | 45–50 | 回顧一題；繳交、登出                                       | 八、九     |
+
+時間不夠時的取捨：
+1. *Round 1 一定要做完* ；Round 2 是時間夠的組才做。
+2. SPEC 寫不完 → 驗收條件先寫到 4 條就推上去開工，剩下的回家補；第 2 節開始還卡住的組，發下面的保底 SPEC。
+3. *「三個人各推一次」和交叉驗收不能砍* ：前者是唯一練到 push／pull 的地方，後者是第 2 週的核心。
+4. 只做 1 輪，交叉驗收時對方很多驗收條件還沒做是正常的：記「還沒做」，重點放在「規格寫不清楚」。
+
+** 課前準備
+- *分組名單、組長（＝PM）、1 人組的夥伴組、交叉驗收配對表* 課前公布。
+- *組長在家先做設定步驟 1、2* ：建 =drink-app-v2= 、填 README、邀請組員（1 人組連夥伴一起邀）；組員收到 email 先按接受。
+  課堂能省 8～10 分鐘，是最關鍵的一步。
+- 提醒學生：記得自己的 GitHub 帳密、收得到驗證信；有 ChatGPT（或 Gemini）帳號可以登入網頁版。
+- *電腦教室* （403，Mac mini，學生共用 =student= 帳號）：
+  - git、codex、node、python3 都有；student 帳號的 streamlit 已由 LabCtl 32 號範本裝好（33 號驗收）。
+  - *每台的 python3 不一樣* （11/26 實測）：Mini01 是 =/usr/local/anaconda3/bin/python3= （3.12.7，streamlit 1.37.1）；
+    Mini20 是 =/usr/bin/python3= （3.9.6，streamlit 1.50.0），而且沒有 =streamlit= 指令、沒有 =/usr/local/bin/python3= 。
+    兩台 =python3 -m streamlit= 都能跑——講義一律用這個寫法，PyCharm 不指定固定的直譯器路徑。
+  - gh 已裝好。
+- *Codex 登入* ：確認每台都已登入、額度夠用（一組至少一台能用就能上課）。
+- 每台先跑一次 =python3 -m streamlit run= ：第一次會停在 =Email:= 等輸入，按 Enter 跳過，學生就不會以為當掉。
+- Padlet：[[https://padlet.com/letranger1/115a-python-s025s5ny1mt9l0xjbbh2][115A Python入門(跨校選修)]]，Shelf 版面，學生用學校帳號登入、直接用主連結。
+  - 最右邊加一欄「🔁 Codex 版還有這個問題嗎？」，回顧用。
+- 巡視時看兩件事：Commits 裡是不是不同作者、作者是不是 =student= 。
+- 下課前全班一起 =gh auth logout= ， *瀏覽器的 GitHub 也要登出* （11/26 實測：瀏覽器留著別人的登入， =gh auth login= 會直接登成那個帳號）。
+
+** 人數不同的處理（摘要）
+| 組員數 | 角色怎麼分                                      | push／pull 怎麼練                                        |
+|--------+-------------------------------------------------+----------------------------------------------------------|
+| 3 人   | PM（＝組長）／開發者／QA 各一人；Round 2 才輪換 | PM 手動推 TASKS.md、開發者叫 Codex 推、QA 手動推 BUGS.md |
+| 2 人   | 組長兼 PM＋QA、另一人當開發者；Round 2 才互換   | 同上，PM＋QA 那位每輪推兩次                              |
+| 1 人   | 自己兼組長、PM＋開發者； *QA 由夥伴組的人擔任*  | 夥伴把 BUGS.md 推進你的 repo，你拉下來修                 |
+
+** 保底 SPEC（第 2 節開始還寫不出來的組才發）
+#+begin_src markdown
+# 班級飲料團購統計 App——規格
+
+## 1. 給誰用
+班級自己用的團購工具（不是店家的系統），一次一團、一家店。
+團主（例如班長）開團、收單、看統計；點單的同學用手機填單。
+
+## 2. 功能清單
+必要：
+- F1 點單：輸入姓名、下拉選飲料（價格由 menu.json 帶出）、選甜度和冰塊，按送出
+- F2 訂單列表：送出後，下方表格多一筆
+- F3 統計：顯示總杯數、總金額
+- F4 匯出 CSV：團主按「匯出 CSV」下載全部訂單
+加分：
+- F5 團主輸入密碼才看得到「清空訂單」
+
+## 3. 畫面與資料
+- 一個畫面：上面點單表單，下面訂單表格和統計
+- 菜單和價格寫在 menu.json，團主開團前在 GitHub 網頁改
+- 訂單存在 orders.csv；網站重新啟動後會不見，所以收單結束要先匯出
+
+## 4. 怎樣算做完（驗收條件）
+- A1 選「珍珠奶茶」，畫面直接顯示 50 元，不用自己填金額
+- A2 填好姓名、飲料、甜度、冰塊按送出，表格多一筆，五個欄位都正確
+- A3 姓名留空按送出，顯示「請先輸入姓名」，表格不變
+- A4 新增 3 筆 50 元，顯示總杯數 3、總金額 150
+- A5 重新整理頁面，剛剛的訂單都還在
+- A6 按「匯出 CSV」下載的檔案，筆數和表格一樣
+
+## 5. 不做清單
+- 店家看訂單、多家店、多個班一起訂
+- 帳號登入系統
+- 多人同時線上填單後即時同步
+#+end_src
+
+** 老師巡視重點 :noexport:
+- PM、QA 有沒有自己打 git 指令？還是偷偷叫開發者代推？
+- 有沒有人沒拉就改，或前一位還沒推完、下一位就提早動手？
+- 輪到某人操作時，其他組員有沒有圍在旁邊看？
+- 開發者有沒有跳過「用自己的話說明」？
+- QA 有沒有偷看程式碼？有沒有人在 QA 的電腦上改 app.py？
+- 有沒有組一次丟兩條任務給 Codex？
+- Codex 改了 TASKS.md 或 BUGS.md？那就是該加進 AGENTS.md 的新規則。
+
+** 老師配對注意 :noexport:
+- 12 組配成 6 對（A 測 B、B 測 A）；組數不是偶數時排成三角（A→B→C→A）。
+- *不要和夥伴組配在一起* ：1 人組的夥伴當過他們的 QA，太熟悉那個 App，測不出問題。
+- 配對表課前公布，或投影在畫面上。
+- *印驗收表* ：每組 1 張（12 組印 12 張，多印幾張備用），檔案 =交叉驗收表.pdf= ，一張 A4 印兩份，裁半。
+- 驗收時兩組 *交換座位* ，提醒驗收組不要點開對方 PyCharm 裡的程式。
+
+
+* 一、今天的目標
+上次大家用 ChatGPT 做出了「班級飲料團購統計 App」，也上線了，也看到它的問題。
+今天三個人在 *各自的電腦* 上合作，把同一個題目 *照規格重做一次* ，最後比較兩個版本：
+
+#+ATTR_HTML: :width 800
+[[file:images/sdlc-loop.png]]
+
+#+begin_quote
+*定位：班級自己用的團購工具，不是店家的系統。*
+- 使用者只有兩種： *團主* （開團、收單、統計、打電話給店家、收錢的那位，例如班長）和 *點單的同學* 。
+- 店家不會打開這個 App；菜單和價格由團主事先寫好。
+- 一次只開一團、只訂一家店。
+#+end_quote
+
+#+begin_src dot :file images/w12-map-0.png :exports results
+digraph map {
+  rankdir=LR; bgcolor="transparent"; dpi=150; nodesep=0.15; ranksep=0.18;
+  node [shape=box, style="rounded,filled", penwidth=1.2, fontname="Noto Sans CJK TC", fontsize=10, margin="0.08,0.05"];
+  edge [color="#bbbbbb", penwidth=1.2, arrowsize=0.6];
+  s1 [label=<<FONT POINT-SIZE="12"><B>分工、設定</B></FONT><BR/>組長：建 repo、README.md<BR/>每個人：clone 資料夾>, fillcolor="#e8f2ec", color="#7fb08f", fontcolor="#1b5e3a", penwidth=1.2];
+  s2 [label=<<FONT POINT-SIZE="12"><B>寫 SPEC</B></FONT><BR/>PM（全組討論）：SPEC.md>, fillcolor="#e8f2ec", color="#7fb08f", fontcolor="#1b5e3a", penwidth=1.2];
+  s3 [label=<<FONT POINT-SIZE="12"><B>開工前</B></FONT><BR/>開發者：AGENTS.md、TASKS 草稿<BR/>PM：改好 TASKS.md<BR/>QA：BUGS.md>, fillcolor="#e8f2ec", color="#7fb08f", fontcolor="#1b5e3a", penwidth=1.2];
+  s4 [label=<<FONT POINT-SIZE="12"><B>Round 1</B></FONT><BR/>開發者：app.py<BR/>組長：部署網站<BR/>QA：BUGS.md 結果>, fillcolor="#e8f2ec", color="#7fb08f", fontcolor="#1b5e3a", penwidth=1.2];
+  s5 [label=<<FONT POINT-SIZE="12"><B>Round 2（選做）</B></FONT><BR/>PM：TASKS.md 狀態<BR/>開發者：app.py<BR/>QA：BUGS.md 結果>, fillcolor="#e8f2ec", color="#7fb08f", fontcolor="#1b5e3a", penwidth=1.2];
+  s6 [label=<<FONT POINT-SIZE="12"><B>交叉驗收</B></FONT><BR/>別組：驗收表<BR/>QA：BUGS.md 回饋<BR/>PM：SPEC.md 改清楚>, fillcolor="#e8f2ec", color="#7fb08f", fontcolor="#1b5e3a", penwidth=1.2];
+  s7 [label=<<FONT POINT-SIZE="12"><B>回顧、繳交</B></FONT><BR/>全組：Padlet、表單<BR/>每個人：登出>, fillcolor="#e8f2ec", color="#7fb08f", fontcolor="#1b5e3a", penwidth=1.2];
+  s1 -> s2 -> s3 -> s4 -> s5 -> s6 -> s7;
+}
+#+end_src
+
+#+ATTR_HTML: :width 1000
+#+RESULTS:
+[[file:images/w12-map-0.png]]
+
+| 時間    | 做什麼                                                 |
+|---------+--------------------------------------------------------|
+| 第 1 節 | 分工 → 每個人把專案拿到自己的電腦 → 全組寫出 SPEC.md |
+| 第 2 節 | 拆任務 → 小步實作、每輪換角色 → 兩組交叉驗收 → 回顧 |
+
+*今天 repo 裡會有四份文件* ，每一份誰建、內容從哪來、之後誰管：
+| 檔案      | 誰叫 Codex 建        | 內容從哪來             | 之後誰管 |
+|-----------+----------------------+------------------------+----------|
+| AGENTS.md | 開發者               | 老師給的範本，照抄     | 開發者   |
+| TASKS.md  | 開發者               | Codex 讀 SPEC 拆出來   | PM       |
+| SPEC.md   | PM 自己在 PyCharm 建 | ChatGPT 整理、全組改過 | PM       |
+| BUGS.md   | QA 自己在 PyCharm 建 | QA 每輪手寫            | QA       |
+每一步會產生哪個檔、由誰做，寫在每一章的流程圖下面。
+
+* 二、分工
+#+begin_src dot :file images/w12-map-1.png :exports results
+digraph map {
+  rankdir=LR; bgcolor="transparent"; dpi=150; nodesep=0.15; ranksep=0.18;
+  node [shape=box, style="rounded,filled", penwidth=1.2, fontname="Noto Sans CJK TC", fontsize=10, margin="0.08,0.05"];
+  edge [color="#bbbbbb", penwidth=1.2, arrowsize=0.6];
+  s1 [label=<<FONT POINT-SIZE="12"><B>現在：分工、設定</B></FONT><BR/>組長：建 repo、README.md<BR/>每個人：clone 資料夾>, fillcolor="#1b5e3a", color="#1b5e3a", fontcolor="white", penwidth=2];
+  s2 [label=<<FONT POINT-SIZE="12"><B>寫 SPEC</B></FONT><BR/>PM（全組討論）：SPEC.md>, fillcolor="#f2f2f2", color="#bbbbbb", fontcolor="#888888", penwidth=1.2];
+  s3 [label=<<FONT POINT-SIZE="12"><B>開工前</B></FONT><BR/>開發者：AGENTS.md、TASKS 草稿<BR/>PM：改好 TASKS.md<BR/>QA：BUGS.md>, fillcolor="#f2f2f2", color="#bbbbbb", fontcolor="#888888", penwidth=1.2];
+  s4 [label=<<FONT POINT-SIZE="12"><B>Round 1</B></FONT><BR/>開發者：app.py<BR/>組長：部署網站<BR/>QA：BUGS.md 結果>, fillcolor="#f2f2f2", color="#bbbbbb", fontcolor="#888888", penwidth=1.2];
+  s5 [label=<<FONT POINT-SIZE="12"><B>Round 2（選做）</B></FONT><BR/>PM：TASKS.md 狀態<BR/>開發者：app.py<BR/>QA：BUGS.md 結果>, fillcolor="#f2f2f2", color="#bbbbbb", fontcolor="#888888", penwidth=1.2];
+  s6 [label=<<FONT POINT-SIZE="12"><B>交叉驗收</B></FONT><BR/>別組：驗收表<BR/>QA：BUGS.md 回饋<BR/>PM：SPEC.md 改清楚>, fillcolor="#f2f2f2", color="#bbbbbb", fontcolor="#888888", penwidth=1.2];
+  s7 [label=<<FONT POINT-SIZE="12"><B>回顧、繳交</B></FONT><BR/>全組：Padlet、表單<BR/>每個人：登出>, fillcolor="#f2f2f2", color="#bbbbbb", fontcolor="#888888", penwidth=1.2];
+  s1 -> s2 -> s3 -> s4 -> s5 -> s6 -> s7;
+}
+#+end_src
+
+#+ATTR_HTML: :width 1000
+#+RESULTS:
+[[file:images/w12-map-1.png]]
+
+*這一步會產生／修改的檔案*
+| 順序 | 誰         | 產生或修改哪個檔                               | 怎麼做                                                         |
+|------+------------+------------------------------------------------+----------------------------------------------------------------|
+| ①   | 組長（PM） | GitHub 上的 repo =drink-app-v2= 、 =README.md= | 在 GitHub 網頁建 repo，README 填組員座號和帳號（第三章步驟 1） |
+| ②   | 每個人     | 自己電腦桌面上的 =drink-app-v2= 資料夾         | =git clone= 拿下來（第三章步驟 5）                             |
+
+
+*組長一律由 PM 擔任* ：建 repo、邀請組員、部署 Streamlit 都是組長的事。
+
+** 三個角色，各管各的檔案
+每個人都在自己的電腦上做事，透過 GitHub 交接。
+每個角色只改自己負責的檔案，改完自己推上去：
+
+| 角色   | 做什麼                                     | 負責的檔案                    | 怎麼推       | 不能做的事                       |
+|--------+--------------------------------------------+-------------------------------+--------------+----------------------------------|
+| PM     | 決定這輪做哪一條、把驗收條件寫清楚         | =TASKS.md= 、 =SPEC.md=       | *自己打指令* | 不能寫程式、不能指揮 Codex       |
+| 開發者 | *唯一指揮 Codex 的人* ：下任務、讀回報     | =app.py= 等程式、 =AGENTS.md= | 叫 Codex 推  | 不能自己決定做什麼、不改其他 .md |
+| QA     | 打開網址照驗收條件試，再亂試三種；記錄結果 | =BUGS.md=                     | *自己打指令* | 不能看程式碼、不能改程式         |
+
+目的是讓每個人都體會到： *寫程式已經不是瓶頸，想清楚和驗收才是* 。
+
+** 人數不同怎麼分
+今天 *一定要做的只有 Round 1* ，從頭到 Round 1 都用一開始分好的角色；做 Round 2 的組才換一次角色（人不換位子）。
+
+| 組員數 | 寫 SPEC、開工前、Round 1            | Round 2（選做，輪換後）          |
+|--------+-------------------------------------+----------------------------------|
+| 3 人   | A＝PM、B＝開發者、C＝QA             | C＝PM、A＝開發者、B＝QA          |
+| 2 人   | A＝PM＋QA、B＝開發者                | B＝PM＋QA、A＝開發者（兩人互換） |
+| 1 人   | 自己＝PM＋開發者、 *夥伴組的人＝QA* | 不換                             |
+
+每輪誰推什麼：PM 推 TASKS.md → 開發者叫 Codex 推程式 → QA 推 BUGS.md（1 人組：夥伴把 BUGS.md 推進你的 repo）。
+
+*組長＝一開始分工時的 PM* ，角色輪換後 *組長不換* ：repo 在組長的帳號下，部署也由組長負責。
+
+1 人組：自己兼 PM＋開發者， *不准自己驗收* ，等夥伴組的人來試；建 repo 時記得把夥伴也邀請進來。
+
+* 三、把專案拿到每個人的電腦
+** git 的五個動作（一句話版）
+每個人電腦裡各有一份專案，GitHub 上有一份大家共用的；改完 *推上去* ，別人 *拉下來* 。
+| 指令                   | 做什麼                                       |
+|------------------------+----------------------------------------------|
+| =git clone 網址=       | 第一次把專案拿到自己的電腦（一個人只做一次） |
+| =git pull=             | 拿別人推上去的新版                           |
+| =git add 檔名=         | 選這次要存哪個檔案                           |
+| =git commit -m "說明"= | 在自己電腦存一個存檔點（ *還沒上傳* ）       |
+| =git push=             | 把存檔點推上 GitHub，組員才拿得到            |
+每次輪到你，都是： *pull → 改檔案 → add → commit → push* 。
+
+*圍觀規則* ：輪到誰操作，其他組員 *圍在他的電腦旁邊看* ，順便複習步驟；他 push 完，換下一位到自己的電腦操作。
+詳細說明見 [[*附錄 D：git 觀念][附錄 D：git 觀念]]。
+
+** 一次性設定（約 25 分鐘，跟著投影一步一步做）
+*步驟 1：組長（PM）建 repo*
+1. 登入 [[https://github.com][github.com]] → 右上角 =+= → *New repository* 。
+2. Repository name： =drink-app-v2= ；選 *Public* ；勾 *Add a README file* 。
+3. 按 *Create repository* 。
+4. 在 repo 頁面點 =README.md= → 右上角鉛筆 ✏️，把內容換成組員資料 → *Commit changes* ：
+   #+begin_example
+   # drink-app-v2
+
+   第 3 組
+
+   | 座號 | GitHub 帳號 |
+   |------+-------------|
+   |   05 | abc123      |
+   |   12 | def456      |
+   |   21 | ghi789      |
+   #+end_example
+   repo 是公開的： *只寫座號和 GitHub 帳號，不寫真實姓名* 。
+
+*步驟 2：組長邀請組員* （1 人組：邀請你的 QA 夥伴）
+1. 在 repo 頁面點 *Settings* → 左邊 *Collaborators* → *Add people* 。
+2. 輸入組員的 GitHub 帳號 → 送出邀請。
+
+*步驟 3：組員接受邀請*
+- 打開 GitHub 右上角的通知（或 email），點 *Accept invitation* 。
+#+REVEAL: split:t
+*步驟 4：每個人在自己的電腦登入 GitHub*
+
+步驟 4～6 在 *iTerm* 打：點 Dock 上的 iTerm 圖示；Dock 上找不到，就到 Finder 的 *應用程式* （Applications）資料夾裡找 iTerm。
+#+begin_src sh
+gh auth login
+#+end_src
+依序選：
+=GitHub.com= → =HTTPS= → =Yes= （用 GitHub 帳號登入 git）→ =Login with a web browser= 。
+iTerm 會顯示一組 8 碼的代碼，按 Enter 後瀏覽器打開，把代碼貼上、按授權就完成了。
+- *這個指令要單獨執行* ，不要和後面的指令一起貼上；等它說登入成功再做下一步。
+- *看最後一行 =Logged in as ...= 是不是你自己的帳號* 。
+  不是的話，代表瀏覽器裡還留著上一位同學的 GitHub：
+  到瀏覽器把 GitHub 登出 → =gh auth logout= → 重新 =gh auth login= 。
+
+*步驟 5：每個人把專案拿下來（clone）*
+
+#+begin_src sh
+cd ~/Desktop
+git clone https://github.com/組長的帳號/drink-app-v2.git
+cd drink-app-v2
+#+end_src
+（ =組長的帳號= 換成真的帳號；網址可以在 repo 頁面綠色的 *Code* 按鈕複製。）
+
+*步驟 6：告訴 git 你是誰*
+
+不設定的話，每個人的存檔點都會顯示成「student」，看不出是誰做的。
+在剛剛的資料夾裡執行（只影響這個專案，不會影響下一位同學）：
+#+begin_src sh
+git config user.name "你的 GitHub 帳號"
+git config user.email "你註冊 GitHub 的 email"
+#+end_src
+
+*步驟 7：每個人用 PyCharm 打開專案*
+1. PyCharm → *Open* → 選 =~/Desktop/drink-app-v2= 。
+2. 跳出「Trust and Open Project?」：按 *Trust Project* 。
+3. 左邊是檔案清單，點檔名就能看、能改；下方的 *Terminal* 分頁用來打指令，之後的指令都在這裡打（已經在專案資料夾裡，不用再 =cd= ）。
+
+之後 *看檔案、改檔案都在 PyCharm* ， *git 指令在 PyCharm 的 Terminal 打* 。
+
+* 四、寫 SPEC：讓 ChatGPT 當 PM 問你們 5 個問題
+#+begin_src dot :file images/w12-map-2.png :exports results
+digraph map {
+  rankdir=LR; bgcolor="transparent"; dpi=150; nodesep=0.15; ranksep=0.18;
+  node [shape=box, style="rounded,filled", penwidth=1.2, fontname="Noto Sans CJK TC", fontsize=10, margin="0.08,0.05"];
+  edge [color="#bbbbbb", penwidth=1.2, arrowsize=0.6];
+  s1 [label=<<FONT POINT-SIZE="12"><B>分工、設定</B></FONT><BR/>組長：建 repo、README.md<BR/>每個人：clone 資料夾>, fillcolor="#e8f2ec", color="#7fb08f", fontcolor="#1b5e3a", penwidth=1.2];
+  s2 [label=<<FONT POINT-SIZE="12"><B>現在：寫 SPEC</B></FONT><BR/>PM（全組討論）：SPEC.md>, fillcolor="#1b5e3a", color="#1b5e3a", fontcolor="white", penwidth=2];
+  s3 [label=<<FONT POINT-SIZE="12"><B>開工前</B></FONT><BR/>開發者：AGENTS.md、TASKS 草稿<BR/>PM：改好 TASKS.md<BR/>QA：BUGS.md>, fillcolor="#f2f2f2", color="#bbbbbb", fontcolor="#888888", penwidth=1.2];
+  s4 [label=<<FONT POINT-SIZE="12"><B>Round 1</B></FONT><BR/>開發者：app.py<BR/>組長：部署網站<BR/>QA：BUGS.md 結果>, fillcolor="#f2f2f2", color="#bbbbbb", fontcolor="#888888", penwidth=1.2];
+  s5 [label=<<FONT POINT-SIZE="12"><B>Round 2（選做）</B></FONT><BR/>PM：TASKS.md 狀態<BR/>開發者：app.py<BR/>QA：BUGS.md 結果>, fillcolor="#f2f2f2", color="#bbbbbb", fontcolor="#888888", penwidth=1.2];
+  s6 [label=<<FONT POINT-SIZE="12"><B>交叉驗收</B></FONT><BR/>別組：驗收表<BR/>QA：BUGS.md 回饋<BR/>PM：SPEC.md 改清楚>, fillcolor="#f2f2f2", color="#bbbbbb", fontcolor="#888888", penwidth=1.2];
+  s7 [label=<<FONT POINT-SIZE="12"><B>回顧、繳交</B></FONT><BR/>全組：Padlet、表單<BR/>每個人：登出>, fillcolor="#f2f2f2", color="#bbbbbb", fontcolor="#888888", penwidth=1.2];
+  s1 -> s2 -> s3 -> s4 -> s5 -> s6 -> s7;
+}
+#+end_src
+
+#+ATTR_HTML: :width 1000
+#+RESULTS:
+[[file:images/w12-map-2.png]]
+
+*這一步會產生／修改的檔案*
+| 順序 | 誰             | 產生或修改哪個檔 | 怎麼做                                          |
+|------+----------------+------------------+-------------------------------------------------|
+| ①   | PM（全組討論） | （還沒有檔案）   | 在 ChatGPT 網頁版回答 5 個問題，請它整理成 SPEC |
+| ②   | 全組           | （還沒有檔案）   | 照自我檢查清單改 SPEC 的內容；QA 主審驗收條件   |
+| ③   | PM             | =SPEC.md=        | 在 PyCharm 新增檔案、貼上，推上去               |
+
+
+** 先搞懂：SPEC 是什麼
+訂班服時，只跟廠商說「幫我們做班服」，顏色、尺寸、印什麼字全由廠商猜；
+所以班長會先填一張 *訂製單* ，貨到了再拿訂製單一件一件對。寫軟體也一樣：
+| 訂班服     | 寫軟體                    |
+|------------+---------------------------|
+| 班上同學   | 你們（客戶）              |
+| 廠商       | Codex（照單施工的工廠）   |
+| 訂製單     | *SPEC.md* （規格）        |
+| 收貨時對單 | *驗收* ：照規格一條一條試 |
+
+SPEC 就是寫清楚三件事的文件： *要做什麼、不做什麼、怎樣算做完* 。
+Codex 照它寫程式、QA 照它驗收、別組照它交叉驗收，組裡意見不同時也照它。
+
+** SPEC 的五欄
+| 欄            | 回答什麼                                                       | 注意                                          |
+|---------------+----------------------------------------------------------------+-----------------------------------------------|
+| 1. 給誰用     | 誰會用？各要做什麼？用手機還是電腦？                           |                                               |
+| 2. 功能清單   | 這個 App 能做哪些事？                                          | 必要最多 4 項；編號 F1、F2……                |
+| 3. 畫面與資料 | 幾個畫面？每筆資料有哪些欄位？菜單放哪？訂單存哪、會不會不見？ | 每一行都要有明確答案                          |
+| 4. 怎樣算做完 | 要怎麼試，才能確定做好了？（驗收條件）                         | 寫成「做什麼 → 會看到什麼」；編號 A1、A2…… |
+| 5. 不做清單   | 哪些東西這次不做？                                             | 至少 3 條                                     |
+
+最重要的是第 4 欄。一條好的驗收條件，別人 *不用問你任何問題* 就能照著試、說出「過」或「不過」：
+#+begin_example
+壞的：借傘要正常
+好的：選 3 號傘、座號填 05，按「借出」→ 清單多一筆「3 號、05、今天日期」
+#+end_example
+每一欄的詳細說明和更多例子，見 [[*附錄 C：SPEC 詳細說明][附錄 C：SPEC 詳細說明]]。
+
+** 步驟 1：叫它問問題（約 10 分鐘）
+全組圍著 PM 的電腦，PM 打開 ChatGPT 網頁版，貼上：
+#+begin_example
+我們要做一個「班級飲料團購統計 App」，用 Python 的 Streamlit 寫，部署在網路上。
+定位：班級自己用的團購工具（不是店家的系統），一次一團、一家店。
+使用者只有兩種：團主（開團、收單、統計、收錢的人）和點單的同學。
+
+先不要寫任何程式。
+請你扮演軟體公司的 PM，問我們 5 個問題，幫我們把需求釐清。
+一次問一題，等我們回答再問下一題。問完 5 題就停，等我們下一步的指示。
+#+end_example
+回答的規則：
+- *全組討論完，PM 再打字回答* 。
+- 拿不定主意的，選 *最簡單* 的做法。
+- 它提到你們不想做的功能，就回答「這個不做」，等一下會進不做清單。
+- 回去看 Padlet「❓ 題目沒說的」：它沒問到、但你們覺得重要的，也可以主動說。
+
+它大概會這樣問，下面的回答 *只是示範* ，你們的答案要自己討論、可以不一樣：
+| ChatGPT 問                           | 示範回答                                                   |
+|--------------------------------------+------------------------------------------------------------|
+| 點單時要填哪些資料？                 | 姓名、飲料、甜度、冰塊。金額不用填，選了飲料就自動帶出價格 |
+| 菜單和價格從哪裡來？誰可以改？       | 團主開團前先寫好，點單的同學不能改                         |
+| 團主需要看到什麼？                   | 所有訂單的列表、總杯數、總金額                             |
+| 訂單要保存多久？重新整理後還要在嗎？ | 重新整理後要在；收單結束團主匯出一份就好，不用永久保存     |
+| 要不要做登入、付款、通知店家？       | 都不做                                                     |
+回答越具體，整理出來的 SPEC 越好改。「看情況」「都可以」這種回答，等於把決定權丟回給 AI。
+
+** 步驟 2：叫它整理成 SPEC（約 2 分鐘）
+五題問完，貼上：
+#+begin_example
+把剛才的問答整理成 SPEC.md，完全照下面的格式，括號裡的說明換成內容：
+
+# 班級飲料團購統計 App——規格
+
+## 1. 給誰用
+（誰用、各自要做什麼、用手機還是電腦）
+
+## 2. 功能清單
+必要（最多 4 項）：
+- F1 ……
+加分：
+- F5 ……
+
+## 3. 畫面與資料
+- 畫面：（有幾個畫面、每個畫面上有什麼）
+- 每筆訂單的欄位：……
+- 菜單和價格放在：……，（誰、怎麼改）
+- 訂單存在：……；重新整理後（還在／不見）；網站重新啟動後（還在／不見）
+
+## 4. 怎樣算做完（驗收條件，至少 6 條）
+- A1 （做什麼）→（會看到什麼）
+
+## 5. 不做清單（至少 3 條）
+- ……
+
+只寫我們回答過的內容；我們沒說要的功能，放進不做清單。
+
+只輸出 SPEC.md 這一份，整份放在一個 markdown 程式碼區塊裡。
+不要寫程式、不要寫任務清單、不要產生其他檔案，最後也不要問我要不要繼續做下一步。
+#+end_example
+- 按程式碼區塊右上角的 *複製* 鈕，整份複製，格式才不會跑掉。
+- ChatGPT 還是問「要不要幫你寫程式／任務清單／AGENTS.md？」： *回答不要* 。
+  規格到這裡就好，拆任務和寫程式等一下在 repo 裡交給 Codex，PM 再審。
+- 它還是附了程式？ *不要複製* ，只拿 SPEC 那一段。
+
+** 範例：別的題目的 SPEC 長這樣
+這是 *另一個題目* （班級雨傘借用登記）的 SPEC，用來對照每一欄要寫到多細。 *不要照抄* ，你們的題目不一樣：
+#+begin_src markdown
+# 班級雨傘借用登記 App——規格
+
+## 1. 給誰用
+班上自己用。衛生股長管理 10 把共用雨傘；同學借傘、還傘時，用教室門口的平板登記。
+
+## 2. 功能清單
+必要：
+- F1 借傘：下拉選傘號（只出現還沒借出的）、輸入座號，按「借出」
+- F2 還傘：下拉選傘號（只出現已借出的），按「歸還」
+- F3 借出清單：列出目前借出的傘號、座號、借出日期
+- F4 匯出 CSV：股長按「匯出 CSV」下載全部紀錄
+加分：
+- F5 借出超過 3 天的那一列標紅色
+
+## 3. 畫面與資料
+- 畫面：一個畫面，上面借傘、中間還傘、下面借出清單和匯出按鈕
+- 每筆紀錄的欄位：傘號、座號、借出日期、歸還日期
+- 傘號清單放在：umbrellas.json，股長在 GitHub 網頁改
+- 紀錄存在：records.csv；重新整理後還在；網站重新啟動後會不見，所以股長每週五匯出一次
+
+## 4. 怎樣算做完（驗收條件）
+- A1 選 3 號傘、座號填 05，按「借出」→ 借出清單多一筆「3 號、05、今天日期」
+- A2 3 號借出後，打開借傘的下拉選單 → 看不到 3 號
+- A3 座號空白按「借出」→ 顯示「請輸入座號」，清單不變
+- A4 還傘選 3 號，按「歸還」→ 清單上 3 號那筆消失，借傘選單又出現 3 號
+- A5 借出 2 把後重新整理頁面 → 清單上還是 2 筆
+- A6 按「匯出 CSV」→ 下載的檔案筆數和全部紀錄一樣
+
+## 5. 不做清單
+- 帳號登入
+- 逾期罰款
+- 通知家長或導師
+- 多個班共用
+#+end_src
+對照的重點：
+- *功能* 每條都是一個動作（借、還、列、匯出），不是「做一個好用的系統」。
+- *畫面與資料* 每一行都有明確答案，沒有「看情況」。
+- *驗收條件* 每條都有「→」：前面是照著做得出來的動作，後面是看得到、判斷得了的結果。
+- *不做清單* 把「可能有人會想要、但這次不做」的東西寫明白。
+
+** 步驟 3：全組自我檢查（約 5 分鐘）
+AI 整理出來的只是 *草稿* ，不一定對。驗收條件之後是 QA 照著試、交叉驗收時別組照著唸的東西，
+所以 *由人決定、由人改* ：PM 看功能和不做清單， *QA 一條一條審驗收條件* ，開發者看「畫面與資料」做不做得出來。
+改好之後 *PM 負責定稿、推上去* 。
+
+照下面一條一條看，不對就直接改：
+- 必要功能超過 4 項？砍。
+- 有沒有「店家看訂單」「多家店」「多個班一起訂」「帳號登入」？那不是我們的定位，放進不做清單。
+- 第 3 欄有沒有寫菜單放在哪、團主怎麼改？最簡單：菜單寫在 repo 的 =menu.json= ，團主開團前在 GitHub 網頁改。
+- 第 3 欄有沒有寫訂單存在哪？重新整理頁面後還在嗎？網站重新啟動（Streamlit 休眠後再打開）後呢？答案要寫在這裡。
+- 每條驗收條件問三個問題：
+  1. *照著做得出來嗎？* 有沒有寫「按哪裡、輸入什麼」？
+  2. *判斷得了嗎？* 做完能不能明確說「過」或「不過」？
+  3. *AI 會不會誤會？* 換一個完全不認識你們的人來讀，會做出一樣的東西嗎？
+- *自己加至少一條* ：回去看 Padlet 的 🧋 欄，互打時被抓到的問題（例如 A6 同一種飲料兩種價錢），寫成一條驗收條件。
+
+| 原本寫的     | 問題           | 改成                                               |
+|--------------+----------------+----------------------------------------------------|
+| 要能記錄訂單 | 記錄哪些欄位？ | 填姓名、飲料、甜度、冰塊、金額後按送出，表格多一筆 |
+| 統計正確     | 怎樣算正確？   | 新增 3 筆 50 元，總杯數顯示 3、總金額顯示 150      |
+| 資料不會不見 | 什麼情況不見？ | 重新整理頁面後，剛剛的訂單都還在                   |
+| 介面友善     | 無法判斷       | （刪掉，或改成具體的：「手機直向不用左右捲動」）   |
+
+** 步驟 4：PM 推上去（約 3 分鐘）
+1. PyCharm 左邊，在 *專案資料夾名稱* 上按右鍵 → *New* → *File* ，檔名 =SPEC.md= 。
+   問「Add File to Git?」按 *Cancel* 。
+2. 把檢查好的 SPEC 整份貼上，PyCharm 會自動存檔。
+3. 在 PyCharm 的 Terminal 打下面三行。這是今天 *第一次推* 。
+   引號裡是 *commit 訊息* ，固定寫「角色：做了什麼」，例如「PM：團購規格」（怎麼寫見 [[*commit 訊息怎麼寫][附錄 A]]）：
+   #+begin_src sh
+   git add SPEC.md                 # 把 SPEC.md 放進這次的存檔點
+   git commit -m "PM：團購規格"    # 建立存檔點，引號裡是「存檔點說明」
+   git push                        # 推上 GitHub，組員才拿得到
+   #+end_src
+4. 到 GitHub 的 repo 頁面重新整理，看得到 =SPEC.md= 就成功了。
+
+* 五、開工前：建工作守則、拆任務（三個人各推一次）
+#+begin_src dot :file images/w12-map-3.png :exports results
+digraph map {
+  rankdir=LR; bgcolor="transparent"; dpi=150; nodesep=0.15; ranksep=0.18;
+  node [shape=box, style="rounded,filled", penwidth=1.2, fontname="Noto Sans CJK TC", fontsize=10, margin="0.08,0.05"];
+  edge [color="#bbbbbb", penwidth=1.2, arrowsize=0.6];
+  s1 [label=<<FONT POINT-SIZE="12"><B>分工、設定</B></FONT><BR/>組長：建 repo、README.md<BR/>每個人：clone 資料夾>, fillcolor="#e8f2ec", color="#7fb08f", fontcolor="#1b5e3a", penwidth=1.2];
+  s2 [label=<<FONT POINT-SIZE="12"><B>寫 SPEC</B></FONT><BR/>PM（全組討論）：SPEC.md>, fillcolor="#e8f2ec", color="#7fb08f", fontcolor="#1b5e3a", penwidth=1.2];
+  s3 [label=<<FONT POINT-SIZE="12"><B>現在：開工前</B></FONT><BR/>開發者：AGENTS.md、TASKS 草稿<BR/>PM：改好 TASKS.md<BR/>QA：BUGS.md>, fillcolor="#1b5e3a", color="#1b5e3a", fontcolor="white", penwidth=2];
+  s4 [label=<<FONT POINT-SIZE="12"><B>Round 1</B></FONT><BR/>開發者：app.py<BR/>組長：部署網站<BR/>QA：BUGS.md 結果>, fillcolor="#f2f2f2", color="#bbbbbb", fontcolor="#888888", penwidth=1.2];
+  s5 [label=<<FONT POINT-SIZE="12"><B>Round 2（選做）</B></FONT><BR/>PM：TASKS.md 狀態<BR/>開發者：app.py<BR/>QA：BUGS.md 結果>, fillcolor="#f2f2f2", color="#bbbbbb", fontcolor="#888888", penwidth=1.2];
+  s6 [label=<<FONT POINT-SIZE="12"><B>交叉驗收</B></FONT><BR/>別組：驗收表<BR/>QA：BUGS.md 回饋<BR/>PM：SPEC.md 改清楚>, fillcolor="#f2f2f2", color="#bbbbbb", fontcolor="#888888", penwidth=1.2];
+  s7 [label=<<FONT POINT-SIZE="12"><B>回顧、繳交</B></FONT><BR/>全組：Padlet、表單<BR/>每個人：登出>, fillcolor="#f2f2f2", color="#bbbbbb", fontcolor="#888888", penwidth=1.2];
+  s1 -> s2 -> s3 -> s4 -> s5 -> s6 -> s7;
+}
+#+end_src
+
+#+ATTR_HTML: :width 1000
+#+RESULTS:
+[[file:images/w12-map-3.png]]
+
+*這一步會產生／修改的檔案*
+| 順序 | 誰     | 產生或修改哪個檔                   | 怎麼做                                                               |
+|------+--------+------------------------------------+----------------------------------------------------------------------|
+| ①   | 開發者 | =AGENTS.md= 、 =TASKS.md= （草稿） | 叫 Codex 照老師範本建工作守則；再叫 Codex 讀 SPEC 拆出任務清單草稿   |
+| ②   | *PM*   | =TASKS.md= （改好的版本）          | *審 Codex 拆的草稿* ：調順序、拆太大的、刪多的，把 T1 標成「這輪做」 |
+| ③   | QA     | =BUGS.md=                          | 在 PyCharm 新增一個空的驗收紀錄                                      |
+
+這一章是 *接力* ：三個人 *照順序* 各做一件事、各推一次。前一位 push 完，下一位才開始；輪到誰，其他人就圍過去看。
+
+注意 ②： *Codex 拆出來的 TASKS.md 只是草稿，不能直接用* 。決定「先做什麼、做到什麼程度」是 PM 的工作，
+所以 ① 做完，一定要輪到 PM 審過、改過、推上去，才算有任務清單。
+
+*這一章還不寫程式* ：要先等 PM 審過 TASKS.md、標好這輪做哪一條，開發者才知道要寫什麼。
+程式在 [[*六、小步實作循環][第六章 Round 1]] 才寫，QA 也是到那時才開始測試、記錄 bug。
+
+四份文件各是什麼、為什麼要分開，見 [[*附錄 E：四份文件詳細說明][附錄 E]]。
+
+** ① 開發者：建工作守則、拆任務，推上去
+在 PyCharm 的 Terminal 輸入 =codex= 啟動，然後一步一步說：
+
+*步驟 1：拉下 PM 剛推的 SPEC.md*
+#+begin_example
+你　　：先 git pull
+Codex ：（問你能不能執行 git pull）→ 看一眼，選同意
+Codex ：已更新，多了 SPEC.md
+#+end_example
+repo 裡還沒有 =app.py= 。 *這一步不要叫 Codex 寫程式* ，到第六章 Round 1 才照 TASKS.md 一條一條做。
+
+*步驟 2：建工作守則* 。先打下面這句，再把下一節「AGENTS.md：Codex 的工作守則」的內容 *整段貼在後面* ：
+#+begin_example
+建立 AGENTS.md，內容就是下面這段，一個字都不要改：
+（貼上工作守則）
+#+end_example
+Codex 會問「可以建立 AGENTS.md 嗎？」→ 看一眼內容，同意。
+
+*步驟 3：拆任務*
+#+begin_example
+讀 SPEC.md，把必要功能拆成 2～3 條任務，寫進 TASKS.md。第一條是最基本的點單畫面。
+每條任務用下面的格式，編號 T1、T2……，按照先後順序排列。不要開始寫程式。
+
+## T1 任務名稱（一句話）
+- 驗收條件：……
+- 狀態：待做
+#+end_example
+這是 *唯一一次* 讓 Codex 寫 TASKS.md；之後 TASKS.md 只有 PM 能改（工作守則最後一條）。
+
+寫完在 PyCharm 點開 TASKS.md 看一眼。有一條是 SPEC 沒寫的功能？跟它說：
+#+begin_example
+T6 不在 SPEC.md 裡，把它刪掉
+#+end_example
+其他的（順序、拆太大）留給 PM 審，你不用改。
+
+*步驟 4：推上去*
+#+begin_example
+你　　：commit，訊息寫「工作守則、任務清單」，然後 push
+Codex ：（依序要執行 git add、git commit、git push，每個都問你）→ 看一眼，同意
+#+end_example
+到 GitHub 看得到 AGENTS.md、TASKS.md 就完成，換 PM。
+
+** AGENTS.md：Codex 的工作守則
+Codex 每次啟動都會自動讀專案資料夾裡的 =AGENTS.md= ：
+#+begin_src markdown
+# 工作守則
+- 一律用繁體中文回答，用高中生聽得懂的話
+- 動手前先讀 SPEC.md，只做 TASKS.md 裡「狀態：這輪做」的那一條
+- 一次只改一件事，改完告訴我改了哪些檔案、為什麼
+- SPEC.md 第 5 欄「不做清單」列的功能，就算你覺得有用也不要做；想加功能先問我
+- 主程式放在 app.py；計算總杯數、總金額的部分寫成獨立的函式
+- 除了 streamlit，不安裝任何套件，除非我同意；需要的套件寫進 requirements.txt
+- 菜單和價格放在 menu.json，程式從檔案讀，不要寫死在 app.py 裡
+- 密碼一律放 st.secrets，不寫進程式或任何會推上 GitHub 的檔案；不做帳號登入系統
+- 不要建立虛擬環境（venv），直接用系統的 python3；在本機試跑一律用 python3 -m streamlit run app.py
+- 建立 .gitignore，排除 .idea/、.venv/、__pycache__/、.DS_Store
+- 我說 commit 才 commit，我說 push 才 push；commit 訊息用繁體中文
+- 不要修改 SPEC.md、TASKS.md、BUGS.md（那是 PM 和 QA 的檔案）
+#+end_src
+每一條為什麼這樣定，見 [[*附錄 E：四份文件詳細說明][附錄 E]]。
+
+** ② PM：審任務清單，推上去
+*什麼時候開始* ：開發者 push 完、GitHub 上看得到 TASKS.md。
+
+開發者和 QA 可以在旁邊給意見， *但由 PM 動手改、PM 決定* 。
+
+*步驟 1：拉下開發者剛推的 TASKS.md* （PyCharm 的 Terminal）
+#+begin_src sh
+git pull
+#+end_src
+PyCharm 左邊的檔案清單會多出 =AGENTS.md= 和 =TASKS.md= 。沒看到？開發者還沒推成功，先等。
+
+*步驟 2：打開 TASKS.md*
+- 在 PyCharm 左邊 *點兩下* =TASKS.md= ，中間會打開它的內容。
+- 這就是一般的文字檔： *直接點在文字上，就可以刪、可以打字* ，跟用記事本一樣；PyCharm 會自動存檔。
+- 右上角可以切換「預覽」，看排版後的樣子；要改字時切回編輯。
+
+*步驟 3：一條一條檢查，有問題就直接改* （約 4 分鐘）
+
+每一條任務長這樣：
+#+begin_src markdown
+## T1 任務名稱
+- 驗收條件：……
+- 狀態：待做
+#+end_src
+照下面四個問題，從 T1 看到最後一條：
+
+| 問自己                      | 怎麼看                                        | 看到問題怎麼改                                                                    |
+|-----------------------------+-----------------------------------------------+-----------------------------------------------------------------------------------|
+| 1. 順序對嗎？               | T1 是不是最基本、最先要有的東西（點單畫面）？ | 把整段（從 =##= 那行到「狀態」那行）剪下，貼到對的位置；編號改成 T1、T2……照順序 |
+| 2. 太大嗎？                 | 一條裡面是不是做了好幾件事？10 分鐘做得完嗎？ | 拆成好幾條，每條一件事                                                            |
+| 3. 驗收條件判斷得了嗎？     | 有沒有「可以」「正常」「正確」這種詞？        | 去 SPEC.md 第 4 欄找對應的 A，整句抄過來                                          |
+| 4. 有沒有 SPEC 沒寫的功能？ | 對照 SPEC 第 2 欄和第 5 欄（不做清單）        | 整段刪掉                                                                          |
+
+*任務要幾條？* 時間有限， *整份 TASKS.md 大約 2～3 條* 就好。一輪只做一條，所以大約是 2～3 輪。
+
+彈性處理：
+- *任務很小* ：例如「標題改字」，可以把兩條合併成一條。這樣還是「一輪一條」，只是那一條變大一點。
+- *某一條沒過* ：下一輪是「這輪做（修 B1）」，所以任務數不等於輪數，通常會多幾輪。
+
+例子：Codex 拆了這一條——
+#+begin_src markdown
+## T1 完成點單功能
+- 驗收條件：可以點單、看到訂單和統計
+- 狀態：待做
+#+end_src
+問題 2（一條做三件事）和問題 3（「可以」判斷不了）都中了。PM 把它拆成三條（剛好 3 條，不要再多）、驗收條件從 SPEC 抄：
+#+begin_src markdown
+## T1 點單畫面
+- 驗收條件：看得到姓名、飲料、甜度、冰塊欄位和「送出」按鈕；選「珍珠奶茶」，畫面直接顯示 50 元
+- 狀態：待做
+
+## T2 送出後表格多一筆
+- 驗收條件：填好按送出，下方表格多一筆，四個欄位內容都對
+- 狀態：待做
+
+## T3 統計總杯數、總金額
+- 驗收條件：新增 3 筆 50 元，顯示總杯數 3、總金額 150
+- 狀態：待做
+#+end_src
+
+*步驟 4：決定第一輪做哪一條*
+
+把 T1 的「狀態」那一行，從
+#+begin_example
+- 狀態：待做
+#+end_example
+改成
+#+begin_example
+- 狀態：這輪做
+#+end_example
+其他每一條都維持「待做」。 *整份 TASKS.md 只能有一條是「這輪做」* ——開發者的 Codex 就是看這三個字決定要做哪一條。
+
+*步驟 5：推上去* （PyCharm 的 Terminal）
+#+begin_src sh
+git add TASKS.md
+git commit -m "PM：審任務，這輪做 T1"
+git push
+#+end_src
+
+*步驟 6：確認*
+- 到 GitHub 的 repo 頁面點 =TASKS.md= ，看到的是 *你改過的版本* （T1 是「這輪做」），就成功了。
+- 換 QA。
+
+** ③ QA：建 BUGS.md，推上去
+1. =git pull= ，確認 PyCharm 左邊有 SPEC.md、AGENTS.md、TASKS.md。
+2. 在 PyCharm 左邊專案資料夾名稱上按右鍵 → *New* → *File* ，檔名 =BUGS.md= （問「Add File to Git?」按 *Cancel* ），內容只寫一行：
+   #+begin_src markdown
+   # 驗收紀錄
+   #+end_src
+3. 推上去：
+   #+begin_src sh
+   git add BUGS.md
+   git commit -m "QA：建立驗收紀錄"
+   git push
+   #+end_src
+4. 現在還沒有程式可以測。先在 PyCharm 點開 TASKS.md，讀 T1 的驗收條件，想好等一下（Round 1）要怎麼試、要亂試哪三種。
+
+三個人都推過一次了，這就是接力： *改自己的檔案、推上去、下一位拉下來* 。
+
+* 六、小步實作循環
+每一輪都是同一個流程：PM → 開發者 → QA 依序做，前一位 push 完下一位才開始，其他人圍觀。
+
+*一輪做 TASKS.md 的一條* 。TASKS.md 大約 2～3 條，所以整個專案大約 2～3 輪；某條沒過要多一輪修 bug。
+今天 *Round 1 一定要做完* ，時間夠再做 Round 2；Round 3 做法跟 Round 2 一樣，角色再換一次。沒做到的任務留著「待做」就好。
+想加新功能、改規格？見 [[*想加新功能、規格要改怎麼辦][附錄 C]]。
+
+
+** Round 1：做 T1，順便部署
+#+begin_src dot :file images/w12-map-4.png :exports results
+digraph map {
+  rankdir=LR; bgcolor="transparent"; dpi=150; nodesep=0.15; ranksep=0.18;
+  node [shape=box, style="rounded,filled", penwidth=1.2, fontname="Noto Sans CJK TC", fontsize=10, margin="0.08,0.05"];
+  edge [color="#bbbbbb", penwidth=1.2, arrowsize=0.6];
+  s1 [label=<<FONT POINT-SIZE="12"><B>分工、設定</B></FONT><BR/>組長：建 repo、README.md<BR/>每個人：clone 資料夾>, fillcolor="#e8f2ec", color="#7fb08f", fontcolor="#1b5e3a", penwidth=1.2];
+  s2 [label=<<FONT POINT-SIZE="12"><B>寫 SPEC</B></FONT><BR/>PM（全組討論）：SPEC.md>, fillcolor="#e8f2ec", color="#7fb08f", fontcolor="#1b5e3a", penwidth=1.2];
+  s3 [label=<<FONT POINT-SIZE="12"><B>開工前</B></FONT><BR/>開發者：AGENTS.md、TASKS 草稿<BR/>PM：改好 TASKS.md<BR/>QA：BUGS.md>, fillcolor="#e8f2ec", color="#7fb08f", fontcolor="#1b5e3a", penwidth=1.2];
+  s4 [label=<<FONT POINT-SIZE="12"><B>現在：Round 1</B></FONT><BR/>開發者：app.py<BR/>組長：部署網站<BR/>QA：BUGS.md 結果>, fillcolor="#1b5e3a", color="#1b5e3a", fontcolor="white", penwidth=2];
+  s5 [label=<<FONT POINT-SIZE="12"><B>Round 2（選做）</B></FONT><BR/>PM：TASKS.md 狀態<BR/>開發者：app.py<BR/>QA：BUGS.md 結果>, fillcolor="#f2f2f2", color="#bbbbbb", fontcolor="#888888", penwidth=1.2];
+  s6 [label=<<FONT POINT-SIZE="12"><B>交叉驗收</B></FONT><BR/>別組：驗收表<BR/>QA：BUGS.md 回饋<BR/>PM：SPEC.md 改清楚>, fillcolor="#f2f2f2", color="#bbbbbb", fontcolor="#888888", penwidth=1.2];
+  s7 [label=<<FONT POINT-SIZE="12"><B>回顧、繳交</B></FONT><BR/>全組：Padlet、表單<BR/>每個人：登出>, fillcolor="#f2f2f2", color="#bbbbbb", fontcolor="#888888", penwidth=1.2];
+  s1 -> s2 -> s3 -> s4 -> s5 -> s6 -> s7;
+}
+#+end_src
+
+#+ATTR_HTML: :width 1000
+#+RESULTS:
+[[file:images/w12-map-4.png]]
+
+#+begin_src dot :file images/w12-round-1.png :exports results
+digraph round {
+  label="Round 1：做 T1＋部署"; labelloc=t; fontname="Noto Sans CJK TC"; fontsize=18; fontcolor="#1b5e3a";
+  rankdir=LR; bgcolor="transparent"; dpi=150; nodesep=0.35; ranksep=0.45; forcelabels=true;
+  node [shape=box, style="rounded,filled", penwidth=1.5, fontname="Noto Sans CJK TC", fontsize=12, margin="0.15,0.08"];
+  edge [color="#1b5e3a", penwidth=1.5, fontname="Noto Sans CJK TC", fontsize=11, fontcolor="#1b5e3a"];
+  pm  [label="① PM\n這輪跳過\n（開工前已標好 T1）", fillcolor="#f2f2f2", color="#bbbbbb", fontcolor="#888888", style="rounded,filled,dashed"];
+  dev [label="② 開發者\n叫 Codex：拉 → 寫程式 → 推\n產出：app.py", fillcolor="#e8f2ec", color="#1b5e3a"];
+  st  [label="③ 組長\n第一次部署\n產出：網站網址", fillcolor="#f3e8f8", color="#7a3a9a"];
+  qa  [label="④ QA\n拉 → 試網址 → 寫結果 → 推\n產出：BUGS.md 結果", fillcolor="#fff6e0", color="#a06a00"];
+  pm -> dev [style=dashed, color="#bbbbbb"];
+  dev -> st [label="push 完"];
+  st -> qa;
+  qa:s -> pm:s [xlabel="時間夠才做 Round 2：換角色，新 PM 看 BUGS.md", constraint=false];
+}
+#+end_src
+
+#+ATTR_HTML: :width 800
+#+RESULTS:
+[[file:images/w12-round-1.png]]
+
+*這一步會產生／修改的檔案*
+| 順序 | 誰     | 產生或修改哪個檔                                             | 怎麼做                                       |
+|------+--------+--------------------------------------------------------------+----------------------------------------------|
+| ①   | PM     | （這輪跳過）                                                 | 開工前已經把 T1 標成「這輪做」               |
+| ②   | 開發者 | =app.py= （之後可能還有 =menu.json= 、 =requirements.txt= ） | 叫 Codex 照 T1 寫程式，自己試跑後叫 Codex 推 |
+| ③   | 組長   | Streamlit 網站                                               | 第一次部署，拿到網址                         |
+| ④   | QA     | =BUGS.md= （加一段 T1 的結果）                               | 照驗收條件試網址，手寫結果，自己推           |
+
+
+這一輪誰當什麼：
+| 組員數 | PM         | 開發者 | QA         |
+|--------+------------+--------+------------|
+| 3 人   | A          | B      | C          |
+| 2 人   | A（兼 QA） | B      | A          |
+| 1 人   | 自己       | 自己   | 夥伴組的人 |
+
+*① PM* ：開工前已經把 T1 標成 =這輪做= 推上去了，這輪 *直接從 ② 開始* 。
+
+*② 開發者* ：照下面一步一步跟 Codex 說（Codex 視窗開著就好，不用重開）。
+
+*步驟 1：拉最新版*
+#+begin_example
+你　　：先 git pull
+#+end_example
+
+*步驟 2：做這輪的任務*
+#+begin_example
+你　　：讀 SPEC.md 和 AGENTS.md，完成 TASKS.md 裡「這輪做」的那一條
+Codex ：（讀檔，問「可以建立 app.py 嗎？」）→ 看一眼內容，同意
+Codex ：已完成 T1，建立了 app.py……
+#+end_example
+
+*步驟 3：問清楚它做了什麼*
+#+begin_example
+你　　：用三句話告訴我：你改了哪些檔案、做了什麼、我要怎麼試
+#+end_example
+看完 *用自己的話* 跟組員說一次，例如「它建了 app.py，畫面上有姓名、飲料下拉選單和送出按鈕」。
+
+*步驟 4：推之前自己跑一次* 。在 PyCharm 的 Terminal 上方按 =+= 開新分頁：
+#+begin_src sh
+python3 -m streamlit run app.py
+#+end_src
+瀏覽器出現畫面就好（仔細驗收是 QA 的事），回到這個分頁按 =Ctrl + C= 結束，再切回 Codex 的分頁。
+整頁紅字？把紅字貼給 Codex：「跑起來出現這個錯誤：（紅字），幫我修」，修好再跑一次。
+
+*步驟 5：推上去*
+#+begin_example
+你　　：commit，訊息寫「T1 完成：點單畫面」，然後 push
+Codex ：（依序要執行 git add、git commit、git push）→ 看一眼，同意
+#+end_example
+
+*組長：部署到 Streamlit* （只有這一次，之後每次推上去網站會自動更新）
+1. 打開 [[https://share.streamlit.io][share.streamlit.io]]（用 GitHub 帳號登入）→ *Create app* 。
+2. 選 *Deploy a public app from GitHub* ，Repository 選 =drink-app-v2= ，
+   Main file path 填 =app.py= 。
+3. App URL 取一個好認的名字，例如 =drink-v2-group3= → *Deploy* 。
+4. 把網址貼在組內，QA 從此只看這個網址。
+
+之前的 ChatGPT 版網址 *不要刪* ，最後要拿來比較。
+
+
+*③ QA* ：等開發者 push 完、組長部署好，照下面做。 *全程不點開 app.py* 。
+
+*步驟 1：拉最新版*
+#+begin_src sh
+git pull                              # 先拿完整的最新版
+#+end_src
+在 PyCharm 點開 TASKS.md，找到「這輪做」那一條，看它的驗收條件。
+
+*步驟 2：照驗收條件試* 。打開 Streamlit 網址，條件寫什麼就做什麼，例如：
+#+begin_example
+T1 驗收條件：打開網址看得到姓名、飲料、甜度、冰塊欄位和「送出」按鈕；
+            選「珍珠奶茶」，畫面直接顯示 50 元
+我照著做 ：打開網址 → 看到四個欄位和送出按鈕（OK） → 飲料選珍珠奶茶 → 顯示 50 元（OK）
+#+end_example
+
+*步驟 3：亂試三種* 。想像一個不小心或故意搗蛋的同學，例如：
+- 姓名什麼都不填就按送出
+- 姓名打很長（貼一整段文字）
+- 姓名只打空白：英文輸入法打幾個空白試一次，再 *切到中文輸入法* 打空白試一次（中文的空白比較寬，程式常常沒擋到）
+- 用手機打開網址，看畫面會不會跑掉、要不要左右捲
+
+想不到怎麼試？可以問 *ChatGPT* （ *不要用 Codex* ，Codex 會讀程式；QA 只看驗收條件）。把 T1 的驗收條件貼過去：
+#+begin_example
+下面是一個點飲料網頁的驗收條件。一個搗蛋的同學會怎麼弄壞這個畫面？列 5 種，每種一句話。
+（貼上 T1 的驗收條件）
+#+end_example
+從裡面挑三種， *自己到網頁上試* 。
+
+*步驟 4：寫進 BUGS.md* 。在 PyCharm 點開 BUGS.md，加在最下面。全部都過：
+#+begin_src markdown
+## T1：通過
+#+end_src
+有沒過的（驗收條件沒過，或亂試出問題），編一個 B 號，三行寫清楚：
+#+begin_src markdown
+## T1：沒過 → B1
+- 我做了什麼：姓名不填，直接按送出
+- 我預期：顯示「請先輸入姓名」，不新增訂單
+- 實際發生：顯示「已收到： 珍珠奶茶 50 元」
+#+end_src
+「我做了什麼」要寫到 *別人照著做會出現一樣的問題* ；開發者會把這三行直接丟給 Codex。
+
+不知道怎麼寫清楚？把你看到的情況用自己的話打給 ChatGPT：
+#+begin_example
+幫我把下面的狀況整理成三行：我做了什麼、我預期、實際發生。不要加我沒說的內容。
+（用自己的話描述剛剛發生什麼事）
+#+end_example
+*自己確認三行都對* ，再貼進 BUGS.md。
+
+*步驟 5：推上去*
+#+begin_src sh
+git add BUGS.md
+git commit -m "QA：T1 驗收通過"       # 沒過就寫 "QA：T1 沒過，記 B1"
+git push
+#+end_src
+
+** Round 2（選做）：時間夠才做
+#+begin_src dot :file images/w12-map-5.png :exports results
+digraph map {
+  rankdir=LR; bgcolor="transparent"; dpi=150; nodesep=0.15; ranksep=0.18;
+  node [shape=box, style="rounded,filled", penwidth=1.2, fontname="Noto Sans CJK TC", fontsize=10, margin="0.08,0.05"];
+  edge [color="#bbbbbb", penwidth=1.2, arrowsize=0.6];
+  s1 [label=<<FONT POINT-SIZE="12"><B>分工、設定</B></FONT><BR/>組長：建 repo、README.md<BR/>每個人：clone 資料夾>, fillcolor="#e8f2ec", color="#7fb08f", fontcolor="#1b5e3a", penwidth=1.2];
+  s2 [label=<<FONT POINT-SIZE="12"><B>寫 SPEC</B></FONT><BR/>PM（全組討論）：SPEC.md>, fillcolor="#e8f2ec", color="#7fb08f", fontcolor="#1b5e3a", penwidth=1.2];
+  s3 [label=<<FONT POINT-SIZE="12"><B>開工前</B></FONT><BR/>開發者：AGENTS.md、TASKS 草稿<BR/>PM：改好 TASKS.md<BR/>QA：BUGS.md>, fillcolor="#e8f2ec", color="#7fb08f", fontcolor="#1b5e3a", penwidth=1.2];
+  s4 [label=<<FONT POINT-SIZE="12"><B>Round 1</B></FONT><BR/>開發者：app.py<BR/>組長：部署網站<BR/>QA：BUGS.md 結果>, fillcolor="#e8f2ec", color="#7fb08f", fontcolor="#1b5e3a", penwidth=1.2];
+  s5 [label=<<FONT POINT-SIZE="12"><B>現在：Round 2（選做）</B></FONT><BR/>PM：TASKS.md 狀態<BR/>開發者：app.py<BR/>QA：BUGS.md 結果>, fillcolor="#1b5e3a", color="#1b5e3a", fontcolor="white", penwidth=2];
+  s6 [label=<<FONT POINT-SIZE="12"><B>交叉驗收</B></FONT><BR/>別組：驗收表<BR/>QA：BUGS.md 回饋<BR/>PM：SPEC.md 改清楚>, fillcolor="#f2f2f2", color="#bbbbbb", fontcolor="#888888", penwidth=1.2];
+  s7 [label=<<FONT POINT-SIZE="12"><B>回顧、繳交</B></FONT><BR/>全組：Padlet、表單<BR/>每個人：登出>, fillcolor="#f2f2f2", color="#bbbbbb", fontcolor="#888888", penwidth=1.2];
+  s1 -> s2 -> s3 -> s4 -> s5 -> s6 -> s7;
+}
+#+end_src
+
+#+ATTR_HTML: :width 1000
+#+RESULTS:
+[[file:images/w12-map-5.png]]
+
+#+begin_src dot :file images/w12-round-2.png :exports results
+digraph round {
+  label="Round 2（選做）：時間夠才做"; labelloc=t; fontname="Noto Sans CJK TC"; fontsize=18; fontcolor="#1b5e3a";
+  rankdir=LR; bgcolor="transparent"; dpi=150; nodesep=0.35; ranksep=0.45; forcelabels=true;
+  node [shape=box, style="rounded,filled", penwidth=1.5, fontname="Noto Sans CJK TC", fontsize=12, margin="0.15,0.08"];
+  edge [color="#1b5e3a", penwidth=1.5, fontname="Noto Sans CJK TC", fontsize=11, fontcolor="#1b5e3a"];
+  pm  [label="① PM\n拉 → 看 BUGS.md → 改狀態 → 推\n產出：TASKS.md 狀態", fillcolor="#e6eef8", color="#2a5a8c"];
+  dev [label="② 開發者\n叫 Codex：拉 → 寫程式 → 推\n產出：app.py", fillcolor="#e8f2ec", color="#1b5e3a"];
+  st  [label="Streamlit\n自動更新", shape=ellipse, fillcolor="#f2f2f2", color="#888888", fontsize=11];
+  qa  [label="③ QA\n拉 → 試網址 → 寫結果 → 推\n產出：BUGS.md 結果", fillcolor="#fff6e0", color="#a06a00"];
+  pm -> dev [label="push 完"];
+  dev -> st;
+  st -> qa;
+  qa:s -> pm:s [xlabel="下一輪（時間夠才做）：再換角色", constraint=false];
+}
+#+end_src
+
+#+ATTR_HTML: :width 800
+#+RESULTS:
+[[file:images/w12-round-2.png]]
+
+*這一步會產生／修改的檔案*
+| 順序 | 誰     | 產生或修改哪個檔               | 怎麼做                                                          |
+|------+--------+--------------------------------+-----------------------------------------------------------------|
+| ①   | PM     | =TASKS.md= （只改「狀態」）    | 看 BUGS.md，把 T1 改「完成」、下一條改「這輪做」；或標「修 B1」 |
+| ②   | 開發者 | =app.py= 等程式                | 叫 Codex 做這輪那一條，自己試跑後叫 Codex 推                    |
+| ③   | QA     | =BUGS.md= （加一段這輪的結果） | 照驗收條件試網址，手寫結果，自己推                              |
+
+
+*先看時間* ：第 2 節 *33 分以前* 做完 Round 1 的組才開始 Round 2；33 分一到，不管做到哪裡都停下來，準備交叉驗收。
+做到一半的：開發者叫 Codex 把能用的部分 commit、push；改壞的就「還沒 commit 的修改全部丟掉」。
+
+*換角色* （PM→開發者→QA→PM）。人不換位子， *換的是角色* ；Codex 在新開發者自己的電腦上啟動。
+| 組員數 | PM         | 開發者 | QA         |
+|--------+------------+--------+------------|
+| 3 人   | C          | A      | B          |
+| 2 人   | B（兼 QA） | A      | B          |
+| 1 人   | 自己       | 自己   | 夥伴組的人 |
+
+*① PM* ：
+
+*步驟 1：拉最新版，看 QA 的結果*
+#+begin_src sh
+git pull                              # 看 QA 剛推的 BUGS.md
+#+end_src
+在 PyCharm 點開 BUGS.md，看最下面那段寫的是「T1：通過」還是「T1：沒過 → B1」。
+
+*步驟 2：改 TASKS.md 的狀態* （只改「狀態」那一行，其他不動）
+
+T1 通過：
+#+begin_src markdown
+## T1 點單畫面
+- 狀態：完成
+
+## T2 送出後表格多一筆
+- 狀態：這輪做
+#+end_src
+T1 沒過（BUGS.md 有 B1）：這輪先修，不做新的：
+#+begin_src markdown
+## T1 點單畫面
+- 狀態：這輪做（修 B1）
+
+## T2 送出後表格多一筆
+- 狀態：待做
+#+end_src
+（上面省略了驗收條件那一行，實際上留著不要刪。）
+同一時間 *只能有一條* 是「這輪做」。
+
+*步驟 3：推上去*
+#+begin_src sh
+git add TASKS.md
+git commit -m "PM：T1 完成，這輪做 T2"   # 沒過就寫 "PM：這輪修 B1"
+git push
+#+end_src
+
+*② 開發者* ：新開發者在 *自己的電腦* 上啟動 =codex= ，步驟跟 Round 1 一樣，看 TASKS.md 這輪是哪一種：
+
+*這輪做新任務（例如 T2）*
+#+begin_example
+你　　：先 git pull
+你　　：讀 SPEC.md 和 AGENTS.md，完成 TASKS.md 裡「這輪做」的那一條
+你　　：用三句話告訴我：你改了哪些檔案、做了什麼、我要怎麼試
+（自己跑一次 python3 -m streamlit run app.py，看得到畫面再推）
+你　　：commit，訊息寫「T2 完成：送出後表格多一筆」，然後 push
+#+end_example
+
+*這輪修 bug（TASKS.md 寫「這輪做（修 B1）」）*
+#+begin_example
+你　　：先 git pull
+你　　：讀 BUGS.md 的 B1，修好它。只改跟 B1 有關的地方，其他不要動
+你　　：用三句話告訴我：為什麼會有這個 bug、你改了什麼、我要怎麼確認修好了
+（自己照 B1「我做了什麼」那一行試一次，確認修好了再推）
+你　　：commit，訊息寫「修正 B1：金額不能是負數」，然後 push
+#+end_example
+Codex 不照做、亂改？看附錄 A「Codex 出狀況時怎麼說」。
+
+*③ QA* ：步驟跟 Round 1 一樣（拉 → 照驗收條件試 → 亂試三種 → 寫 BUGS.md → 推），看這輪是哪一種：
+
+*這輪做新任務（例如 T2）*
+#+begin_example
+T2 驗收條件：填好姓名、飲料、甜度、冰塊按送出，下方表格多一筆，欄位內容正確
+我照著做 ：填「05、紅茶、半糖、少冰」→ 送出 → 表格多一筆，四欄都對（OK）
+亂試三種 ：連按兩次送出（會不會變兩筆？）、送出後重新整理頁面（還在嗎？）、
+            再送一筆不同的（表格有沒有兩筆？）
+#+end_example
+BUGS.md 新的 bug 接著編號：上一輪用過 B1，這輪就從 B2 開始。
+
+*這輪修 bug（例如修 B1）*
+- 照 B1 的「我做了什麼」 *一模一樣再做一次* 。
+- 修好了：在 B1 底下加一行 =- 複驗：已修好= 。
+- 還是一樣：加一行 =- 複驗：還沒修好，實際發生：……= 。
+- 順便把 *之前通過的* 再快速點一次——修一個 bug 弄壞另一個功能，是很常見的事。
+
+推上去：
+#+begin_src sh
+git add BUGS.md
+git commit -m "QA：T2 驗收通過"         # 或 "QA：T2 沒過，記 B2"、"QA：B1 複驗通過"
+git push
+#+end_src
+
+
+* 七、交叉驗收（12 分鐘）
+#+begin_src dot :file images/w12-map-6.png :exports results
+digraph map {
+  rankdir=LR; bgcolor="transparent"; dpi=150; nodesep=0.15; ranksep=0.18;
+  node [shape=box, style="rounded,filled", penwidth=1.2, fontname="Noto Sans CJK TC", fontsize=10, margin="0.08,0.05"];
+  edge [color="#bbbbbb", penwidth=1.2, arrowsize=0.6];
+  s1 [label=<<FONT POINT-SIZE="12"><B>分工、設定</B></FONT><BR/>組長：建 repo、README.md<BR/>每個人：clone 資料夾>, fillcolor="#e8f2ec", color="#7fb08f", fontcolor="#1b5e3a", penwidth=1.2];
+  s2 [label=<<FONT POINT-SIZE="12"><B>寫 SPEC</B></FONT><BR/>PM（全組討論）：SPEC.md>, fillcolor="#e8f2ec", color="#7fb08f", fontcolor="#1b5e3a", penwidth=1.2];
+  s3 [label=<<FONT POINT-SIZE="12"><B>開工前</B></FONT><BR/>開發者：AGENTS.md、TASKS 草稿<BR/>PM：改好 TASKS.md<BR/>QA：BUGS.md>, fillcolor="#e8f2ec", color="#7fb08f", fontcolor="#1b5e3a", penwidth=1.2];
+  s4 [label=<<FONT POINT-SIZE="12"><B>Round 1</B></FONT><BR/>開發者：app.py<BR/>組長：部署網站<BR/>QA：BUGS.md 結果>, fillcolor="#e8f2ec", color="#7fb08f", fontcolor="#1b5e3a", penwidth=1.2];
+  s5 [label=<<FONT POINT-SIZE="12"><B>Round 2（選做）</B></FONT><BR/>PM：TASKS.md 狀態<BR/>開發者：app.py<BR/>QA：BUGS.md 結果>, fillcolor="#e8f2ec", color="#7fb08f", fontcolor="#1b5e3a", penwidth=1.2];
+  s6 [label=<<FONT POINT-SIZE="12"><B>現在：交叉驗收</B></FONT><BR/>別組：驗收表<BR/>QA：BUGS.md 回饋<BR/>PM：SPEC.md 改清楚>, fillcolor="#1b5e3a", color="#1b5e3a", fontcolor="white", penwidth=2];
+  s7 [label=<<FONT POINT-SIZE="12"><B>回顧、繳交</B></FONT><BR/>全組：Padlet、表單<BR/>每個人：登出>, fillcolor="#f2f2f2", color="#bbbbbb", fontcolor="#888888", penwidth=1.2];
+  s1 -> s2 -> s3 -> s4 -> s5 -> s6 -> s7;
+}
+#+end_src
+
+#+ATTR_HTML: :width 1000
+#+RESULTS:
+[[file:images/w12-map-6.png]]
+
+*這一步會產生／修改的檔案*
+| 順序 | 誰   | 產生或修改哪個檔               | 怎麼做                                      |
+|------+------+--------------------------------+---------------------------------------------|
+| ①   | 別組 | 驗收表（紙本，不在 repo 裡）   | 坐到你們的電腦，只看 SPEC.md 操作你們的 App |
+| ②   | QA   | =BUGS.md= （加別組抓到的 bug） | 把對方回饋的失敗抄進來，推上去              |
+| ③   | PM   | =SPEC.md= （改清楚驗收條件）   | 把對方說「寫不清楚」的那條改清楚，推上去    |
+
+
+** 規則
+兩組互測（老師配對）， *驗收組坐到受測組的電腦桌* ，用對方的電腦測，只看對方的 *SPEC.md* 和 *App 網址* ：
+- *只看規格* ，照對方的驗收條件一條一條試。
+- 不看程式碼（ *不要點開 PyCharm 裡的 app.py* ），不問對方「這個要怎麼用」——照規格做不出來，就是 *規格的問題* 。
+- 大部分組只做了 1～2 輪， *很多驗收條件還沒做是正常的* ：在「實際發生什麼」寫「還沒做」就好，不算對方的錯。
+  這次交叉驗收的重點是： *做了的那幾條有沒有過* ，以及 *規格寫得夠不夠清楚* 。
+
+** 流程
+| 步驟            | 時間   | 做什麼                                                                                                      |
+|-----------------+--------+-------------------------------------------------------------------------------------------------------------|
+| 1. 換座位       | 1 分鐘 | 受測組先在 *自己的電腦* 開好兩個瀏覽器分頁：GitHub 上的 SPEC.md、Streamlit 網址；兩組交換座位，老師發驗收表 |
+| 2. 驗收         | 7 分鐘 | 照對方的驗收條件一條一條試，直接在紙本驗收表上填                                                            |
+| 3. 回饋         | 2 分鐘 | 回到自己座位前，兩組面對面，各說一條「失敗」（給開發者）、一條「規格寫不清楚」（給 PM）；把驗收表交給受測組 |
+| 4. 收尾再推一次 | 2 分鐘 | 被測組的 QA、PM 把對方的回饋寫進自己的檔案，推上去                                                          |
+
+** 驗收時組內怎麼分
+| 工作   | 做什麼                                                             |
+|--------+--------------------------------------------------------------------|
+| 唸規格 | 看螢幕上對方的 SPEC.md（GitHub 網頁），一條一條唸出驗收條件        |
+| 操作   | *只照唸出來的內容* 操作對方的 App                                  |
+| 記錄   | 在紙本驗收表勾「通過／失敗／規格寫不清楚」，失敗的寫下實際發生什麼 |
+2 人組：一人唸＋記錄、一人操作。1 人組：自己操作、自己記錄。
+
+** 驗收表
+受測組：＿＿＿＿　驗收組：＿＿＿＿
+
+| # | 驗收條件（抄對方 SPEC） | 通過 | 失敗 | 規格寫不清楚 | 實際發生什麼 |
+|---+-------------------------+------+------+--------------+--------------|
+| 1 |                         |      |      |              |              |
+| 2 |                         |      |      |              |              |
+| 3 |                         |      |      |              |              |
+| 4 |                         |      |      |              |              |
+| 5 |                         |      |      |              |              |
+| 6 |                         |      |      |              |              |
+「規格寫不清楚」是給 *PM* 的回饋，不是給程式的。
+
+** 收尾：把回饋推進自己的 repo
+聽完對方的回饋，被測組（你們自己）：
+- *QA* ：把對方抓到的失敗抄進 =BUGS.md= ，標上來源，然後推上去：
+  #+begin_src markdown
+  ## B5（交叉驗收，第 4 組抓到）
+  - 我做了什麼：……
+  - 我預期：……
+  - 實際發生：……
+  #+end_src
+  commit 訊息： =QA：交叉驗收回饋 B5= 。
+- *PM* ：把「規格寫不清楚」的那條驗收條件改清楚，推上去。例如對方說「A3 不知道怎樣算統計正確」：
+  #+begin_src markdown
+  原本：- A3 統計正確
+  改成：- A3 新增 3 筆 50 元的訂單 → 總杯數顯示 3、總金額顯示 150
+  #+end_src
+  #+begin_src sh
+  git pull
+  git add SPEC.md
+  git commit -m "PM：依交叉驗收改清楚 A3"
+  git push
+  #+end_src
+
+這些 bug 課堂上來不及修，留作回家作業，也是下一段「兩個版本差在哪」的討論素材。
+
+* 八、回顧：兩個版本差在哪
+#+begin_src dot :file images/w12-map-7.png :exports results
+digraph map {
+  rankdir=LR; bgcolor="transparent"; dpi=150; nodesep=0.15; ranksep=0.18;
+  node [shape=box, style="rounded,filled", penwidth=1.2, fontname="Noto Sans CJK TC", fontsize=10, margin="0.08,0.05"];
+  edge [color="#bbbbbb", penwidth=1.2, arrowsize=0.6];
+  s1 [label=<<FONT POINT-SIZE="12"><B>分工、設定</B></FONT><BR/>組長：建 repo、README.md<BR/>每個人：clone 資料夾>, fillcolor="#e8f2ec", color="#7fb08f", fontcolor="#1b5e3a", penwidth=1.2];
+  s2 [label=<<FONT POINT-SIZE="12"><B>寫 SPEC</B></FONT><BR/>PM（全組討論）：SPEC.md>, fillcolor="#e8f2ec", color="#7fb08f", fontcolor="#1b5e3a", penwidth=1.2];
+  s3 [label=<<FONT POINT-SIZE="12"><B>開工前</B></FONT><BR/>開發者：AGENTS.md、TASKS 草稿<BR/>PM：改好 TASKS.md<BR/>QA：BUGS.md>, fillcolor="#e8f2ec", color="#7fb08f", fontcolor="#1b5e3a", penwidth=1.2];
+  s4 [label=<<FONT POINT-SIZE="12"><B>Round 1</B></FONT><BR/>開發者：app.py<BR/>組長：部署網站<BR/>QA：BUGS.md 結果>, fillcolor="#e8f2ec", color="#7fb08f", fontcolor="#1b5e3a", penwidth=1.2];
+  s5 [label=<<FONT POINT-SIZE="12"><B>Round 2（選做）</B></FONT><BR/>PM：TASKS.md 狀態<BR/>開發者：app.py<BR/>QA：BUGS.md 結果>, fillcolor="#e8f2ec", color="#7fb08f", fontcolor="#1b5e3a", penwidth=1.2];
+  s6 [label=<<FONT POINT-SIZE="12"><B>交叉驗收</B></FONT><BR/>別組：驗收表<BR/>QA：BUGS.md 回饋<BR/>PM：SPEC.md 改清楚>, fillcolor="#e8f2ec", color="#7fb08f", fontcolor="#1b5e3a", penwidth=1.2];
+  s7 [label=<<FONT POINT-SIZE="12"><B>現在：回顧、繳交</B></FONT><BR/>全組：Padlet、表單<BR/>每個人：登出>, fillcolor="#1b5e3a", color="#1b5e3a", fontcolor="white", penwidth=2];
+  s1 -> s2 -> s3 -> s4 -> s5 -> s6 -> s7;
+}
+#+end_src
+
+#+ATTR_HTML: :width 1000
+#+RESULTS:
+[[file:images/w12-map-7.png]]
+
+*這一步會產生／修改的檔案*
+| 順序 | 誰     | 產生或修改哪個檔 | 怎麼做                        |
+|------+--------+------------------+-------------------------------|
+| ①   | 全組   | （不改 repo）    | Padlet 貼一張回顧、填繳交表單 |
+| ②   | 每個人 | （不改 repo）    | =gh auth logout= 、瀏覽器登出 |
+
+
+打開 Padlet 最右邊的「🔁 Codex 版還有這個問題嗎？」，各組貼一張，回答一題：
+*跟之前的 ChatGPT 版相比，這次哪裡不一樣？* （上次 🧋、❓ 欄那些問題還在嗎？還在的話，是哪一步沒做好？）
+
+#+begin_quote
+你的價值從「寫程式」，移到了「說清楚、拆小、驗收」。
+#+end_quote
+
+* 九、繳交與登出
+每組填 Google 表單（老師另發）：
+| 項目                       | 說明                                    |
+|----------------------------+-----------------------------------------|
+| GitHub repo 網址           | =drink-app-v2= ，要看得到每個人的存檔點 |
+| Streamlit 網址（Codex 版） | 能打開、能用                            |
+| 交叉驗收表                 | 拍照或截圖                              |
+| 個人心得（每人）           | 課後寫，題目見下一節「課後心得」        |
+
+下課前： *學校電腦是大家共用的* ，不登出的話，下一位同學就能用你的帳號推東西。
+#+begin_src sh
+gh auth logout     # 登出 GitHub
+codex logout       # 如果你是用自己的 ChatGPT 帳號登入 Codex
+#+end_src
+瀏覽器裡的 GitHub（和 ChatGPT）也要登出，不然下一位 =gh auth login= 會直接登入成你。
+
+
+* 課後心得（每人一份）
+比較兩種做法：
+- *第 1 週* ：把需求丟給 ChatGPT，一次生出整個 App。
+- *這兩節* ：先寫 SPEC，拆成任務，分角色（PM、開發者、QA）一輪做一條，用 git 交接。
+
+每題寫 3～5 句， *一定要舉這次專案裡實際發生的例子* ：
+1. 兩次做出來的 App，哪一個問題比較少？舉一個具體的 bug 或驗收條件，說明是 *哪一步* 讓結果不一樣。
+2. App 出錯時，第 1 週你們怎麼發現、怎麼修？這次呢？哪一種比較容易找到問題出在哪？
+3. 這次多了 SPEC、TASKS、BUGS 和 push／pull，花的時間比較多。你覺得值得嗎？
+   什麼樣的程式用第 1 週的做法就夠？什麼時候需要這次的做法？
+4. 你當過的角色裡，哪一個最難？難在哪裡？
+5. 下次要用 AI 做一個新的 App，你會怎麼做？列出你一定會做的兩件事。
+
+* 附錄 A：GitHub 協作參考 :noslide:
+上課的每一步都已經寫在正文裡，照著做就好。這裡是整理版，忘記某個指令、或想知道「還有什麼做法」時再來查。
+** PM、QA：自己動手的四步
+PM 和 QA 只改 .md 檔，不用 Codex，自己來： *檔案在 PyCharm 改，git 指令在 PyCharm 的 Terminal 打* 。
+
+1. *先拉最新版* （Terminal）
+   #+begin_src sh
+   git pull
+   #+end_src
+2. *在 PyCharm 改檔案* ：左邊點 =TASKS.md= （QA 點 =BUGS.md= ）直接改，PyCharm 會自動存檔。
+   右上角可以切換 Markdown 預覽。
+3. *存檔點* （Terminal）
+   #+begin_src sh
+   git add TASKS.md                  # QA 換成 BUGS.md
+   git commit -m "PM：這輪做 T3"     # 引號裡寫你做了什麼
+   #+end_src
+4. *推上去* （Terminal）
+   #+begin_src sh
+   git push
+   #+end_src
+
+不確定改了什麼？ =git status= 會列出哪些檔案動過。
+
+今天每一次推的 commit 訊息（照抄、把編號換掉就好）：
+| 什麼時候   | 誰     | commit 訊息                                                    |
+|------------+--------+----------------------------------------------------------------|
+| 寫好規格   | PM     | =PM：團購規格=                                                 |
+| 開工前     | 開發者 | =工作守則、任務清單= （叫 Codex 寫）                           |
+| 開工前     | PM     | =PM：審任務，這輪做 T1=                                        |
+| 開工前     | QA     | =QA：建立驗收紀錄=                                             |
+| 每輪 ①    | PM     | =PM：T1 完成，這輪做 T2= ／ =PM：這輪修 B1=                    |
+| 每輪 ②    | 開發者 | =T2 完成：送出後表格多一筆= ／ =修正 B1：……= （叫 Codex 寫） |
+| 每輪 ③    | QA     | =QA：T2 驗收通過= ／ =QA：T2 沒過，記 B2= ／ =QA：B1 複驗通過= |
+| 交叉驗收後 | QA     | =QA：交叉驗收回饋 B5=                                          |
+| 交叉驗收後 | PM     | =PM：依交叉驗收改清楚 A3=                                      |
+
+** 選用：連 git 也用 PyCharm 的按鈕
+不想打 git 指令的 PM、QA，可以用 PyCharm 的選單做同樣的事（可以和指令混著用）：
+
+| 動作       | Terminal 指令           | PyCharm 按鈕                                             |
+|------------+-------------------------+----------------------------------------------------------|
+| 拉最新版   | =git pull=              | 左上角專案名旁的 Git 選單 → *Update Project* （ =⌘T= ） |
+| 存檔點＋推 | =git add／commit／push= | =⌘K= → 只勾你的檔案、寫訊息 → *Commit and Push*        |
+| 看歷史     | =git log=               | =⌘9= 開 Git 視窗 → Log                                  |
+
+- Commit 視窗 *只勾你負責的檔案* （PM 勾 TASKS.md，QA 勾 BUGS.md），不要勾 =.idea= 之類的東西。
+- 登入 GitHub 一樣靠 =gh auth login= ；作者一樣靠設定步驟 6 的 =git config= 。
+
+** 開發者：交給 Codex 的四句話
+開發者在 PyCharm 的 Terminal 輸入 =codex= 啟動，git 的事都請 Codex 代勞：
+
+| 你想做的事           | 對 Codex 說                                          |
+|----------------------+------------------------------------------------------|
+| 開工前，拿組員的新版 | 「先 git pull」                                      |
+| 做完一條任務，送上去 | 「commit，訊息寫『T3 完成』，然後 push」             |
+| 看看大家改了什麼     | 「用 git log 列出最近五個 commit，誰做的、改了什麼」 |
+| 改壞了，想回到上一版 | 「還沒 commit 的修改全部丟掉，回到上一個 commit」    |
+
+Codex 要執行 git 指令前會先問你同意—— *看一眼它要跑什麼再按同意* 。
+你會發現它跑的，就是 PM、QA 自己打的那幾行。
+
+** Codex 出狀況時怎麼說
+| 狀況                            | 對 Codex 說                                                         |
+|---------------------------------+---------------------------------------------------------------------|
+| 回報看不懂                      | 「用高中生聽得懂的話再說一次，不要用術語」                          |
+| 一次做了好幾條任務              | 「這輪只做 T2，T3 的部分先還原」                                    |
+| 改了 SPEC.md、TASKS.md、BUGS.md | 「這個檔案是 PM（或 QA）的，請還原成上一個 commit 的版本」          |
+| 想安裝套件、建立虛擬環境        | 「不要裝，也不要建虛擬環境，只用 streamlit 和 Python 內建的功能」   |
+| 跑起來整頁紅字                  | 「跑起來出現這個錯誤：（把紅字整段貼上），幫我修」                  |
+| 改壞了、越改越亂                | 「還沒 commit 的修改全部丟掉，回到上一個 commit」                   |
+| 同一個錯犯第二次                | 「在 AGENTS.md 最後加一條規則：（例如）不要自己加 SPEC 沒寫的功能」 |
+
+** 不打架：接力棒規則
+兩個人同時改同一個檔案，git 會「打架」（衝突，conflict）。用三條規則避開：
+1. *每個檔案只有一個主人* （見第二章的表），不碰別人的檔案。
+2. *接力棒：同一時間只有一個人在推* 。前一位 push 完，下一位才動手；其他人圍觀。
+3. *動手前一定先拉* 。沒拉就改，等於在舊版本上改。
+
+真的打架了？開發者跟 Codex 說「git pull 時有衝突（conflict），先告訴我兩邊差在哪，再幫我解決」；
+PM、QA 遇到就找開發者或老師。
+
+** commit 訊息怎麼寫
+=git commit -m "……"= 引號裡的那句叫 *commit 訊息* ，是寫給組員（和以後的自己）看的存檔點說明。
+到 GitHub 點 *Commits* ，看到的就是一排這種句子。
+
+公式： *角色：做了什麼* ，一句話、用中文。
+| 好的                      | 不好的    | 為什麼不好     |
+|---------------------------+-----------+----------------|
+| PM：團購規格              | update    | 看不出改了什麼 |
+| QA：T2 沒過，記 B1        | 改了      | 改了什麼？     |
+| T2 完成：送出後表格多一筆 | 寫好了 OK | 哪一條任務？   |
+| 修正 B1：金額不能是負數   | 修 bug    | 哪一個 bug？   |
+任務、bug 都有編號（T1、B1），訊息裡寫編號，大家一看就對得上。
+
+* 附錄 B：GitHub 急救 :noslide:
+| 狀況                                         | 解法                                                                                   |
+|----------------------------------------------+----------------------------------------------------------------------------------------|
+| push 被拒絕（ =rejected= 、 =fetch first= ） | 有人先推了：先 =git pull= 再 =git push=                                                |
+| =git pull= 時出現衝突（ =CONFLICT= ）        | 叫 Codex 先說明兩邊差在哪，再幫你解決；看不懂就找老師                                  |
+| =Permission denied= 、 =403=                 | 還沒接受邀請，或還沒 =gh auth login= ；確認組長有加你當 Collaborator                   |
+| =gh: command not found=                      | 這台還沒裝 gh：請老師在 LabCtl 對這台跑 36 號範本                                      |
+| push 時 Terminal 要你輸入 Username／Password | 沒用 gh 登入：按 =Ctrl-C= ，先跑 =gh auth login= （選 Yes 讓 git 用 GitHub 帳號）      |
+| GitHub 上存檔點的作者顯示 =student=          | 忘了設定步驟 6：在專案資料夾設 =git config user.name／user.email= ，之後的存檔點就對了 |
+| =fatal: destination path ... already exists= | 桌面已經有這個資料夾：不用再 clone， =cd= 進去後 =git pull= 就好                       |
+| 一打開就是上一位同學的 GitHub／Codex 帳號    | 上一位沒登出：先 =gh auth logout= 、 =codex logout= ，再用自己的帳號登入               |
+| clone 時說 =Repository not found=            | 網址打錯、或 repo 是 Private 而你還沒被邀請                                            |
+| 推上去了，Streamlit 網站沒變                 | 等 1～2 分鐘；還是沒變，到 Streamlit 的 *Manage app* 看紅字                            |
+| Streamlit 出現 =ModuleNotFoundError=         | 缺 requirements.txt：叫 Codex 補上並推上去                                             |
+| 本機跑 App 時 =streamlit: command not found= | 改用 =python3 -m streamlit run app.py=                                                 |
+| =error: externally-managed-environment=      | 想用 pip 裝套件被擋：在學校不要自己裝，告訴老師；在家用 venv（見下方）                 |
+| PyCharm 跳出「建立虛擬環境」                 | 按取消就好；學校電腦已裝好 streamlit，用 =python3 -m streamlit run app.py= 跑          |
+| Commit 視窗出現一堆 =.idea= 、 =.venv= 檔案  | 不要勾；叫開發者請 Codex 補 .gitignore                                                 |
+| 改壞了                                       | 對 Codex：「還沒 commit 的修改全部丟掉，回到上一個 commit」                            |
+| Codex 說額度用完（usage limit）              | 換人登入接力，見下方「Codex 額度用完：換人接力」                                       |
+
+** Codex 額度用完：換人接力
+進度存在 *檔案和 git* 裡，不在 Codex 的對話裡——換一個人登入，讀完 SPEC.md、TASKS.md、AGENTS.md 就能接著做。
+
+*1. 先處理改到一半的程式* （額度用完，Codex 不能幫你跑 git，自己打）
+#+begin_src sh
+git status                     # 看 Codex 改了哪些檔案
+#+end_src
+- 改得差不多了 → 自己存檔推上去：
+  #+begin_src sh
+  git add app.py
+  git commit -m "T3 做到一半（額度用完，換人接）"
+  git push
+  #+end_src
+- 改壞了、看不懂改了什麼 → 丟掉，回到上一個存檔點： =git restore .=
+
+*2. 換人登入* （二選一）
+- *同一台電腦* ： =codex logout= → =codex login= ，用另一位組員的 ChatGPT 帳號在瀏覽器登入。
+- *換到另一位組員的電腦* ：那台先 =git pull= ，再啟動 =codex= 。順便換人當開發者。
+
+*3. 對新的 Codex 說*
+#+begin_example
+先執行 git status 和 git log -3，看上一個人做到哪。
+再讀 AGENTS.md 和 TASKS.md，繼續做「這輪做」那一條。
+#+end_example
+
+注意：
+- *換電腦前一定要先 push* ，沒推上去的修改只在原本那台。
+- 同一台換帳號，可以試試 =codex resume= 接回舊對話；接不上就照第 3 步開新對話。
+- 共用 student 帳號：換人登入後，下課前一樣要 =codex logout= ，不然下一位會用到這個人的額度。
+- *1 人組* ：請夥伴組的人用他自己的帳號登入幫忙；或先停下 Codex，這段時間當 QA 驗收、寫 BUGS.md。
+
+** 在家裡自己的電腦跑 clone 下來的專案
+clone 下來只有程式碼， *沒有套件* （ =.venv= 不會推上 GitHub）。第一次要：
+#+begin_src sh
+cd 專案資料夾
+python3 -m venv .venv               # 建一個這個專案專用的 Python 環境
+.venv/bin/pip install -r requirements.txt   # 照清單裝套件
+.venv/bin/python -m streamlit run app.py    # 跑起來
+#+end_src
+看到 =externally-managed-environment= 就是忘了用 venv 裡的 pip。
+不要照錯誤訊息加 =--break-system-packages= ，那會把套件硬塞進系統的 Python。
+
+* 附錄 C：SPEC 詳細說明 :noslide:
+正文第四章是精簡版；這裡是完整說明，寫 SPEC 時卡住、或不確定某一欄要寫什麼，再來看。
+
+** SPEC 是什麼：訂班服的例子
+*先想一個生活例子：訂班服。*
+
+如果班長只跟廠商說一句「幫我們做班服」，會收到什麼？顏色、尺寸、印什麼字、幾件、哪天交，
+全部由廠商自己猜。收到貨不滿意，也沒辦法說廠商做錯——因為你根本沒說要什麼。
+
+所以訂班服前，班長會填一張 *訂製單* ：
+#+begin_example
+顏色：深藍　　尺寸：S 5 件、M 15 件、L 10 件
+正面印：「三年七班」白字　　背面印：座號
+交貨：5/20 前　　不要：口袋、帽子
+#+end_example
+貨到了，再拿訂製單 *一件一件對* ：顏色對嗎？件數對嗎？字印對了嗎？對得上就收貨，對不上就退回去改。
+
+*寫軟體也一樣：*
+| 訂班服     | 寫軟體                    |
+|------------+---------------------------|
+| 班上同學   | 你們（客戶）              |
+| 廠商       | Codex（照單施工的工廠）   |
+| 訂製單     | *SPEC.md* （規格）        |
+| 收貨時對單 | *驗收* ：照規格一條一條試 |
+
+上次大家直接跟 ChatGPT 說「做一個團購 App」，就像只跟廠商說「幫我們做班服」——
+做出來的東西，是 AI 猜的，不是你們決定的。
+
+*SPEC（規格，specification 的簡稱）就是一份寫清楚三件事的文件* ：
+1. *要做什麼*
+2. *不做什麼*
+3. *怎樣算做完*
+
+它是一個叫 =SPEC.md= 的檔案，放在 repo 裡。之後：
+- *開發者* 叫 Codex 寫程式時，Codex 會先讀它；
+- *QA* 驗收時，照它一條一條試；
+- *別組* 交叉驗收時，只看它來操作你們的 App；
+- 組裡意見不同時， *翻 SPEC，照 SPEC* 。
+
+** SPEC.md 的 .md 是什麼
+=.md= 是 *Markdown* ：一種純文字檔，加幾個符號就能排版。今天只要認得三個：
+| 你打的      | 意思   | 預覽時長這樣   |
+|-------------+--------+----------------|
+| =# 標題=    | 大標題 | 很大的粗體字   |
+| =## 小標題= | 小標題 | 比較小的粗體字 |
+| =- 一件事=  | 條列   | 前面有一個黑點 |
+符號後面要 *空一格* 。在 PyCharm 打開 .md 檔，右上角可以切換「預覽」，看排版後的樣子。
+
+** SPEC 的五欄：一欄一欄看
+SPEC 固定分成五欄，每一欄回答一個問題。下面的例子都用「班級雨傘借用登記」（ *不是你們的題目* ），
+你們寫的時候換成團購的內容。
+
+*第 1 欄：給誰用*
+- 回答：誰會打開這個 App？他們各要做什麼？用手機還是電腦？
+- 為什麼要寫：不同的人需要的畫面不一樣。沒寫的話，AI 常會自己想成「店家的點餐系統」。
+- 例子：「班上自己用。衛生股長管理 10 把共用雨傘；同學借傘、還傘時，用教室門口的平板登記。」
+
+*第 2 欄：功能清單*
+- 回答：這個 App 要 *能做哪些事* ？
+- 分兩種：
+  - *必要* ：少了它就不能用。 *最多 4 項* ——今天只有兩輪實作，做不完的不如不寫。
+  - *加分* ：有更好，時間夠才做。
+- 每一條寫 *一個動作* ，用動詞開頭（借傘、還傘、列出、匯出），不要寫「做一個好用的系統」。
+- 每條前面加編號 *F1、F2……* （F＝Feature，功能）。有編號，之後說「F2 還沒做」大家就知道是哪一條，不用整句重唸。
+- 例子：「F1 借傘：下拉選傘號（只出現還沒借出的）、輸入座號，按『借出』」
+
+*第 3 欄：畫面與資料*
+- 回答四件事：
+  1. *畫面* ：有幾個畫面？每個畫面上有什麼（輸入框、下拉選單、按鈕、表格）？
+  2. *每筆資料有哪些欄位* ：一筆訂單要記哪些東西？
+  3. *設定放在哪、誰改* ：例如菜單和價格，寫在哪個檔案、誰負責改？
+  4. *資料存在哪、會不會不見* ：這是 AI 最常亂猜、也最常出問題的地方。
+- 資料存在哪，大概有三種：
+  | 存法                        | 重新整理頁面後 | 網站重新啟動後 | 今天用不用   |
+  |-----------------------------+----------------+----------------+--------------|
+  | 只放在網頁的暫存裡          | 不見           | 不見           | 不夠用       |
+  | 存成檔案（例如 orders.csv） | 還在           | 不見           | *今天用這個* |
+  | 存到資料庫                  | 還在           | 還在           | 太大，不做   |
+  Streamlit 網站一段時間沒人用會休眠，再打開就是「重新啟動」，檔案會回到 GitHub 上的樣子。
+  所以要想好：收單結束時，團主是不是要先「匯出」一份？
+- 例子：「紀錄存在 records.csv；重新整理後還在；網站重新啟動後會不見，所以股長每週五匯出一次」
+
+*第 4 欄：怎樣算做完（驗收條件）*
+
+這是 *最重要* 、也最難寫的一欄。
+- 回答：要怎麼試，才能確定這個 App 真的做好了？
+- 想像成 *考卷的評分標準* ：同一份考卷，不同老師改，分數要一樣。
+  驗收條件也是：同一個 App， *不同人照著試，結果要一樣* 。
+- 公式： *做什麼 → 會看到什麼*
+  - 箭頭前面：一個 *照著做得出來* 的動作（按哪個按鈕、輸入什麼）。
+  - 箭頭後面：一個 *看得到、判斷得了* 的結果（畫面上出現什麼字、表格多幾筆、數字是多少）。
+- 每條前面加編號 *A1、A2……* （A＝Acceptance，驗收）。
+- 每個必要功能 *至少一條* ；另外要有幾條「做錯的情況」：空白、負數、亂打字，App 會怎樣？
+- 壞的和好的：
+  | 壞的       | 為什麼不行       | 好的                                                                |
+  |------------+------------------+---------------------------------------------------------------------|
+  | 借傘要正常 | 怎樣算正常？     | 選 3 號傘、座號填 05，按「借出」→ 清單多一筆「3 號、05、今天日期」 |
+  | 不能重複借 | 要怎麼試？       | 3 號借出後，打開借傘的下拉選單 → 看不到 3 號                       |
+  | 要防呆     | 防什麼？         | 座號空白按「借出」→ 顯示「請輸入座號」，清單不變                   |
+  | 資料要保存 | 什麼情況下保存？ | 借出 2 把後重新整理頁面 → 清單上還是 2 筆                          |
+  | 介面友善   | 沒辦法判斷       | 刪掉，或改成「用手機直向打開，不用左右捲動」                        |
+- 自我測驗：把一條驗收條件唸給隔壁組聽，他 *不用問你任何問題* 就能照著試、說出「過」或「不過」，才算寫好。
+
+*第 5 欄：不做清單*
+- 回答：哪些東西 *可能有人會想要，但這次不做* ？
+- 為什麼要寫：做著做著「順便加個登入」「順便做排行榜」，最後原本的功能沒做完、還被改壞——這叫 *範圍蔓延* 。
+  AI 特別愛「順便」幫你加功能；寫進不做清單，Codex 就知道不能做（工作守則裡有這一條）。
+- *至少 3 條* 。例子：「帳號登入」「逾期罰款」「多個班共用」。
+
+** 為什麼要 ChatGPT 問、不是要它寫
+上次的問題是「想到什麼就叫 AI 做什麼」，AI 替你們決定了所有事。
+這次反過來： *AI 負責問，你們負責決定* 。它問的每一題，都是你們要拍板的事。
+
+這一步還沒碰到程式，只是在聊和寫文件，所以用 *ChatGPT 或 Gemini 網頁版* ，
+Codex 的額度留給等一下真正寫程式的時候。
+
+** 想加新功能、規格要改怎麼辦
+*一律改同一份 =SPEC.md= ，不要另開 =SPEC1.md= 、 =SPEC2.md= 。*
+- git 已經幫你記下每一版：GitHub 上點 =SPEC.md= → *History* ，舊版都看得到，不用自己留副本。
+- 兩份規格同時存在，組員和 Codex 都不知道該照哪一份；AGENTS.md 的工作守則也只寫了「先讀 SPEC.md」。
+
+改之前先問一句：這是 *必要* 的嗎？今天的時間只夠做必要功能。
+新點子先寫進「加分」或「不做清單」，不要當場插隊——這就是範圍蔓延。
+
+真的要改：
+1. *只有 PM 改 SPEC.md* 。新功能、新驗收條件 *接著編號* （已經有 F1～F4，新的就是 F5；A 也一樣）， *舊的編號不改* ，
+   不然 TASKS.md、BUGS.md 裡寫的 T、A、B 會對不上。
+2. 再到 TASKS.md 加一條任務，排在後面。
+3. commit 訊息寫清楚改了什麼，例如 =PM：SPEC 新增 F5 團主密碼= 。
+
+* 附錄 D：git 觀念 :noslide:
+** 先搞懂：git、GitHub、repo 是什麼
+*三個人要一起做同一個專案，最直覺的做法是什麼？*
+用 LINE 互傳檔案：「我改好了，傳給你」「你傳的是哪一版？」「我剛剛改的被你蓋掉了！」——
+傳到最後，沒人知道哪一份才是最新的。
+
+軟體工程師用兩樣東西解決這件事：
+
+| 名稱     | 是什麼                                                     | 比喻                                     |
+|----------+------------------------------------------------------------+------------------------------------------|
+| *git*    | 裝在電腦裡的程式，幫你把專案的每一個版本都記下來           | 電玩的 *存檔點* ：存過的每一關都能回去   |
+| *GitHub* | 一個網站，放大家共用的那一份專案                           | 全組共用的 *雲端資料夾* ，但每一版都留著 |
+| *repo*   | 一個專案資料夾（repository 的簡稱），今天是 =drink-app-v2= | 那個共用資料夾本身                       |
+
+重點： *每個人的電腦裡各有一份* ，GitHub 上也有一份。大家不是同時在同一份上改，
+而是 *改自己那份 → 推上 GitHub → 別人再拉下來* ：
+
+#+begin_src dot :file images/w12-git.png :exports results
+digraph git {
+  rankdir=TB; bgcolor="transparent"; dpi=150; nodesep=0.6; ranksep=0.9;
+  node [shape=box, style="rounded,filled", penwidth=1.5, fontname="Noto Sans CJK TC", fontsize=13, margin="0.18,0.1"];
+  edge [penwidth=1.5, fontname="Noto Sans CJK TC", fontsize=11];
+  gh [label="GitHub 上的 repo\n（大家共用的那一份）", fillcolor="#f2f2f2", color="#333333"];
+  pm [label="PM 的電腦\n自己的一份", fillcolor="#e6eef8", color="#2a5a8c"];
+  dev [label="開發者的電腦\n自己的一份", fillcolor="#e8f2ec", color="#1b5e3a"];
+  qa [label="QA 的電腦\n自己的一份", fillcolor="#fff6e0", color="#a06a00"];
+  pm -> gh [label="push 推上去", color="#c0392b", fontcolor="#c0392b"];
+  gh -> dev [label="pull 拉下來", color="#2a5a8c", fontcolor="#2a5a8c"];
+  gh -> qa [label="pull 拉下來", color="#2a5a8c", fontcolor="#2a5a8c"];
+}
+#+end_src
+
+#+ATTR_HTML: :width 560
+#+RESULTS:
+[[file:images/w12-git.png]]
+
+圖上是「PM 改好、推上去，另外兩人拉下來」的例子。 *輪到誰改檔案，就換誰推* ，其他人拉。
+
+** 今天會用到的五個 git 動作
+| 動作   | 指令                   | 做什麼                                                        | 比喻                         |
+|--------+------------------------+---------------------------------------------------------------+------------------------------|
+| 拿下來 | =git clone 網址=       | *第一次* 把 GitHub 上的整個專案複製到你的電腦，一個人只做一次 | 第一次把共用資料夾下載下來   |
+| 拉最新 | =git pull=             | 把別人推上去的新版拿下來，蓋到你那份上                        | 「重新整理」共用資料夾       |
+| 選檔案 | =git add 檔名=         | 選好「這次要存哪些檔案」                                      | 把要寄的東西放進箱子         |
+| 存檔點 | =git commit -m "說明"= | 在 *你自己的電腦* 存一個可以退回來的版本，附一句說明          | 封箱，箱子上寫「裡面是什麼」 |
+| 推上去 | =git push=             | 把你的存檔點送上 GitHub，組員才拿得到                         | 把箱子寄出去                 |
+
+最容易搞混的兩件事：
+- *commit 不等於上傳* 。commit 完，存檔點還 *只在你的電腦裡* ；要 =push= 之後，組員 =pull= 才拿得到。
+- *改檔案之前一定先 pull* 。沒拉就改，等於在舊版上改，推的時候會被 GitHub 擋下來（ =rejected= ）。
+
+所以每次輪到你，都是同一套順序：
+#+begin_example
+pull（拉最新）→ 在 PyCharm 改檔案 → add（選檔案）→ commit（存檔點）→ push（推上去）→ 換下一位
+#+end_example
+
+*為什麼要等前一位 push 完？* 因為同一時間只能有一個人推。前一位推完，下一位先 pull，才能動手。
+其他人圍觀，是為了看別的角色怎麼操作，輪到自己時就不會卡住。
+
+* 附錄 E：四份文件詳細說明 :noslide:
+** 角色與輪換
+- *一輪（Round）* ：PM → 開發者 → QA *依序* 各做一次，把一條任務從「這輪做」做到「驗收完」。
+- *輪換* ：一輪結束、下一輪開始前，每個人 *換一個角色* ：PM→開發者、開發者→QA、QA→PM。
+  *人不換位子、電腦不換* ，換的只是你這一輪負責什麼；新的開發者在自己的電腦上啟動 Codex。
+
+1 人組的提醒：
+- 老師會把 1 人組和其他小組配成「夥伴組」，互相當對方的 QA。組長邀請時，記得把夥伴也加成 Collaborator。
+- 一個人也要守規矩：先當 PM 改好 TASKS.md 推上去，再換開發者的帽子叫 Codex 做；
+  推上去之後， *不准自己驗收* ，等夥伴來試。
+
+為什麼 QA 一定要是別人？因為互打 App 時已經看到了：
+*自己覺得做完了，別人一用就發現你沒想到的地方* 。
+
+** 先搞懂：今天的四份文件
+到這裡 repo 裡只有 README.md 和 SPEC.md。開工前，還要再建三份文件。
+四份文件 *各有一個主人* ，每個人只改自己的那一份：
+
+| 檔案        | 是什麼                         | 比喻（訂班服）                     | 誰建                          | 之後誰改                         |
+|-------------+--------------------------------+------------------------------------+-------------------------------+----------------------------------|
+| =SPEC.md=   | 要做什麼、不做什麼、怎樣算做完 | 訂製單                             | PM（ChatGPT 整理、全組改過）  | PM                               |
+| =TASKS.md=  | 把 SPEC 切成一小塊一小塊的待辦 | 廠商的 *施工排程* ：今天先做哪一件 | 開發者叫 Codex 拆出 *草稿*    | *PM 審核、修改* ，之後只有 PM 改 |
+| =BUGS.md=   | 每一輪驗收的結果、發現的問題   | 收貨時的 *驗收單、退貨單*          | QA                            | QA                               |
+| =AGENTS.md= | Codex 每次開工都要遵守的規則   | 貼在工廠牆上的 *工作守則*          | 開發者叫 Codex 照老師的範本抄 | 開發者                           |
+
+為什麼要分這麼多份、不能全寫在一起？
+- *一人一份，就不會兩個人同時改到同一個檔案* （git 會「打架」，叫衝突）。
+- *每份文件只回答一個問題* ，要找什麼一翻就知道：要做什麼看 SPEC，這輪做哪條看 TASKS，哪裡壞了看 BUGS。
+
+** TASKS.md 是什麼：一次只做一小塊
+上次叫 ChatGPT「做一個團購 App」，它一次寫出幾百行。出問題時，你不知道是哪一段壞的，也沒辦法一段一段驗。
+
+這次反過來： *把 SPEC 切成很多條小任務，一次只做一條* ，做完、驗完，再做下一條。
+就像寫考卷：一題一題寫、一題一題檢查，比整張寫完才檢查容易找到錯。
+
+一條任務長這樣：
+#+begin_src markdown
+## T2 送出後表格多一筆
+- 驗收條件：填好按送出，下方表格多一筆，四個欄位內容都對
+- 狀態：待做
+#+end_src
+- *T2* ：任務編號（T＝Task，任務），照做的順序排。
+- *標題* ：一句話說這條要做什麼。
+- *驗收條件* ：做完要怎麼試，從 SPEC 第 4 欄抄過來。
+- *狀態* ：只有三種：
+  | 狀態     | 意思                                        |
+  |----------+---------------------------------------------|
+  | =待做=   | 還沒輪到                                    |
+  | =這輪做= | 這一輪開發者要做的那一條， *同時只能有一條* |
+  | =完成=   | QA 驗收通過了                               |
+- 好任務的標準： *10 分鐘內做得完、QA 驗得了* 。太大就拆開。
+
+** BUGS.md 是什麼：QA 的驗收紀錄
+*bug* 是程式的錯誤：App 做出來的結果，跟 SPEC 寫的不一樣。
+
+QA 每一輪試完，不是用嘴巴跟開發者說「好像怪怪的」，而是 *寫進 BUGS.md* 。為什麼要寫下來？
+- 開發者會把 QA 寫的那幾行 *直接丟給 Codex* 去修。說得越清楚，Codex 修得越準。
+- 留下紀錄：修好了沒、哪一輪出的問題，之後都查得到。
+
+每一筆 bug 編一個號 *B1、B2……* （B＝Bug），固定寫三行：
+| 寫什麼     | 為什麼                                |
+|------------+---------------------------------------|
+| 我做了什麼 | 讓別人 *照著做一次，會出現一樣的問題* |
+| 我預期     | 照 SPEC，應該要發生什麼               |
+| 實際發生   | 畫面上真的出現什麼                    |
+通過的也要寫一行（例如「T1：通過」），PM 才知道可以做下一條。
+
+** AGENTS.md 是什麼：給 Codex 的工作守則
+Codex 有一個特性： *每次開新的對話，它都不記得上次說過什麼* 。
+就像每天來一位新的工讀生：昨天跟他說過「不要裝套件」，今天的工讀生不知道。
+
+所以我們把規則寫在 =AGENTS.md= 。Codex 每次啟動，都會 *自動先讀這個檔案* ，再開始工作——
+等於把工作守則貼在工廠牆上，誰來上班都看得到。
+
+業界把這種檔案叫 *agent instructions* （給 AI 的工作指示）或 *專案規則* 。
+=AGENTS.md= 是很多 AI 寫程式工具共用的檔名；別的工具有自己的名字，例如 Claude Code 叫 =CLAUDE.md= 。
+
+*誰寫、誰改？*
+- *第一版老師已經寫好* （正文第五章「AGENTS.md：Codex 的工作守則」那一節），開發者叫 Codex 照抄建立就好， *不是讓 Codex 看 SPEC 自己生* 。
+  建好後開發者對照 SPEC 看一眼：菜單、資料存放的那幾行跟 SPEC 一致嗎？不一致就改成跟 SPEC 一樣。
+- *之後只有開發者改* 。開發者是唯一跟 Codex 對話的人，最先看到它犯什麼錯；犯一次錯，就加一條規則。
+- PM 不改它。分工是這樣的：
+  | 檔案        | 決定什麼                      | 誰管   |
+  |-------------+-------------------------------+--------|
+  | =SPEC.md=   | *做什麼* （做出什麼東西）     | PM     |
+  | =AGENTS.md= | *怎麼做* （Codex 的做事規矩） | 開發者 |
+- 兩邊衝突時， *以 SPEC 為準* 。例如工作守則寫「菜單放在 menu.json」，但你們的 SPEC 寫菜單放在別的地方，
+  開發者就把工作守則那一行改成跟 SPEC 一樣。
+
+工作守則裡每一條都有原因，例如：
+| 工作守則                                 | 為什麼                                                |
+|------------------------------------------+-------------------------------------------------------|
+| 只做 TASKS.md 裡「這輪做」的那一條       | 不然它會一口氣做好幾條，QA 驗不完、壞了也不知道是哪條 |
+| SPEC 的不做清單，就算有用也不要做        | AI 很愛「順便」加功能，這就是範圍蔓延                 |
+| 不安裝套件、不建立虛擬環境               | 學校電腦已經裝好了，它亂裝反而跑不起來                |
+| 密碼放 st.secrets，不寫進程式            | repo 是公開的，寫在程式裡的密碼全世界都看得到         |
+| 我說 commit 才 commit，我說 push 才 push | 推上去的東西組員會拉下來，要開發者確認過才推          |
+| 不要修改 SPEC.md、TASKS.md、BUGS.md      | 那是 PM 和 QA 的檔案，各管各的                        |
+
+AGENTS.md 是 *會長大的* ：Codex 每犯一次錯，開發者就加一條規則，下次它就不會再犯。
+
+** 工作守則裡的兩個技術細節
+為什麼要寫 =python3 -m streamlit= ？學校電腦的 streamlit 裝在 student 帳號裡，
+直接打 =streamlit= 可能會「找不到指令」，透過 =python3 -m= 一定找得到。
+（在家裡自己的電腦：通常要先建 venv，再 =pip install -r requirements.txt= ，見附錄 B。）
+
+為什麼密碼要放 =st.secrets= ？repo 是 Public， *寫在程式裡的密碼全世界都看得到* 。
+要做「團主密碼」（例如輸入密碼才看得到「關閉收單」）的組：
+到 Streamlit 的 *Manage app → Settings → Secrets* 填一行 =團主密碼 = "xxxx"= ，
+程式用 =st.secrets["團主密碼"]= 讀。這不是帳號系統，只是「知道密碼的人看得到團主按鈕」。
+
+** 每一步誰做什麼
+| 步驟 | 誰     | 做什麼                                                                                     |
+|------+--------+--------------------------------------------------------------------------------------------|
+| ①   | PM     | =git pull= ；看 BUGS.md：上一條過了就把狀態改成 =完成= ，下一條改成 =這輪做= ；            |
+|      |        | 沒過就把那一條改成 =這輪做（修 B1）= 。存檔、 =git add/commit/push=                        |
+| ②   | 開發者 | 對 Codex：「先 git pull」→「讀 SPEC.md 和 AGENTS.md，完成 TASKS.md 裡『這輪做』的那一條」 |
+|      |        | 讀 Codex 的回報， *用自己的話* 跟組員說它改了什麼                                          |
+|      |        | 對 Codex：「commit，訊息寫『T3 完成』，然後 push」                                         |
+| ③   | QA     | 先 =git pull= ：拿到完整的最新版，在 TASKS.md 看這輪要驗哪一條、驗收條件是什麼             |
+|      |        | 等網站更新（約 1 分鐘），照驗收條件試，再亂試三種                                          |
+|      |        | 在 BUGS.md 寫下結果（通過或 bug），存檔、 =git add/commit/push=                            |
+| ④   | 全組   | 要做 Round 2 的組：換角色（PM→開發者→QA→PM），從 ① 開始                                |
+
+** TASKS.md 長這樣（PM 只改「狀態」那一行）
+#+begin_src markdown
+## T1 畫面：標題＋點單表單
+- 驗收條件：打開網址看得到姓名、飲料、甜度、冰塊、金額欄位和「送出」按鈕
+- 狀態：完成
+
+## T2 送出後表格多一筆
+- 驗收條件：填好按送出，下方表格多一筆，欄位內容正確
+- 狀態：這輪做
+
+## T3 統計總杯數、總金額
+- 驗收條件：新增 3 筆 50 元，顯示總杯數 3、總金額 150
+- 狀態：待做
+#+end_src
+
+** BUGS.md 怎麼寫（QA）
+#+begin_src markdown
+# 驗收紀錄
+
+## T1：通過
+
+## T2：沒過 → B1
+- 我做了什麼：金額填 -50，按送出
+- 我預期：跳出提示，不新增訂單
+- 實際發生：新增成功，總金額變少 50 元
+#+end_src
+下一輪的 PM 看到 B1，就把 T2 改成 =這輪做（修 B1）= ；
+開發者跟 Codex 說：「先 git pull，修正 BUGS.md 的 B1」。
+
+（1 人組：你的 QA 夥伴用一樣的方式，把 BUGS.md 推進你的 repo。）
