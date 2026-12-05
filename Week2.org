@@ -36,11 +36,11 @@ repo、邀請、clone、接力已在第 1 週暖身做過。時間不夠時的�
   用自己的 ChatGPT 帳號登入 Codex 的，再執行 =codex logout= 。
 
 ** 人數不同的處理（摘要）
-| 組員數 | 角色怎麼分                                   | push／pull 怎麼練                                  |
-|--------+----------------------------------------------+----------------------------------------------------|
-| 3 人   | PM／開發者／QA 各一人，每輪輪換              | PM 手動推 TASKS.md、開發者叫 Codex 推、QA 手動推 BUGS.md |
-| 2 人   | 一人兼 PM＋QA、一人當開發者，每輪互換        | 同上，PM＋QA 那位每輪推兩次                        |
-| 1 人   | 自己兼 PM＋開發者； *QA 由夥伴組的人擔任*     | 夥伴把 BUGS.md 推進你的 repo，你拉下來修          |
+| 組員數 | 角色怎麼分                                     | push／pull 怎麼練                                        |
+|--------+------------------------------------------------+----------------------------------------------------------|
+| 3 人   | PM（＝組長）／開發者／QA 各一人，每輪輪換      | PM 手動推 TASKS.md、開發者叫 Codex 推、QA 手動推 BUGS.md |
+| 2 人   | 組長兼 PM＋QA、另一人當開發者，每輪互換        | 同上，PM＋QA 那位每輪推兩次                              |
+| 1 人   | 自己兼組長、PM＋開發者； *QA 由夥伴組的人擔任* | 夥伴把 BUGS.md 推進你的 repo，你拉下來修                 |
 
 * 一、回顧與 SPEC 修訂
 ** 上週我們學到的四步循環
@@ -88,11 +88,13 @@ PM 在 GitHub 網頁上打開 =SPEC.md= → 鉛筆 ✏️ 直接改 → *Commit 
 目的是讓每個人都體會到： *寫程式已經不是瓶頸，想清楚和驗收才是* 。
 
 ** 人數不同怎麼分
-| 組員數 | 怎麼分                                              | 每輪誰推什麼                                  |
-|--------+-----------------------------------------------------+-----------------------------------------------|
-| 3 人   | 一人一角，每輪輪換                                  | PM 推 TASKS.md → 開發者推程式 → QA 推 BUGS.md |
-| 2 人   | 一人兼 PM＋QA，另一人當開發者；每輪互換              | 同上，PM＋QA 那位推兩次                       |
-| 1 人   | 自己兼 PM＋開發者， *QA 由夥伴組的人擔任*            | 你推 TASKS.md 和程式 → 夥伴推 BUGS.md 進你的 repo |
+| 組員數 | 第 1 輪                             | 之後每輪         | 每輪誰推什麼                                       |
+|--------+-------------------------------------+------------------+----------------------------------------------------|
+| 3 人   | A＝PM、B＝開發者、C＝QA             | 三個角色依序輪換 | PM 推 TASKS.md → 開發者推程式 → QA 推 BUGS.md    |
+| 2 人   | A＝PM＋QA、B＝開發者                | 兩人互換         | 同上，PM＋QA 那位推兩次                            |
+| 1 人   | 自己＝PM＋開發者、 *夥伴組的人＝QA* | 不換             | 你推 TASKS.md 和程式 → 夥伴推 BUGS.md 進你的 repo |
+
+*組長＝第 1 週分工時的 PM* ，角色輪換後 *組長不換* ：repo 在組長的帳號下，部署也由組長負責。
 
 1 人組的提醒：
 - 老師會把 1 人組和其他小組配成「夥伴組」，互相當對方的 QA。組長邀請時，記得把夥伴也加成 Collaborator。
@@ -116,12 +118,12 @@ gh auth login
 *2. 拿到最新版*
 - 桌面上 *還有* 上週的資料夾：
   #+begin_src sh
-  cd ~/Desktop/c1-g3-drink           # 換成你們上週的資料夾名字
+  cd ~/Desktop/drink-app-v2
   git pull                           # 拿到 PM 回家改好的 SPEC.md
   #+end_src
 - 資料夾 *不見了* （學校電腦會清桌面，或你換了座位）：照第 1 週的步驟 5、6 重新 clone、設定 =git config= 。
 
-*3. 用 PyCharm 打開專案* ： *Open* → 選你們的資料夾 → 跳出「Trust and Open Project?」按 *Trust Project* 。
+*3. 用 PyCharm 打開專案* ： *Open* → 選 =~/Desktop/drink-app-v2= → 跳出「Trust and Open Project?」按 *Trust Project* 。
 之後看檔案、改檔案都在 PyCharm，指令在 PyCharm 下方的 *Terminal* 打。
 
 - 確認一下：資料夾裡的 =SPEC.md= 是團購規格，不是暖身規格。
@@ -309,7 +311,7 @@ digraph round {
 
 ** 第 1 輪多做一件事：部署到 Streamlit
 T1 推上去之後，由 *組長* 部署一次，之後每次推上去網站都會自動更新：
-1. 打開 [[https://share.streamlit.io][share.streamlit.io]]（用上週那個帳號登入）→ *Create app* 。
+1. 打開 [[https://share.streamlit.io][share.streamlit.io]]（用 GitHub 帳號登入）→ *Create app* 。
 2. 選 *Deploy a public app from GitHub* ，Repository 選 =drink-app-v2= ，
    Main file path 填 =app.py= 。
 3. App URL 取一個好認的名字，例如 =drink-v2-group3= → *Deploy* 。
@@ -416,25 +418,25 @@ codex logout       # 如果你是用自己的 ChatGPT 帳號登入 Codex
 瀏覽器裡的 GitHub（和 ChatGPT）也要登出，不然下一位 =gh auth login= 會直接登入成你。
 
 * 附錄：GitHub 急救 :noslide:
-| 狀況                                            | 解法                                                                 |
-|-------------------------------------------------+----------------------------------------------------------------------|
-| push 被拒絕（ =rejected= 、 =fetch first= ）     | 有人先推了：先 =git pull= 再 =git push=                              |
-| =git pull= 時出現衝突（ =CONFLICT= ）            | 叫 Codex 先說明兩邊差在哪，再幫你解決；看不懂就找老師                |
-| =Permission denied= 、 =403=                    | 還沒接受邀請，或還沒 =gh auth login= ；確認組長有加你當 Collaborator |
-| =gh: command not found=                         | 這台還沒裝 gh：請老師在 LabCtl 對這台跑 36 號範本                    |
-| push 時終端機要你輸入 Username／Password        | 沒用 gh 登入：按 =Ctrl-C= ，先跑 =gh auth login= （選 Yes 讓 git 用 GitHub 帳號） |
-| GitHub 上存檔點的作者顯示 =student=             | 忘了第 1 週步驟 6：在專案資料夾設 =git config user.name／user.email= ，之後的存檔點就對了 |
-| =fatal: destination path ... already exists=    | 這個資料夾名字別人用過了：clone 時換一個名字（加班級組別）           |
-| 一打開就是上一位同學的 GitHub／Codex 帳號        | 上一位沒登出：先 =gh auth logout= 、 =codex logout= ，再用自己的帳號登入 |
-| clone 時說 =Repository not found=               | 網址打錯、或 repo 是 Private 而你還沒被邀請                          |
-| 推上去了，Streamlit 網站沒變                    | 等 1～2 分鐘；還是沒變，到 Streamlit 的 *Manage app* 看紅字           |
-| Streamlit 出現 =ModuleNotFoundError=            | 缺 requirements.txt：叫 Codex 補上並推上去                           |
-| 本機跑 App 時 =streamlit: command not found=    | 改用 =python3 -m streamlit run app.py=                               |
-| =error: externally-managed-environment=         | 想用 pip 裝套件被擋：在學校不要自己裝，告訴老師；在家用 venv（見下方） |
-| PyCharm 跳出「建立虛擬環境」                    | 按取消就好；學校電腦已裝好 streamlit，用 =python3 -m streamlit run app.py= 跑 |
-| Commit 視窗出現一堆 =.idea= 、 =.venv= 檔案     | 不要勾；叫開發者請 Codex 補 .gitignore                               |
-| 改壞了                                          | 對 Codex：「還沒 commit 的修改全部丟掉，回到上一個 commit」          |
-| Codex 說額度用完（usage limit）                 | 換人登入接力，見下方「Codex 額度用完：換人接力」                     |
+| 狀況                                         | 解法                                                                                      |
+|----------------------------------------------+-------------------------------------------------------------------------------------------|
+| push 被拒絕（ =rejected= 、 =fetch first= ） | 有人先推了：先 =git pull= 再 =git push=                                                   |
+| =git pull= 時出現衝突（ =CONFLICT= ）        | 叫 Codex 先說明兩邊差在哪，再幫你解決；看不懂就找老師                                     |
+| =Permission denied= 、 =403=                 | 還沒接受邀請，或還沒 =gh auth login= ；確認組長有加你當 Collaborator                      |
+| =gh: command not found=                      | 這台還沒裝 gh：請老師在 LabCtl 對這台跑 36 號範本                                         |
+| push 時終端機要你輸入 Username／Password     | 沒用 gh 登入：按 =Ctrl-C= ，先跑 =gh auth login= （選 Yes 讓 git 用 GitHub 帳號）         |
+| GitHub 上存檔點的作者顯示 =student=          | 忘了第 1 週步驟 6：在專案資料夾設 =git config user.name／user.email= ，之後的存檔點就對了 |
+| =fatal: destination path ... already exists= | 桌面已經有這個資料夾：不用再 clone， =cd= 進去後 =git pull= 就好                          |
+| 一打開就是上一位同學的 GitHub／Codex 帳號    | 上一位沒登出：先 =gh auth logout= 、 =codex logout= ，再用自己的帳號登入                  |
+| clone 時說 =Repository not found=            | 網址打錯、或 repo 是 Private 而你還沒被邀請                                               |
+| 推上去了，Streamlit 網站沒變                 | 等 1～2 分鐘；還是沒變，到 Streamlit 的 *Manage app* 看紅字                               |
+| Streamlit 出現 =ModuleNotFoundError=         | 缺 requirements.txt：叫 Codex 補上並推上去                                                |
+| 本機跑 App 時 =streamlit: command not found= | 改用 =python3 -m streamlit run app.py=                                                    |
+| =error: externally-managed-environment=      | 想用 pip 裝套件被擋：在學校不要自己裝，告訴老師；在家用 venv（見下方）                    |
+| PyCharm 跳出「建立虛擬環境」                 | 按取消就好；學校電腦已裝好 streamlit，用 =python3 -m streamlit run app.py= 跑             |
+| Commit 視窗出現一堆 =.idea= 、 =.venv= 檔案  | 不要勾；叫開發者請 Codex 補 .gitignore                                                    |
+| 改壞了                                       | 對 Codex：「還沒 commit 的修改全部丟掉，回到上一個 commit」                               |
+| Codex 說額度用完（usage limit）              | 換人登入接力，見下方「Codex 額度用完：換人接力」                                          |
 
 ** Codex 額度用完：換人接力
 進度存在 *檔案和 git* 裡，不在 Codex 的對話裡——換一個人登入，讀完 SPEC.md、TASKS.md、AGENTS.md 就能接著做。

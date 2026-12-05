@@ -370,9 +370,17 @@ PM 寫規格 → *推* → 開發者 *拉* → 叫 Codex *生成* → *推* → 
 | 開發者 | *唯一指揮 Codex 的人* ，照規格叫它寫程式   | =app.py=   | 今天自己打，下週叫 Codex 推 |
 | QA     | 不看程式碼，照規格一條一條試，記錄結果     | =BUGS.md=  | 自己打指令   |
 
-- *2 人組* ：一人兼 PM＋QA，另一人當開發者。
-- *1 人組* ：自己兼 PM＋開發者， *QA 由夥伴組的人擔任* （老師公布配對）。
-  組長邀請組員時，把夥伴也邀請進來；夥伴等自己組跑完 QA，再來幫你驗。
+*組長一律由 PM 擔任* ：建 repo、邀請組員、部署 Streamlit 都是組長的事。
+
+| 組員數 | 組長＋PM | 開發者 | QA                            |
+|--------+----------+--------+-------------------------------|
+| 3 人   | A        | B      | C                             |
+| 2 人   | A        | B      | A（PM 兼 QA）                 |
+| 1 人   | 自己     | 自己   | *夥伴組的人* （老師公布配對） |
+
+- *2 人組* ：PM 寫規格、也負責驗收；開發者只指揮 Codex。
+- *1 人組* ：自己兼 PM＋開發者，但 *不准自己驗收* 。
+  建 repo 時把夥伴也邀請進來；夥伴等自己組跑完 QA，再來幫你驗。
 
 ** 只要記三個字
 | 動作   | 英文  | 意思                           | 比喻                     |
@@ -384,10 +392,23 @@ PM 寫規格 → *推* → 開發者 *拉* → 叫 Codex *生成* → *推* → 
 存檔點只在你的電腦裡， *推上去之後* 組員才拿得到。
 
 ** 一次性設定（約 10 分鐘）
-*步驟 1：組長建 repo* （組長＝上週部署 Streamlit 的那位）
+*步驟 1：組長（PM）建 repo*
 1. 登入 [[https://github.com][github.com]] → 右上角 =+= → *New repository* 。
 2. Repository name： =drink-app-v2= ；選 *Public* ；勾 *Add a README file* 。
 3. 按 *Create repository* 。
+4. 在 repo 頁面點 =README.md= → 右上角鉛筆 ✏️，把內容換成組員資料 → *Commit changes* ：
+   #+begin_example
+   # drink-app-v2
+
+   第 3 組
+
+   | 座號 | GitHub 帳號 |
+   |------|-------------|
+   | 05   | abc123      |
+   | 12   | def456      |
+   | 21   | ghi789      |
+   #+end_example
+   repo 是公開的： *只寫座號和 GitHub 帳號，不寫真實姓名* 。
 
 *步驟 2：組長邀請組員* （1 人組：邀請你的 QA 夥伴）
 1. 在 repo 頁面點 *Settings* → 左邊 *Collaborators* → *Add people* 。
@@ -410,12 +431,10 @@ gh auth login
 
 *步驟 5：每個人把專案拿下來（clone）*
 
-學校電腦是 *大家共用同一個 student 帳號* ，別班可能也建過同名資料夾，
-所以拿下來時，資料夾名字要加上 *班級和組別* （例： =c1-g3-drink= ＝1 班第 3 組）：
 #+begin_src sh
 cd ~/Desktop
-git clone https://github.com/組長的帳號/drink-app-v2.git c1-g3-drink
-cd c1-g3-drink
+git clone https://github.com/組長的帳號/drink-app-v2.git
+cd drink-app-v2
 #+end_src
 （ =組長的帳號= 換成真的帳號；網址可以在 repo 頁面綠色的 *Code* 按鈕複製。）
 
@@ -429,7 +448,7 @@ git config user.email "你註冊 GitHub 的 email"
 #+end_src
 
 *步驟 7：每個人用 PyCharm 打開專案*
-1. PyCharm → *Open* → 選 =~/Desktop/c1-g3-drink= （你們的資料夾）。
+1. PyCharm → *Open* → 選 =~/Desktop/drink-app-v2= 。
 2. 跳出「Trust and Open Project?」：按 *Trust Project* 。
 3. 左邊是檔案清單，點檔名就能看、能改；下方的 *Terminal* 分頁用來打指令（已經在專案資料夾裡，不用再 =cd= ）。
 
