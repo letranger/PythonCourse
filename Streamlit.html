@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-09-01 二 20:01 -->
+<!-- 2026-12-07 Mon 12:44 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Streamlit</title>
@@ -57,6 +57,7 @@
   pre.src-asymptote:before { content: 'Asymptote'; }
   pre.src-awk:before { content: 'Awk'; }
   pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
   pre.src-C:before { content: 'C'; }
   /* pre.src-C++ doesn't work in CSS */
   pre.src-clojure:before { content: 'Clojure'; }
@@ -71,7 +72,7 @@
   pre.src-haskell:before { content: 'Haskell'; }
   pre.src-hledger:before { content: 'hledger'; }
   pre.src-java:before { content: 'Java'; }
-  pre.src-js:before { content: 'Javascript'; }
+  pre.src-js:before { content: 'JavaScript'; }
   pre.src-latex:before { content: 'LaTeX'; }
   pre.src-ledger:before { content: 'Ledger'; }
   pre.src-lisp:before { content: 'Lisp'; }
@@ -206,40 +207,71 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgcc15268">1. Streamlit 簡介</a>
+<li><a href="#org5948fb8">1. 這學期的作品：從空樣板到完整網站</a></li>
+<li><a href="#org63ea7b6">2. Streamlit 簡介</a>
 <ul>
-<li><a href="#orgf99cdf3">1.1. 模組安裝</a></li>
-<li><a href="#org354ba17">1.2. 使用方式</a></li>
-<li><a href="#org484452d">1.3. 結束程式</a></li>
+<li><a href="#org159d80a">2.1. 模組安裝</a></li>
+<li><a href="#org6364552">2.2. 使用方式</a></li>
+<li><a href="#org1cdf247">2.3. 結束程式</a></li>
 </ul>
 </li>
-<li><a href="#org0146e3e">2. 輸出</a>
+<li><a href="#org146b21a">3. 輸出</a>
 <ul>
-<li><a href="#org0fc2850">2.1. 文字</a></li>
-<li><a href="#org087b1a7">2.2. 格式化文字輸出</a></li>
-<li><a href="#org84b0640">2.3. 標題</a></li>
-<li><a href="#org54dcb6d">2.4. 圖片</a></li>
-<li><a href="#org242afd3">2.5. 表格</a></li>
-<li><a href="#org2f687d8">2.6. 狀態訊息</a></li>
+<li><a href="#orgff3952d">3.1. 文字</a></li>
+<li><a href="#org6fd49a9">3.2. 格式化文字輸出</a></li>
+<li><a href="#org424ec62">3.3. 標題</a></li>
+<li><a href="#org8c4896a">3.4. 圖片</a></li>
+<li><a href="#orge912bc4">3.5. 表格</a></li>
+<li><a href="#org982f6ff">3.6. 狀態訊息</a></li>
 </ul>
 </li>
-<li><a href="#org4c6f08b">3. 輸入</a>
+<li><a href="#orgac68502">4. 輸入</a>
 <ul>
-<li><a href="#org8ccf754">3.1. 文字</a></li>
-<li><a href="#org614c734">3.2. 時間日期</a></li>
-<li><a href="#org048faf2">3.3. 數字</a></li>
-<li><a href="#org2b978e4">3.4. 選項</a></li>
-<li><a href="#orgc350afc">3.5. [課堂練習]BMI 計算器&#xa0;&#xa0;&#xa0;<span class="tag"><span class="TNFSH">TNFSH</span></span></a></li>
-<li><a href="#orgff19063">3.6. [課堂練習]面積計算器&#xa0;&#xa0;&#xa0;<span class="tag"><span class="TNFSH">TNFSH</span></span></a></li>
+<li><a href="#org1c97311">4.1. 文字</a></li>
+<li><a href="#orgdb8cff7">4.2. 時間日期</a></li>
+<li><a href="#org2aa146a">4.3. 數字</a></li>
+<li><a href="#orgdc75a47">4.4. 選項</a></li>
+<li><a href="#org2ac2c47">4.5. [課堂練習]BMI 計算器&nbsp;&nbsp;&nbsp<span class="tag"><span class="TNFSH">TNFSH</span></span></a></li>
+<li><a href="#orgc60672a">4.6. [課堂練習]面積計算器&nbsp;&nbsp;&nbsp<span class="tag"><span class="TNFSH">TNFSH</span></span></a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
 <a href="https://letranger.github.io/PythonCourse/Streamlit.html"><img align="right" alt="Hits" src="https://hits.sh/letranger.github.io/PythonCourse/Streamlit.html.svg?style=plastic"/></a>
-<div id="outline-container-orgcc15268" class="outline-2">
-<h2 id="orgcc15268"><span class="section-number-2">1.</span> Streamlit 簡介</h2>
+<div id="outline-container-org5948fb8" class="outline-2">
+<h2 id="org5948fb8"><span class="section-number-2">1.</span> 這學期的作品：從空樣板到完整網站</h2>
 <div class="outline-text-2" id="text-1">
+<p>
+「Python for AI」整學期只做一個作品：一個自己的 Streamlit 網站。第 1 週從老師的<a href="https://github.com/letranger/python-for-ai-template">樣板</a>建立自己的 repo，跑起來只有一個空的首頁；之後每學完一個主題就自己加一頁，學期結束時會有首頁加五個主題頁。<br />
+</p>
+
+
+<div id="org1586d6d" class="figure">
+<p><img src="images/streamlit-template-start.png" alt="streamlit-template-start.png" width="500" /><br />
+</p>
+<p><span class="figure-number">Figure 1: </span>起點：樣板跑起來只有一個空的首頁</p>
+</div>
+
+
+<div id="org8eae9f8" class="figure">
+<p><img src="images/streamlit-showcase-final.png" alt="streamlit-showcase-final.png" width="500" /><br />
+</p>
+<p><span class="figure-number">Figure 2: </span>終點：老師的示範成品「臺南登革熱觀察站」，左邊的選單是首頁加五個主題頁</p>
+</div>
+
+<p>
+兩個網站的程式都放在 GitHub，可以直接在線上看：<br />
+</p>
+<ul class="org-ul">
+<li>起點（空樣板）：<a href="https://github.com/letranger/python-for-ai-template">https://github.com/letranger/python-for-ai-template</a><br /></li>
+<li>終點（示範成品）：<a href="https://github.com/letranger/python-for-ai-showcase">https://github.com/letranger/python-for-ai-showcase</a> ，每一頁的程式在 <code>pages/</code> 裡<br /></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org63ea7b6" class="outline-2">
+<h2 id="org63ea7b6"><span class="section-number-2">2.</span> Streamlit 簡介</h2>
+<div class="outline-text-2" id="text-2">
 <p>
 一個開放原始碼工具，使用 Python 使用者能輕鬆地建立互動式網頁應用程式。其特色為：<br />
 </p>
@@ -248,13 +280,13 @@
 <li>即時更新<br /></li>
 </ul>
 </div>
-<div id="outline-container-orgf99cdf3" class="outline-3">
-<h3 id="orgf99cdf3"><span class="section-number-3">1.1.</span> 模組安裝</h3>
-<div class="outline-text-3" id="text-1-1">
+<div id="outline-container-org159d80a" class="outline-3">
+<h3 id="org159d80a"><span class="section-number-3">2.1.</span> 模組安裝</h3>
+<div class="outline-text-3" id="text-2-1">
 </div>
-<div id="outline-container-orgad532c7" class="outline-4">
-<h4 id="orgad532c7"><span class="section-number-4">1.1.1.</span> 安裝</h4>
-<div class="outline-text-4" id="text-1-1-1">
+<div id="outline-container-org529de7f" class="outline-4">
+<h4 id="org529de7f"><span class="section-number-4">2.1.1.</span> 安裝</h4>
+<div class="outline-text-4" id="text-2-1-1">
 <ol class="org-ol">
 <li>於 PyCharm 開啟一新 Project<br /></li>
 <li>打開 PyCharm 終端機<br /></li>
@@ -262,130 +294,130 @@
 輸入下列命令<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-shell"><span class="linenr">1: </span>pip3 install streamlit
-</pre>
+<pre class="src src-shell"><code><span class="linenr">1: </span>pip3 install streamlit
+</code></pre>
 </div></li>
 </ol>
 </div>
 </div>
 </div>
-<div id="outline-container-org354ba17" class="outline-3">
-<h3 id="org354ba17"><span class="section-number-3">1.2.</span> 使用方式</h3>
-<div class="outline-text-3" id="text-1-2">
+<div id="outline-container-org6364552" class="outline-3">
+<h3 id="org6364552"><span class="section-number-3">2.2.</span> 使用方式</h3>
+<div class="outline-text-3" id="text-2-2">
 <ol class="org-ol">
 <li>打開 PyCharm Project 中的 main.py<br /></li>
 <li><p>
 輸入以下 Python 程式<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr">2: </span>
 <span class="linenr">3: </span><span class="org-variable-name">userName</span> <span class="org-operator">=</span> st.text_input(<span class="org-string">'&#21531;&#12398;&#21517;&#12399;'</span>)
 <span class="linenr">4: </span>st.write(<span class="org-string">'Ohay&#333;'</span>, userName)
-</pre>
+</code></pre>
 </div></li>
 <li><p>
 切換至終端機，輸入下列命令<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-shell"><span class="linenr">1: </span>streamlit run main.py
-</pre>
+<pre class="src src-shell"><code><span class="linenr">1: </span>streamlit run main.py
+</code></pre>
 </div></li>
 </ol>
 </div>
 </div>
-<div id="outline-container-org484452d" class="outline-3">
-<h3 id="org484452d"><span class="section-number-3">1.3.</span> 結束程式</h3>
-<div class="outline-text-3" id="text-1-3">
+<div id="outline-container-org1cdf247" class="outline-3">
+<h3 id="org1cdf247"><span class="section-number-3">2.3.</span> 結束程式</h3>
+<div class="outline-text-3" id="text-2-3">
 <p>
 於終端機模式按 Ctrl+C<br />
 </p>
 </div>
 </div>
 </div>
-<div id="outline-container-org0146e3e" class="outline-2">
-<h2 id="org0146e3e"><span class="section-number-2">2.</span> 輸出</h2>
-<div class="outline-text-2" id="text-2">
+<div id="outline-container-org146b21a" class="outline-2">
+<h2 id="org146b21a"><span class="section-number-2">3.</span> 輸出</h2>
+<div class="outline-text-2" id="text-3">
 <p>
 Streamlit 提供了多種方便的輸出功能，讓開發者能快速呈現數據、文字、圖片等，增強網頁互動性。<br />
 </p>
 </div>
-<div id="outline-container-org0fc2850" class="outline-3">
-<h3 id="org0fc2850"><span class="section-number-3">2.1.</span> 文字</h3>
-<div class="outline-text-3" id="text-2-1">
+<div id="outline-container-orgff3952d" class="outline-3">
+<h3 id="orgff3952d"><span class="section-number-3">3.1.</span> 文字</h3>
+<div class="outline-text-3" id="text-3-1">
 <p>
 Streamlit 支援 st.write()、st.text() 來輸出各種文字內容：<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr">2: </span>
 <span class="linenr">3: </span><span class="org-comment-delimiter"># </span><span class="org-comment">&#20351;&#29992; st.write() &#36664;&#20986;&#25991;&#23383;
 <span class="linenr">4: </span></span>st.write(<span class="org-string">"Hello, Streamlit!"</span>)
 <span class="linenr">5: </span>st.text(<span class="org-string">"&#36889;&#26159;&#22522;&#26412;&#30340;&#25991;&#23383;&#39023;&#31034;"</span>)
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org087b1a7" class="outline-3">
-<h3 id="org087b1a7"><span class="section-number-3">2.2.</span> 格式化文字輸出</h3>
-<div class="outline-text-3" id="text-2-2">
+<div id="outline-container-org6fd49a9" class="outline-3">
+<h3 id="org6fd49a9"><span class="section-number-3">3.2.</span> 格式化文字輸出</h3>
+<div class="outline-text-3" id="text-3-2">
 <p>
 可以使用 st.write() 來進行格式化的文字輸出。<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr">2: </span>
 <span class="linenr">3: </span><span class="org-variable-name">name</span> <span class="org-operator">=</span> <span class="org-string">"TNFSH"</span>
 <span class="linenr">4: </span><span class="org-variable-name">score</span> <span class="org-operator">=</span> 95
 <span class="linenr">5: </span>st.write(f<span class="org-string">"</span>{name}<span class="org-string"> &#30340;&#26399;&#26411;&#25104;&#32318;&#28858;&#65306;</span>{score}<span class="org-string">"</span>)
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org84b0640" class="outline-3">
-<h3 id="org84b0640"><span class="section-number-3">2.3.</span> 標題</h3>
-<div class="outline-text-3" id="text-2-3">
+<div id="outline-container-org424ec62" class="outline-3">
+<h3 id="org424ec62"><span class="section-number-3">3.3.</span> 標題</h3>
+<div class="outline-text-3" id="text-3-3">
 <p>
 Streamlit 提供了 st.header() 和 st.subheader() 來顯示標題，並可以設定不同層次的標題以區分內容。<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr">2: </span>
 <span class="linenr">3: </span><span class="org-comment-delimiter"># </span><span class="org-comment">&#39023;&#31034;&#27161;&#38988;
 <span class="linenr">4: </span></span>st.header(<span class="org-string">"&#36889;&#26159;&#19968;&#20491;&#27161;&#38988;"</span>)
 <span class="linenr">5: </span>st.subheader(<span class="org-string">"&#36889;&#26159;&#19968;&#20491;&#23376;&#27161;&#38988;"</span>)
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org54dcb6d" class="outline-3">
-<h3 id="org54dcb6d"><span class="section-number-3">2.4.</span> 圖片</h3>
-<div class="outline-text-3" id="text-2-4">
+<div id="outline-container-org8c4896a" class="outline-3">
+<h3 id="org8c4896a"><span class="section-number-3">3.4.</span> 圖片</h3>
+<div class="outline-text-3" id="text-3-4">
 <p>
 st.image() 可用來展示圖片。支援本地圖片和網址圖片，常用參數：<br />
 </p>
 <ul class="org-ul">
 <li><code>st.image(image, caption=None, width=None, use_container_width=False)</code><br /></li>
-<li><code>image</code> ：可以是 URL 字串、檔案路徑、或 numpy array<br /></li>
-<li><code>use_container_width=True</code> ：圖片自動填滿容器寬度<br /></li>
-<li>版本異動說明：舊參數 <code>use_column_width</code> 自 Streamlit 1.30 起改名為 <code>use_container_width</code> ，舊寫法在新版會出現棄用警告；更新版本的 Streamlit 也可改用 <code>width</code>'stretch'= 的寫法達到相同效果<br /></li>
+<li><code>image</code>：可以是 URL 字串、檔案路徑、或 numpy array<br /></li>
+<li><code>use_container_width=True</code>：圖片自動填滿容器寬度<br /></li>
+<li>版本異動說明：舊參數 <code>use_column_width</code> 自 Streamlit 1.30 起改名為 <code>use_container_width</code>，舊寫法在新版會出現棄用警告；更新版本的 Streamlit 也可改用 <code>width</code>&rsquo;stretch&rsquo;= 的寫法達到相同效果<br /></li>
 </ul>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr">2: </span>
 <span class="linenr">3: </span>st.image(<span class="org-string">"https://example.com/your-image.png"</span>, caption<span class="org-operator">=</span><span class="org-string">"&#36889;&#26159;&#19968;&#24373;&#22294;&#29255;"</span>, use_container_width<span class="org-operator">=</span><span class="org-constant">True</span>)
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org242afd3" class="outline-3">
-<h3 id="org242afd3"><span class="section-number-3">2.5.</span> 表格</h3>
-<div class="outline-text-3" id="text-2-5">
+<div id="outline-container-orge912bc4" class="outline-3">
+<h3 id="orge912bc4"><span class="section-number-3">3.5.</span> 表格</h3>
+<div class="outline-text-3" id="text-3-5">
 <p>
 Streamlit 提供 st.table() 與 st.dataframe() 來顯示資料表，st.dataframe() 支援互動功能。<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr"> 2: </span><span class="org-keyword">import</span> pandas <span class="org-keyword">as</span> pd
 <span class="linenr"> 3: </span>
 <span class="linenr"> 4: </span><span class="org-comment-delimiter"># </span><span class="org-comment">&#24314;&#31435;&#19968;&#20491;&#31777;&#21934;&#30340;&#36039;&#26009;&#26694;
@@ -398,13 +430,13 @@ Streamlit 提供 st.table() 與 st.dataframe() 來顯示資料表，st.dataframe
 <span class="linenr">11: </span><span class="org-comment-delimiter"># </span><span class="org-comment">&#39023;&#31034;&#34920;&#26684;
 <span class="linenr">12: </span></span>st.table(df)
 <span class="linenr">13: </span>st.dataframe(df)
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org2f687d8" class="outline-3">
-<h3 id="org2f687d8"><span class="section-number-3">2.6.</span> 狀態訊息</h3>
-<div class="outline-text-3" id="text-2-6">
+<div id="outline-container-org982f6ff" class="outline-3">
+<h3 id="org982f6ff"><span class="section-number-3">3.6.</span> 狀態訊息</h3>
+<div class="outline-text-3" id="text-3-6">
 <p>
 Streamlit 提供四種帶顏色的狀態訊息框，適合用來顯示操作結果：<br />
 </p>
@@ -415,73 +447,73 @@ Streamlit 提供四種帶顏色的狀態訊息框，適合用來顯示操作結�
 <li><code>st.info(body)</code> ── 藍色資訊訊息<br /></li>
 </ul>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr">2: </span>
 <span class="linenr">3: </span>st.success(<span class="org-string">"&#25805;&#20316;&#25104;&#21151;&#65281;"</span>)
 <span class="linenr">4: </span>st.warning(<span class="org-string">"&#27880;&#24847;&#65306;&#25976;&#20540;&#36229;&#20986;&#31684;&#22285;"</span>)
 <span class="linenr">5: </span>st.error(<span class="org-string">"&#37679;&#35492;&#65306;&#35531;&#37325;&#26032;&#36664;&#20837;"</span>)
 <span class="linenr">6: </span>st.info(<span class="org-string">"&#25552;&#31034;&#65306;&#21487;&#20197;&#29992;&#26041;&#21521;&#37749;&#35519;&#25972;&#25976;&#23383;"</span>)
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
 </div>
-<div id="outline-container-org4c6f08b" class="outline-2">
-<h2 id="org4c6f08b"><span class="section-number-2">3.</span> 輸入</h2>
-<div class="outline-text-2" id="text-3">
+<div id="outline-container-orgac68502" class="outline-2">
+<h2 id="orgac68502"><span class="section-number-2">4.</span> 輸入</h2>
+<div class="outline-text-2" id="text-4">
 </div>
-<div id="outline-container-org8ccf754" class="outline-3">
-<h3 id="org8ccf754"><span class="section-number-3">3.1.</span> 文字</h3>
-<div class="outline-text-3" id="text-3-1">
+<div id="outline-container-org1c97311" class="outline-3">
+<h3 id="org1c97311"><span class="section-number-3">4.1.</span> 文字</h3>
+<div class="outline-text-3" id="text-4-1">
 </div>
-<div id="outline-container-orgf640ee8" class="outline-4">
-<h4 id="orgf640ee8"><span class="section-number-4">3.1.1.</span> 短字串</h4>
-<div class="outline-text-4" id="text-3-1-1">
+<div id="outline-container-orge211112" class="outline-4">
+<h4 id="orge211112"><span class="section-number-4">4.1.1.</span> 短字串</h4>
+<div class="outline-text-4" id="text-4-1-1">
 <p>
 <code>st.text_input()</code> 用來接收使用者輸入的短字串，常用參數：<br />
 </p>
 <ul class="org-ul">
-<li><code>st.text_input(label, value</code>'', max_chars=None, type='default', placeholder=None)=<br /></li>
-<li><code>type</code>'password'= ：輸入內容顯示為圓點（見下方密碼範例）<br /></li>
-<li><code>placeholder</code> ：輸入框內的灰色提示文字<br /></li>
+<li><code>st.text_input(label, value</code>&rsquo;&rsquo;, max_chars=None, type=&rsquo;default&rsquo;, placeholder=None)=<br /></li>
+<li><code>type</code>&rsquo;password&rsquo;= ：輸入內容顯示為圓點（見下方密碼範例）<br /></li>
+<li><code>placeholder</code>：輸入框內的灰色提示文字<br /></li>
 </ul>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr">2: </span>
 <span class="linenr">3: </span><span class="org-variable-name">user_input</span> <span class="org-operator">=</span> st.text_input(<span class="org-string">"&#36664;&#20837;&#20320;&#30340;&#21517;&#23383;"</span>)
 <span class="linenr">4: </span>st.write(user_input, <span class="org-string">'&#35531;&#35469;&#30495;&#19978;&#35506;'</span>)
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org44f2ade" class="outline-4">
-<h4 id="org44f2ade"><span class="section-number-4">3.1.2.</span> 長文</h4>
-<div class="outline-text-4" id="text-3-1-2">
+<div id="outline-container-org05a3571" class="outline-4">
+<h4 id="org05a3571"><span class="section-number-4">4.1.2.</span> 長文</h4>
+<div class="outline-text-4" id="text-4-1-2">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr">2: </span>
 <span class="linenr">3: </span><span class="org-variable-name">user_text</span> <span class="org-operator">=</span> st.text_area(<span class="org-string">"&#36664;&#20837;&#20170;&#22825;&#19978;&#35506;&#30340;&#24515;&#24471;500&#23383;"</span>)
 <span class="linenr">4: </span>st.write(<span class="org-string">"&#30475;&#23436;&#24460;&#24171;QQ&#65306;"</span>, user_text)
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org2744b00" class="outline-4">
-<h4 id="org2744b00"><span class="section-number-4">3.1.3.</span> 密碼</h4>
-<div class="outline-text-4" id="text-3-1-3">
+<div id="outline-container-org91956df" class="outline-4">
+<h4 id="org91956df"><span class="section-number-4">4.1.3.</span> 密碼</h4>
+<div class="outline-text-4" id="text-4-1-3">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr">2: </span>
 <span class="linenr">3: </span><span class="org-variable-name">password</span> <span class="org-operator">=</span> st.text_input(<span class="org-string">"&#35531;&#36664;&#20837;&#23494;&#30908;"</span>, <span class="org-builtin">type</span><span class="org-operator">=</span><span class="org-string">"password"</span>)
 <span class="linenr">4: </span>st.write(<span class="org-string">"&#20320;&#30340;&#23494;&#30908;&#65306;"</span>, password)
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
 </div>
-<div id="outline-container-org614c734" class="outline-3">
-<h3 id="org614c734"><span class="section-number-3">3.2.</span> 時間日期</h3>
-<div class="outline-text-3" id="text-3-2">
+<div id="outline-container-orgdb8cff7" class="outline-3">
+<h3 id="orgdb8cff7"><span class="section-number-3">4.2.</span> 時間日期</h3>
+<div class="outline-text-3" id="text-4-2">
 <p>
 日期和時間各有專屬的輸入元件，常用參數：<br />
 </p>
@@ -491,74 +523,74 @@ Streamlit 提供四種帶顏色的狀態訊息框，適合用來顯示操作結�
 <li>回傳值分別為 <code>datetime.date</code> 和 <code>datetime.time</code> 物件<br /></li>
 </ul>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr">2: </span>
 <span class="linenr">3: </span><span class="org-variable-name">date</span> <span class="org-operator">=</span> st.date_input(<span class="org-string">"&#35531;&#36984;&#25799;&#26085;&#26399;"</span>)
 <span class="linenr">4: </span><span class="org-variable-name">time</span> <span class="org-operator">=</span> st.time_input(<span class="org-string">"&#36984;&#25799;&#26178;&#38291;"</span>)
 <span class="linenr">5: </span>
 <span class="linenr">6: </span>st.write(<span class="org-string">"&#20320;&#36984;&#25799;&#30340;&#26085;&#26399;/&#26178;&#38291;&#28858;&#65306;"</span>, date, time)
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org048faf2" class="outline-3">
-<h3 id="org048faf2"><span class="section-number-3">3.3.</span> 數字</h3>
-<div class="outline-text-3" id="text-3-3">
+<div id="outline-container-org2aa146a" class="outline-3">
+<h3 id="org2aa146a"><span class="section-number-3">4.3.</span> 數字</h3>
+<div class="outline-text-3" id="text-4-3">
 <p>
 <code>st.number_input()</code> 用來接收數字，常用參數：<br />
 </p>
 <ul class="org-ul">
 <li><code>st.number_input(label, min_value=None, max_value=None, value=None, step=None)</code><br /></li>
-<li><code>value</code> ：預設值，未指定時預設為 <code>min_value</code> （若也沒設 <code>min_value</code> 則為 0.0）<br /></li>
-<li><code>step</code> ：每次按 +/- 的增減幅度，未指定時整數預設 1、浮點數預設 0.01<br /></li>
+<li><code>value</code>：預設值，未指定時預設為 <code>min_value</code>（若也沒設 <code>min_value</code> 則為 0.0）<br /></li>
+<li><code>step</code>：每次按 +/- 的增減幅度，未指定時整數預設 1、浮點數預設 0.01<br /></li>
 <li><code>value</code> 的型別決定回傳型別，給 int 就回傳 int，給 float 就回傳 float<br /></li>
 </ul>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr">2: </span>
 <span class="linenr">3: </span><span class="org-variable-name">a</span> <span class="org-operator">=</span> st.number_input(<span class="org-string">"&#36664;&#20837;A"</span>, min_value<span class="org-operator">=</span>0, max_value<span class="org-operator">=</span>100)
 <span class="linenr">4: </span><span class="org-variable-name">b</span> <span class="org-operator">=</span> st.number_input(<span class="org-string">"&#36664;&#20837;B"</span>, min_value<span class="org-operator">=</span>0, max_value<span class="org-operator">=</span>100)
 <span class="linenr">5: </span>st.write(<span class="org-string">"A+B&#65306;"</span>, a<span class="org-operator">+</span>b)
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org2b978e4" class="outline-3">
-<h3 id="org2b978e4"><span class="section-number-3">3.4.</span> 選項</h3>
-<div class="outline-text-3" id="text-3-4">
+<div id="outline-container-orgdc75a47" class="outline-3">
+<h3 id="orgdc75a47"><span class="section-number-3">4.4.</span> 選項</h3>
+<div class="outline-text-3" id="text-4-4">
 </div>
-<div id="outline-container-org48ac3c4" class="outline-4">
-<h4 id="org48ac3c4"><span class="section-number-4">3.4.1.</span> radio</h4>
-<div class="outline-text-4" id="text-3-4-1">
+<div id="outline-container-orgb1016e4" class="outline-4">
+<h4 id="orgb1016e4"><span class="section-number-4">4.4.1.</span> radio</h4>
+<div class="outline-text-4" id="text-4-4-1">
 <p>
 <code>st.radio()</code> 以圓形選鈕呈現選項，常用參數：<br />
 </p>
 <ul class="org-ul">
 <li><code>st.radio(label, options, index=0, horizontal=False)</code><br /></li>
-<li><code>horizontal=True</code> ：選項水平排列（預設是垂直）<br /></li>
+<li><code>horizontal=True</code>：選項水平排列（預設是垂直）<br /></li>
 </ul>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr">2: </span>
 <span class="linenr">3: </span><span class="org-variable-name">grade</span> <span class="org-operator">=</span> st.radio(<span class="org-string">"&#24180;&#32026;"</span>,[<span class="org-string">"&#19968;"</span>,<span class="org-string">"&#20108;"</span>,<span class="org-string">"&#19977;"</span>])
 <span class="linenr">4: </span>st.write(<span class="org-string">"&#20320;&#30340;&#24180;&#32026;&#26159;&#65306;"</span>, grade)
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org7e5d57e" class="outline-4">
-<h4 id="org7e5d57e"><span class="section-number-4">3.4.2.</span> checkbox</h4>
-<div class="outline-text-4" id="text-3-4-2">
+<div id="outline-container-org7061fee" class="outline-4">
+<h4 id="org7061fee"><span class="section-number-4">4.4.2.</span> checkbox</h4>
+<div class="outline-text-4" id="text-4-4-2">
 <p>
 <code>st.checkbox()</code> 以核取方塊呈現選項，常用參數：<br />
 </p>
 <ul class="org-ul">
 <li><code>st.checkbox(label, value=False)</code> ── 回傳 True/False<br /></li>
 <li>注意： <code>st.button()</code> 在下次互動時會自動重置為 False，checkbox 則會保持勾選狀態<br /></li>
-<li>多個 checkbox 可以同時勾選，因此判斷時要用獨立的 <code>if</code> 分別檢查，不要用 <code>elif</code> （否則第二個勾選項會被跳過）<br /></li>
+<li>多個 checkbox 可以同時勾選，因此判斷時要用獨立的 <code>if</code> 分別檢查，不要用 <code>elif</code>（否則第二個勾選項會被跳過）<br /></li>
 </ul>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr">2: </span>
 <span class="linenr">3: </span><span class="org-variable-name">check1</span> <span class="org-operator">=</span> st.checkbox(<span class="org-string">"&#36984;&#25799;A"</span>)
 <span class="linenr">4: </span><span class="org-variable-name">check2</span> <span class="org-operator">=</span> st.checkbox(<span class="org-string">"&#36984;&#25799;B"</span>)
@@ -567,13 +599,13 @@ Streamlit 提供四種帶顏色的狀態訊息框，適合用來顯示操作結�
 <span class="linenr">7: </span>    st.write(<span class="org-string">'&#20320;&#36984;&#20102;A'</span>)
 <span class="linenr">8: </span><span class="org-keyword">if</span> check2:
 <span class="linenr">9: </span>    st.write(<span class="org-string">'&#20320;&#36984;&#20102;B'</span>)
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org843a2e8" class="outline-4">
-<h4 id="org843a2e8"><span class="section-number-4">3.4.3.</span> toggle</h4>
-<div class="outline-text-4" id="text-3-4-3">
+<div id="outline-container-org38e73cd" class="outline-4">
+<h4 id="org38e73cd"><span class="section-number-4">4.4.3.</span> toggle</h4>
+<div class="outline-text-4" id="text-4-4-3">
 <p>
 <code>st.toggle()</code> 的功能與 checkbox 相同（回傳 True/False），但外觀是滑動開關，適合「開啟／關閉」類的設定：<br />
 </p>
@@ -581,55 +613,55 @@ Streamlit 提供四種帶顏色的狀態訊息框，適合用來顯示操作結�
 <li><code>st.toggle(label, value=False)</code><br /></li>
 </ul>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr">2: </span>
 <span class="linenr">3: </span><span class="org-variable-name">on</span> <span class="org-operator">=</span> st.toggle(<span class="org-string">"&#38283;&#21855;&#36890;&#30693;"</span>)
 <span class="linenr">4: </span>st.write(<span class="org-string">"&#36890;&#30693;&#29376;&#24907;:"</span>, <span class="org-string">"&#24050;&#38283;&#21855;"</span> <span class="org-keyword">if</span> on <span class="org-keyword">else</span> <span class="org-string">"&#24050;&#38364;&#38281;"</span>)
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org094395b" class="outline-4">
-<h4 id="org094395b"><span class="section-number-4">3.4.4.</span> selectbox</h4>
-<div class="outline-text-4" id="text-3-4-4">
+<div id="outline-container-org90aa3ff" class="outline-4">
+<h4 id="org90aa3ff"><span class="section-number-4">4.4.4.</span> selectbox</h4>
+<div class="outline-text-4" id="text-4-4-4">
 <p>
 <code>selectbox</code> 是單選下拉選單， <code>multiselect</code> 則可以複選，常用參數：<br />
 </p>
 <ul class="org-ul">
 <li><code>st.selectbox(label, options, index=0)</code> ── <code>index</code> 是預設選取的索引位置<br /></li>
 <li><code>st.multiselect(label, options, default=None)</code><br /></li>
-<li><code>options</code> ：選項 list<br /></li>
+<li><code>options</code>：選項 list<br /></li>
 </ul>
 </div>
-<div id="outline-container-org4e96064" class="outline-5">
-<h5 id="org4e96064">單選</h5>
-<div class="outline-text-5" id="text-org4e96064">
+<div id="outline-container-orgaa2ee48" class="outline-5">
+<h5 id="orgaa2ee48">單選</h5>
+<div class="outline-text-5" id="text-orgaa2ee48">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr">2: </span>
 <span class="linenr">3: </span><span class="org-variable-name">subject</span> <span class="org-operator">=</span> st.selectbox(<span class="org-string">"&#36984;&#25799;&#31185;&#30446;"</span>, [<span class="org-string">"&#25976;&#23416;"</span>, <span class="org-string">"&#31185;&#23416;"</span>, <span class="org-string">"&#27511;&#21490;"</span>])
 <span class="linenr">4: </span>st.write(<span class="org-string">"&#20320;&#36984;&#25799;&#30340;&#31185;&#30446;&#26159;&#65306;"</span>, subject)
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-orgf0cb2b5" class="outline-5">
-<h5 id="orgf0cb2b5">複選</h5>
-<div class="outline-text-5" id="text-orgf0cb2b5">
+<div id="outline-container-orgff81d3b" class="outline-5">
+<h5 id="orgff81d3b">複選</h5>
+<div class="outline-text-5" id="text-orgff81d3b">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr">2: </span>
 <span class="linenr">3: </span><span class="org-variable-name">subjects</span> <span class="org-operator">=</span> st.multiselect(<span class="org-string">"&#36984;&#25799;&#22810;&#20491;&#31185;&#30446;"</span>, [<span class="org-string">"&#25976;&#23416;"</span>, <span class="org-string">"&#31185;&#23416;"</span>, <span class="org-string">"&#27511;&#21490;"</span>, <span class="org-string">"&#39636;&#32946;"</span>])
 <span class="linenr">4: </span>st.write(<span class="org-string">"&#20320;&#36984;&#25799;&#30340;&#31185;&#30446;&#26377;&#65306;"</span>, <span class="org-string">", "</span>.join(subjects))
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div id="outline-container-orgc350afc" class="outline-3">
-<h3 id="orgc350afc"><span class="section-number-3">3.5.</span> [課堂練習]BMI 計算器&#xa0;&#xa0;&#xa0;<span class="tag"><span class="TNFSH">TNFSH</span></span></h3>
-<div class="outline-text-3" id="text-3-5">
+<div id="outline-container-org2ac2c47" class="outline-3">
+<h3 id="org2ac2c47"><span class="section-number-3">4.5.</span> [課堂練習]BMI 計算器&nbsp;&nbsp;&nbsp<span class="tag"><span class="TNFSH">TNFSH</span></span></h3>
+<div class="outline-text-3" id="text-4-5">
 <p>
 用 Streamlit 製作一個 BMI 計算器網頁，需包含以下元件：<br />
 </p>
@@ -650,9 +682,9 @@ Streamlit 提供四種帶顏色的狀態訊息框，適合用來顯示操作結�
 </p>
 </div>
 </div>
-<div id="outline-container-orgff19063" class="outline-3">
-<h3 id="orgff19063"><span class="section-number-3">3.6.</span> [課堂練習]面積計算器&#xa0;&#xa0;&#xa0;<span class="tag"><span class="TNFSH">TNFSH</span></span></h3>
-<div class="outline-text-3" id="text-3-6">
+<div id="outline-container-orgc60672a" class="outline-3">
+<h3 id="orgc60672a"><span class="section-number-3">4.6.</span> [課堂練習]面積計算器&nbsp;&nbsp;&nbsp<span class="tag"><span class="TNFSH">TNFSH</span></span></h3>
+<div class="outline-text-3" id="text-4-6">
 <p>
 以 streamlit 撰寫一個 web-based 程式，該程式提供以下功能：<br />
 </p>
@@ -662,10 +694,10 @@ Streamlit 提供四種帶顏色的狀態訊息框，適合用來顯示操作結�
 <li>若使用者點選長方形面積，則輸入長、寬、輸出面積<br /></li>
 </ol>
 
-<div id="orgb15bba8" class="figure">
+<div id="org8614d01" class="figure">
 <p><img src="images/streamlit-task-1.png" alt="streamlit-task-1.png" width="500" /><br />
 </p>
-<p><span class="figure-number">Figure 1: </span>Streamlit課堂作業</p>
+<p><span class="figure-number">Figure 3: </span>Streamlit課堂作業</p>
 </div>
 </div>
 </div>
@@ -673,8 +705,7 @@ Streamlit 提供四種帶顏色的狀態訊息框，適合用來顯示操作結�
 </div>
 <div id="postamble" class="status">
 <p class="author">Author: <a href="https://letranger.github.io/" rel="author">顏永進</a></p>
-<p class="date">Created: 2026-09-01 二 20:01</p>
-<p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
+<p class="date">Created: 2026-12-07 Mon 12:44</p>
 </div>
 </body>
 </html>
