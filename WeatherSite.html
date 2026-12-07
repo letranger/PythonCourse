@@ -1,0 +1,1645 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<!-- 2026-12-07 Mon 13:17 -->
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Python for AI 上課流程：臺南天氣小站</title>
+<meta name="author" content="顏永進" />
+<meta name="generator" content="Org Mode" />
+<style type="text/css">
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'JavaScript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
+</style>
+<link rel="stylesheet" type="text/css" href="../css/muse.css" />
+<script src="../css/copy_code.js"></script>
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">Python for AI 上課流程：臺南天氣小站
+<br />
+<span class="subtitle">TNFSH Python教材 / 顏永進</span>
+</h1>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#ws-goal">1. 這份教材怎麼用</a></li>
+<li><a href="#ws-setup">2. 開始之前</a>
+<ul>
+<li><a href="#orge91d42c">2.1. 資料從哪裡來</a></li>
+<li><a href="#org827da14">2.2. 執行方式</a></li>
+<li><a href="#ws-four-steps">2.3. 每次新增一頁的四個步驟</a></li>
+</ul>
+</li>
+<li><a href="#ws-home">3. 第 3 週：首頁</a>
+<ul>
+<li><a href="#org10ca5b2">3.1. 準備：把資料檔放進 data/</a></li>
+<li><a href="#org72e539e">3.2. Step 1：編號和網站名稱</a></li>
+<li><a href="#orgaaa3a87">3.3. Step 2：必做 1，介紹主題</a></li>
+<li><a href="#org89beae3">3.4. Step 3：必做 2，資料來源</a></li>
+<li><a href="#org3f4767d">3.5. Step 4：必做 3，預覽資料</a></li>
+<li><a href="#org57db5c7">3.6. Step 5：選做，三個數字和可以展開的區塊</a></li>
+</ul>
+</li>
+<li><a href="#ws-numpy">4. 第 4 週：NumPy──七月氣溫計算機</a>
+<ul>
+<li><a href="#org175a8f0">4.1. 準備</a></li>
+<li><a href="#org2cb4815">4.2. Step 1：把檔案讀成陣列</a></li>
+<li><a href="#org5564b9c">4.3. Step 2：切出三個一維陣列</a></li>
+<li><a href="#org510ca0e">4.4. Step 3：統計函式</a></li>
+<li><a href="#org2fe6a3b">4.5. Step 4：向量化，一行算完 31 天</a></li>
+<li><a href="#org5948f8f">4.6. Step 5：用條件挑出資料</a></li>
+<li><a href="#org8d5ca8d">4.7. Step 6：切片，只看其中幾天</a></li>
+</ul>
+</li>
+<li><a href="#ws-pandas">5. 第 5 週：Pandas──整年天氣查詢</a>
+<ul>
+<li><a href="#orgeaed9be">5.1. 準備</a></li>
+<li><a href="#orgbd498b3">5.2. Step 1：從網路上把整年的資料讀進來</a></li>
+<li><a href="#orgd7e2c43">5.3. Step 2：篩選，只看某一個月</a></li>
+<li><a href="#org12aa802">5.4. Step 3：再加一個條件</a></li>
+<li><a href="#org50f5c76">5.5. Step 4：分組，12 個月比一比</a></li>
+<li><a href="#org36c4967">5.6. Step 5：檢查有沒有缺資料</a></li>
+</ul>
+</li>
+<li><a href="#ws-charts">6. 第 6 週：Matplotlib──天氣圖表</a>
+<ul>
+<li><a href="#org62d136b">6.1. 準備</a></li>
+<li><a href="#orga762ddb">6.2. Step 1：讀資料，設定中文字型</a></li>
+<li><a href="#org8ba6b93">6.3. Step 2：用選單決定要畫哪一種圖</a></li>
+<li><a href="#org593d50e">6.4. Step 3：折線圖</a></li>
+<li><a href="#orgf98f665">6.5. Step 7：把圖放進網頁（先做這一步）</a></li>
+<li><a href="#org56bb0da">6.6. Step 4：長條圖</a></li>
+<li><a href="#org0bdd705">6.7. Step 5：直方圖</a></li>
+<li><a href="#orgd877cb1">6.8. Step 6：散布圖</a></li>
+</ul>
+</li>
+<li><a href="#ws-crawler">7. 第 7 週：網路爬蟲──一週預報</a>
+<ul>
+<li><a href="#org4ce346e">7.1. 準備</a></li>
+<li><a href="#orgf3323c4">7.2. Step 1：用 requests 向網站要資料</a></li>
+<li><a href="#orgd58351e">7.3. Step 2：按了按鈕才去抓</a></li>
+<li><a href="#org125f4c7">7.4. Step 3：看看抓回來的 JSON 長什麼樣子</a></li>
+<li><a href="#org25a18aa">7.5. Step 4：把需要的部分整理成表格</a></li>
+<li><a href="#orgc1facea">7.6. Step 5：用抓到的資料做判斷</a></li>
+</ul>
+</li>
+<li><a href="#ws-ai-chat">8. 第 8 週：生成式 AI（一）──聊天機器人</a>
+<ul>
+<li><a href="#org3aa5d60">8.1. 準備</a></li>
+<li><a href="#org18904d1">8.2. Step 1：連上語言模型</a></li>
+<li><a href="#org08ff328">8.3. Step 2：把一週預報整理成文字，交給 AI 當參考資料</a></li>
+<li><a href="#org096a034">8.4. Step 3：聊天機器人</a></li>
+</ul>
+</li>
+<li><a href="#ws-ai-doc">9. 第 9 週：生成式 AI（二）──文件處理</a>
+<ul>
+<li><a href="#orgc86dd1d">9.1. 準備</a></li>
+<li><a href="#orgc4ca953">9.2. Step 4～6：上傳文字檔，請 AI 整理</a></li>
+<li><a href="#orgb246bf2">9.3. Step 7：兩個頁籤</a></li>
+</ul>
+</li>
+<li><a href="#ws-after">10. 做完之後</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-ws-goal" class="outline-2">
+<h2 id="ws-goal"><span class="section-number-2">1.</span> 這份教材怎麼用</h2>
+<div class="outline-text-2" id="text-ws-goal">
+<p>
+這學期你要做一個自己的網站。每一週老師會先在課堂上帶大家做一頁「臺南天氣小站」，你看懂做法之後，再用 <code>你自己選的資料</code> 在自己的網站做出同一種頁面。<br />
+</p>
+
+<p>
+這份教材就是課堂上那個天氣小站的做法，一週一頁、一步一步來。每一步的程式都是 <code>接在檔案最後面</code>，照順序打完，那一頁就完成了。<br />
+</p>
+
+
+<div id="org33c5ebd" class="figure">
+<p><img src="images/weather-home.png" alt="weather-home.png" width="500" /><br />
+</p>
+<p><span class="figure-number">Figure 1: </span>這學期課堂上一起做的網站：臺南天氣小站</p>
+</div>
+
+<p>
+這學期你會看到三個網站，用途不一樣：<br />
+</p>
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">網站</th>
+<th scope="col" class="org-left">用途</th>
+<th scope="col" class="org-left">哪裡看</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">空樣板</td>
+<td class="org-left">你的起點，從它建立自己的 repo</td>
+<td class="org-left"><a href="https://github.com/letranger/python-for-ai-template">https://github.com/letranger/python-for-ai-template</a></td>
+</tr>
+
+<tr>
+<td class="org-left">臺南天氣小站</td>
+<td class="org-left">上課一起做，這份教材教的就是它</td>
+<td class="org-left">這一頁</td>
+</tr>
+
+<tr>
+<td class="org-left">臺南登革熱觀察站</td>
+<td class="org-left">老師做的完整成品，看看做到底可以多豐富</td>
+<td class="org-left"><a href="https://python-for-ai-showcase.streamlit.app/">https://python-for-ai-showcase.streamlit.app/</a></td>
+</tr>
+</tbody>
+</table>
+
+<p>
+每一週做哪一頁：<br />
+</p>
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-right" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-right">週</th>
+<th scope="col" class="org-left">主題</th>
+<th scope="col" class="org-left">天氣小站的頁面</th>
+<th scope="col" class="org-left">檔案</th>
+<th scope="col" class="org-left">資料從哪裡來</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-right">3</td>
+<td class="org-left">首頁</td>
+<td class="org-left">首頁</td>
+<td class="org-left"><code>pages/home.py</code></td>
+<td class="org-left">老師給的 7 月資料檔</td>
+</tr>
+
+<tr>
+<td class="org-right">4</td>
+<td class="org-left">NumPy</td>
+<td class="org-left">七月氣溫計算機</td>
+<td class="org-left"><code>pages/p1_numpy.py</code></td>
+<td class="org-left">老師給的 7 月資料檔</td>
+</tr>
+
+<tr>
+<td class="org-right">5</td>
+<td class="org-left">Pandas</td>
+<td class="org-left">整年天氣查詢</td>
+<td class="org-left"><code>pages/p2_pandas.py</code></td>
+<td class="org-left">程式自己上網抓整年的資料</td>
+</tr>
+
+<tr>
+<td class="org-right">6</td>
+<td class="org-left">Matplotlib</td>
+<td class="org-left">天氣圖表</td>
+<td class="org-left"><code>pages/p3_charts.py</code></td>
+<td class="org-left">程式自己上網抓整年的資料</td>
+</tr>
+
+<tr>
+<td class="org-right">7</td>
+<td class="org-left">網路爬蟲</td>
+<td class="org-left">一週預報</td>
+<td class="org-left"><code>pages/p4_crawler.py</code></td>
+<td class="org-left">程式自己上網抓未來 7 天</td>
+</tr>
+
+<tr>
+<td class="org-right">8</td>
+<td class="org-left">生成式 AI（一）</td>
+<td class="org-left">AI 天氣小幫手</td>
+<td class="org-left"><code>pages/p5_ai.py</code></td>
+<td class="org-left">一週預報 + 校內語言模型</td>
+</tr>
+
+<tr>
+<td class="org-right">9</td>
+<td class="org-left">生成式 AI（二）</td>
+<td class="org-left">AI 天氣小幫手</td>
+<td class="org-left"><code>pages/p5_ai.py</code></td>
+<td class="org-left">你上傳的文字檔</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-ws-setup" class="outline-2">
+<h2 id="ws-setup"><span class="section-number-2">2.</span> 開始之前</h2>
+<div class="outline-text-2" id="text-ws-setup">
+</div>
+<div id="outline-container-orge91d42c" class="outline-3">
+<h3 id="orge91d42c"><span class="section-number-3">2.1.</span> 資料從哪裡來</h3>
+<div class="outline-text-3" id="text-2-1">
+<p>
+天氣資料來自 <a href="https://open-meteo.com/">Open-Meteo</a>，不用註冊、不用金鑰，程式可以直接抓。這學期會用到它的兩種資料：<br />
+</p>
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">資料</th>
+<th scope="col" class="org-left">內容</th>
+<th scope="col" class="org-left">哪幾週用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">歷史天氣</td>
+<td class="org-left">2025 年臺南每天的最高溫、最低溫、雨量</td>
+<td class="org-left">第 3～6 週</td>
+</tr>
+
+<tr>
+<td class="org-left">天氣預報</td>
+<td class="org-left">臺南未來 7 天的氣溫和降雨機率</td>
+<td class="org-left">第 7～8 週</td>
+</tr>
+</tbody>
+</table>
+
+<blockquote>
+<p>
+Open-Meteo 的歷史資料是用氣象模式回推出來的，不是氣象署測站的實測值，數字會有一點出入。用別人的資料時，要在首頁老實寫出來源和限制。<br />
+</p>
+</blockquote>
+</div>
+</div>
+<div id="outline-container-org827da14" class="outline-3">
+<h3 id="org827da14"><span class="section-number-3">2.2.</span> 執行方式</h3>
+<div class="outline-text-3" id="text-2-2">
+<p>
+在 PyCharm 的終端機輸入：<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-shell"><code><span class="linenr">1: </span>python3 -m streamlit run app.py
+</code></pre>
+</div>
+<p>
+瀏覽器會自動打開網站。改了程式存檔之後，按網頁右上角的 <code>Rerun</code> 就會更新。要結束程式，在終端機按 <code>Ctrl + C</code>。<br />
+</p>
+</div>
+</div>
+<div id="outline-container-ws-four-steps" class="outline-3">
+<h3 id="ws-four-steps"><span class="section-number-3">2.3.</span> 每次新增一頁的四個步驟</h3>
+<div class="outline-text-3" id="text-ws-four-steps">
+<p>
+第 4 週開始，每一週都是同樣的四個步驟：<br />
+</p>
+<ol class="org-ol">
+<li>在 <code>pages/</code> 裡建這一週的檔案（檔名看上面的表）<br /></li>
+<li>打開 <code>app.py</code>，在 <code>pages</code> 清單裡加一行 <code>st.Page(...)</code><br /></li>
+<li>寫這一頁的內容<br /></li>
+<li>commit、push，打開自己的網址，確認左邊多了一頁<br /></li>
+</ol>
+
+<p>
+天氣小站全部做完之後， <code>app.py</code> 會長這樣。每一週只要加自己那一行：<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<span class="linenr"> 2: </span>
+<span class="linenr"> 3: </span>st.set_page_config(page_title<span class="org-operator">=</span><span class="org-string">"&#33274;&#21335;&#22825;&#27683;&#23567;&#31449;"</span>, page_icon<span class="org-operator">=</span><span class="org-string">"&#127780;&#65039;"</span>, layout<span class="org-operator">=</span><span class="org-string">"wide"</span>)
+<span class="linenr"> 4: </span>
+<span class="linenr"> 5: </span><span class="org-comment-delimiter"># </span><span class="org-comment">&#24038;&#37002;&#20596;&#27396;&#26377;&#21738;&#20123;&#38913;&#38754;&#65292;&#30001;&#36889;&#20491;&#28165;&#21934;&#27770;&#23450;&#12290;
+<span class="linenr"> 6: </span></span><span class="org-comment-delimiter"># </span><span class="org-comment">&#27599;&#23416;&#23436;&#19968;&#20491;&#20027;&#38988;&#65306;&#20808;&#22312; pages/ &#35041;&#24314;&#19968;&#20491;&#26032;&#27284;&#26696;&#65292;&#20877;&#21040;&#36889;&#35041;&#21152;&#19968;&#34892;&#12290;
+<span class="linenr"> 7: </span></span><span class="org-variable-name">pages</span> <span class="org-operator">=</span> [
+<span class="linenr"> 8: </span>    st.Page(<span class="org-string">"pages/home.py"</span>, title<span class="org-operator">=</span><span class="org-string">"&#39318;&#38913;"</span>, icon<span class="org-operator">=</span><span class="org-string">"&#127968;"</span>, default<span class="org-operator">=</span><span class="org-constant">True</span>),
+<span class="linenr"> 9: </span>    st.Page(<span class="org-string">"pages/p1_numpy.py"</span>, title<span class="org-operator">=</span><span class="org-string">"&#19971;&#26376;&#27683;&#28331;&#35336;&#31639;&#27231;"</span>, icon<span class="org-operator">=</span><span class="org-string">"&#128290;"</span>),
+<span class="linenr">10: </span>    st.Page(<span class="org-string">"pages/p2_pandas.py"</span>, title<span class="org-operator">=</span><span class="org-string">"&#25972;&#24180;&#22825;&#27683;&#26597;&#35426;"</span>, icon<span class="org-operator">=</span><span class="org-string">"&#128203;"</span>),
+<span class="linenr">11: </span>    st.Page(<span class="org-string">"pages/p3_charts.py"</span>, title<span class="org-operator">=</span><span class="org-string">"&#22825;&#27683;&#22294;&#34920;"</span>, icon<span class="org-operator">=</span><span class="org-string">"&#128202;"</span>),
+<span class="linenr">12: </span>    st.Page(<span class="org-string">"pages/p4_crawler.py"</span>, title<span class="org-operator">=</span><span class="org-string">"&#19968;&#36913;&#38928;&#22577;"</span>, icon<span class="org-operator">=</span><span class="org-string">"&#127760;"</span>),
+<span class="linenr">13: </span>    st.Page(<span class="org-string">"pages/p5_ai.py"</span>, title<span class="org-operator">=</span><span class="org-string">"AI &#22825;&#27683;&#23567;&#24171;&#25163;"</span>, icon<span class="org-operator">=</span><span class="org-string">"&#129302;"</span>),
+<span class="linenr">14: </span>]
+<span class="linenr">15: </span>
+<span class="linenr">16: </span>st.navigation(pages).run()
+</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-ws-home" class="outline-2">
+<h2 id="ws-home"><span class="section-number-2">3.</span> 第 3 週：首頁</h2>
+<div class="outline-text-2" id="text-ws-home">
+<p>
+首頁要有三項必做：介紹主題、寫出資料來源、預覽資料，再從選做清單挑至少兩項。<br />
+</p>
+</div>
+<div id="outline-container-org10ca5b2" class="outline-3">
+<h3 id="org10ca5b2"><span class="section-number-3">3.1.</span> 準備：把資料檔放進 data/</h3>
+<div class="outline-text-3" id="text-3-1">
+<p>
+下載老師準備好的 <a href="datasets/tainan_2025_07.csv">tainan_2025_07.csv</a> ，放進專案的 <code>data/</code> 資料夾。這個檔案是 2025 年 7 月臺南每天的天氣，一列是一天：<br />
+</p>
+<pre class="example" id="orgbbc6a9c">
+日期,最高溫,最低溫,雨量
+2025-07-01,33.6,25.8,0.30
+2025-07-02,32.9,26.3,2.60
+2025-07-03,33.0,27.2,0.30
+</pre>
+</div>
+</div>
+<div id="outline-container-org72e539e" class="outline-3">
+<h3 id="org72e539e"><span class="section-number-3">3.2.</span> Step 1：編號和網站名稱</h3>
+<div class="outline-text-3" id="text-3-2">
+<p>
+打開 <code>pages/home.py</code>，把內容換成下面這樣。 <code>STUDENT_ID</code> 要填你自己的編號。<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 1&#65306;&#32232;&#34399;&#21644;&#32178;&#31449;&#21517;&#31281; =====
+<span class="linenr">2: </span></span><span class="org-keyword">import</span> pandas <span class="org-keyword">as</span> pd
+<span class="linenr">3: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<span class="linenr">4: </span>
+<span class="linenr">5: </span><span class="org-variable-name">STUDENT_ID</span> <span class="org-operator">=</span> <span class="org-string">"&#32769;&#24107;&#19978;&#35506;&#31034;&#31684;"</span>
+<span class="linenr">6: </span>
+<span class="linenr">7: </span>st.title(<span class="org-string">"&#127780;&#65039; &#33274;&#21335;&#22825;&#27683;&#23567;&#31449;"</span>)
+<span class="linenr">8: </span>st.caption(f<span class="org-string">"&#20316;&#32773;&#65306;</span>{STUDENT_ID}<span class="org-string">"</span>)
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgaaa3a87" class="outline-3">
+<h3 id="orgaaa3a87"><span class="section-number-3">3.3.</span> Step 2：必做 1，介紹主題</h3>
+<div class="outline-text-3" id="text-3-3">
+<p>
+<code>st.header</code> 是中標題。一段話太長時可以拆成好幾行字串放在括號裡，Python 會自動接起來。<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 2&#65306;&#24517;&#20570; 1&#65292;&#20171;&#32057;&#20027;&#38988; =====
+<span class="linenr">2: </span></span>st.header(<span class="org-string">"&#36889;&#20491;&#32178;&#31449;&#22312;&#30475;&#20160;&#40636;"</span>)
+<span class="linenr">3: </span>st.write(
+<span class="linenr">4: </span>    <span class="org-string">"&#33274;&#21335;&#30340;&#22799;&#22825;&#21040;&#24213;&#26377;&#22810;&#29105;&#65311;&#21738;&#20491;&#26376;&#26368;&#24120;&#19979;&#38632;&#65311;"</span>
+<span class="linenr">5: </span>    <span class="org-string">"&#36889;&#20491;&#32178;&#31449;&#29992; 2025 &#24180;&#33274;&#21335;&#27599;&#22825;&#30340;&#26368;&#39640;&#28331;&#12289;&#26368;&#20302;&#28331;&#21644;&#38632;&#37327;&#20358;&#25214;&#31572;&#26696;&#12290;"</span>
+<span class="linenr">6: </span>)
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org89beae3" class="outline-3">
+<h3 id="org89beae3"><span class="section-number-3">3.4.</span> Step 3：必做 2，資料來源</h3>
+<div class="outline-text-3" id="text-3-4">
+<p>
+<code>st.info</code> 會顯示一個藍色的提示框，適合放「要特別注意的事」。<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 3&#65306;&#24517;&#20570; 2&#65292;&#36039;&#26009;&#20358;&#28304; =====
+<span class="linenr">2: </span></span>st.header(<span class="org-string">"&#36039;&#26009;&#20358;&#28304;"</span>)
+<span class="linenr">3: </span>st.write(<span class="org-string">"Open-Meteo &#27511;&#21490;&#22825;&#27683;&#36039;&#26009;&#65306;https://open-meteo.com/"</span>)
+<span class="linenr">4: </span>st.info(<span class="org-string">"&#36889;&#20221;&#36039;&#26009;&#26159;&#29992;&#27683;&#35937;&#27169;&#24335;&#22238;&#25512;&#20986;&#20358;&#30340;&#65292;&#19981;&#26159;&#27683;&#35937;&#32626;&#28204;&#31449;&#30340;&#23526;&#28204;&#20540;&#65292;&#25976;&#23383;&#26371;&#26377;&#19968;&#40670;&#20986;&#20837;&#12290;"</span>)
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org3f4767d" class="outline-3">
+<h3 id="org3f4767d"><span class="section-number-3">3.5.</span> Step 4：必做 3，預覽資料</h3>
+<div class="outline-text-3" id="text-3-5">
+<p>
+<code>pd.read_csv</code> 把 CSV 檔讀成一張表格（DataFrame）， <code>st.dataframe</code> 把表格畫在網頁上。這兩行先照著打，Pandas 第 5 週會正式教。<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 4&#65306;&#24517;&#20570; 3&#65292;&#38928;&#35261;&#36039;&#26009; =====
+<span class="linenr">2: </span></span>st.header(<span class="org-string">"&#36039;&#26009;&#38263;&#20160;&#40636;&#27171;&#23376;"</span>)
+<span class="linenr">3: </span><span class="org-variable-name">df</span> <span class="org-operator">=</span> pd.read_csv(<span class="org-string">"data/tainan_2025_07.csv"</span>)
+<span class="linenr">4: </span>st.write(<span class="org-string">"&#19979;&#38754;&#26159; 2025 &#24180; 7 &#26376;&#30340;&#36039;&#26009;&#65292;&#19968;&#21015;&#26159;&#19968;&#22825;&#12290;"</span>)
+<span class="linenr">5: </span>st.dataframe(df, hide_index<span class="org-operator">=</span><span class="org-constant">True</span>)
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org57db5c7" class="outline-3">
+<h3 id="org57db5c7"><span class="section-number-3">3.6.</span> Step 5：選做，三個數字和可以展開的區塊</h3>
+<div class="outline-text-3" id="text-3-6">
+<p>
+<code>st.columns(3)</code> 把版面分成三欄， <code>st.metric</code> 顯示一個大大的數字。 <code>len(df)</code> 是表格有幾列， <code>len(df.columns)</code> 是有幾欄。<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 5&#65306;&#36984;&#20570;&#65292;&#19977;&#20491;&#25976;&#23383;&#21644;&#21487;&#20197;&#23637;&#38283;&#30340;&#21312;&#22602; =====
+<span class="linenr">2: </span></span><span class="org-variable-name">c1</span>, <span class="org-variable-name">c2</span>, <span class="org-variable-name">c3</span> <span class="org-operator">=</span> st.columns(3)
+<span class="linenr">3: </span>c1.metric(<span class="org-string">"&#36039;&#26009;&#31558;&#25976;"</span>, f<span class="org-string">"</span>{<span class="org-builtin">len</span>(df)}<span class="org-string"> &#22825;"</span>)
+<span class="linenr">4: </span>c2.metric(<span class="org-string">"&#27396;&#20301;&#25976;"</span>, f<span class="org-string">"</span>{<span class="org-builtin">len</span>(df.columns)}<span class="org-string"> &#27396;"</span>)
+<span class="linenr">5: </span>c3.metric(<span class="org-string">"&#36039;&#26009;&#26376;&#20221;"</span>, <span class="org-string">"2025 &#24180; 7 &#26376;"</span>)
+<span class="linenr">6: </span>
+<span class="linenr">7: </span><span class="org-keyword">with</span> st.expander(<span class="org-string">"&#25105;&#28858;&#20160;&#40636;&#36984;&#36889;&#20491;&#20027;&#38988;"</span>):
+<span class="linenr">8: </span>    st.write(<span class="org-string">"&#27599;&#22825;&#20986;&#38272;&#21069;&#37117;&#26371;&#30475;&#22825;&#27683;&#65292;&#20294;&#25105;&#24478;&#20358;&#27794;&#26377;&#25226;&#19968;&#25972;&#24180;&#30340;&#22825;&#27683;&#25918;&#22312;&#19968;&#36215;&#30475;&#36942;&#12290;"</span>)
+</code></pre>
+</div>
+
+<p>
+<code>換成你的資料</code>：把標題、介紹、資料來源換成你的主題，把 <code>data/</code> 裡的檔名換成你的 CSV。選做的兩項可以和老師不一樣。<br />
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-ws-numpy" class="outline-2">
+<h2 id="ws-numpy"><span class="section-number-2">4.</span> 第 4 週：NumPy──七月氣溫計算機</h2>
+<div class="outline-text-2" id="text-ws-numpy">
+<p>
+這一頁只用 NumPy：把 7 月 31 天的資料讀成陣列，用滑桿和選項即時計算。<br />
+</p>
+
+
+<div id="org496dbce" class="figure">
+<p><img src="images/weather-p1-numpy.png" alt="weather-p1-numpy.png" width="500" /><br />
+</p>
+<p><span class="figure-number">Figure 2: </span>第 4 週完成的頁面</p>
+</div>
+</div>
+<div id="outline-container-org175a8f0" class="outline-3">
+<h3 id="org175a8f0"><span class="section-number-3">4.1.</span> 準備</h3>
+<div class="outline-text-3" id="text-4-1">
+<ol class="org-ol">
+<li>在 <code>pages/</code> 裡新增檔案 <code>p1_numpy.py</code><br /></li>
+<li>在 <code>app.py</code> 的 <code>pages</code> 清單加一行：<br /></li>
+</ol>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr">1: </span>st.Page(<span class="org-string">"pages/p1_numpy.py"</span>, title<span class="org-operator">=</span><span class="org-string">"&#19971;&#26376;&#27683;&#28331;&#35336;&#31639;&#27231;"</span>, icon<span class="org-operator">=</span><span class="org-string">"&#128290;"</span>),
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org2cb4815" class="outline-3">
+<h3 id="org2cb4815"><span class="section-number-3">4.2.</span> Step 1：把檔案讀成陣列</h3>
+<div class="outline-text-3" id="text-4-2">
+<p>
+<code>np.loadtxt</code> 把文字檔讀成陣列。陣列裡只能放數字，所以要跳過第一列的欄位名稱（ <code>skiprows=1</code>），也不讀日期那一欄（ <code>usecols=(1, 2, 3)</code>）。<br />
+</p>
+
+<p>
+讀進來的是 <code>二維陣列</code>： <code>data.shape</code> 是 <code>(31, 3)</code>，代表 31 列（31 天）、3 欄（最高溫、最低溫、雨量）。<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 1&#65306;&#25226;&#27284;&#26696;&#35712;&#25104;&#38499;&#21015; =====
+<span class="linenr"> 2: </span></span><span class="org-keyword">import</span> numpy <span class="org-keyword">as</span> np
+<span class="linenr"> 3: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<span class="linenr"> 4: </span>
+<span class="linenr"> 5: </span>st.title(<span class="org-string">"&#128290; &#19971;&#26376;&#27683;&#28331;&#35336;&#31639;&#27231;"</span>)
+<span class="linenr"> 6: </span>st.write(<span class="org-string">"&#29992; NumPy &#38499;&#21015;&#35336;&#31639; 2025 &#24180; 7 &#26376;&#33274;&#21335;&#30340;&#22825;&#27683;&#65306;&#19968;&#20491;&#38499;&#21015;&#35037; 31 &#22825;&#30340;&#25976;&#23383;&#12290;"</span>)
+<span class="linenr"> 7: </span>
+<span class="linenr"> 8: </span><span class="org-comment-delimiter"># </span><span class="org-comment">&#36339;&#36942;&#31532;&#19968;&#21015;&#30340;&#27396;&#20301;&#21517;&#31281;&#65292;&#21482;&#35712;&#31532; 1&#12289;2&#12289;3 &#27396;&#65288;&#31532; 0 &#27396;&#26159;&#26085;&#26399;&#65292;&#19981;&#26159;&#25976;&#23383;&#65289;
+<span class="linenr"> 9: </span></span><span class="org-variable-name">data</span> <span class="org-operator">=</span> np.loadtxt(
+<span class="linenr">10: </span>    <span class="org-string">"data/tainan_2025_07.csv"</span>,
+<span class="linenr">11: </span>    delimiter<span class="org-operator">=</span><span class="org-string">","</span>, skiprows<span class="org-operator">=</span>1, usecols<span class="org-operator">=</span>(1, 2, 3), encoding<span class="org-operator">=</span><span class="org-string">"utf-8"</span>,
+<span class="linenr">12: </span>)
+<span class="linenr">13: </span>st.write(<span class="org-string">"&#38499;&#21015;&#30340;&#24418;&#29376;&#65306;"</span>, data.shape)
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org5564b9c" class="outline-3">
+<h3 id="org5564b9c"><span class="section-number-3">4.3.</span> Step 2：切出三個一維陣列</h3>
+<div class="outline-text-3" id="text-4-3">
+<p>
+<code>data[:, 0]</code> 的意思是「每一列都要，只拿第 0 欄」，得到一個長度 31 的一維陣列。<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 2&#65306;&#20999;&#20986;&#19977;&#20491;&#19968;&#32173;&#38499;&#21015; =====
+<span class="linenr">2: </span></span><span class="org-variable-name">high</span> <span class="org-operator">=</span> data[:, 0]    <span class="org-comment-delimiter"># </span><span class="org-comment">&#27599;&#19968;&#21015;&#30340;&#31532; 0 &#27396;&#65306;&#26368;&#39640;&#28331;
+<span class="linenr">3: </span></span><span class="org-variable-name">low</span> <span class="org-operator">=</span> data[:, 1]     <span class="org-comment-delimiter"># </span><span class="org-comment">&#27599;&#19968;&#21015;&#30340;&#31532; 1 &#27396;&#65306;&#26368;&#20302;&#28331;
+<span class="linenr">4: </span></span><span class="org-variable-name">rain</span> <span class="org-operator">=</span> data[:, 2]    <span class="org-comment-delimiter"># </span><span class="org-comment">&#27599;&#19968;&#21015;&#30340;&#31532; 2 &#27396;&#65306;&#38632;&#37327;
+<span class="linenr">5: </span></span>
+<span class="linenr">6: </span><span class="org-keyword">with</span> st.expander(<span class="org-string">"&#30475;&#26368;&#39640;&#28331;&#30340;&#38499;&#21015;"</span>):
+<span class="linenr">7: </span>    st.write(high)
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org510ca0e" class="outline-3">
+<h3 id="org510ca0e"><span class="section-number-3">4.4.</span> Step 3：統計函式</h3>
+<div class="outline-text-3" id="text-4-4">
+<p>
+陣列自己就會算平均、最大值、總和，不用寫迴圈。 <code>argmax()</code> 回答的是「最大值在第幾格」；第 0 格是 7 月 1 日，所以要加 1。<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 3&#65306;&#32113;&#35336;&#20989;&#24335; =====
+<span class="linenr">2: </span></span>st.header(<span class="org-string">"&#36889;&#20491;&#26376;&#30340;&#32113;&#35336;"</span>)
+<span class="linenr">3: </span><span class="org-variable-name">c1</span>, <span class="org-variable-name">c2</span>, <span class="org-variable-name">c3</span>, <span class="org-variable-name">c4</span> <span class="org-operator">=</span> st.columns(4)
+<span class="linenr">4: </span>c1.metric(<span class="org-string">"&#24179;&#22343;&#26368;&#39640;&#28331; mean()"</span>, f<span class="org-string">"</span>{high.mean():.1f}<span class="org-string"> &#176;C"</span>)
+<span class="linenr">5: </span>c2.metric(<span class="org-string">"&#26368;&#29105;&#30340;&#19968;&#22825; max()"</span>, f<span class="org-string">"</span>{high.<span class="org-builtin">max</span>():.1f}<span class="org-string"> &#176;C"</span>)
+<span class="linenr">6: </span>c3.metric(<span class="org-string">"&#26368;&#29105;&#26159;&#21738;&#19968;&#22825; argmax()"</span>, f<span class="org-string">"7 &#26376; </span>{high.argmax() <span class="org-operator">+</span> 1}<span class="org-string"> &#26085;"</span>)
+<span class="linenr">7: </span>c4.metric(<span class="org-string">"&#25972;&#20491;&#26376;&#30340;&#38632;&#37327; sum()"</span>, f<span class="org-string">"</span>{rain.<span class="org-builtin">sum</span>():.0f}<span class="org-string"> mm"</span>)
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org2fe6a3b" class="outline-3">
+<h3 id="org2fe6a3b"><span class="section-number-3">4.5.</span> Step 4：向量化，一行算完 31 天</h3>
+<div class="outline-text-3" id="text-4-5">
+<p>
+兩個一樣長的陣列可以直接相減，每一格各自相減。陣列乘一個數字，每一格都會乘。這叫 <code>向量化</code>：一行程式算完 31 天。<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 4&#65306;&#21521;&#37327;&#21270;&#65292;&#19968;&#34892;&#31639;&#23436; 31 &#22825; =====
+<span class="linenr"> 2: </span></span>st.header(<span class="org-string">"&#19968;&#34892;&#31639;&#23436; 31 &#22825;"</span>)
+<span class="linenr"> 3: </span><span class="org-variable-name">diff</span> <span class="org-operator">=</span> high <span class="org-operator">-</span> low            <span class="org-comment-delimiter"># </span><span class="org-comment">&#20841;&#20491;&#38499;&#21015;&#30456;&#28187;&#65306;&#27599;&#19968;&#22825;&#30340;&#28331;&#24046;
+<span class="linenr"> 4: </span></span>st.write(f<span class="org-string">"&#28331;&#24046;&#26368;&#22823;&#30340;&#19968;&#22825;&#26159; 7 &#26376; </span>{diff.argmax() <span class="org-operator">+</span> 1}<span class="org-string"> &#26085;&#65292;&#24046;&#20102; </span>{diff.<span class="org-builtin">max</span>():.1f}<span class="org-string"> &#24230;&#12290;"</span>)
+<span class="linenr"> 5: </span>
+<span class="linenr"> 6: </span><span class="org-variable-name">unit</span> <span class="org-operator">=</span> st.radio(<span class="org-string">"&#26368;&#39640;&#28331;&#35201;&#29992;&#21738;&#19968;&#31278;&#21934;&#20301;&#30475;"</span>, [<span class="org-string">"&#25885;&#27663;"</span>, <span class="org-string">"&#33775;&#27663;"</span>], horizontal<span class="org-operator">=</span><span class="org-constant">True</span>)
+<span class="linenr"> 7: </span><span class="org-keyword">if</span> unit <span class="org-operator">==</span> <span class="org-string">"&#33775;&#27663;"</span>:
+<span class="linenr"> 8: </span>    st.write(high <span class="org-operator">*</span> 9 <span class="org-operator">/</span> 5 <span class="org-operator">+</span> 32)   <span class="org-comment-delimiter"># </span><span class="org-comment">&#38499;&#21015;&#20056;&#19968;&#20491;&#25976;&#23383;&#65306;&#27599;&#19968;&#26684;&#37117;&#20056;
+<span class="linenr"> 9: </span></span><span class="org-keyword">else</span>:
+<span class="linenr">10: </span>    st.write(high)
+</code></pre>
+</div>
+<p>
+<code>試試看</code>：切到華氏，陣列裡 31 個數字是不是全部一起變了？<br />
+</p>
+</div>
+</div>
+<div id="outline-container-org5948f8f" class="outline-3">
+<h3 id="org5948f8f"><span class="section-number-3">4.6.</span> Step 5：用條件挑出資料</h3>
+<div class="outline-text-3" id="text-4-6">
+<p>
+<code>high &gt;</code> limit= 會得到一個 <code>布林陣列</code>，每一格是 True 或 False。True 當成 1、False 當成 0，所以 <code>hot.sum()</code> 就是「有幾天」。把布林陣列放進中括號，可以只挑出 True 的那幾格。<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 5&#65306;&#29992;&#26781;&#20214;&#25361;&#20986;&#36039;&#26009; =====
+<span class="linenr">2: </span></span>st.header(<span class="org-string">"&#26377;&#24190;&#22825;&#36229;&#36942;&#36889;&#20491;&#28331;&#24230;"</span>)
+<span class="linenr">3: </span><span class="org-variable-name">limit</span> <span class="org-operator">=</span> st.slider(<span class="org-string">"&#26368;&#39640;&#28331;&#38272;&#27323;&#65288;&#176;C&#65289;"</span>, 27.0, 34.0, 32.0, step<span class="org-operator">=</span>0.5)
+<span class="linenr">4: </span><span class="org-variable-name">hot</span> <span class="org-operator">=</span> high <span class="org-operator">&gt;=</span> limit          <span class="org-comment-delimiter"># </span><span class="org-comment">&#24067;&#26519;&#38499;&#21015;&#65306;&#27599;&#19968;&#22825;&#26159; True &#36996;&#26159; False
+<span class="linenr">5: </span></span><span class="org-variable-name">days</span> <span class="org-operator">=</span> np.arange(1, 32)      <span class="org-comment-delimiter"># </span><span class="org-comment">1, 2, 3, ..., 31
+<span class="linenr">6: </span></span>st.write(f<span class="org-string">"&#26368;&#39640;&#28331;&#22312; </span>{limit}<span class="org-string"> &#24230;&#20197;&#19978;&#30340;&#26377; **</span>{hot.<span class="org-builtin">sum</span>()}<span class="org-string">** &#22825;&#12290;"</span>)
+<span class="linenr">7: </span>st.write(<span class="org-string">"&#26159;&#36889;&#24190;&#22825;&#65306;"</span>, days[hot])
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org8d5ca8d" class="outline-3">
+<h3 id="org8d5ca8d"><span class="section-number-3">4.7.</span> Step 6：切片，只看其中幾天</h3>
+<div class="outline-text-3" id="text-4-7">
+<p>
+<code>st.slider</code> 的預設值給兩個數字，就會變成可以拉兩端的範圍滑桿，回傳兩個值。<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 6&#65306;&#20999;&#29255;&#65292;&#21482;&#30475;&#20854;&#20013;&#24190;&#22825; =====
+<span class="linenr">2: </span></span>st.header(<span class="org-string">"&#21482;&#30475;&#20854;&#20013;&#24190;&#22825;"</span>)
+<span class="linenr">3: </span><span class="org-variable-name">start</span>, <span class="org-variable-name">end</span> <span class="org-operator">=</span> st.slider(<span class="org-string">"&#24478;&#24190;&#26085;&#21040;&#24190;&#26085;"</span>, 1, 31, (1, 7))
+<span class="linenr">4: </span><span class="org-variable-name">part</span> <span class="org-operator">=</span> high[start <span class="org-operator">-</span> 1:end]   <span class="org-comment-delimiter"># </span><span class="org-comment">&#31532; 1 &#26085;&#25918;&#22312;&#31532; 0 &#26684;&#65292;&#25152;&#20197;&#35201;&#28187; 1
+<span class="linenr">5: </span></span>st.write(f<span class="org-string">"7 &#26376; </span>{start}<span class="org-string"> &#26085;&#21040; </span>{end}<span class="org-string"> &#26085;&#30340;&#24179;&#22343;&#26368;&#39640;&#28331;&#26159; **</span>{part.mean():.1f}<span class="org-string">** &#176;C&#12290;"</span>)
+<span class="linenr">6: </span>st.write(part)
+</code></pre>
+</div>
+
+<p>
+<code>換成你的資料</code>：從你的 CSV 挑一到三個數字欄讀成陣列，做出統計數字，再加至少一個滑桿，讓畫面上的數字跟著變。<br />
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-ws-pandas" class="outline-2">
+<h2 id="ws-pandas"><span class="section-number-2">5.</span> 第 5 週：Pandas──整年天氣查詢</h2>
+<div class="outline-text-2" id="text-ws-pandas">
+<p>
+從這一週開始，資料不再用老師給的檔案，而是程式自己上網抓整年 365 天的資料。<br />
+</p>
+
+
+<div id="orgbfd471a" class="figure">
+<p><img src="images/weather-p2-pandas.png" alt="weather-p2-pandas.png" width="500" /><br />
+</p>
+<p><span class="figure-number">Figure 3: </span>第 5 週完成的頁面</p>
+</div>
+</div>
+<div id="outline-container-orgeaed9be" class="outline-3">
+<h3 id="orgeaed9be"><span class="section-number-3">5.1.</span> 準備</h3>
+<div class="outline-text-3" id="text-5-1">
+<ol class="org-ol">
+<li>在 <code>pages/</code> 裡新增檔案 <code>p2_pandas.py</code><br /></li>
+<li>在 <code>app.py</code> 的 <code>pages</code> 清單加一行：<br /></li>
+</ol>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr">1: </span>st.Page(<span class="org-string">"pages/p2_pandas.py"</span>, title<span class="org-operator">=</span><span class="org-string">"&#25972;&#24180;&#22825;&#27683;&#26597;&#35426;"</span>, icon<span class="org-operator">=</span><span class="org-string">"&#128203;"</span>),
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgbd498b3" class="outline-3">
+<h3 id="orgbd498b3"><span class="section-number-3">5.2.</span> Step 1：從網路上把整年的資料讀進來</h3>
+<div class="outline-text-3" id="text-5-2">
+<p>
+<code>pd.read_csv</code> 的括號裡除了放檔名，也可以直接放 <code>網址</code>。這個網址的意思是：臺南的位置（北緯 23.0、東經 120.2）、2025 年 1 月 1 日到 12 月 31 日、每天的最高溫、最低溫和雨量，用 CSV 格式回傳。<br />
+</p>
+
+<p>
+把網址貼到瀏覽器可以先看看它回傳什麼：前三行是經緯度的說明，第四行才是欄位名稱，所以要 <code>skiprows=3</code>。<br />
+</p>
+
+<p>
+<code>@st.cache_data</code> 寫在函式上面，意思是「這個函式算過一次就把結果記住」。Streamlit 每按一下就會把整支程式重跑一次，沒有這一行的話，每按一下都會重新上網抓資料。<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 1&#65306;&#24478;&#32178;&#36335;&#19978;&#25226;&#25972;&#24180;&#30340;&#36039;&#26009;&#35712;&#36914;&#20358; =====
+<span class="linenr"> 2: </span></span><span class="org-keyword">import</span> pandas <span class="org-keyword">as</span> pd
+<span class="linenr"> 3: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<span class="linenr"> 4: </span>
+<span class="linenr"> 5: </span><span class="org-variable-name">URL</span> <span class="org-operator">=</span> (
+<span class="linenr"> 6: </span>    <span class="org-string">"https://archive-api.open-meteo.com/v1/archive"</span>
+<span class="linenr"> 7: </span>    <span class="org-string">"?latitude=23.0&amp;longitude=120.2"</span>
+<span class="linenr"> 8: </span>    <span class="org-string">"&amp;start_date=2025-01-01&amp;end_date=2025-12-31"</span>
+<span class="linenr"> 9: </span>    <span class="org-string">"&amp;daily=temperature_2m_max,temperature_2m_min,precipitation_sum"</span>
+<span class="linenr">10: </span>    <span class="org-string">"&amp;timezone=Asia%2FTaipei&amp;format=csv"</span>
+<span class="linenr">11: </span>)
+<span class="linenr">12: </span>
+<span class="linenr">13: </span>
+<span class="linenr">14: </span><span class="org-type">@st.cache_data</span>          <span class="org-comment-delimiter"># </span><span class="org-comment">&#25235;&#36942;&#19968;&#27425;&#23601;&#35352;&#20303;&#65292;&#19981;&#35201;&#27599;&#25353;&#19968;&#19979;&#23601;&#37325;&#25235;
+<span class="linenr">15: </span></span><span class="org-keyword">def</span> <span class="org-function-name">load</span>():
+<span class="linenr">16: </span>    <span class="org-variable-name">df</span> <span class="org-operator">=</span> pd.read_csv(URL, skiprows<span class="org-operator">=</span>3)                <span class="org-comment-delimiter"># </span><span class="org-comment">&#21069;&#19977;&#34892;&#26159;&#32147;&#32239;&#24230;&#35498;&#26126;&#65292;&#19981;&#26159;&#36039;&#26009;
+<span class="linenr">17: </span></span>    df.<span class="org-variable-name">columns</span> <span class="org-operator">=</span> [<span class="org-string">"&#26085;&#26399;"</span>, <span class="org-string">"&#26368;&#39640;&#28331;"</span>, <span class="org-string">"&#26368;&#20302;&#28331;"</span>, <span class="org-string">"&#38632;&#37327;"</span>]   <span class="org-comment-delimiter"># </span><span class="org-comment">&#21407;&#26412;&#30340;&#27396;&#21517;&#22826;&#38263;&#65292;&#25563;&#25104;&#20013;&#25991;
+<span class="linenr">18: </span></span>    <span class="org-variable-name">df</span>[<span class="org-string">"&#26376;&#20221;"</span>] <span class="org-operator">=</span> pd.to_datetime(df[<span class="org-string">"&#26085;&#26399;"</span>]).dt.month   <span class="org-comment-delimiter"># </span><span class="org-comment">&#24478;&#26085;&#26399;&#31639;&#20986;&#26376;&#20221;
+<span class="linenr">19: </span></span>    <span class="org-keyword">return</span> df
+<span class="linenr">20: </span>
+<span class="linenr">21: </span>
+<span class="linenr">22: </span>st.title(<span class="org-string">"&#128203; &#25972;&#24180;&#22825;&#27683;&#26597;&#35426;"</span>)
+<span class="linenr">23: </span>st.write(<span class="org-string">"&#29992; Pandas &#31721;&#36984;&#21644;&#20998;&#32068;&#65306;2025 &#24180;&#33274;&#21335; 365 &#22825;&#30340;&#22825;&#27683;&#12290;"</span>)
+<span class="linenr">24: </span>
+<span class="linenr">25: </span><span class="org-variable-name">df</span> <span class="org-operator">=</span> load()
+<span class="linenr">26: </span>st.write(f<span class="org-string">"&#20849; </span>{<span class="org-builtin">len</span>(df)}<span class="org-string"> &#21015;&#12289;</span>{<span class="org-builtin">len</span>(df.columns)}<span class="org-string"> &#27396;&#12290;"</span>)
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgd7e2c43" class="outline-3">
+<h3 id="orgd7e2c43"><span class="section-number-3">5.3.</span> Step 2：篩選，只看某一個月</h3>
+<div class="outline-text-3" id="text-5-3">
+<p>
+<code>df["月份"] =</code> month= 會得到一整欄的 True／False，放進 <code>df[...]</code> 就只留下 True 的那些列。這和上週 NumPy 的布林陣列是同一個想法。<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 2&#65306;&#31721;&#36984;&#65292;&#21482;&#30475;&#26576;&#19968;&#20491;&#26376; =====
+<span class="linenr">2: </span></span>st.header(<span class="org-string">"&#36984;&#19968;&#20491;&#26376;&#20358;&#30475;"</span>)
+<span class="linenr">3: </span><span class="org-variable-name">month</span> <span class="org-operator">=</span> st.selectbox(<span class="org-string">"&#26376;&#20221;"</span>, <span class="org-builtin">list</span>(<span class="org-builtin">range</span>(1, 13)), index<span class="org-operator">=</span>6)
+<span class="linenr">4: </span><span class="org-variable-name">one</span> <span class="org-operator">=</span> df[df[<span class="org-string">"&#26376;&#20221;"</span>] <span class="org-operator">==</span> month]
+<span class="linenr">5: </span>
+<span class="linenr">6: </span><span class="org-variable-name">c1</span>, <span class="org-variable-name">c2</span>, <span class="org-variable-name">c3</span> <span class="org-operator">=</span> st.columns(3)
+<span class="linenr">7: </span>c1.metric(<span class="org-string">"&#24179;&#22343;&#26368;&#39640;&#28331;"</span>, f<span class="org-string">"</span>{one['&#26368;&#39640;&#28331;'].mean():.1f}<span class="org-string"> &#176;C"</span>)
+<span class="linenr">8: </span>c2.metric(<span class="org-string">"&#26368;&#20302;&#30340;&#26368;&#20302;&#28331;"</span>, f<span class="org-string">"</span>{one['&#26368;&#20302;&#28331;'].<span class="org-builtin">min</span>():.1f}<span class="org-string"> &#176;C"</span>)
+<span class="linenr">9: </span>c3.metric(<span class="org-string">"&#36889;&#20491;&#26376;&#30340;&#38632;&#37327;"</span>, f<span class="org-string">"</span>{one['&#38632;&#37327;'].<span class="org-builtin">sum</span>():.0f}<span class="org-string"> mm"</span>)
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org12aa802" class="outline-3">
+<h3 id="org12aa802"><span class="section-number-3">5.4.</span> Step 3：再加一個條件</h3>
+<div class="outline-text-3" id="text-5-4">
+<p>
+篩選過的表格可以再篩一次。<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 3&#65306;&#20877;&#21152;&#19968;&#20491;&#26781;&#20214; =====
+<span class="linenr">2: </span></span><span class="org-keyword">if</span> st.checkbox(<span class="org-string">"&#21482;&#30475;&#26377;&#19979;&#38632;&#30340;&#26085;&#23376;"</span>):
+<span class="linenr">3: </span>    <span class="org-variable-name">one</span> <span class="org-operator">=</span> one[one[<span class="org-string">"&#38632;&#37327;"</span>] <span class="org-operator">&gt;</span> 0]
+<span class="linenr">4: </span>
+<span class="linenr">5: </span>st.write(f<span class="org-string">"&#31526;&#21512;&#26781;&#20214;&#30340;&#26377; </span>{<span class="org-builtin">len</span>(one)}<span class="org-string"> &#22825;&#12290;"</span>)
+<span class="linenr">6: </span>st.dataframe(one, hide_index<span class="org-operator">=</span><span class="org-constant">True</span>)
+</code></pre>
+</div>
+<p>
+<code>試試看</code>：1 月有幾天下雨？7 月呢？<br />
+</p>
+</div>
+</div>
+<div id="outline-container-org50f5c76" class="outline-3">
+<h3 id="org50f5c76"><span class="section-number-3">5.5.</span> Step 4：分組，12 個月比一比</h3>
+<div class="outline-text-3" id="text-5-5">
+<p>
+<code>groupby("月份")</code> 把 365 列依月份分成 12 組，後面接 <code>.mean()</code> 或 <code>.sum()</code>，每一組各算一個數字。 <code>idxmax()</code> 回答的是「最大值在哪一列」，在這裡就是哪一個月。<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 4&#65306;&#20998;&#32068;&#65292;12 &#20491;&#26376;&#27604;&#19968;&#27604; =====
+<span class="linenr">2: </span></span>st.header(<span class="org-string">"12 &#20491;&#26376;&#27604;&#19968;&#27604;"</span>)
+<span class="linenr">3: </span><span class="org-variable-name">summary</span> <span class="org-operator">=</span> df.groupby(<span class="org-string">"&#26376;&#20221;"</span>)[[<span class="org-string">"&#26368;&#39640;&#28331;"</span>, <span class="org-string">"&#26368;&#20302;&#28331;"</span>]].mean().<span class="org-builtin">round</span>(1)
+<span class="linenr">4: </span><span class="org-variable-name">summary</span>[<span class="org-string">"&#32317;&#38632;&#37327;"</span>] <span class="org-operator">=</span> df.groupby(<span class="org-string">"&#26376;&#20221;"</span>)[<span class="org-string">"&#38632;&#37327;"</span>].<span class="org-builtin">sum</span>().<span class="org-builtin">round</span>(0)
+<span class="linenr">5: </span>st.dataframe(summary)
+<span class="linenr">6: </span>
+<span class="linenr">7: </span><span class="org-variable-name">hottest</span> <span class="org-operator">=</span> summary[<span class="org-string">"&#26368;&#39640;&#28331;"</span>].idxmax()
+<span class="linenr">8: </span><span class="org-variable-name">wettest</span> <span class="org-operator">=</span> summary[<span class="org-string">"&#32317;&#38632;&#37327;"</span>].idxmax()
+<span class="linenr">9: </span>st.write(f<span class="org-string">"&#24179;&#22343;&#26368;&#39640;&#28331;&#26368;&#39640;&#30340;&#26159; **</span>{hottest}<span class="org-string"> &#26376;**&#65292;&#38632;&#19979;&#26368;&#22810;&#30340;&#26159; **</span>{wettest}<span class="org-string"> &#26376;**&#12290;"</span>)
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org36c4967" class="outline-3">
+<h3 id="org36c4967"><span class="section-number-3">5.6.</span> Step 5：檢查有沒有缺資料</h3>
+<div class="outline-text-3" id="text-5-6">
+<p>
+拿到別人的資料，要先檢查有沒有空格。 <code>df.isna().sum()</code> 會算出每一欄有幾格是空的。這份資料很乾淨，全部都是 0。<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 5&#65306;&#27298;&#26597;&#26377;&#27794;&#26377;&#32570;&#36039;&#26009; =====
+<span class="linenr">2: </span></span><span class="org-keyword">with</span> st.expander(<span class="org-string">"&#27599;&#19968;&#27396;&#26377;&#24190;&#26684;&#26159;&#31354;&#30340;"</span>):
+<span class="linenr">3: </span>    st.write(df.isna().<span class="org-builtin">sum</span>())
+</code></pre>
+</div>
+
+<p>
+<code>換成你的資料</code>：用 <code>pd.read_csv</code> 讀你的 CSV，做出至少一個篩選條件和一個分組統計。<br />
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-ws-charts" class="outline-2">
+<h2 id="ws-charts"><span class="section-number-2">6.</span> 第 6 週：Matplotlib──天氣圖表</h2>
+<div class="outline-text-2" id="text-ws-charts">
+<p>
+用同一份整年的資料畫四種圖，用下拉選單切換。<br />
+</p>
+
+
+<div id="org445817b" class="figure">
+<p><img src="images/weather-p3-charts.png" alt="weather-p3-charts.png" width="500" /><br />
+</p>
+<p><span class="figure-number">Figure 4: </span>第 6 週完成的頁面</p>
+</div>
+</div>
+<div id="outline-container-org62d136b" class="outline-3">
+<h3 id="org62d136b"><span class="section-number-3">6.1.</span> 準備</h3>
+<div class="outline-text-3" id="text-6-1">
+<ol class="org-ol">
+<li>在 <code>pages/</code> 裡新增檔案 <code>p3_charts.py</code><br /></li>
+<li>在 <code>app.py</code> 的 <code>pages</code> 清單加一行：<br /></li>
+</ol>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr">1: </span>st.Page(<span class="org-string">"pages/p3_charts.py"</span>, title<span class="org-operator">=</span><span class="org-string">"&#22825;&#27683;&#22294;&#34920;"</span>, icon<span class="org-operator">=</span><span class="org-string">"&#128202;"</span>),
+</code></pre>
+</div>
+<ol class="org-ol">
+<li>在專案最上層新增一個檔案 <code>packages.txt</code>，內容只有一行。它讓雲端的網站安裝中文字型，圖上的中文字才不會變成方塊：<br /></li>
+</ol>
+<pre class="example" id="org556f4af">
+fonts-noto-cjk
+</pre>
+</div>
+</div>
+<div id="outline-container-orga762ddb" class="outline-3">
+<h3 id="orga762ddb"><span class="section-number-3">6.2.</span> Step 1：讀資料，設定中文字型</h3>
+<div class="outline-text-3" id="text-6-2">
+<p>
+讀資料的部分和上週一樣，只多了一行把「日期」從文字變成真正的日期，這樣畫圖時橫軸才會照時間排。<br />
+</p>
+
+<p>
+<code>plt.rcParams["font.sans-serif"]</code> 那一行列出好幾種中文字型，Matplotlib 會依序找電腦裡有的那一種。<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 1&#65306;&#35712;&#36039;&#26009;&#65292;&#35373;&#23450;&#20013;&#25991;&#23383;&#22411; =====
+<span class="linenr"> 2: </span></span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
+<span class="linenr"> 3: </span><span class="org-keyword">import</span> pandas <span class="org-keyword">as</span> pd
+<span class="linenr"> 4: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<span class="linenr"> 5: </span>
+<span class="linenr"> 6: </span><span class="org-comment-delimiter"># </span><span class="org-comment">&#35731; Matplotlib &#33021;&#39023;&#31034;&#20013;&#25991;&#65306;&#20381;&#24207;&#25214;&#38651;&#33126;&#35041;&#26377;&#30340;&#23383;&#22411;&#65288;Windows&#12289;Mac&#12289;&#38642;&#31471;&#65289;
+<span class="linenr"> 7: </span></span>plt.<span class="org-variable-name">rcParams</span>[<span class="org-string">"font.sans-serif"</span>] <span class="org-operator">=</span> [
+<span class="linenr"> 8: </span>    <span class="org-string">"Microsoft JhengHei"</span>, <span class="org-string">"PingFang TC"</span>, <span class="org-string">"Arial Unicode MS"</span>, <span class="org-string">"Noto Sans CJK JP"</span>,
+<span class="linenr"> 9: </span>]
+<span class="linenr">10: </span>plt.<span class="org-variable-name">rcParams</span>[<span class="org-string">"axes.unicode_minus"</span>] <span class="org-operator">=</span> <span class="org-constant">False</span>
+<span class="linenr">11: </span>
+<span class="linenr">12: </span><span class="org-variable-name">URL</span> <span class="org-operator">=</span> (
+<span class="linenr">13: </span>    <span class="org-string">"https://archive-api.open-meteo.com/v1/archive"</span>
+<span class="linenr">14: </span>    <span class="org-string">"?latitude=23.0&amp;longitude=120.2"</span>
+<span class="linenr">15: </span>    <span class="org-string">"&amp;start_date=2025-01-01&amp;end_date=2025-12-31"</span>
+<span class="linenr">16: </span>    <span class="org-string">"&amp;daily=temperature_2m_max,temperature_2m_min,precipitation_sum"</span>
+<span class="linenr">17: </span>    <span class="org-string">"&amp;timezone=Asia%2FTaipei&amp;format=csv"</span>
+<span class="linenr">18: </span>)
+<span class="linenr">19: </span>
+<span class="linenr">20: </span>
+<span class="linenr">21: </span><span class="org-type">@st.cache_data</span>
+<span class="linenr">22: </span><span class="org-keyword">def</span> <span class="org-function-name">load</span>():
+<span class="linenr">23: </span>    <span class="org-variable-name">df</span> <span class="org-operator">=</span> pd.read_csv(URL, skiprows<span class="org-operator">=</span>3)
+<span class="linenr">24: </span>    df.<span class="org-variable-name">columns</span> <span class="org-operator">=</span> [<span class="org-string">"&#26085;&#26399;"</span>, <span class="org-string">"&#26368;&#39640;&#28331;"</span>, <span class="org-string">"&#26368;&#20302;&#28331;"</span>, <span class="org-string">"&#38632;&#37327;"</span>]
+<span class="linenr">25: </span>    <span class="org-variable-name">df</span>[<span class="org-string">"&#26085;&#26399;"</span>] <span class="org-operator">=</span> pd.to_datetime(df[<span class="org-string">"&#26085;&#26399;"</span>])
+<span class="linenr">26: </span>    <span class="org-variable-name">df</span>[<span class="org-string">"&#26376;&#20221;"</span>] <span class="org-operator">=</span> df[<span class="org-string">"&#26085;&#26399;"</span>].dt.month
+<span class="linenr">27: </span>    <span class="org-keyword">return</span> df
+<span class="linenr">28: </span>
+<span class="linenr">29: </span>
+<span class="linenr">30: </span>st.title(<span class="org-string">"&#128202; &#22825;&#27683;&#22294;&#34920;"</span>)
+<span class="linenr">31: </span>st.write(<span class="org-string">"&#29992; Matplotlib &#30059;&#22294;&#65306;&#36984;&#19968;&#31278;&#22294;&#20358;&#30475;&#12290;"</span>)
+<span class="linenr">32: </span>
+<span class="linenr">33: </span><span class="org-variable-name">df</span> <span class="org-operator">=</span> load()
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org8ba6b93" class="outline-3">
+<h3 id="org8ba6b93"><span class="section-number-3">6.3.</span> Step 2：用選單決定要畫哪一種圖</h3>
+<div class="outline-text-3" id="text-6-3">
+<p>
+<code>plt.subplots()</code> 會給你兩樣東西： <code>fig</code> 是整張圖， <code>ax</code> 是裡面的座標軸，之後都是對 <code>ax</code> 下指令。<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 2&#65306;&#29992;&#36984;&#21934;&#27770;&#23450;&#35201;&#30059;&#21738;&#19968;&#31278;&#22294; =====
+<span class="linenr">2: </span></span><span class="org-variable-name">kind</span> <span class="org-operator">=</span> st.selectbox(
+<span class="linenr">3: </span>    <span class="org-string">"&#22294;&#34920;"</span>,
+<span class="linenr">4: </span>    [<span class="org-string">"&#25972;&#24180;&#27683;&#28331;&#65288;&#25240;&#32218;&#22294;&#65289;"</span>, <span class="org-string">"&#27599;&#26376;&#38632;&#37327;&#65288;&#38263;&#26781;&#22294;&#65289;"</span>, <span class="org-string">"&#26368;&#39640;&#28331;&#20998;&#24067;&#65288;&#30452;&#26041;&#22294;&#65289;"</span>, <span class="org-string">"&#26368;&#39640;&#28331;&#21644;&#38632;&#37327;&#65288;&#25955;&#24067;&#22294;&#65289;"</span>],
+<span class="linenr">5: </span>)
+<span class="linenr">6: </span>
+<span class="linenr">7: </span><span class="org-variable-name">fig</span>, <span class="org-variable-name">ax</span> <span class="org-operator">=</span> plt.subplots(figsize<span class="org-operator">=</span>(9, 4))
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org593d50e" class="outline-3">
+<h3 id="org593d50e"><span class="section-number-3">6.4.</span> Step 3：折線圖</h3>
+<div class="outline-text-3" id="text-6-4">
+<p>
+一個 <code>ax.plot</code> 畫一條線，畫兩次就有兩條。 <code>label</code> 是這條線的名字， <code>ax.legend()</code> 把名字顯示成圖例。<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 3&#65306;&#25240;&#32218;&#22294; =====
+<span class="linenr">2: </span></span><span class="org-keyword">if</span> kind <span class="org-operator">==</span> <span class="org-string">"&#25972;&#24180;&#27683;&#28331;&#65288;&#25240;&#32218;&#22294;&#65289;"</span>:
+<span class="linenr">3: </span>    ax.plot(df[<span class="org-string">"&#26085;&#26399;"</span>], df[<span class="org-string">"&#26368;&#39640;&#28331;"</span>], color<span class="org-operator">=</span><span class="org-string">"tomato"</span>, label<span class="org-operator">=</span><span class="org-string">"&#26368;&#39640;&#28331;"</span>)
+<span class="linenr">4: </span>    ax.plot(df[<span class="org-string">"&#26085;&#26399;"</span>], df[<span class="org-string">"&#26368;&#20302;&#28331;"</span>], color<span class="org-operator">=</span><span class="org-string">"steelblue"</span>, label<span class="org-operator">=</span><span class="org-string">"&#26368;&#20302;&#28331;"</span>)
+<span class="linenr">5: </span>    ax.set_xlabel(<span class="org-string">"&#26085;&#26399;"</span>)
+<span class="linenr">6: </span>    ax.set_ylabel(<span class="org-string">"&#27683;&#28331;&#65288;&#176;C&#65289;"</span>)
+<span class="linenr">7: </span>    ax.set_title(<span class="org-string">"2025 &#24180;&#33274;&#21335;&#27599;&#26085;&#27683;&#28331;"</span>)
+<span class="linenr">8: </span>    ax.legend()
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgf98f665" class="outline-3">
+<h3 id="orgf98f665"><span class="section-number-3">6.5.</span> Step 7：把圖放進網頁（先做這一步）</h3>
+<div class="outline-text-3" id="text-6-5">
+<p>
+平常畫圖最後是 <code>plt.show()</code>，在 Streamlit 裡換成 <code>st.pyplot(fig)</code>。 <code>這一行要永遠留在檔案的最後面</code>，先把它打好，就能看到折線圖了。接下來的 Step 4～6 都要插在它的 <code>上面</code>。<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 7&#65306;&#25226;&#22294;&#25918;&#36914;&#32178;&#38913; =====
+<span class="linenr">2: </span></span>st.pyplot(fig)
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org56bb0da" class="outline-3">
+<h3 id="org56bb0da"><span class="section-number-3">6.6.</span> Step 4：長條圖</h3>
+<div class="outline-text-3" id="text-6-6">
+<p>
+先用上週學的 <code>groupby</code> 算出每個月的總雨量，再畫成長條圖。<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 4&#65306;&#38263;&#26781;&#22294; =====
+<span class="linenr">2: </span></span><span class="org-keyword">elif</span> kind <span class="org-operator">==</span> <span class="org-string">"&#27599;&#26376;&#38632;&#37327;&#65288;&#38263;&#26781;&#22294;&#65289;"</span>:
+<span class="linenr">3: </span>    <span class="org-variable-name">monthly</span> <span class="org-operator">=</span> df.groupby(<span class="org-string">"&#26376;&#20221;"</span>)[<span class="org-string">"&#38632;&#37327;"</span>].<span class="org-builtin">sum</span>()
+<span class="linenr">4: </span>    ax.bar(monthly.index, monthly.values, color<span class="org-operator">=</span><span class="org-string">"steelblue"</span>)
+<span class="linenr">5: </span>    ax.set_xticks(<span class="org-builtin">range</span>(1, 13))
+<span class="linenr">6: </span>    ax.set_xlabel(<span class="org-string">"&#26376;&#20221;"</span>)
+<span class="linenr">7: </span>    ax.set_ylabel(<span class="org-string">"&#38632;&#37327;&#65288;mm&#65289;"</span>)
+<span class="linenr">8: </span>    ax.set_title(<span class="org-string">"2025 &#24180;&#33274;&#21335;&#27599;&#26376;&#38632;&#37327;"</span>)
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org0bdd705" class="outline-3">
+<h3 id="org0bdd705"><span class="section-number-3">6.7.</span> Step 5：直方圖</h3>
+<div class="outline-text-3" id="text-6-7">
+<p>
+直方圖看的是「分布」：把最高溫分成幾組，數每一組有幾天。用滑桿改變組數，看看圖的形狀怎麼變。<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 5&#65306;&#30452;&#26041;&#22294; =====
+<span class="linenr">2: </span></span><span class="org-keyword">elif</span> kind <span class="org-operator">==</span> <span class="org-string">"&#26368;&#39640;&#28331;&#20998;&#24067;&#65288;&#30452;&#26041;&#22294;&#65289;"</span>:
+<span class="linenr">3: </span>    <span class="org-variable-name">bins</span> <span class="org-operator">=</span> st.slider(<span class="org-string">"&#20998;&#25104;&#24190;&#32068;"</span>, 5, 30, 12)
+<span class="linenr">4: </span>    ax.hist(df[<span class="org-string">"&#26368;&#39640;&#28331;"</span>], bins<span class="org-operator">=</span>bins, color<span class="org-operator">=</span><span class="org-string">"tomato"</span>, edgecolor<span class="org-operator">=</span><span class="org-string">"white"</span>)
+<span class="linenr">5: </span>    ax.set_xlabel(<span class="org-string">"&#26368;&#39640;&#28331;&#65288;&#176;C&#65289;"</span>)
+<span class="linenr">6: </span>    ax.set_ylabel(<span class="org-string">"&#22825;&#25976;"</span>)
+<span class="linenr">7: </span>    ax.set_title(<span class="org-string">"&#19968;&#24180;&#35041;&#21508;&#31278;&#26368;&#39640;&#28331;&#20986;&#29694;&#24190;&#22825;"</span>)
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgd877cb1" class="outline-3">
+<h3 id="orgd877cb1"><span class="section-number-3">6.8.</span> Step 6：散布圖</h3>
+<div class="outline-text-3" id="text-6-8">
+<p>
+散布圖一個點是一天，橫軸是最高溫，縱軸是雨量，用來看兩件事有沒有關係。 <code>alpha=0.5</code> 讓點變半透明，疊在一起的地方顏色會比較深。<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 6&#65306;&#25955;&#24067;&#22294; =====
+<span class="linenr">2: </span></span><span class="org-keyword">else</span>:
+<span class="linenr">3: </span>    ax.scatter(df[<span class="org-string">"&#26368;&#39640;&#28331;"</span>], df[<span class="org-string">"&#38632;&#37327;"</span>], color<span class="org-operator">=</span><span class="org-string">"steelblue"</span>, alpha<span class="org-operator">=</span>0.5)
+<span class="linenr">4: </span>    ax.set_xlabel(<span class="org-string">"&#26368;&#39640;&#28331;&#65288;&#176;C&#65289;"</span>)
+<span class="linenr">5: </span>    ax.set_ylabel(<span class="org-string">"&#38632;&#37327;&#65288;mm&#65289;"</span>)
+<span class="linenr">6: </span>    ax.set_title(<span class="org-string">"&#19968;&#40670;&#26159;&#19968;&#22825;&#65306;&#26368;&#39640;&#28331;&#21644;&#38632;&#37327;"</span>)
+</code></pre>
+</div>
+<p>
+<code>試試看</code>：下大雨的日子，最高溫通常比較高還是比較低？<br />
+</p>
+
+<p>
+<code>換成你的資料</code>：用你的資料畫至少兩種圖，每張圖都要有標題和兩個軸的名稱，並且用一個選單或滑桿改變圖的內容。<br />
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-ws-crawler" class="outline-2">
+<h2 id="ws-crawler"><span class="section-number-2">7.</span> 第 7 週：網路爬蟲──一週預報</h2>
+<div class="outline-text-2" id="text-ws-crawler">
+<p>
+前兩週的資料是固定的 2025 年。這一週讓程式去抓 <code>現在</code> 的資料：未來 7 天的天氣預報。<br />
+</p>
+
+
+<div id="org106a5b1" class="figure">
+<p><img src="images/weather-p4-crawler.png" alt="weather-p4-crawler.png" width="500" /><br />
+</p>
+<p><span class="figure-number">Figure 5: </span>第 7 週完成的頁面</p>
+</div>
+</div>
+<div id="outline-container-org4ce346e" class="outline-3">
+<h3 id="org4ce346e"><span class="section-number-3">7.1.</span> 準備</h3>
+<div class="outline-text-3" id="text-7-1">
+<ol class="org-ol">
+<li>在 <code>pages/</code> 裡新增檔案 <code>p4_crawler.py</code><br /></li>
+<li>在 <code>app.py</code> 的 <code>pages</code> 清單加一行：<br /></li>
+</ol>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr">1: </span>st.Page(<span class="org-string">"pages/p4_crawler.py"</span>, title<span class="org-operator">=</span><span class="org-string">"&#19968;&#36913;&#38928;&#22577;"</span>, icon<span class="org-operator">=</span><span class="org-string">"&#127760;"</span>),
+</code></pre>
+</div>
+<ol class="org-ol">
+<li>打開 <code>requirements.txt</code>，在最後加一行 <code>requests</code>。沒有加的話，自己的電腦跑得起來，雲端的網站卻會出現錯誤。<br /></li>
+</ol>
+</div>
+</div>
+<div id="outline-container-orgf3323c4" class="outline-3">
+<h3 id="orgf3323c4"><span class="section-number-3">7.2.</span> Step 1：用 requests 向網站要資料</h3>
+<div class="outline-text-3" id="text-7-2">
+<p>
+<code>requests.get</code> 就是程式版的「打開網址」。網址後面要帶的條件（哪裡、要哪些資料、幾天）寫成一個 dict 放在 <code>params</code>。<br />
+</p>
+
+<p>
+對方回傳的是 <code>JSON</code>：一種用文字表示資料的格式，長得很像 Python 的 dict 和 list。 <code>r.json()</code> 把它變成真正的 dict。<br />
+</p>
+
+<p>
+<code>ttl=3600</code> 的意思是記住的結果只保留 3600 秒（一小時），過期才重新抓。<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 1&#65306;&#29992; requests &#21521;&#32178;&#31449;&#35201;&#36039;&#26009; =====
+<span class="linenr"> 2: </span></span><span class="org-keyword">import</span> pandas <span class="org-keyword">as</span> pd
+<span class="linenr"> 3: </span><span class="org-keyword">import</span> requests
+<span class="linenr"> 4: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<span class="linenr"> 5: </span>
+<span class="linenr"> 6: </span><span class="org-variable-name">URL</span> <span class="org-operator">=</span> <span class="org-string">"https://api.open-meteo.com/v1/forecast"</span>
+<span class="linenr"> 7: </span><span class="org-variable-name">PARAMS</span> <span class="org-operator">=</span> {
+<span class="linenr"> 8: </span>    <span class="org-string">"latitude"</span>: 23.0,
+<span class="linenr"> 9: </span>    <span class="org-string">"longitude"</span>: 120.2,
+<span class="linenr">10: </span>    <span class="org-string">"daily"</span>: <span class="org-string">"temperature_2m_max,temperature_2m_min,precipitation_probability_max"</span>,
+<span class="linenr">11: </span>    <span class="org-string">"timezone"</span>: <span class="org-string">"Asia/Taipei"</span>,
+<span class="linenr">12: </span>    <span class="org-string">"forecast_days"</span>: 7,
+<span class="linenr">13: </span>}
+<span class="linenr">14: </span>
+<span class="linenr">15: </span>
+<span class="linenr">16: </span><span class="org-type">@st.cache_data</span>(ttl<span class="org-operator">=</span>3600)     <span class="org-comment-delimiter"># </span><span class="org-comment">&#25235;&#19968;&#27425;&#35352;&#20303;&#19968;&#23567;&#26178;&#65292;&#19981;&#35201;&#19968;&#30452;&#21435;&#25171;&#25854;&#23565;&#26041;&#30340;&#32178;&#31449;
+<span class="linenr">17: </span></span><span class="org-keyword">def</span> <span class="org-function-name">fetch</span>():
+<span class="linenr">18: </span>    <span class="org-variable-name">r</span> <span class="org-operator">=</span> requests.get(URL, params<span class="org-operator">=</span>PARAMS, timeout<span class="org-operator">=</span>30)
+<span class="linenr">19: </span>    r.raise_for_status()     <span class="org-comment-delimiter"># </span><span class="org-comment">&#23565;&#26041;&#22238;&#22577;&#37679;&#35492;&#26178;&#65292;&#30452;&#25509;&#22312;&#36889;&#35041;&#20572;&#19979;&#20358;
+<span class="linenr">20: </span></span>    <span class="org-keyword">return</span> r.json()          <span class="org-comment-delimiter"># </span><span class="org-comment">&#25226; JSON &#25991;&#23383;&#35722;&#25104; Python &#30340; dict
+<span class="linenr">21: </span></span>
+<span class="linenr">22: </span>
+<span class="linenr">23: </span>st.title(<span class="org-string">"&#127760; &#19968;&#36913;&#38928;&#22577;"</span>)
+<span class="linenr">24: </span>st.write(<span class="org-string">"&#25353;&#19979;&#25353;&#37397;&#65292;&#31243;&#24335;&#26371;&#21040; Open-Meteo &#25235;&#33274;&#21335;&#26410;&#20358; 7 &#22825;&#30340;&#22825;&#27683;&#38928;&#22577;&#12290;"</span>)
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgd58351e" class="outline-3">
+<h3 id="orgd58351e"><span class="section-number-3">7.3.</span> Step 2：按了按鈕才去抓</h3>
+<div class="outline-text-3" id="text-7-3">
+<p>
+<code>st.stop()</code> 會讓程式停在這裡，後面的都不執行。所以還沒按按鈕時，畫面上只有按鈕和一行提示。<br />
+</p>
+
+<p>
+網路上的事情隨時可能失敗（斷線、對方網站當機），所以抓資料要包在 <code>try</code> 裡，失敗時顯示看得懂的訊息。<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 2&#65306;&#25353;&#20102;&#25353;&#37397;&#25165;&#21435;&#25235; =====
+<span class="linenr"> 2: </span></span><span class="org-keyword">if</span> <span class="org-keyword">not</span> st.button(<span class="org-string">"&#25235;&#21462;&#26368;&#26032;&#38928;&#22577;"</span>, <span class="org-builtin">type</span><span class="org-operator">=</span><span class="org-string">"primary"</span>):
+<span class="linenr"> 3: </span>    st.info(<span class="org-string">"&#36996;&#27794;&#25235;&#36039;&#26009;&#12290;&#25353;&#19978;&#38754;&#30340;&#25353;&#37397;&#38283;&#22987;&#12290;"</span>)
+<span class="linenr"> 4: </span>    st.stop()
+<span class="linenr"> 5: </span>
+<span class="linenr"> 6: </span><span class="org-keyword">try</span>:
+<span class="linenr"> 7: </span>    <span class="org-variable-name">data</span> <span class="org-operator">=</span> fetch()
+<span class="linenr"> 8: </span><span class="org-keyword">except</span> <span class="org-type">Exception</span> <span class="org-keyword">as</span> e:
+<span class="linenr"> 9: </span>    st.error(f<span class="org-string">"&#25235;&#19981;&#21040;&#36039;&#26009;&#65306;</span>{e}<span class="org-string">"</span>)
+<span class="linenr">10: </span>    st.stop()
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org125f4c7" class="outline-3">
+<h3 id="org125f4c7"><span class="section-number-3">7.4.</span> Step 3：看看抓回來的 JSON 長什麼樣子</h3>
+<div class="outline-text-3" id="text-7-4">
+<p>
+<code>st.json</code> 可以把 dict 畫成能展開、收合的樣子。先看懂資料長什麼樣，才知道要的東西放在哪裡。<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 3&#65306;&#30475;&#30475;&#25235;&#22238;&#20358;&#30340; JSON &#38263;&#20160;&#40636;&#27171;&#23376; =====
+<span class="linenr">2: </span></span><span class="org-keyword">with</span> st.expander(<span class="org-string">"&#25235;&#22238;&#20358;&#30340;&#21407;&#22987;&#36039;&#26009;&#65288;JSON&#65289;"</span>):
+<span class="linenr">3: </span>    st.json(data)
+</code></pre>
+</div>
+<p>
+<code>試試看</code>：展開來找一找，每天的最高溫放在哪一個 key 裡面？<br />
+</p>
+</div>
+</div>
+<div id="outline-container-org25a18aa" class="outline-3">
+<h3 id="org25a18aa"><span class="section-number-3">7.5.</span> Step 4：把需要的部分整理成表格</h3>
+<div class="outline-text-3" id="text-7-5">
+<p>
+<code>data["daily"]</code> 也是一個 dict，裡面每一個 key 對應一個長度 7 的 list。把它們組成 DataFrame，就可以用前兩週學的方法處理。 <code>df['最高溫'][1]</code> 是第 1 列，第 0 列是今天，所以第 1 列是明天。<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 4&#65306;&#25226;&#38656;&#35201;&#30340;&#37096;&#20998;&#25972;&#29702;&#25104;&#34920;&#26684; =====
+<span class="linenr"> 2: </span></span><span class="org-variable-name">daily</span> <span class="org-operator">=</span> data[<span class="org-string">"daily"</span>]        <span class="org-comment-delimiter"># </span><span class="org-comment">dict &#35041;&#38754;&#36996;&#26377;&#19968;&#20491; dict
+<span class="linenr"> 3: </span></span><span class="org-variable-name">df</span> <span class="org-operator">=</span> pd.DataFrame({
+<span class="linenr"> 4: </span>    <span class="org-string">"&#26085;&#26399;"</span>: daily[<span class="org-string">"time"</span>],
+<span class="linenr"> 5: </span>    <span class="org-string">"&#26368;&#39640;&#28331;"</span>: daily[<span class="org-string">"temperature_2m_max"</span>],
+<span class="linenr"> 6: </span>    <span class="org-string">"&#26368;&#20302;&#28331;"</span>: daily[<span class="org-string">"temperature_2m_min"</span>],
+<span class="linenr"> 7: </span>    <span class="org-string">"&#38477;&#38632;&#27231;&#29575;"</span>: daily[<span class="org-string">"precipitation_probability_max"</span>],
+<span class="linenr"> 8: </span>})
+<span class="linenr"> 9: </span>
+<span class="linenr">10: </span>st.success(f<span class="org-string">"&#25235;&#21040; </span>{<span class="org-builtin">len</span>(df)}<span class="org-string"> &#22825;&#30340;&#38928;&#22577;&#12290;"</span>)
+<span class="linenr">11: </span><span class="org-variable-name">c1</span>, <span class="org-variable-name">c2</span>, <span class="org-variable-name">c3</span> <span class="org-operator">=</span> st.columns(3)
+<span class="linenr">12: </span>c1.metric(<span class="org-string">"&#26126;&#22825;&#26368;&#39640;&#28331;"</span>, f<span class="org-string">"</span>{df['&#26368;&#39640;&#28331;'][1]}<span class="org-string"> &#176;C"</span>)
+<span class="linenr">13: </span>c2.metric(<span class="org-string">"&#26126;&#22825;&#26368;&#20302;&#28331;"</span>, f<span class="org-string">"</span>{df['&#26368;&#20302;&#28331;'][1]}<span class="org-string"> &#176;C"</span>)
+<span class="linenr">14: </span>c3.metric(<span class="org-string">"&#26126;&#22825;&#38477;&#38632;&#27231;&#29575;"</span>, f<span class="org-string">"</span>{df['&#38477;&#38632;&#27231;&#29575;'][1]}<span class="org-string"> %"</span>)
+<span class="linenr">15: </span>
+<span class="linenr">16: </span>st.dataframe(df, hide_index<span class="org-operator">=</span><span class="org-constant">True</span>)
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgc1facea" class="outline-3">
+<h3 id="orgc1facea"><span class="section-number-3">7.6.</span> Step 5：用抓到的資料做判斷</h3>
+<div class="outline-text-3" id="text-7-6">
+<p>
+抓資料不是目的，拿來做判斷才是。這裡篩出降雨機率 50% 以上的日子，提醒要帶傘。<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 5&#65306;&#29992;&#25235;&#21040;&#30340;&#36039;&#26009;&#20570;&#21028;&#26039; =====
+<span class="linenr"> 2: </span></span><span class="org-variable-name">rainy</span> <span class="org-operator">=</span> df[df[<span class="org-string">"&#38477;&#38632;&#27231;&#29575;"</span>] <span class="org-operator">&gt;=</span> 50]
+<span class="linenr"> 3: </span><span class="org-keyword">if</span> <span class="org-builtin">len</span>(rainy) <span class="org-operator">&gt;</span> 0:
+<span class="linenr"> 4: </span>    st.warning(<span class="org-string">"&#36889;&#24190;&#22825;&#38477;&#38632;&#27231;&#29575;&#36229;&#36942;&#19968;&#21322;&#65292;&#35352;&#24471;&#24118;&#20632;&#65306;"</span> <span class="org-operator">+</span> <span class="org-string">"&#12289;"</span>.join(rainy[<span class="org-string">"&#26085;&#26399;"</span>]))
+<span class="linenr"> 5: </span><span class="org-keyword">else</span>:
+<span class="linenr"> 6: </span>    st.write(<span class="org-string">"&#26410;&#20358; 7 &#22825;&#38477;&#38632;&#27231;&#29575;&#37117;&#19981;&#21040;&#19968;&#21322;&#12290;"</span>)
+<span class="linenr"> 7: </span>
+<span class="linenr"> 8: </span><span class="org-keyword">with</span> st.expander(<span class="org-string">"&#29228;&#34802;&#30340;&#31150;&#35980;"</span>):
+<span class="linenr"> 9: </span>    st.write(
+<span class="linenr">10: </span>        <span class="org-string">"&#36889;&#26159;&#23565;&#26041;&#20844;&#38283;&#12289;&#20801;&#35377;&#31243;&#24335;&#20358;&#25235;&#30340;&#36039;&#26009;&#12290;"</span>
+<span class="linenr">11: </span>        <span class="org-string">"&#31243;&#24335;&#35373;&#23450;&#19968;&#23567;&#26178;&#20839;&#21482;&#25235;&#19968;&#27425;&#65292;&#31561;&#24453;&#26368;&#22810; 30 &#31186;&#65292;&#36991;&#20813;&#36896;&#25104;&#23565;&#26041;&#32178;&#31449;&#30340;&#36000;&#25812;&#12290;"</span>
+<span class="linenr">12: </span>    )
+</code></pre>
+</div>
+
+<blockquote>
+<p>
+<code>爬蟲的禮貌</code>：只抓對方公開、允許程式來抓的資料；不要抓得太頻繁（所以才要 <code>ttl=3600</code>）；設定等待上限（ <code>timeout=30</code>）。<br />
+</p>
+</blockquote>
+
+<p>
+<code>換成你的資料</code>：找一個和你的主題有關、會更新的公開資料來源，做一個按鈕把最新資料抓回來顯示。<br />
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-ws-ai-chat" class="outline-2">
+<h2 id="ws-ai-chat"><span class="section-number-2">8.</span> 第 8 週：生成式 AI（一）──聊天機器人</h2>
+<div class="outline-text-2" id="text-ws-ai-chat">
+<p>
+把上週抓到的一週預報交給語言模型，做一個可以回答「明天要不要帶傘」的天氣小幫手。<br />
+</p>
+</div>
+<div id="outline-container-org3aa5d60" class="outline-3">
+<h3 id="org3aa5d60"><span class="section-number-3">8.1.</span> 準備</h3>
+<div class="outline-text-3" id="text-8-1">
+<ol class="org-ol">
+<li>在 <code>pages/</code> 裡新增檔案 <code>p5_ai.py</code><br /></li>
+<li>在 <code>app.py</code> 的 <code>pages</code> 清單加一行：<br /></li>
+</ol>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr">1: </span>st.Page(<span class="org-string">"pages/p5_ai.py"</span>, title<span class="org-operator">=</span><span class="org-string">"AI &#22825;&#27683;&#23567;&#24171;&#25163;"</span>, icon<span class="org-operator">=</span><span class="org-string">"&#129302;"</span>),
+</code></pre>
+</div>
+<ol class="org-ol">
+<li>打開 <code>requirements.txt</code>，在最後加一行 <code>openai</code><br /></li>
+<li>在專案裡新增資料夾 <code>.streamlit</code>，裡面新增檔案 <code>secrets.toml</code>，內容是老師發給你的金鑰：<br /></li>
+</ol>
+<pre class="example" id="orge1a0ef9">
+EXO_API_KEY = "老師給你的金鑰"
+</pre>
+
+<blockquote>
+<p>
+<code>金鑰絕對不能上傳</code>。樣板的 <code>.gitignore</code> 已經把 <code>.streamlit/secrets.toml</code> 排除在外，所以它不會被 push 到 GitHub。金鑰也不可以直接寫在程式裡。push 之前，先在 PyCharm 的 commit 視窗確認清單裡沒有 <code>secrets.toml</code>。<br />
+</p>
+</blockquote>
+
+<p>
+這一頁用的是校內的語言模型（<a href="https://letranger.github.io/exo-llm/">EXO-LLM</a>），只能在校內網路使用。放到雲端的網站連不到校內，這一頁在雲端會顯示錯誤訊息，這是正常的。<br />
+</p>
+</div>
+</div>
+<div id="outline-container-org18904d1" class="outline-3">
+<h3 id="org18904d1"><span class="section-number-3">8.2.</span> Step 1：連上語言模型</h3>
+<div class="outline-text-3" id="text-8-2">
+<p>
+<code>st.secrets["EXO_API_KEY"]</code> 會去讀剛剛那個 <code>secrets.toml</code>。讀不到（例如雲端沒有設定）就顯示提示然後停下來。<br />
+</p>
+
+<p>
+<code>ask</code> 這個函式負責「把對話交給語言模型，拿回它的回答」。它同時會數問了幾次，超過 <code>LIMIT</code> 就不再呼叫模型，避免有人拿你的網站狂問。<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 1&#65306;&#36899;&#19978;&#35486;&#35328;&#27169;&#22411; =====
+<span class="linenr"> 2: </span></span><span class="org-keyword">import</span> json
+<span class="linenr"> 3: </span>
+<span class="linenr"> 4: </span><span class="org-keyword">import</span> requests
+<span class="linenr"> 5: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<span class="linenr"> 6: </span><span class="org-keyword">from</span> openai <span class="org-keyword">import</span> OpenAI
+<span class="linenr"> 7: </span>
+<span class="linenr"> 8: </span><span class="org-variable-name">MODEL</span> <span class="org-operator">=</span> <span class="org-string">"gpt-oss-120b"</span>
+<span class="linenr"> 9: </span><span class="org-variable-name">LIMIT</span> <span class="org-operator">=</span> 10     <span class="org-comment-delimiter"># </span><span class="org-comment">&#27599;&#27425;&#25171;&#38283;&#32178;&#38913;&#26368;&#22810;&#21487;&#20197;&#21839;&#24190;&#27425;
+<span class="linenr">10: </span></span>
+<span class="linenr">11: </span>st.title(<span class="org-string">"&#129302; AI &#22825;&#27683;&#23567;&#24171;&#25163;"</span>)
+<span class="linenr">12: </span>st.info(<span class="org-string">"&#36889;&#19968;&#38913;&#29992;&#30340;&#26159;&#26657;&#20839;&#30340;&#35486;&#35328;&#27169;&#22411;&#65292;&#21482;&#33021;&#22312;&#26657;&#20839;&#32178;&#36335;&#20351;&#29992;&#12290;"</span>)
+<span class="linenr">13: </span>
+<span class="linenr">14: </span><span class="org-comment-delimiter"># </span><span class="org-comment">&#37329;&#38000;&#25918;&#22312; Streamlit &#30340; Secrets&#65292;&#19981;&#23531;&#22312;&#31243;&#24335;&#35041;
+<span class="linenr">15: </span></span><span class="org-keyword">try</span>:
+<span class="linenr">16: </span>    <span class="org-variable-name">key</span> <span class="org-operator">=</span> st.secrets[<span class="org-string">"EXO_API_KEY"</span>]
+<span class="linenr">17: </span><span class="org-keyword">except</span> <span class="org-type">Exception</span>:
+<span class="linenr">18: </span>    st.warning(<span class="org-string">"&#36889;&#20491;&#32178;&#31449;&#36996;&#27794;&#26377;&#35373;&#23450;&#37329;&#38000;&#12290;&#35531;&#22312; Secrets &#35041;&#35373;&#23450; EXO_API_KEY&#12290;"</span>)
+<span class="linenr">19: </span>    st.stop()
+<span class="linenr">20: </span>
+<span class="linenr">21: </span><span class="org-variable-name">client</span> <span class="org-operator">=</span> OpenAI(base_url<span class="org-operator">=</span><span class="org-string">"https://mac.tnfsh.tn.edu.tw:4443/v1"</span>, api_key<span class="org-operator">=</span>key)
+<span class="linenr">22: </span>
+<span class="linenr">23: </span>
+<span class="linenr">24: </span><span class="org-keyword">def</span> <span class="org-function-name">ask</span>(messages):
+<span class="linenr">25: </span>    <span class="org-doc">"""&#25226;&#23565;&#35441;&#20132;&#32102;&#35486;&#35328;&#27169;&#22411;&#65292;&#22238;&#20659;&#23427;&#35498;&#30340;&#35441;&#12290;"""</span>
+<span class="linenr">26: </span>    <span class="org-variable-name">used</span> <span class="org-operator">=</span> st.session_state.get(<span class="org-string">"used"</span>, 0)
+<span class="linenr">27: </span>    <span class="org-keyword">if</span> used <span class="org-operator">&gt;=</span> LIMIT:
+<span class="linenr">28: </span>        <span class="org-keyword">return</span> f<span class="org-string">"&#36889;&#27425;&#24050;&#32147;&#21839;&#20102; </span>{LIMIT}<span class="org-string"> &#27425;&#65292;&#35531;&#37325;&#26032;&#25972;&#29702;&#32178;&#38913;&#20877;&#32380;&#32396;&#12290;"</span>
+<span class="linenr">29: </span>    st.<span class="org-variable-name">session_state</span>[<span class="org-string">"used"</span>] <span class="org-operator">=</span> used <span class="org-operator">+</span> 1
+<span class="linenr">30: </span>    <span class="org-variable-name">r</span> <span class="org-operator">=</span> client.chat.completions.create(model<span class="org-operator">=</span>MODEL, messages<span class="org-operator">=</span>messages)
+<span class="linenr">31: </span>    <span class="org-keyword">return</span> r.choices[0].message.content
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org08ff328" class="outline-3">
+<h3 id="org08ff328"><span class="section-number-3">8.3.</span> Step 2：把一週預報整理成文字，交給 AI 當參考資料</h3>
+<div class="outline-text-3" id="text-8-3">
+<p>
+語言模型不知道今天的天氣，要我們告訴它。這個函式做的事和上週一樣（抓預報），只是最後用 <code>for</code> 迴圈把 7 天整理成 7 行文字。<br />
+</p>
+
+<p>
+<code>SYSTEM</code> 是 <code>system prompt</code>：使用者看不到，但每次都會先交給 AI 的一段話，用來規定它的角色、語氣和可以用的資料。<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 2&#65306;&#25226;&#19968;&#36913;&#38928;&#22577;&#25972;&#29702;&#25104;&#25991;&#23383;&#65292;&#20132;&#32102; AI &#30070;&#21443;&#32771;&#36039;&#26009; =====
+<span class="linenr"> 2: </span></span><span class="org-type">@st.cache_data</span>(ttl<span class="org-operator">=</span>3600)
+<span class="linenr"> 3: </span><span class="org-keyword">def</span> <span class="org-function-name">forecast_text</span>():
+<span class="linenr"> 4: </span>    <span class="org-variable-name">r</span> <span class="org-operator">=</span> requests.get(
+<span class="linenr"> 5: </span>        <span class="org-string">"https://api.open-meteo.com/v1/forecast"</span>,
+<span class="linenr"> 6: </span>        params<span class="org-operator">=</span>{
+<span class="linenr"> 7: </span>            <span class="org-string">"latitude"</span>: 23.0,
+<span class="linenr"> 8: </span>            <span class="org-string">"longitude"</span>: 120.2,
+<span class="linenr"> 9: </span>            <span class="org-string">"daily"</span>: <span class="org-string">"temperature_2m_max,temperature_2m_min,precipitation_probability_max"</span>,
+<span class="linenr">10: </span>            <span class="org-string">"timezone"</span>: <span class="org-string">"Asia/Taipei"</span>,
+<span class="linenr">11: </span>            <span class="org-string">"forecast_days"</span>: 7,
+<span class="linenr">12: </span>        },
+<span class="linenr">13: </span>        timeout<span class="org-operator">=</span>30,
+<span class="linenr">14: </span>    )
+<span class="linenr">15: </span>    <span class="org-variable-name">daily</span> <span class="org-operator">=</span> r.json()[<span class="org-string">"daily"</span>]
+<span class="linenr">16: </span>    <span class="org-variable-name">lines</span> <span class="org-operator">=</span> []
+<span class="linenr">17: </span>    <span class="org-keyword">for</span> i <span class="org-keyword">in</span> <span class="org-builtin">range</span>(7):
+<span class="linenr">18: </span>        lines.append(
+<span class="linenr">19: </span>            f<span class="org-string">"</span>{daily['time'][i]}<span class="org-string">&#65306;&#26368;&#39640; </span>{daily['temperature_2m_max'][i]}<span class="org-string"> &#24230;&#12289;"</span>
+<span class="linenr">20: </span>            f<span class="org-string">"&#26368;&#20302; </span>{daily['temperature_2m_min'][i]}<span class="org-string"> &#24230;&#12289;"</span>
+<span class="linenr">21: </span>            f<span class="org-string">"&#38477;&#38632;&#27231;&#29575; </span>{daily['precipitation_probability_max'][i]}<span class="org-string">%"</span>
+<span class="linenr">22: </span>        )
+<span class="linenr">23: </span>    <span class="org-keyword">return</span> <span class="org-string">"</span><span class="org-constant">\n</span><span class="org-string">"</span>.join(lines)
+<span class="linenr">24: </span>
+<span class="linenr">25: </span>
+<span class="linenr">26: </span><span class="org-variable-name">SYSTEM</span> <span class="org-operator">=</span> (
+<span class="linenr">27: </span>    <span class="org-string">"&#20320;&#26159;&#33274;&#21335;&#22825;&#27683;&#23567;&#24171;&#25163;&#65292;&#29992;&#32321;&#39636;&#20013;&#25991;&#22238;&#31572;&#65292;&#35486;&#27683;&#20687;&#35242;&#20999;&#30340;&#23416;&#38263;&#22992;&#65292;&#22238;&#31572;&#19981;&#36229;&#36942;&#20116;&#21477;&#12290;"</span>
+<span class="linenr">28: </span>    <span class="org-string">"&#21482;&#33021;&#26681;&#25818;&#19979;&#38754;&#30340;&#19968;&#36913;&#38928;&#22577;&#22238;&#31572;&#65292;&#38928;&#22577;&#35041;&#27794;&#26377;&#30340;&#20107;&#23601;&#35498;&#19981;&#30693;&#36947;&#65292;&#31532;&#19968;&#31558;&#26159;&#20170;&#22825;&#12290;</span><span class="org-constant">\n</span><span class="org-string">"</span>
+<span class="linenr">29: </span>    <span class="org-operator">+</span> forecast_text()
+<span class="linenr">30: </span>)
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org096a034" class="outline-3">
+<h3 id="org096a034"><span class="section-number-3">8.4.</span> Step 3：聊天機器人</h3>
+<div class="outline-text-3" id="text-8-4">
+<p>
+Streamlit 每按一下就重跑整支程式，一般的變數會被清空。 <code>st.session_state</code> 是唯一不會被清空的地方，所以對話紀錄要放在裡面。<br />
+</p>
+
+<p>
+對話紀錄是一個 list，每一則訊息是一個 dict： <code>role</code> 是誰說的（ <code>user</code> 或 <code>assistant</code>）， <code>content</code> 是說了什麼。<br />
+</p>
+
+<p>
+語言模型本身 <code>不會記得</code> 之前聊過什麼。每次都要把 system prompt 和全部的對話紀錄一起送出去，它才接得上話。<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 3&#65306;&#32842;&#22825;&#27231;&#22120;&#20154; =====
+<span class="linenr"> 2: </span></span><span class="org-keyword">def</span> <span class="org-function-name">chat</span>():
+<span class="linenr"> 3: </span>    <span class="org-comment-delimiter"># </span><span class="org-comment">&#23565;&#35441;&#32000;&#37636;&#25918;&#22312; session_state&#65292;&#31243;&#24335;&#37325;&#36305;&#20063;&#19981;&#26371;&#19981;&#35211;
+<span class="linenr"> 4: </span></span>    <span class="org-keyword">if</span> <span class="org-string">"messages"</span> <span class="org-keyword">not</span> <span class="org-keyword">in</span> st.session_state:
+<span class="linenr"> 5: </span>        st.<span class="org-variable-name">session_state</span>[<span class="org-string">"messages"</span>] <span class="org-operator">=</span> []
+<span class="linenr"> 6: </span>
+<span class="linenr"> 7: </span>    <span class="org-comment-delimiter"># </span><span class="org-comment">&#20808;&#25226;&#20043;&#21069;&#30340;&#23565;&#35441;&#30059;&#20986;&#20358;
+<span class="linenr"> 8: </span></span>    <span class="org-keyword">for</span> m <span class="org-keyword">in</span> st.session_state[<span class="org-string">"messages"</span>]:
+<span class="linenr"> 9: </span>        <span class="org-keyword">with</span> st.chat_message(m[<span class="org-string">"role"</span>]):
+<span class="linenr">10: </span>            st.write(m[<span class="org-string">"content"</span>])
+<span class="linenr">11: </span>
+<span class="linenr">12: </span>    <span class="org-variable-name">question</span> <span class="org-operator">=</span> st.chat_input(<span class="org-string">"&#20363;&#22914;&#65306;&#26126;&#22825;&#35201;&#24118;&#20632;&#21966;&#65311;"</span>)
+<span class="linenr">13: </span>    <span class="org-keyword">if</span> <span class="org-keyword">not</span> question:
+<span class="linenr">14: </span>        <span class="org-keyword">return</span>
+<span class="linenr">15: </span>
+<span class="linenr">16: </span>    st.session_state[<span class="org-string">"messages"</span>].append({<span class="org-string">"role"</span>: <span class="org-string">"user"</span>, <span class="org-string">"content"</span>: question})
+<span class="linenr">17: </span>    <span class="org-keyword">with</span> st.chat_message(<span class="org-string">"user"</span>):
+<span class="linenr">18: </span>        st.write(question)
+<span class="linenr">19: </span>
+<span class="linenr">20: </span>    <span class="org-comment-delimiter"># </span><span class="org-comment">&#27599;&#27425;&#37117;&#35201;&#25226; system prompt &#21644;&#20840;&#37096;&#30340;&#23565;&#35441;&#32000;&#37636;&#19968;&#36215;&#36865;&#20986;&#21435;&#65292;AI &#25165;&#35352;&#24471;&#21069;&#38754;&#32842;&#36942;&#20160;&#40636;
+<span class="linenr">21: </span></span>    <span class="org-keyword">try</span>:
+<span class="linenr">22: </span>        <span class="org-keyword">with</span> st.spinner(<span class="org-string">"AI &#24605;&#32771;&#20013;&#8230;"</span>):
+<span class="linenr">23: </span>            <span class="org-variable-name">answer</span> <span class="org-operator">=</span> ask([{<span class="org-string">"role"</span>: <span class="org-string">"system"</span>, <span class="org-string">"content"</span>: SYSTEM}] <span class="org-operator">+</span> st.session_state[<span class="org-string">"messages"</span>])
+<span class="linenr">24: </span>    <span class="org-keyword">except</span> <span class="org-type">Exception</span> <span class="org-keyword">as</span> e:
+<span class="linenr">25: </span>        st.error(f<span class="org-string">"&#21628;&#21483;&#35486;&#35328;&#27169;&#22411;&#22833;&#25943;&#65306;</span>{e}<span class="org-string">"</span>)
+<span class="linenr">26: </span>        <span class="org-keyword">return</span>
+<span class="linenr">27: </span>
+<span class="linenr">28: </span>    st.session_state[<span class="org-string">"messages"</span>].append({<span class="org-string">"role"</span>: <span class="org-string">"assistant"</span>, <span class="org-string">"content"</span>: answer})
+<span class="linenr">29: </span>    <span class="org-keyword">with</span> st.chat_message(<span class="org-string">"assistant"</span>):
+<span class="linenr">30: </span>        st.write(answer)
+</code></pre>
+</div>
+
+<p>
+這一週先在檔案最後面加一行，直接呼叫 <code>chat()</code>：<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr">1: </span>chat()
+</code></pre>
+</div>
+<p>
+<code>試試看</code>：問「明天要帶傘嗎？」，再接著問「那後天呢？」。它知道你在問什麼嗎？把 <code>SYSTEM</code> 裡的語氣改成別的角色，回答有什麼不一樣？<br />
+</p>
+
+<p>
+<code>換成你的資料</code>：把你的資料整理成一段文字放進 system prompt，做一個只回答你這個主題的聊天機器人。<br />
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-ws-ai-doc" class="outline-2">
+<h2 id="ws-ai-doc"><span class="section-number-2">9.</span> 第 9 週：生成式 AI（二）──文件處理</h2>
+<div class="outline-text-2" id="text-ws-ai-doc">
+<p>
+同一頁再加一個功能：上傳一份文字檔，請 AI 整理成你指定的格式。<br />
+</p>
+</div>
+<div id="outline-container-orgc86dd1d" class="outline-3">
+<h3 id="orgc86dd1d"><span class="section-number-3">9.1.</span> 準備</h3>
+<div class="outline-text-3" id="text-9-1">
+<p>
+先把上週加在檔案最後面的那一行 <code>chat()</code> <code>刪掉</code>，這一週的程式接在後面。<br />
+</p>
+</div>
+</div>
+<div id="outline-container-orgc4ca953" class="outline-3">
+<h3 id="orgc4ca953"><span class="section-number-3">9.2.</span> Step 4～6：上傳文字檔，請 AI 整理</h3>
+<div class="outline-text-3" id="text-9-2">
+<p>
+這個函式分三段：<br />
+</p>
+<ul class="org-ul">
+<li><code>Step 4</code>： <code>st.file_uploader</code> 讓使用者上傳檔案。 <code>file.read().decode("utf-8")</code> 把檔案內容變成字串， <code>[:3000]</code> 只取前 3000 個字，避免一次送太多。<br /></li>
+<li><code>Step 5</code>：想要 AI 用什麼格式回答，就在提示裡 <code>明確寫出來</code>。三種格式對應三句不同的要求。<br /></li>
+<li><code>Step 6</code>：AI 回傳的 JSON 只是一段文字， <code>json.loads</code> 才能把它變成 Python 的 list，再用 <code>st.dataframe</code> 畫成表格。AI 不一定每次都照規定回答，所以要用 <code>try</code> 包起來，失敗時顯示原文。<br /></li>
+</ul>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 4&#65306;&#19978;&#20659;&#25991;&#23383;&#27284;&#65292;&#35531; AI &#25972;&#29702; =====
+<span class="linenr"> 2: </span></span><span class="org-keyword">def</span> <span class="org-function-name">doc</span>():
+<span class="linenr"> 3: </span>    st.write(<span class="org-string">"&#19978;&#20659;&#19968;&#20221;&#25991;&#23383;&#27284;&#65288;&#20363;&#22914;&#26657;&#22806;&#25945;&#23416;&#34892;&#31243;&#12289;&#27963;&#21205;&#36890;&#30693;&#65289;&#65292;&#35531; AI &#25972;&#29702;&#37325;&#40670;&#12290;"</span>)
+<span class="linenr"> 4: </span>    <span class="org-builtin">file</span> <span class="org-operator">=</span> st.file_uploader(<span class="org-string">"&#25991;&#23383;&#27284;&#65288;.txt&#65289;"</span>, <span class="org-builtin">type</span><span class="org-operator">=</span><span class="org-string">"txt"</span>)
+<span class="linenr"> 5: </span>    <span class="org-variable-name">style</span> <span class="org-operator">=</span> st.selectbox(<span class="org-string">"&#25972;&#29702;&#25104;&#20160;&#40636;&#26684;&#24335;"</span>, [<span class="org-string">"&#26781;&#21015;&#37325;&#40670;"</span>, <span class="org-string">"&#34920;&#26684;"</span>, <span class="org-string">"JSON"</span>])
+<span class="linenr"> 6: </span>    <span class="org-variable-name">length</span> <span class="org-operator">=</span> st.select_slider(<span class="org-string">"&#38263;&#30701;"</span>, [<span class="org-string">"&#31934;&#31777;"</span>, <span class="org-string">"&#26222;&#36890;"</span>, <span class="org-string">"&#35443;&#32048;"</span>], value<span class="org-operator">=</span><span class="org-string">"&#26222;&#36890;"</span>)
+<span class="linenr"> 7: </span>    <span class="org-variable-name">tone</span> <span class="org-operator">=</span> st.radio(<span class="org-string">"&#35486;&#27683;"</span>, [<span class="org-string">"&#27491;&#24335;"</span>, <span class="org-string">"&#36629;&#39686;"</span>], horizontal<span class="org-operator">=</span><span class="org-constant">True</span>)
+<span class="linenr"> 8: </span>
+<span class="linenr"> 9: </span>    <span class="org-keyword">if</span> <span class="org-builtin">file</span> <span class="org-keyword">is</span> <span class="org-constant">None</span>:
+<span class="linenr">10: </span>        st.info(<span class="org-string">"&#20808;&#19978;&#20659;&#19968;&#20491;&#27284;&#26696;&#12290;"</span>)
+<span class="linenr">11: </span>        <span class="org-keyword">return</span>
+<span class="linenr">12: </span>
+<span class="linenr">13: </span>    <span class="org-comment-delimiter"># </span><span class="org-comment">&#26368;&#22810;&#21482;&#36865;&#21069; 3000 &#20491;&#23383;&#65292;&#36991;&#20813;&#19968;&#27425;&#36865;&#22826;&#22810;
+<span class="linenr">14: </span></span>    <span class="org-variable-name">text</span> <span class="org-operator">=</span> <span class="org-builtin">file</span>.read().decode(<span class="org-string">"utf-8"</span>, errors<span class="org-operator">=</span><span class="org-string">"replace"</span>)[:3000]
+<span class="linenr">15: </span>    <span class="org-keyword">with</span> st.expander(<span class="org-string">"&#27284;&#26696;&#20839;&#23481;"</span>):
+<span class="linenr">16: </span>        st.text(text)
+<span class="linenr">17: </span>
+<span class="linenr">18: </span>    <span class="org-keyword">if</span> <span class="org-keyword">not</span> st.button(<span class="org-string">"&#35531; AI &#25972;&#29702;"</span>, <span class="org-builtin">type</span><span class="org-operator">=</span><span class="org-string">"primary"</span>):
+<span class="linenr">19: </span>        <span class="org-keyword">return</span>
+<span class="linenr">20: </span>
+<span class="linenr">21: </span>    <span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 5&#65306;&#22312;&#25552;&#31034;&#35041;&#25351;&#23450;&#36664;&#20986;&#26684;&#24335; =====
+<span class="linenr">22: </span></span>    <span class="org-keyword">if</span> style <span class="org-operator">==</span> <span class="org-string">"JSON"</span>:
+<span class="linenr">23: </span>        <span class="org-variable-name">want</span> <span class="org-operator">=</span> <span class="org-string">'&#21482;&#36664;&#20986;&#19968;&#20491; JSON &#38499;&#21015;&#65292;&#27599;&#20491;&#20803;&#32032;&#26377; "&#38917;&#30446;" &#21644; "&#35498;&#26126;" &#20841;&#20491;&#27396;&#20301;&#65292;&#19981;&#35201;&#36664;&#20986;&#20854;&#20182;&#25991;&#23383;&#12290;'</span>
+<span class="linenr">24: </span>    <span class="org-keyword">elif</span> style <span class="org-operator">==</span> <span class="org-string">"&#34920;&#26684;"</span>:
+<span class="linenr">25: </span>        <span class="org-variable-name">want</span> <span class="org-operator">=</span> <span class="org-string">"&#29992; Markdown &#34920;&#26684;&#36664;&#20986;&#65292;&#27396;&#20301;&#26159;&#12300;&#38917;&#30446;&#12301;&#21644;&#12300;&#35498;&#26126;&#12301;&#12290;"</span>
+<span class="linenr">26: </span>    <span class="org-keyword">else</span>:
+<span class="linenr">27: </span>        <span class="org-variable-name">want</span> <span class="org-operator">=</span> <span class="org-string">"&#29992;&#26781;&#21015;&#24335;&#36664;&#20986;&#37325;&#40670;&#12290;"</span>
+<span class="linenr">28: </span>
+<span class="linenr">29: </span>    <span class="org-variable-name">prompt</span> <span class="org-operator">=</span> f<span class="org-string">"&#35531;&#25972;&#29702;&#19979;&#38754;&#30340;&#25991;&#20214;&#12290;</span>{want}<span class="org-string">&#20839;&#23481;&#35201;</span>{length}<span class="org-string">&#65292;&#35486;&#27683;&#35201;</span>{tone}<span class="org-string">&#12290;</span><span class="org-constant">\n\n</span>{text}<span class="org-string">"</span>
+<span class="linenr">30: </span>
+<span class="linenr">31: </span>    <span class="org-keyword">try</span>:
+<span class="linenr">32: </span>        <span class="org-keyword">with</span> st.spinner(<span class="org-string">"AI &#25972;&#29702;&#20013;&#8230;"</span>):
+<span class="linenr">33: </span>            <span class="org-variable-name">answer</span> <span class="org-operator">=</span> ask([{<span class="org-string">"role"</span>: <span class="org-string">"user"</span>, <span class="org-string">"content"</span>: prompt}])
+<span class="linenr">34: </span>    <span class="org-keyword">except</span> <span class="org-type">Exception</span> <span class="org-keyword">as</span> e:
+<span class="linenr">35: </span>        st.error(f<span class="org-string">"&#21628;&#21483;&#35486;&#35328;&#27169;&#22411;&#22833;&#25943;&#65306;</span>{e}<span class="org-string">"</span>)
+<span class="linenr">36: </span>        <span class="org-keyword">return</span>
+<span class="linenr">37: </span>
+<span class="linenr">38: </span>    <span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 6&#65306;&#25226; JSON &#35722;&#25104;&#34920;&#26684; =====
+<span class="linenr">39: </span></span>    <span class="org-keyword">if</span> style <span class="org-operator">==</span> <span class="org-string">"JSON"</span>:
+<span class="linenr">40: </span>        <span class="org-keyword">try</span>:
+<span class="linenr">41: </span>            <span class="org-comment-delimiter"># </span><span class="org-comment">&#21482;&#21462;&#31532;&#19968;&#20491; [ &#21040;&#26368;&#24460;&#19968;&#20491; ] &#20043;&#38291;&#30340;&#25991;&#23383;&#65292;AI &#26377;&#26178;&#26371;&#22312;&#21069;&#24460;&#22810;&#35498;&#35441;
+<span class="linenr">42: </span></span>            <span class="org-variable-name">rows</span> <span class="org-operator">=</span> json.loads(answer[answer.find(<span class="org-string">"["</span>):answer.rfind(<span class="org-string">"]"</span>) <span class="org-operator">+</span> 1])
+<span class="linenr">43: </span>            st.dataframe(rows, hide_index<span class="org-operator">=</span><span class="org-constant">True</span>)
+<span class="linenr">44: </span>        <span class="org-keyword">except</span> <span class="org-type">Exception</span>:
+<span class="linenr">45: </span>            st.warning(<span class="org-string">"AI &#22238;&#20659;&#30340;&#19981;&#26159;&#21512;&#26684;&#30340; JSON&#65292;&#20808;&#39023;&#31034;&#21407;&#25991;&#12290;"</span>)
+<span class="linenr">46: </span>            st.code(answer)
+<span class="linenr">47: </span>    <span class="org-keyword">else</span>:
+<span class="linenr">48: </span>        st.write(answer)
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgb246bf2" class="outline-3">
+<h3 id="orgb246bf2"><span class="section-number-3">9.3.</span> Step 7：兩個頁籤</h3>
+<div class="outline-text-3" id="text-9-3">
+<p>
+<code>st.tabs</code> 把一頁分成兩個頁籤，聊天和整理文件各放一個。<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">===== Step 7&#65306;&#20841;&#20491;&#38913;&#31844; =====
+<span class="linenr">2: </span></span><span class="org-variable-name">tab1</span>, <span class="org-variable-name">tab2</span> <span class="org-operator">=</span> st.tabs([<span class="org-string">"&#128172; &#32842;&#22825;"</span>, <span class="org-string">"&#128196; &#25972;&#29702;&#25991;&#20214;"</span>])
+<span class="linenr">3: </span><span class="org-keyword">with</span> tab1:
+<span class="linenr">4: </span>    chat()
+<span class="linenr">5: </span><span class="org-keyword">with</span> tab2:
+<span class="linenr">6: </span>    doc()
+</code></pre>
+</div>
+<p>
+<code>試試看</code>：用記事本打一段校外教學的行程，存成 <code>.txt</code> 上傳。同一份文件分別選「條列重點」「表格」「JSON」，看看結果差在哪裡。<br />
+</p>
+
+<p>
+<code>換成你的資料</code>：做一個和你的主題有關的文件處理功能，至少讓使用者選一種輸出格式。<br />
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-ws-after" class="outline-2">
+<h2 id="ws-after"><span class="section-number-2">10.</span> 做完之後</h2>
+<div class="outline-text-2" id="text-ws-after">
+<p>
+到第 9 週，你的網站應該有首頁加五頁，每一頁都是「可以操作的東西」。第 10 週期中展示時，用你自己的網址展示。<br />
+</p>
+
+<p>
+每一頁完成後都要檢查：<br />
+</p>
+<ul class="org-ul">
+<li>在自己的電腦上跑得起來，沒有紅色的錯誤訊息<br /></li>
+<li>已經 commit、push，打開自己的網址看得到新的一頁<br /></li>
+<li>用到新套件時， <code>requirements.txt</code> 有加<br /></li>
+<li>資料來源寫在首頁<br /></li>
+</ul>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="author">Author: <a href="https://letranger.github.io/" rel="author">顏永進</a></p>
+<p class="date">Created: 2026-12-07 Mon 13:17</p>
+</div>
+</body>
+</html>

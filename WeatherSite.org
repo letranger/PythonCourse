@@ -1,0 +1,876 @@
+#+TITLE: Python for AI 上課流程：臺南天氣小站
+#+AUTHOR: 顏永進
+#+SUBTITLE: TNFSH Python教材 / 顏永進
+# -*- org-export-babel-evaluate: nil -*-
+#+INCLUDE: ../pdf.org
+#+PROPERTY: header-args :eval never-export
+#+TAGS: Python
+#+EXCLUDE_TAGS: noexport
+#+OPTIONS: toc:2 ^:nil num:3
+#+OPTIONS: H:4
+#+HTML_HEAD: <link rel="stylesheet" type="text/css" href="../css/muse.css" />
+#+HTML_HEAD_EXTRA: <script src="../css/copy_code.js"></script>
+
+* 這份教材怎麼用
+:PROPERTIES:
+:CUSTOM_ID: ws-goal
+:END:
+這學期你要做一個自己的網站。每一週老師會先在課堂上帶大家做一頁「臺南天氣小站」，你看懂做法之後，再用 ~你自己選的資料~ 在自己的網站做出同一種頁面。
+
+這份教材就是課堂上那個天氣小站的做法，一週一頁、一步一步來。每一步的程式都是 ~接在檔案最後面~ ，照順序打完，那一頁就完成了。
+
+#+CAPTION: 這學期課堂上一起做的網站：臺南天氣小站
+#+name: fig:weather-home
+#+ATTR_LATEX: :width 300
+#+ATTR_ORG: :width 300
+#+ATTR_HTML: :width 500
+[[file:images/weather-home.png]]
+
+這學期你會看到三個網站，用途不一樣：
+| 網站             | 用途                                   | 哪裡看                                              |
+|------------------+----------------------------------------+-----------------------------------------------------|
+| 空樣板           | 你的起點，從它建立自己的 repo          | https://github.com/letranger/python-for-ai-template |
+| 臺南天氣小站     | 上課一起做，這份教材教的就是它         | 這一頁                                              |
+| 臺南登革熱觀察站 | 老師做的完整成品，看看做到底可以多豐富 | https://python-for-ai-showcase.streamlit.app/       |
+
+每一週做哪一頁：
+| 週 | 主題             | 天氣小站的頁面  | 檔案                  | 資料從哪裡來               |
+|----+------------------+-----------------+-----------------------+----------------------------|
+|  3 | 首頁             | 首頁            | =pages/home.py=       | 老師給的 7 月資料檔        |
+|  4 | NumPy            | 七月氣溫計算機  | =pages/p1_numpy.py=   | 老師給的 7 月資料檔        |
+|  5 | Pandas           | 整年天氣查詢    | =pages/p2_pandas.py=  | 程式自己上網抓整年的資料   |
+|  6 | Matplotlib       | 天氣圖表        | =pages/p3_charts.py=  | 程式自己上網抓整年的資料   |
+|  7 | 網路爬蟲         | 一週預報        | =pages/p4_crawler.py= | 程式自己上網抓未來 7 天    |
+|  8 | 生成式 AI（一）  | AI 天氣小幫手   | =pages/p5_ai.py=      | 一週預報 + 校內語言模型    |
+|  9 | 生成式 AI（二）  | AI 天氣小幫手   | =pages/p5_ai.py=      | 你上傳的文字檔             |
+
+* 開始之前
+:PROPERTIES:
+:CUSTOM_ID: ws-setup
+:END:
+** 資料從哪裡來
+天氣資料來自 [[https://open-meteo.com/][Open-Meteo]]，不用註冊、不用金鑰，程式可以直接抓。這學期會用到它的兩種資料：
+| 資料           | 內容                                   | 哪幾週用   |
+|----------------+----------------------------------------+------------|
+| 歷史天氣       | 2025 年臺南每天的最高溫、最低溫、雨量  | 第 3～6 週 |
+| 天氣預報       | 臺南未來 7 天的氣溫和降雨機率          | 第 7～8 週 |
+
+#+begin_quote
+Open-Meteo 的歷史資料是用氣象模式回推出來的，不是氣象署測站的實測值，數字會有一點出入。用別人的資料時，要在首頁老實寫出來源和限制。
+#+end_quote
+
+** 執行方式
+在 PyCharm 的終端機輸入：
+#+begin_src shell -r -n :results output :exports both
+python3 -m streamlit run app.py
+#+end_src
+瀏覽器會自動打開網站。改了程式存檔之後，按網頁右上角的 ~Rerun~ 就會更新。要結束程式，在終端機按 =Ctrl + C= 。
+
+** 每次新增一頁的四個步驟
+:PROPERTIES:
+:CUSTOM_ID: ws-four-steps
+:END:
+第 4 週開始，每一週都是同樣的四個步驟：
+1. 在 =pages/= 裡建這一週的檔案（檔名看上面的表）
+2. 打開 =app.py= ，在 =pages= 清單裡加一行 =st.Page(...)=
+3. 寫這一頁的內容
+4. commit、push，打開自己的網址，確認左邊多了一頁
+
+天氣小站全部做完之後， =app.py= 會長這樣。每一週只要加自己那一行：
+#+begin_src python -r -n :results output :exports both
+import streamlit as st
+
+st.set_page_config(page_title="臺南天氣小站", page_icon="🌤️", layout="wide")
+
+# 左邊側欄有哪些頁面，由這個清單決定。
+# 每學完一個主題：先在 pages/ 裡建一個新檔案，再到這裡加一行。
+pages = [
+    st.Page("pages/home.py", title="首頁", icon="🏠", default=True),
+    st.Page("pages/p1_numpy.py", title="七月氣溫計算機", icon="🔢"),
+    st.Page("pages/p2_pandas.py", title="整年天氣查詢", icon="📋"),
+    st.Page("pages/p3_charts.py", title="天氣圖表", icon="📊"),
+    st.Page("pages/p4_crawler.py", title="一週預報", icon="🌐"),
+    st.Page("pages/p5_ai.py", title="AI 天氣小幫手", icon="🤖"),
+]
+
+st.navigation(pages).run()
+#+end_src
+
+* 第 3 週：首頁
+:PROPERTIES:
+:CUSTOM_ID: ws-home
+:END:
+首頁要有三項必做：介紹主題、寫出資料來源、預覽資料，再從選做清單挑至少兩項。
+
+** 準備：把資料檔放進 data/
+下載老師準備好的 [[file:datasets/tainan_2025_07.csv][tainan_2025_07.csv]] ，放進專案的 =data/= 資料夾。這個檔案是 2025 年 7 月臺南每天的天氣，一列是一天：
+#+begin_example
+日期,最高溫,最低溫,雨量
+2025-07-01,33.6,25.8,0.30
+2025-07-02,32.9,26.3,2.60
+2025-07-03,33.0,27.2,0.30
+#+end_example
+
+** Step 1：編號和網站名稱
+打開 =pages/home.py= ，把內容換成下面這樣。 =STUDENT_ID= 要填你自己的編號。
+#+begin_src python -r -n :results output :exports both
+# ===== Step 1：編號和網站名稱 =====
+import pandas as pd
+import streamlit as st
+
+STUDENT_ID = "老師上課示範"
+
+st.title("🌤️ 臺南天氣小站")
+st.caption(f"作者：{STUDENT_ID}")
+#+end_src
+
+** Step 2：必做 1，介紹主題
+=st.header= 是中標題。一段話太長時可以拆成好幾行字串放在括號裡，Python 會自動接起來。
+#+begin_src python -r -n :results output :exports both
+# ===== Step 2：必做 1，介紹主題 =====
+st.header("這個網站在看什麼")
+st.write(
+    "臺南的夏天到底有多熱？哪個月最常下雨？"
+    "這個網站用 2025 年臺南每天的最高溫、最低溫和雨量來找答案。"
+)
+#+end_src
+
+** Step 3：必做 2，資料來源
+=st.info= 會顯示一個藍色的提示框，適合放「要特別注意的事」。
+#+begin_src python -r -n :results output :exports both
+# ===== Step 3：必做 2，資料來源 =====
+st.header("資料來源")
+st.write("Open-Meteo 歷史天氣資料：https://open-meteo.com/")
+st.info("這份資料是用氣象模式回推出來的，不是氣象署測站的實測值，數字會有一點出入。")
+#+end_src
+
+** Step 4：必做 3，預覽資料
+=pd.read_csv= 把 CSV 檔讀成一張表格（DataFrame）， =st.dataframe= 把表格畫在網頁上。這兩行先照著打，Pandas 第 5 週會正式教。
+#+begin_src python -r -n :results output :exports both
+# ===== Step 4：必做 3，預覽資料 =====
+st.header("資料長什麼樣子")
+df = pd.read_csv("data/tainan_2025_07.csv")
+st.write("下面是 2025 年 7 月的資料，一列是一天。")
+st.dataframe(df, hide_index=True)
+#+end_src
+
+** Step 5：選做，三個數字和可以展開的區塊
+=st.columns(3)= 把版面分成三欄， =st.metric= 顯示一個大大的數字。 =len(df)= 是表格有幾列， =len(df.columns)= 是有幾欄。
+#+begin_src python -r -n :results output :exports both
+# ===== Step 5：選做，三個數字和可以展開的區塊 =====
+c1, c2, c3 = st.columns(3)
+c1.metric("資料筆數", f"{len(df)} 天")
+c2.metric("欄位數", f"{len(df.columns)} 欄")
+c3.metric("資料月份", "2025 年 7 月")
+
+with st.expander("我為什麼選這個主題"):
+    st.write("每天出門前都會看天氣，但我從來沒有把一整年的天氣放在一起看過。")
+#+end_src
+
+~換成你的資料~ ：把標題、介紹、資料來源換成你的主題，把 =data/= 裡的檔名換成你的 CSV。選做的兩項可以和老師不一樣。
+
+* 第 4 週：NumPy──七月氣溫計算機
+:PROPERTIES:
+:CUSTOM_ID: ws-numpy
+:END:
+這一頁只用 NumPy：把 7 月 31 天的資料讀成陣列，用滑桿和選項即時計算。
+
+#+CAPTION: 第 4 週完成的頁面
+#+name: fig:weather-p1
+#+ATTR_LATEX: :width 300
+#+ATTR_ORG: :width 300
+#+ATTR_HTML: :width 500
+[[file:images/weather-p1-numpy.png]]
+
+** 準備
+1. 在 =pages/= 裡新增檔案 =p1_numpy.py=
+2. 在 =app.py= 的 =pages= 清單加一行：
+#+begin_src python -r -n :results output :exports both
+    st.Page("pages/p1_numpy.py", title="七月氣溫計算機", icon="🔢"),
+#+end_src
+
+** Step 1：把檔案讀成陣列
+=np.loadtxt= 把文字檔讀成陣列。陣列裡只能放數字，所以要跳過第一列的欄位名稱（ =skiprows=1= ），也不讀日期那一欄（ =usecols=(1, 2, 3)= ）。
+
+讀進來的是 ~二維陣列~ ： =data.shape= 是 =(31, 3)= ，代表 31 列（31 天）、3 欄（最高溫、最低溫、雨量）。
+#+begin_src python -r -n :results output :exports both
+# ===== Step 1：把檔案讀成陣列 =====
+import numpy as np
+import streamlit as st
+
+st.title("🔢 七月氣溫計算機")
+st.write("用 NumPy 陣列計算 2025 年 7 月臺南的天氣：一個陣列裝 31 天的數字。")
+
+# 跳過第一列的欄位名稱，只讀第 1、2、3 欄（第 0 欄是日期，不是數字）
+data = np.loadtxt(
+    "data/tainan_2025_07.csv",
+    delimiter=",", skiprows=1, usecols=(1, 2, 3), encoding="utf-8",
+)
+st.write("陣列的形狀：", data.shape)
+#+end_src
+
+** Step 2：切出三個一維陣列
+=data[:, 0]= 的意思是「每一列都要，只拿第 0 欄」，得到一個長度 31 的一維陣列。
+#+begin_src python -r -n :results output :exports both
+# ===== Step 2：切出三個一維陣列 =====
+high = data[:, 0]    # 每一列的第 0 欄：最高溫
+low = data[:, 1]     # 每一列的第 1 欄：最低溫
+rain = data[:, 2]    # 每一列的第 2 欄：雨量
+
+with st.expander("看最高溫的陣列"):
+    st.write(high)
+#+end_src
+
+** Step 3：統計函式
+陣列自己就會算平均、最大值、總和，不用寫迴圈。 =argmax()= 回答的是「最大值在第幾格」；第 0 格是 7 月 1 日，所以要加 1。
+#+begin_src python -r -n :results output :exports both
+# ===== Step 3：統計函式 =====
+st.header("這個月的統計")
+c1, c2, c3, c4 = st.columns(4)
+c1.metric("平均最高溫 mean()", f"{high.mean():.1f} °C")
+c2.metric("最熱的一天 max()", f"{high.max():.1f} °C")
+c3.metric("最熱是哪一天 argmax()", f"7 月 {high.argmax() + 1} 日")
+c4.metric("整個月的雨量 sum()", f"{rain.sum():.0f} mm")
+#+end_src
+
+** Step 4：向量化，一行算完 31 天
+兩個一樣長的陣列可以直接相減，每一格各自相減。陣列乘一個數字，每一格都會乘。這叫 ~向量化~ ：一行程式算完 31 天。
+#+begin_src python -r -n :results output :exports both
+# ===== Step 4：向量化，一行算完 31 天 =====
+st.header("一行算完 31 天")
+diff = high - low            # 兩個陣列相減：每一天的溫差
+st.write(f"溫差最大的一天是 7 月 {diff.argmax() + 1} 日，差了 {diff.max():.1f} 度。")
+
+unit = st.radio("最高溫要用哪一種單位看", ["攝氏", "華氏"], horizontal=True)
+if unit == "華氏":
+    st.write(high * 9 / 5 + 32)   # 陣列乘一個數字：每一格都乘
+else:
+    st.write(high)
+#+end_src
+~試試看~ ：切到華氏，陣列裡 31 個數字是不是全部一起變了？
+
+** Step 5：用條件挑出資料
+=high >= limit= 會得到一個 ~布林陣列~ ，每一格是 True 或 False。True 當成 1、False 當成 0，所以 =hot.sum()= 就是「有幾天」。把布林陣列放進中括號，可以只挑出 True 的那幾格。
+#+begin_src python -r -n :results output :exports both
+# ===== Step 5：用條件挑出資料 =====
+st.header("有幾天超過這個溫度")
+limit = st.slider("最高溫門檻（°C）", 27.0, 34.0, 32.0, step=0.5)
+hot = high >= limit          # 布林陣列：每一天是 True 還是 False
+days = np.arange(1, 32)      # 1, 2, 3, ..., 31
+st.write(f"最高溫在 {limit} 度以上的有 **{hot.sum()}** 天。")
+st.write("是這幾天：", days[hot])
+#+end_src
+
+** Step 6：切片，只看其中幾天
+=st.slider= 的預設值給兩個數字，就會變成可以拉兩端的範圍滑桿，回傳兩個值。
+#+begin_src python -r -n :results output :exports both
+# ===== Step 6：切片，只看其中幾天 =====
+st.header("只看其中幾天")
+start, end = st.slider("從幾日到幾日", 1, 31, (1, 7))
+part = high[start - 1:end]   # 第 1 日放在第 0 格，所以要減 1
+st.write(f"7 月 {start} 日到 {end} 日的平均最高溫是 **{part.mean():.1f}** °C。")
+st.write(part)
+#+end_src
+
+~換成你的資料~ ：從你的 CSV 挑一到三個數字欄讀成陣列，做出統計數字，再加至少一個滑桿，讓畫面上的數字跟著變。
+
+* 第 5 週：Pandas──整年天氣查詢
+:PROPERTIES:
+:CUSTOM_ID: ws-pandas
+:END:
+從這一週開始，資料不再用老師給的檔案，而是程式自己上網抓整年 365 天的資料。
+
+#+CAPTION: 第 5 週完成的頁面
+#+name: fig:weather-p2
+#+ATTR_LATEX: :width 300
+#+ATTR_ORG: :width 300
+#+ATTR_HTML: :width 500
+[[file:images/weather-p2-pandas.png]]
+
+** 準備
+1. 在 =pages/= 裡新增檔案 =p2_pandas.py=
+2. 在 =app.py= 的 =pages= 清單加一行：
+#+begin_src python -r -n :results output :exports both
+    st.Page("pages/p2_pandas.py", title="整年天氣查詢", icon="📋"),
+#+end_src
+
+** Step 1：從網路上把整年的資料讀進來
+=pd.read_csv= 的括號裡除了放檔名，也可以直接放 ~網址~ 。這個網址的意思是：臺南的位置（北緯 23.0、東經 120.2）、2025 年 1 月 1 日到 12 月 31 日、每天的最高溫、最低溫和雨量，用 CSV 格式回傳。
+
+把網址貼到瀏覽器可以先看看它回傳什麼：前三行是經緯度的說明，第四行才是欄位名稱，所以要 =skiprows=3= 。
+
+=@st.cache_data= 寫在函式上面，意思是「這個函式算過一次就把結果記住」。Streamlit 每按一下就會把整支程式重跑一次，沒有這一行的話，每按一下都會重新上網抓資料。
+#+begin_src python -r -n :results output :exports both
+# ===== Step 1：從網路上把整年的資料讀進來 =====
+import pandas as pd
+import streamlit as st
+
+URL = (
+    "https://archive-api.open-meteo.com/v1/archive"
+    "?latitude=23.0&longitude=120.2"
+    "&start_date=2025-01-01&end_date=2025-12-31"
+    "&daily=temperature_2m_max,temperature_2m_min,precipitation_sum"
+    "&timezone=Asia%2FTaipei&format=csv"
+)
+
+
+@st.cache_data          # 抓過一次就記住，不要每按一下就重抓
+def load():
+    df = pd.read_csv(URL, skiprows=3)                # 前三行是經緯度說明，不是資料
+    df.columns = ["日期", "最高溫", "最低溫", "雨量"]   # 原本的欄名太長，換成中文
+    df["月份"] = pd.to_datetime(df["日期"]).dt.month   # 從日期算出月份
+    return df
+
+
+st.title("📋 整年天氣查詢")
+st.write("用 Pandas 篩選和分組：2025 年臺南 365 天的天氣。")
+
+df = load()
+st.write(f"共 {len(df)} 列、{len(df.columns)} 欄。")
+#+end_src
+
+** Step 2：篩選，只看某一個月
+=df["月份"] == month= 會得到一整欄的 True／False，放進 =df[...]= 就只留下 True 的那些列。這和上週 NumPy 的布林陣列是同一個想法。
+#+begin_src python -r -n :results output :exports both
+# ===== Step 2：篩選，只看某一個月 =====
+st.header("選一個月來看")
+month = st.selectbox("月份", list(range(1, 13)), index=6)
+one = df[df["月份"] == month]
+
+c1, c2, c3 = st.columns(3)
+c1.metric("平均最高溫", f"{one['最高溫'].mean():.1f} °C")
+c2.metric("最低的最低溫", f"{one['最低溫'].min():.1f} °C")
+c3.metric("這個月的雨量", f"{one['雨量'].sum():.0f} mm")
+#+end_src
+
+** Step 3：再加一個條件
+篩選過的表格可以再篩一次。
+#+begin_src python -r -n :results output :exports both
+# ===== Step 3：再加一個條件 =====
+if st.checkbox("只看有下雨的日子"):
+    one = one[one["雨量"] > 0]
+
+st.write(f"符合條件的有 {len(one)} 天。")
+st.dataframe(one, hide_index=True)
+#+end_src
+~試試看~ ：1 月有幾天下雨？7 月呢？
+
+** Step 4：分組，12 個月比一比
+=groupby("月份")= 把 365 列依月份分成 12 組，後面接 =.mean()= 或 =.sum()= ，每一組各算一個數字。 =idxmax()= 回答的是「最大值在哪一列」，在這裡就是哪一個月。
+#+begin_src python -r -n :results output :exports both
+# ===== Step 4：分組，12 個月比一比 =====
+st.header("12 個月比一比")
+summary = df.groupby("月份")[["最高溫", "最低溫"]].mean().round(1)
+summary["總雨量"] = df.groupby("月份")["雨量"].sum().round(0)
+st.dataframe(summary)
+
+hottest = summary["最高溫"].idxmax()
+wettest = summary["總雨量"].idxmax()
+st.write(f"平均最高溫最高的是 **{hottest} 月**，雨下最多的是 **{wettest} 月**。")
+#+end_src
+
+** Step 5：檢查有沒有缺資料
+拿到別人的資料，要先檢查有沒有空格。 =df.isna().sum()= 會算出每一欄有幾格是空的。這份資料很乾淨，全部都是 0。
+#+begin_src python -r -n :results output :exports both
+# ===== Step 5：檢查有沒有缺資料 =====
+with st.expander("每一欄有幾格是空的"):
+    st.write(df.isna().sum())
+#+end_src
+
+~換成你的資料~ ：用 =pd.read_csv= 讀你的 CSV，做出至少一個篩選條件和一個分組統計。
+
+* 第 6 週：Matplotlib──天氣圖表
+:PROPERTIES:
+:CUSTOM_ID: ws-charts
+:END:
+用同一份整年的資料畫四種圖，用下拉選單切換。
+
+#+CAPTION: 第 6 週完成的頁面
+#+name: fig:weather-p3
+#+ATTR_LATEX: :width 300
+#+ATTR_ORG: :width 300
+#+ATTR_HTML: :width 500
+[[file:images/weather-p3-charts.png]]
+
+** 準備
+1. 在 =pages/= 裡新增檔案 =p3_charts.py=
+2. 在 =app.py= 的 =pages= 清單加一行：
+#+begin_src python -r -n :results output :exports both
+    st.Page("pages/p3_charts.py", title="天氣圖表", icon="📊"),
+#+end_src
+3. 在專案最上層新增一個檔案 =packages.txt= ，內容只有一行。它讓雲端的網站安裝中文字型，圖上的中文字才不會變成方塊：
+#+begin_example
+fonts-noto-cjk
+#+end_example
+
+** Step 1：讀資料，設定中文字型
+讀資料的部分和上週一樣，只多了一行把「日期」從文字變成真正的日期，這樣畫圖時橫軸才會照時間排。
+
+=plt.rcParams["font.sans-serif"]= 那一行列出好幾種中文字型，Matplotlib 會依序找電腦裡有的那一種。
+#+begin_src python -r -n :results output :exports both
+# ===== Step 1：讀資料，設定中文字型 =====
+import matplotlib.pyplot as plt
+import pandas as pd
+import streamlit as st
+
+# 讓 Matplotlib 能顯示中文：依序找電腦裡有的字型（Windows、Mac、雲端）
+plt.rcParams["font.sans-serif"] = [
+    "Microsoft JhengHei", "PingFang TC", "Arial Unicode MS", "Noto Sans CJK JP",
+]
+plt.rcParams["axes.unicode_minus"] = False
+
+URL = (
+    "https://archive-api.open-meteo.com/v1/archive"
+    "?latitude=23.0&longitude=120.2"
+    "&start_date=2025-01-01&end_date=2025-12-31"
+    "&daily=temperature_2m_max,temperature_2m_min,precipitation_sum"
+    "&timezone=Asia%2FTaipei&format=csv"
+)
+
+
+@st.cache_data
+def load():
+    df = pd.read_csv(URL, skiprows=3)
+    df.columns = ["日期", "最高溫", "最低溫", "雨量"]
+    df["日期"] = pd.to_datetime(df["日期"])
+    df["月份"] = df["日期"].dt.month
+    return df
+
+
+st.title("📊 天氣圖表")
+st.write("用 Matplotlib 畫圖：選一種圖來看。")
+
+df = load()
+#+end_src
+
+** Step 2：用選單決定要畫哪一種圖
+=plt.subplots()= 會給你兩樣東西： =fig= 是整張圖， =ax= 是裡面的座標軸，之後都是對 =ax= 下指令。
+#+begin_src python -r -n :results output :exports both
+# ===== Step 2：用選單決定要畫哪一種圖 =====
+kind = st.selectbox(
+    "圖表",
+    ["整年氣溫（折線圖）", "每月雨量（長條圖）", "最高溫分布（直方圖）", "最高溫和雨量（散布圖）"],
+)
+
+fig, ax = plt.subplots(figsize=(9, 4))
+#+end_src
+
+** Step 3：折線圖
+一個 =ax.plot= 畫一條線，畫兩次就有兩條。 =label= 是這條線的名字， =ax.legend()= 把名字顯示成圖例。
+#+begin_src python -r -n :results output :exports both
+# ===== Step 3：折線圖 =====
+if kind == "整年氣溫（折線圖）":
+    ax.plot(df["日期"], df["最高溫"], color="tomato", label="最高溫")
+    ax.plot(df["日期"], df["最低溫"], color="steelblue", label="最低溫")
+    ax.set_xlabel("日期")
+    ax.set_ylabel("氣溫（°C）")
+    ax.set_title("2025 年臺南每日氣溫")
+    ax.legend()
+#+end_src
+
+** Step 7：把圖放進網頁（先做這一步）
+平常畫圖最後是 =plt.show()= ，在 Streamlit 裡換成 =st.pyplot(fig)= 。 ~這一行要永遠留在檔案的最後面~ ，先把它打好，就能看到折線圖了。接下來的 Step 4～6 都要插在它的 ~上面~ 。
+#+begin_src python -r -n :results output :exports both
+# ===== Step 7：把圖放進網頁 =====
+st.pyplot(fig)
+#+end_src
+
+** Step 4：長條圖
+先用上週學的 =groupby= 算出每個月的總雨量，再畫成長條圖。
+#+begin_src python -r -n :results output :exports both
+# ===== Step 4：長條圖 =====
+elif kind == "每月雨量（長條圖）":
+    monthly = df.groupby("月份")["雨量"].sum()
+    ax.bar(monthly.index, monthly.values, color="steelblue")
+    ax.set_xticks(range(1, 13))
+    ax.set_xlabel("月份")
+    ax.set_ylabel("雨量（mm）")
+    ax.set_title("2025 年臺南每月雨量")
+#+end_src
+
+** Step 5：直方圖
+直方圖看的是「分布」：把最高溫分成幾組，數每一組有幾天。用滑桿改變組數，看看圖的形狀怎麼變。
+#+begin_src python -r -n :results output :exports both
+# ===== Step 5：直方圖 =====
+elif kind == "最高溫分布（直方圖）":
+    bins = st.slider("分成幾組", 5, 30, 12)
+    ax.hist(df["最高溫"], bins=bins, color="tomato", edgecolor="white")
+    ax.set_xlabel("最高溫（°C）")
+    ax.set_ylabel("天數")
+    ax.set_title("一年裡各種最高溫出現幾天")
+#+end_src
+
+** Step 6：散布圖
+散布圖一個點是一天，橫軸是最高溫，縱軸是雨量，用來看兩件事有沒有關係。 =alpha=0.5= 讓點變半透明，疊在一起的地方顏色會比較深。
+#+begin_src python -r -n :results output :exports both
+# ===== Step 6：散布圖 =====
+else:
+    ax.scatter(df["最高溫"], df["雨量"], color="steelblue", alpha=0.5)
+    ax.set_xlabel("最高溫（°C）")
+    ax.set_ylabel("雨量（mm）")
+    ax.set_title("一點是一天：最高溫和雨量")
+#+end_src
+~試試看~ ：下大雨的日子，最高溫通常比較高還是比較低？
+
+~換成你的資料~ ：用你的資料畫至少兩種圖，每張圖都要有標題和兩個軸的名稱，並且用一個選單或滑桿改變圖的內容。
+
+* 第 7 週：網路爬蟲──一週預報
+:PROPERTIES:
+:CUSTOM_ID: ws-crawler
+:END:
+前兩週的資料是固定的 2025 年。這一週讓程式去抓 ~現在~ 的資料：未來 7 天的天氣預報。
+
+#+CAPTION: 第 7 週完成的頁面
+#+name: fig:weather-p4
+#+ATTR_LATEX: :width 300
+#+ATTR_ORG: :width 300
+#+ATTR_HTML: :width 500
+[[file:images/weather-p4-crawler.png]]
+
+** 準備
+1. 在 =pages/= 裡新增檔案 =p4_crawler.py=
+2. 在 =app.py= 的 =pages= 清單加一行：
+#+begin_src python -r -n :results output :exports both
+    st.Page("pages/p4_crawler.py", title="一週預報", icon="🌐"),
+#+end_src
+3. 打開 =requirements.txt= ，在最後加一行 =requests= 。沒有加的話，自己的電腦跑得起來，雲端的網站卻會出現錯誤。
+
+** Step 1：用 requests 向網站要資料
+=requests.get= 就是程式版的「打開網址」。網址後面要帶的條件（哪裡、要哪些資料、幾天）寫成一個 dict 放在 =params= 。
+
+對方回傳的是 ~JSON~ ：一種用文字表示資料的格式，長得很像 Python 的 dict 和 list。 =r.json()= 把它變成真正的 dict。
+
+=ttl=3600= 的意思是記住的結果只保留 3600 秒（一小時），過期才重新抓。
+#+begin_src python -r -n :results output :exports both
+# ===== Step 1：用 requests 向網站要資料 =====
+import pandas as pd
+import requests
+import streamlit as st
+
+URL = "https://api.open-meteo.com/v1/forecast"
+PARAMS = {
+    "latitude": 23.0,
+    "longitude": 120.2,
+    "daily": "temperature_2m_max,temperature_2m_min,precipitation_probability_max",
+    "timezone": "Asia/Taipei",
+    "forecast_days": 7,
+}
+
+
+@st.cache_data(ttl=3600)     # 抓一次記住一小時，不要一直去打擾對方的網站
+def fetch():
+    r = requests.get(URL, params=PARAMS, timeout=30)
+    r.raise_for_status()     # 對方回報錯誤時，直接在這裡停下來
+    return r.json()          # 把 JSON 文字變成 Python 的 dict
+
+
+st.title("🌐 一週預報")
+st.write("按下按鈕，程式會到 Open-Meteo 抓臺南未來 7 天的天氣預報。")
+#+end_src
+
+** Step 2：按了按鈕才去抓
+=st.stop()= 會讓程式停在這裡，後面的都不執行。所以還沒按按鈕時，畫面上只有按鈕和一行提示。
+
+網路上的事情隨時可能失敗（斷線、對方網站當機），所以抓資料要包在 =try= 裡，失敗時顯示看得懂的訊息。
+#+begin_src python -r -n :results output :exports both
+# ===== Step 2：按了按鈕才去抓 =====
+if not st.button("抓取最新預報", type="primary"):
+    st.info("還沒抓資料。按上面的按鈕開始。")
+    st.stop()
+
+try:
+    data = fetch()
+except Exception as e:
+    st.error(f"抓不到資料：{e}")
+    st.stop()
+#+end_src
+
+** Step 3：看看抓回來的 JSON 長什麼樣子
+=st.json= 可以把 dict 畫成能展開、收合的樣子。先看懂資料長什麼樣，才知道要的東西放在哪裡。
+#+begin_src python -r -n :results output :exports both
+# ===== Step 3：看看抓回來的 JSON 長什麼樣子 =====
+with st.expander("抓回來的原始資料（JSON）"):
+    st.json(data)
+#+end_src
+~試試看~ ：展開來找一找，每天的最高溫放在哪一個 key 裡面？
+
+** Step 4：把需要的部分整理成表格
+=data["daily"]= 也是一個 dict，裡面每一個 key 對應一個長度 7 的 list。把它們組成 DataFrame，就可以用前兩週學的方法處理。 =df['最高溫'][1]= 是第 1 列，第 0 列是今天，所以第 1 列是明天。
+#+begin_src python -r -n :results output :exports both
+# ===== Step 4：把需要的部分整理成表格 =====
+daily = data["daily"]        # dict 裡面還有一個 dict
+df = pd.DataFrame({
+    "日期": daily["time"],
+    "最高溫": daily["temperature_2m_max"],
+    "最低溫": daily["temperature_2m_min"],
+    "降雨機率": daily["precipitation_probability_max"],
+})
+
+st.success(f"抓到 {len(df)} 天的預報。")
+c1, c2, c3 = st.columns(3)
+c1.metric("明天最高溫", f"{df['最高溫'][1]} °C")
+c2.metric("明天最低溫", f"{df['最低溫'][1]} °C")
+c3.metric("明天降雨機率", f"{df['降雨機率'][1]} %")
+
+st.dataframe(df, hide_index=True)
+#+end_src
+
+** Step 5：用抓到的資料做判斷
+抓資料不是目的，拿來做判斷才是。這裡篩出降雨機率 50% 以上的日子，提醒要帶傘。
+#+begin_src python -r -n :results output :exports both
+# ===== Step 5：用抓到的資料做判斷 =====
+rainy = df[df["降雨機率"] >= 50]
+if len(rainy) > 0:
+    st.warning("這幾天降雨機率超過一半，記得帶傘：" + "、".join(rainy["日期"]))
+else:
+    st.write("未來 7 天降雨機率都不到一半。")
+
+with st.expander("爬蟲的禮貌"):
+    st.write(
+        "這是對方公開、允許程式來抓的資料。"
+        "程式設定一小時內只抓一次，等待最多 30 秒，避免造成對方網站的負擔。"
+    )
+#+end_src
+
+#+begin_quote
+~爬蟲的禮貌~ ：只抓對方公開、允許程式來抓的資料；不要抓得太頻繁（所以才要 =ttl=3600= ）；設定等待上限（ =timeout=30= ）。
+#+end_quote
+
+~換成你的資料~ ：找一個和你的主題有關、會更新的公開資料來源，做一個按鈕把最新資料抓回來顯示。
+
+* 第 8 週：生成式 AI（一）──聊天機器人
+:PROPERTIES:
+:CUSTOM_ID: ws-ai-chat
+:END:
+把上週抓到的一週預報交給語言模型，做一個可以回答「明天要不要帶傘」的天氣小幫手。
+
+** 準備
+1. 在 =pages/= 裡新增檔案 =p5_ai.py=
+2. 在 =app.py= 的 =pages= 清單加一行：
+#+begin_src python -r -n :results output :exports both
+    st.Page("pages/p5_ai.py", title="AI 天氣小幫手", icon="🤖"),
+#+end_src
+3. 打開 =requirements.txt= ，在最後加一行 =openai=
+4. 在專案裡新增資料夾 =.streamlit= ，裡面新增檔案 =secrets.toml= ，內容是老師發給你的金鑰：
+#+begin_example
+EXO_API_KEY = "老師給你的金鑰"
+#+end_example
+
+#+begin_quote
+~金鑰絕對不能上傳~ 。樣板的 =.gitignore= 已經把 =.streamlit/secrets.toml= 排除在外，所以它不會被 push 到 GitHub。金鑰也不可以直接寫在程式裡。push 之前，先在 PyCharm 的 commit 視窗確認清單裡沒有 =secrets.toml= 。
+#+end_quote
+
+這一頁用的是校內的語言模型（[[https://letranger.github.io/exo-llm/][EXO-LLM]]），只能在校內網路使用。放到雲端的網站連不到校內，這一頁在雲端會顯示錯誤訊息，這是正常的。
+
+** Step 1：連上語言模型
+=st.secrets["EXO_API_KEY"]= 會去讀剛剛那個 =secrets.toml= 。讀不到（例如雲端沒有設定）就顯示提示然後停下來。
+
+=ask= 這個函式負責「把對話交給語言模型，拿回它的回答」。它同時會數問了幾次，超過 =LIMIT= 就不再呼叫模型，避免有人拿你的網站狂問。
+#+begin_src python -r -n :results output :exports both
+# ===== Step 1：連上語言模型 =====
+import json
+
+import requests
+import streamlit as st
+from openai import OpenAI
+
+MODEL = "gpt-oss-120b"
+LIMIT = 10     # 每次打開網頁最多可以問幾次
+
+st.title("🤖 AI 天氣小幫手")
+st.info("這一頁用的是校內的語言模型，只能在校內網路使用。")
+
+# 金鑰放在 Streamlit 的 Secrets，不寫在程式裡
+try:
+    key = st.secrets["EXO_API_KEY"]
+except Exception:
+    st.warning("這個網站還沒有設定金鑰。請在 Secrets 裡設定 EXO_API_KEY。")
+    st.stop()
+
+client = OpenAI(base_url="https://mac.tnfsh.tn.edu.tw:4443/v1", api_key=key)
+
+
+def ask(messages):
+    """把對話交給語言模型，回傳它說的話。"""
+    used = st.session_state.get("used", 0)
+    if used >= LIMIT:
+        return f"這次已經問了 {LIMIT} 次，請重新整理網頁再繼續。"
+    st.session_state["used"] = used + 1
+    r = client.chat.completions.create(model=MODEL, messages=messages)
+    return r.choices[0].message.content
+#+end_src
+
+** Step 2：把一週預報整理成文字，交給 AI 當參考資料
+語言模型不知道今天的天氣，要我們告訴它。這個函式做的事和上週一樣（抓預報），只是最後用 =for= 迴圈把 7 天整理成 7 行文字。
+
+=SYSTEM= 是 ~system prompt~ ：使用者看不到，但每次都會先交給 AI 的一段話，用來規定它的角色、語氣和可以用的資料。
+#+begin_src python -r -n :results output :exports both
+# ===== Step 2：把一週預報整理成文字，交給 AI 當參考資料 =====
+@st.cache_data(ttl=3600)
+def forecast_text():
+    r = requests.get(
+        "https://api.open-meteo.com/v1/forecast",
+        params={
+            "latitude": 23.0,
+            "longitude": 120.2,
+            "daily": "temperature_2m_max,temperature_2m_min,precipitation_probability_max",
+            "timezone": "Asia/Taipei",
+            "forecast_days": 7,
+        },
+        timeout=30,
+    )
+    daily = r.json()["daily"]
+    lines = []
+    for i in range(7):
+        lines.append(
+            f"{daily['time'][i]}：最高 {daily['temperature_2m_max'][i]} 度、"
+            f"最低 {daily['temperature_2m_min'][i]} 度、"
+            f"降雨機率 {daily['precipitation_probability_max'][i]}%"
+        )
+    return "\n".join(lines)
+
+
+SYSTEM = (
+    "你是臺南天氣小幫手，用繁體中文回答，語氣像親切的學長姐，回答不超過五句。"
+    "只能根據下面的一週預報回答，預報裡沒有的事就說不知道，第一筆是今天。\n"
+    + forecast_text()
+)
+#+end_src
+
+** Step 3：聊天機器人
+Streamlit 每按一下就重跑整支程式，一般的變數會被清空。 =st.session_state= 是唯一不會被清空的地方，所以對話紀錄要放在裡面。
+
+對話紀錄是一個 list，每一則訊息是一個 dict： =role= 是誰說的（ =user= 或 =assistant= ）， =content= 是說了什麼。
+
+語言模型本身 ~不會記得~ 之前聊過什麼。每次都要把 system prompt 和全部的對話紀錄一起送出去，它才接得上話。
+#+begin_src python -r -n :results output :exports both
+# ===== Step 3：聊天機器人 =====
+def chat():
+    # 對話紀錄放在 session_state，程式重跑也不會不見
+    if "messages" not in st.session_state:
+        st.session_state["messages"] = []
+
+    # 先把之前的對話畫出來
+    for m in st.session_state["messages"]:
+        with st.chat_message(m["role"]):
+            st.write(m["content"])
+
+    question = st.chat_input("例如：明天要帶傘嗎？")
+    if not question:
+        return
+
+    st.session_state["messages"].append({"role": "user", "content": question})
+    with st.chat_message("user"):
+        st.write(question)
+
+    # 每次都要把 system prompt 和全部的對話紀錄一起送出去，AI 才記得前面聊過什麼
+    try:
+        with st.spinner("AI 思考中…"):
+            answer = ask([{"role": "system", "content": SYSTEM}] + st.session_state["messages"])
+    except Exception as e:
+        st.error(f"呼叫語言模型失敗：{e}")
+        return
+
+    st.session_state["messages"].append({"role": "assistant", "content": answer})
+    with st.chat_message("assistant"):
+        st.write(answer)
+#+end_src
+
+這一週先在檔案最後面加一行，直接呼叫 =chat()= ：
+#+begin_src python -r -n :results output :exports both
+chat()
+#+end_src
+~試試看~ ：問「明天要帶傘嗎？」，再接著問「那後天呢？」。它知道你在問什麼嗎？把 =SYSTEM= 裡的語氣改成別的角色，回答有什麼不一樣？
+
+~換成你的資料~ ：把你的資料整理成一段文字放進 system prompt，做一個只回答你這個主題的聊天機器人。
+
+* 第 9 週：生成式 AI（二）──文件處理
+:PROPERTIES:
+:CUSTOM_ID: ws-ai-doc
+:END:
+同一頁再加一個功能：上傳一份文字檔，請 AI 整理成你指定的格式。
+
+** 準備
+先把上週加在檔案最後面的那一行 =chat()= ~刪掉~ ，這一週的程式接在後面。
+
+** Step 4～6：上傳文字檔，請 AI 整理
+這個函式分三段：
+- ~Step 4~ ： =st.file_uploader= 讓使用者上傳檔案。 =file.read().decode("utf-8")= 把檔案內容變成字串， =[:3000]= 只取前 3000 個字，避免一次送太多。
+- ~Step 5~ ：想要 AI 用什麼格式回答，就在提示裡 ~明確寫出來~ 。三種格式對應三句不同的要求。
+- ~Step 6~ ：AI 回傳的 JSON 只是一段文字， =json.loads= 才能把它變成 Python 的 list，再用 =st.dataframe= 畫成表格。AI 不一定每次都照規定回答，所以要用 =try= 包起來，失敗時顯示原文。
+#+begin_src python -r -n :results output :exports both
+# ===== Step 4：上傳文字檔，請 AI 整理 =====
+def doc():
+    st.write("上傳一份文字檔（例如校外教學行程、活動通知），請 AI 整理重點。")
+    file = st.file_uploader("文字檔（.txt）", type="txt")
+    style = st.selectbox("整理成什麼格式", ["條列重點", "表格", "JSON"])
+    length = st.select_slider("長短", ["精簡", "普通", "詳細"], value="普通")
+    tone = st.radio("語氣", ["正式", "輕鬆"], horizontal=True)
+
+    if file is None:
+        st.info("先上傳一個檔案。")
+        return
+
+    # 最多只送前 3000 個字，避免一次送太多
+    text = file.read().decode("utf-8", errors="replace")[:3000]
+    with st.expander("檔案內容"):
+        st.text(text)
+
+    if not st.button("請 AI 整理", type="primary"):
+        return
+
+    # ===== Step 5：在提示裡指定輸出格式 =====
+    if style == "JSON":
+        want = '只輸出一個 JSON 陣列，每個元素有 "項目" 和 "說明" 兩個欄位，不要輸出其他文字。'
+    elif style == "表格":
+        want = "用 Markdown 表格輸出，欄位是「項目」和「說明」。"
+    else:
+        want = "用條列式輸出重點。"
+
+    prompt = f"請整理下面的文件。{want}內容要{length}，語氣要{tone}。\n\n{text}"
+
+    try:
+        with st.spinner("AI 整理中…"):
+            answer = ask([{"role": "user", "content": prompt}])
+    except Exception as e:
+        st.error(f"呼叫語言模型失敗：{e}")
+        return
+
+    # ===== Step 6：把 JSON 變成表格 =====
+    if style == "JSON":
+        try:
+            # 只取第一個 [ 到最後一個 ] 之間的文字，AI 有時會在前後多說話
+            rows = json.loads(answer[answer.find("["):answer.rfind("]") + 1])
+            st.dataframe(rows, hide_index=True)
+        except Exception:
+            st.warning("AI 回傳的不是合格的 JSON，先顯示原文。")
+            st.code(answer)
+    else:
+        st.write(answer)
+#+end_src
+
+** Step 7：兩個頁籤
+=st.tabs= 把一頁分成兩個頁籤，聊天和整理文件各放一個。
+#+begin_src python -r -n :results output :exports both
+# ===== Step 7：兩個頁籤 =====
+tab1, tab2 = st.tabs(["💬 聊天", "📄 整理文件"])
+with tab1:
+    chat()
+with tab2:
+    doc()
+#+end_src
+~試試看~ ：用記事本打一段校外教學的行程，存成 =.txt= 上傳。同一份文件分別選「條列重點」「表格」「JSON」，看看結果差在哪裡。
+
+~換成你的資料~ ：做一個和你的主題有關的文件處理功能，至少讓使用者選一種輸出格式。
+
+* 做完之後
+:PROPERTIES:
+:CUSTOM_ID: ws-after
+:END:
+到第 9 週，你的網站應該有首頁加五頁，每一頁都是「可以操作的東西」。第 10 週期中展示時，用你自己的網址展示。
+
+每一頁完成後都要檢查：
+- 在自己的電腦上跑得起來，沒有紅色的錯誤訊息
+- 已經 commit、push，打開自己的網址看得到新的一頁
+- 用到新套件時， =requirements.txt= 有加
+- 資料來源寫在首頁
