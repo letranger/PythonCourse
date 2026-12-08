@@ -1,0 +1,2130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-TW" xml:lang="zh-TW">
+<head>
+<!-- 2026-12-08 Tue 12:13 -->
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>教案完整版｜高一上：Python簡介</title>
+<meta name="author" content="顏永進" />
+<meta name="generator" content="Org Mode" />
+<style type="text/css">
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'JavaScript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
+</style>
+<link rel="stylesheet" type="text/css" href="../../css/muse.css" />
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">教案完整版｜高一上：Python簡介
+<br />
+<span class="subtitle">115學年度高級中等學校新興科技教育課程教案　國立臺南第一高級中學</span>
+</h1>
+<div id="table-of-contents" role="doc-toc">
+<h2>&#30446;&#37636;</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#orgaa52eab">一、設計理念</a></li>
+<li><a href="#org3bd5340">二、與聯盟所選之新興科技教育主題的定位和連結</a></li>
+<li><a href="#org4c6f274">三、教案概述</a>
+<ul>
+<li><a href="#orgd8f040d">基本資料</a></li>
+<li><a href="#orgf2755c4">課程架構圖</a></li>
+<li><a href="#org633714e">教學綱要</a></li>
+<li><a href="#org54ec0a5">融入之學習領域</a></li>
+<li><a href="#orgd6d60a6">融入之重大議題</a></li>
+<li><a href="#org982ec4c">學習目標</a></li>
+</ul>
+</li>
+<li><a href="#org618879c">四、評量方式</a>
+<ul>
+<li><a href="#org2902418">各學習目標之具體評量方式</a></li>
+<li><a href="#org5f75d80">評量工具與評量規準</a></li>
+<li><a href="#org50cbcc5">成績計算</a></li>
+</ul>
+</li>
+<li><a href="#orgf999352">五、教學活動設計</a>
+<ul>
+<li><a href="#orge31e669">課程資料</a></li>
+<li><a href="#org39ca172">跨域素養</a></li>
+<li><a href="#orgb4812df">學習目標</a></li>
+<li><a href="#org4b5c854">教學大綱</a></li>
+<li><a href="#orgcd696f6">單元一：Python 基礎語法</a></li>
+<li><a href="#org4eb8a13">期中考（第 9 週，2 節）</a></li>
+<li><a href="#org42e5d1c">單元二：迴圈進階與容器資料型別</a></li>
+<li><a href="#org4ff7b8f">單元三：函式、遞迴與綜合應用</a></li>
+<li><a href="#orga6bece2">期末考（第 18 週，2 節）</a></li>
+</ul>
+</li>
+<li><a href="#orga976721">六、教材</a></li>
+</ul>
+</div>
+</div>
+<p>
+這是草稿，供逐步修訂。課程內容依 <a href="syllabus.html">課程大綱</a>；下學期見 <a href="full-plan-2-python-for-ai.html">教案完整版｜高一下：Python for AI</a>。
+</p>
+<div id="outline-container-orgaa52eab" class="outline-2">
+<h2 id="orgaa52eab">一、設計理念</h2>
+<div class="outline-text-2" id="text-orgaa52eab">
+<p>
+Python 是各領域共同使用的工具，從資料處理、機器學習到網站製作都用得到。這門課是高一學生的第一門文字式程式設計課，目標不是把語法背完，而是讓學生能把一個問題拆成步驟、再用程式表達出來。
+</p>
+
+<ol class="org-ol">
+<li>以運算思維為主軸：從變數、判斷、迴圈到函式與遞迴，每個單元都以「這個問題要怎麼拆」開始，語法是拿來表達想法的工具。</li>
+<li>以上機實作為主：每週兩節課保留 30～40 分鐘，讓學生在課堂上做 Moodle 上的當週作業，遇到問題可以當場問；寫不完的回家寫，有繳交期限。</li>
+<li>為後續課程打底：高一下「Python for AI」要用到 List、Dict、函式與模組；高二「AI偵探社」要用到資料處理與模型實作，都以這學期的內容為先備。</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org3bd5340" class="outline-2">
+<h2 id="org3bd5340">二、與聯盟所選之新興科技教育主題的定位和連結</h2>
+<div class="outline-text-2" id="text-org3bd5340">
+<p>
+本課程屬於八大主題中的「人工智慧與自動化技術」，是主題樹最底層的基礎端課程。學生在這學期學會 Python 的語法與運算思維，下學期銜接「Python for AI」（資料處理、視覺化、爬蟲與生成式 AI 應用），高二再銜接進階端的「AI偵探社」系列（判別式 AI、生成式 AI）。
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">學期</th>
+<th scope="col" class="org-left">課程</th>
+<th scope="col" class="org-left">在主題樹中的位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">高一上</td>
+<td class="org-left">Python簡介（本課程）</td>
+<td class="org-left">基礎端</td>
+</tr>
+
+<tr>
+<td class="org-left">高一下</td>
+<td class="org-left">Python for AI</td>
+<td class="org-left">基礎端</td>
+</tr>
+
+<tr>
+<td class="org-left">高二上</td>
+<td class="org-left">AI偵探社I：AI入門</td>
+<td class="org-left">進階端</td>
+</tr>
+
+<tr>
+<td class="org-left">高二下</td>
+<td class="org-left">AI偵探社II：生成式AI理論與實務</td>
+<td class="org-left">進階端</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org4c6f274" class="outline-2">
+<h2 id="org4c6f274">三、教案概述</h2>
+<div class="outline-text-2" id="text-org4c6f274">
+</div>
+<div id="outline-container-orgd8f040d" class="outline-3">
+<h3 id="orgd8f040d">基本資料</h3>
+<div class="outline-text-3" id="text-orgd8f040d">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">項目</th>
+<th scope="col" class="org-left">內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">教案名稱</td>
+<td class="org-left">Python簡介（An Introduction to Python）</td>
+</tr>
+
+<tr>
+<td class="org-left">教案設計者</td>
+<td class="org-left">顏永進</td>
+</tr>
+
+<tr>
+<td class="org-left">新興科技教育主題</td>
+<td class="org-left">人工智慧與自動化技術</td>
+</tr>
+
+<tr>
+<td class="org-left">次主題</td>
+<td class="org-left">1-0 全部的基礎</td>
+</tr>
+
+<tr>
+<td class="org-left">課程類型</td>
+<td class="org-left">■基礎端課程　□進階端課程　□應用端課程</td>
+</tr>
+
+<tr>
+<td class="org-left">實施對象</td>
+<td class="org-left">■普通高中　□技術型高中　□綜合高中</td>
+</tr>
+
+<tr>
+<td class="org-left">適用年級</td>
+<td class="org-left">高一</td>
+</tr>
+
+<tr>
+<td class="org-left">教學節數</td>
+<td class="org-left">32 節（18 週，每週 2 節；扣除國慶、光復節連假 2 週，含期中、期末考各 2 節）</td>
+</tr>
+
+<tr>
+<td class="org-left">實施模式</td>
+<td class="org-left">□校訂必修課程　■選修課程，課程名稱：Python簡介　□彈性學習時間　□其他</td>
+</tr>
+
+<tr>
+<td class="org-left">先備知識</td>
+<td class="org-left">不需要程式設計經驗；會基本的電腦操作與打字</td>
+</tr>
+
+<tr>
+<td class="org-left">教學設備</td>
+<td class="org-left">Mac mini、教學廣播系統、投影機、觸控式大螢幕</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-orgf2755c4" class="outline-3">
+<h3 id="orgf2755c4">課程架構圖</h3>
+<div class="outline-text-3" id="text-orgf2755c4">
+
+<div id="orgf0382d1" class="figure">
+<p><img src="images/arch-python-intro.png" alt="arch-python-intro.png" width="100%" />
+</p>
+<p><span class="figure-number">Figure 1: </span>課程架構圖：高一上 Python簡介</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org633714e" class="outline-3">
+<h3 id="org633714e">教學綱要</h3>
+<div class="outline-text-3" id="text-org633714e">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-right" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">單元</th>
+<th scope="col" class="org-left">名稱</th>
+<th scope="col" class="org-right">節數</th>
+<th scope="col" class="org-left">週次</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">單元一</td>
+<td class="org-left">Python 基礎語法</td>
+<td class="org-right">12</td>
+<td class="org-left">第 1～5、7 週</td>
+</tr>
+
+<tr>
+<td class="org-left">－</td>
+<td class="org-left">期中考</td>
+<td class="org-right">2</td>
+<td class="org-left">第 9 週</td>
+</tr>
+
+<tr>
+<td class="org-left">單元二</td>
+<td class="org-left">迴圈進階與容器資料型別</td>
+<td class="org-right">8</td>
+<td class="org-left">第 10～13 週</td>
+</tr>
+
+<tr>
+<td class="org-left">單元三</td>
+<td class="org-left">函式、遞迴與綜合應用</td>
+<td class="org-right">8</td>
+<td class="org-left">第 14～17 週</td>
+</tr>
+
+<tr>
+<td class="org-left">－</td>
+<td class="org-left">期末考</td>
+<td class="org-right">2</td>
+<td class="org-left">第 18 週</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org54ec0a5" class="outline-3">
+<h3 id="org54ec0a5">融入之學習領域</h3>
+<div class="outline-text-3" id="text-org54ec0a5">
+<p>
+科技領域（資訊科技）。代碼依十二年國教科技領域課程綱要。
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">類別</th>
+<th scope="col" class="org-left">代碼</th>
+<th scope="col" class="org-left">內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">學習表現</td>
+<td class="org-left">運 t-V-2</td>
+<td class="org-left">能使用程式設計實現運算思維的解題方法</td>
+</tr>
+
+<tr>
+<td class="org-left">學習表現</td>
+<td class="org-left">運 t-V-3</td>
+<td class="org-left">能應用運算思維評估解題方法的優劣</td>
+</tr>
+
+<tr>
+<td class="org-left">學習表現</td>
+<td class="org-left">運 a-V-3</td>
+<td class="org-left">能探索新興的資訊科技</td>
+</tr>
+
+<tr>
+<td class="org-left">學習內容</td>
+<td class="org-left">資 P-V-1</td>
+<td class="org-left">文字式程式設計概念與實作</td>
+</tr>
+
+<tr>
+<td class="org-left">學習內容</td>
+<td class="org-left">資 P-V-2</td>
+<td class="org-left">陣列資料結構的程式設計實作</td>
+</tr>
+
+<tr>
+<td class="org-left">學習內容</td>
+<td class="org-left">資 P-V-3</td>
+<td class="org-left">重要演算法的程式設計實作</td>
+</tr>
+
+<tr>
+<td class="org-left">學習內容</td>
+<td class="org-left">資 A-V-1</td>
+<td class="org-left">重要資料結構的概念與應用</td>
+</tr>
+
+<tr>
+<td class="org-left">學習內容</td>
+<td class="org-left">資 A-V-2</td>
+<td class="org-left">重要演算法的概念與應用</td>
+</tr>
+
+<tr>
+<td class="org-left">學習內容</td>
+<td class="org-left">資 L-V-1</td>
+<td class="org-left">程式語言概念與應用（加深加廣選修）</td>
+</tr>
+
+<tr>
+<td class="org-left">學習內容</td>
+<td class="org-left">資 I-V-2</td>
+<td class="org-left">程式除錯（加深加廣選修）</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-orgd6d60a6" class="outline-3">
+<h3 id="orgd6d60a6">融入之重大議題</h3>
+<div class="outline-text-3" id="text-orgd6d60a6">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">學習主題</th>
+<th scope="col" class="org-left">實質內涵</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">（待補）</td>
+<td class="org-left">（待補）</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org982ec4c" class="outline-3">
+<h3 id="org982ec4c">學習目標</h3>
+<div class="outline-text-3" id="text-org982ec4c">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">項次</th>
+<th scope="col" class="org-left">目標內涵</th>
+<th scope="col" class="org-left">對應之學習表現代碼</th>
+<th scope="col" class="org-left">對應之學習內容代碼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">一</td>
+<td class="org-left">瞭解 Python 語言的歷史背景與特色，能建立並使用開發環境</td>
+<td class="org-left">運 a-V-3</td>
+<td class="org-left">資 L-V-1</td>
+</tr>
+
+<tr>
+<td class="org-left">二</td>
+<td class="org-left">熟練輸入輸出、運算式與流程控制（判斷、for、while、巢狀迴圈）</td>
+<td class="org-left">運 t-V-2</td>
+<td class="org-left">資 P-V-1</td>
+</tr>
+
+<tr>
+<td class="org-left">三</td>
+<td class="org-left">認識常用容器資料型別（List、Tuple、Set、Dict），能依問題選用</td>
+<td class="org-left">運 t-V-2、運 t-V-3</td>
+<td class="org-left">資 P-V-2、資 A-V-1</td>
+</tr>
+
+<tr>
+<td class="org-left">四</td>
+<td class="org-left">能設計函式，並理解遞迴的想法</td>
+<td class="org-left">運 t-V-2、運 t-V-3</td>
+<td class="org-left">資 P-V-3、資 A-V-2</td>
+</tr>
+
+<tr>
+<td class="org-left">五</td>
+<td class="org-left">能讀懂錯誤訊息並自行除錯，建立後續資料分析與 AI 應用所需的基礎</td>
+<td class="org-left">運 t-V-2</td>
+<td class="org-left">資 I-V-2</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="outline-container-org618879c" class="outline-2">
+<h2 id="org618879c">四、評量方式</h2>
+<div class="outline-text-2" id="text-org618879c">
+</div>
+<div id="outline-container-org2902418" class="outline-3">
+<h3 id="org2902418">各學習目標之具體評量方式</h3>
+<div class="outline-text-3" id="text-org2902418">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">學習目標項次</th>
+<th scope="col" class="org-left">具體評量方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">一、Python 的特色與開發環境</td>
+<td class="org-left">課堂練習</td>
+</tr>
+
+<tr>
+<td class="org-left">二、輸入輸出、運算式與流程控制</td>
+<td class="org-left">課堂講解中的練習、Moodle 作業、期中上機考試</td>
+</tr>
+
+<tr>
+<td class="org-left">三、容器資料型別</td>
+<td class="org-left">課堂講解中的練習、Moodle 作業、期末上機考試</td>
+</tr>
+
+<tr>
+<td class="org-left">四、函式與遞迴</td>
+<td class="org-left">課堂講解中的練習、Moodle 作業、期末上機考試</td>
+</tr>
+
+<tr>
+<td class="org-left">五、除錯能力</td>
+<td class="org-left">課堂練習、期中與期末上機考試</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org5f75d80" class="outline-3">
+<h3 id="org5f75d80">評量工具與評量規準</h3>
+<div class="outline-text-3" id="text-org5f75d80">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">評量工具</th>
+<th scope="col" class="org-left">評量重點</th>
+<th scope="col" class="org-left">優秀</th>
+<th scope="col" class="org-left">通過</th>
+<th scope="col" class="org-left">待加強</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">課堂練習</td>
+<td class="org-left">程式正確執行、邏輯清楚、語法正確</td>
+<td class="org-left">內容正確完整，並能使用更好的方式解題</td>
+<td class="org-left">內容正確完整</td>
+<td class="org-left">內容有誤，或有許多疏漏之處</td>
+</tr>
+
+<tr>
+<td class="org-left">Moodle 作業</td>
+<td class="org-left">作業完成百分比</td>
+<td class="org-left">100%</td>
+<td class="org-left">80% 以上</td>
+<td class="org-left">低於 80%</td>
+</tr>
+
+<tr>
+<td class="org-left">上機考試</td>
+<td class="org-left">在時限內獨立完成題目的比例</td>
+<td class="org-left">通過 80% 以上的題目</td>
+<td class="org-left">通過 60% 以上的題目</td>
+<td class="org-left">通過的題目低於 60%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org50cbcc5" class="outline-3">
+<h3 id="org50cbcc5">成績計算</h3>
+<div class="outline-text-3" id="text-org50cbcc5">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-right" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">項目</th>
+<th scope="col" class="org-right">比例</th>
+<th scope="col" class="org-left">說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">期中考</td>
+<td class="org-right">40%</td>
+<td class="org-left">上機測驗，範圍：單元 1～7</td>
+</tr>
+
+<tr>
+<td class="org-left">期末考</td>
+<td class="org-right">40%</td>
+<td class="org-left">上機測驗，範圍：全學期，以單元 8～13 為主</td>
+</tr>
+
+<tr>
+<td class="org-left">課堂練習作業</td>
+<td class="org-right">20%</td>
+<td class="org-left">每週 Moodle 作業的完成情形</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="outline-container-orgf999352" class="outline-2">
+<h2 id="orgf999352">五、教學活動設計</h2>
+<div class="outline-text-2" id="text-orgf999352">
+</div>
+<div id="outline-container-orge31e669" class="outline-3">
+<h3 id="orge31e669">課程資料</h3>
+<div class="outline-text-3" id="text-orge31e669">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">項目</th>
+<th scope="col" class="org-left">內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">科目名稱</td>
+<td class="org-left">中文：Python簡介　英文：An Introduction to Python</td>
+</tr>
+
+<tr>
+<td class="org-left">教師</td>
+<td class="org-left">顏永進</td>
+</tr>
+
+<tr>
+<td class="org-left">開課年段</td>
+<td class="org-left">■高一上　□高一下　□高二上　□高二下</td>
+</tr>
+
+<tr>
+<td class="org-left">預定修課人數上限</td>
+<td class="org-left">■25 人　□36 人　□其他</td>
+</tr>
+
+<tr>
+<td class="org-left">課程屬性</td>
+<td class="org-left">□專題探究　□跨領域/科目專題　□跨領域/科目統整　■實作(實驗)　□探索體驗　□其他</td>
+</tr>
+
+<tr>
+<td class="org-left">師資來源</td>
+<td class="org-left">■校內單科　□校內跨科協同　□跨校協同　□外聘(大學)　□外聘(其他)</td>
+</tr>
+
+<tr>
+<td class="org-left">核心素養</td>
+<td class="org-left">■A2 系統思考與解決問題　■B1 符號運用與溝通表達　■B2 科技資訊與媒體素養</td>
+</tr>
+
+<tr>
+<td class="org-left">學生圖像</td>
+<td class="org-left">■解決問題　■獨立思考　■自主學習　■熱愛學習</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org39ca172" class="outline-3">
+<h3 id="org39ca172">跨域素養</h3>
+<div class="outline-text-3" id="text-org39ca172">
+<ul class="org-ul">
+<li>資訊科技
+<ul class="org-ul">
+<li>運 t-V-2：能使用程式設計實現運算思維的解題方法。</li>
+<li>運 t-V-3：能應用運算思維評估解題方法的優劣。</li>
+<li>運 a-V-3：能探索新興的資訊科技。</li>
+</ul></li>
+<li>數學
+<ul class="org-ul">
+<li>（待補：變數與函數概念、數列與遞迴關係對應的學習表現代碼）</li>
+</ul></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgb4812df" class="outline-3">
+<h3 id="orgb4812df">學習目標</h3>
+<div class="outline-text-3" id="text-orgb4812df">
+<ol class="org-ol">
+<li>瞭解 Python 語言的歷史背景與特色。</li>
+<li>熟練 Python 的輸入輸出、運算式與流程控制（判斷、for、while、巢狀迴圈）。</li>
+<li>認識常用容器資料型別（List、Tuple、Set、Dict）。</li>
+<li>能設計函式，並理解遞迴的想法。</li>
+<li>建立後續資料分析與 AI 應用所需的程式設計基礎。</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org4b5c854" class="outline-3">
+<h3 id="org4b5c854">教學大綱</h3>
+<div class="outline-text-3" id="text-org4b5c854">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-right" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-right">週次</th>
+<th scope="col" class="org-left">單元／主題</th>
+<th scope="col" class="org-left">內容綱要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-right">1</td>
+<td class="org-left">課程簡介；變數、輸入與輸出</td>
+<td class="org-left">Python 歷史與特色；開發環境；print 與 f-string；變數指派、命名與資料型態；input 與型別轉換</td>
+</tr>
+
+<tr>
+<td class="org-right">2</td>
+<td class="org-left">進階輸入、函數、Try/Except</td>
+<td class="org-left">一行多筆輸入（split、map）；運算式與運算子；內建函數與外部函數（import）；try-except</td>
+</tr>
+
+<tr>
+<td class="org-right">3</td>
+<td class="org-left">字串</td>
+<td class="org-left">字串建立、索引與切片；不可變；常用字串方法；字串與 List 互轉</td>
+</tr>
+
+<tr>
+<td class="org-right">4</td>
+<td class="org-left">判斷結構</td>
+<td class="org-left">if、if-else、if-elif-else；巢狀 if；match-case</td>
+</tr>
+
+<tr>
+<td class="org-right">5</td>
+<td class="org-left">迴圈／break／else</td>
+<td class="org-left">for 與 range；break、continue、pass、迴圈的 else 子句</td>
+</tr>
+
+<tr>
+<td class="org-right">6</td>
+<td class="org-left">國慶日連假</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-right">7</td>
+<td class="org-left">List</td>
+<td class="org-left">建立、索引、切片；新增、刪除、排序等方法；走訪 List</td>
+</tr>
+
+<tr>
+<td class="org-right">8</td>
+<td class="org-left">光復節連假</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-right">9</td>
+<td class="org-left">期中考</td>
+<td class="org-left">範圍：單元 1～7；上機測驗</td>
+</tr>
+
+<tr>
+<td class="org-right">10</td>
+<td class="org-left">While</td>
+<td class="org-left">while 迴圈；與 for 的取捨；多筆測資輸入</td>
+</tr>
+
+<tr>
+<td class="org-right">11</td>
+<td class="org-left">巢狀迴圈／巢狀 List</td>
+<td class="org-left">巢狀迴圈；二維 List 的建立與走訪</td>
+</tr>
+
+<tr>
+<td class="org-right">12</td>
+<td class="org-left">資料型別（Tuple／Set）</td>
+<td class="org-left">Tuple 不可變序列、List 與 Tuple 的差異；Set 的新增刪除、成員判斷與集合運算</td>
+</tr>
+
+<tr>
+<td class="org-right">13</td>
+<td class="org-left">資料型別（Dict）</td>
+<td class="org-left">鍵值對；新增、修改、刪除；常用方法與走訪；不同型別互換</td>
+</tr>
+
+<tr>
+<td class="org-right">14</td>
+<td class="org-left">Function</td>
+<td class="org-left">def、return；參數與引數；多參數、預設值；全域與區域變數；模組</td>
+</tr>
+
+<tr>
+<td class="org-right">15</td>
+<td class="org-left">Recursive</td>
+<td class="org-left">遞迴的必要條件（終止條件、遞迴關係）；階乘、費氏數列等例題</td>
+</tr>
+
+<tr>
+<td class="org-right">16</td>
+<td class="org-left">綜合應用實作</td>
+<td class="org-left">整合前面單元的小型題目（迷你計算機、文字遊戲）</td>
+</tr>
+
+<tr>
+<td class="org-right">17</td>
+<td class="org-left">綜合應用實作與期末考複習</td>
+<td class="org-left">練習題；期末考重點整理</td>
+</tr>
+
+<tr>
+<td class="org-right">18</td>
+<td class="org-left">期末考</td>
+<td class="org-left">範圍：全學期（以單元 8～13 為主）；上機測驗</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+連假與考試週依申請單暫定，開學後對照當學期行事曆調整。
+</p>
+</div>
+</div>
+<div id="outline-container-orgcd696f6" class="outline-3">
+<h3 id="orgcd696f6">單元一：Python 基礎語法</h3>
+<div class="outline-text-3" id="text-orgcd696f6">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">項目</th>
+<th scope="col" class="org-left">內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">活動簡述</td>
+<td class="org-left">從開發環境開始，依序學會輸入輸出、運算、字串、判斷、迴圈與 List，能寫出解決小問題的程式</td>
+</tr>
+
+<tr>
+<td class="org-left">時間</td>
+<td class="org-left">共 12 節，600 分鐘</td>
+</tr>
+
+<tr>
+<td class="org-left">學習目標</td>
+<td class="org-left">理解並應用 Python 基礎語法：變數、資料型態、輸入輸出、例外處理、字串、條件判斷、for 迴圈、List</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="outline-container-org8a540e8" class="outline-4">
+<h4 id="org8a540e8">第 1～2 節（第 1 週）：課程簡介；變數、輸入與輸出</h4>
+<div class="outline-text-4" id="text-org8a540e8">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">教學活動</th>
+<th scope="col" class="org-left">活動內容</th>
+<th scope="col" class="org-left">評量方式</th>
+<th scope="col" class="org-left">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">課程簡介（10 分鐘）</td>
+<td class="org-left">1. 課程目標與評量方式<br>2. Python 的誕生、優勢與應用領域</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">開發環境（20 分鐘）</td>
+<td class="org-left">1. 示範開啟 PyCharm、建立專案與檔案、執行程式<br>2. 介紹線上環境 Google Colab 作為備用<br>3. 學生跟著做出第一支程式</td>
+<td class="org-left">能執行第一支程式</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">輸出與變數（25 分鐘）</td>
+<td class="org-left">1. 基本輸出與進階輸出（sep、end）、跳脫字元、f-string<br>2. 變數指派與命名規則<br>3. 用 type() 看資料型態：int、float、bool、str</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">輸入（10 分鐘）</td>
+<td class="org-left">1. input 讀入資料<br>2. 用 int()、float()、str() 做型態轉換<br>3. 常見錯誤：忘記轉型</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">Moodle 作業（35 分鐘）</td>
+<td class="org-left">1. 示範登入 Moodle 與作業的繳交方式<br>2. 做本週的 Moodle 作業（清單見下方）<br>3. 課堂上寫不完的回家寫，在繳交期限前完成</td>
+<td class="org-left">作業繳交／通過進度</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+本週 Moodle 作業：
+</p>
+<ul class="org-ul">
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7350">1A. 成績計算</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7351">1B. 簡單的體積計算（輸入/輸出）</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7352">1C. 進階成績計算</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org183e72a" class="outline-4">
+<h4 id="org183e72a">第 3～4 節（第 2 週）：進階輸入、函數、Try/Except</h4>
+<div class="outline-text-4" id="text-org183e72a">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">教學活動</th>
+<th scope="col" class="org-left">活動內容</th>
+<th scope="col" class="org-left">評量方式</th>
+<th scope="col" class="org-left">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">複習與引起動機（5 分鐘）</td>
+<td class="org-left">1. 回顧上週的輸入輸出<br>2. 提問：一行有三個數字要怎麼讀</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">進階輸入（25 分鐘）</td>
+<td class="org-left">1. 一行多筆資料的兩種狀況<br>2. 用 split 切開一行文字並指派給多個變數<br>3. 用 map 一次轉型</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">運算與函數（20 分鐘）</td>
+<td class="org-left">1. 算術、關係、邏輯與複合指定運算子<br>2. 註解<br>3. 內建函數（ord、chr、len、max、min、abs、pow、divmod）<br>4. 用 import 使用外部函數（math.sqrt）</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">Try/Except（15 分鐘）</td>
+<td class="org-left">1. 示範輸入非數字造成的錯誤訊息<br>2. 用 try-except 接住錯誤<br>3. 指定具體的例外類型<br>4. try-except-else 與 finally</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">Moodle 作業（35 分鐘）</td>
+<td class="org-left">1. 做本週的 Moodle 作業（清單見下方）<br>2. 課堂上寫不完的回家寫，在繳交期限前完成</td>
+<td class="org-left">作業繳交／通過進度</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+本週 Moodle 作業：
+</p>
+<ul class="org-ul">
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7364">2A. 三角形面積求解（基本變數輸入輸出）</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7363">2B. 第一次段考個人成績統計</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7365">2C. 一元二次方程式求解（基本變數輸入輸出）</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7366">2D. 第一次段考個人成績統計（偵錯版）</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgf7b1e41" class="outline-4">
+<h4 id="orgf7b1e41">第 5～6 節（第 3 週）：字串</h4>
+<div class="outline-text-4" id="text-orgf7b1e41">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">教學活動</th>
+<th scope="col" class="org-left">活動內容</th>
+<th scope="col" class="org-left">評量方式</th>
+<th scope="col" class="org-left">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">複習與引起動機（5 分鐘）</td>
+<td class="org-left">1. 複習上週重點<br>2. 身分證字號、學號裡藏了哪些資訊？引出「取出字串的一部分」</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">索引與切片（35 分鐘）</td>
+<td class="org-left">1. 字串的建立與表示格式<br>2. 正向與反向索引<br>3. 切片與進階切片（間隔、反向）<br>4. 字串不可變</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">字串方法（25 分鐘）</td>
+<td class="org-left">1. len、lower、upper、islower、isupper、find、replace、split<br>2. 字串與 List 的比較與互轉</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">Moodle 作業（35 分鐘）</td>
+<td class="org-left">1. 做本週的 Moodle 作業（清單見下方）<br>2. 課堂上寫不完的回家寫，在繳交期限前完成</td>
+<td class="org-left">作業繳交／通過進度</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+本週 Moodle 作業：
+</p>
+<ul class="org-ul">
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7377">3A. 小編的日常</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7380">3B. Latex 轉換器</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7379">3C. 自由落體計算機（基本變數輸入輸出）</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7381">3D. 與二進位的第一次接觸</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7378">3E. 小編的日常之二</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7523">3F. CSV 學生資料轉換器</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org0e1bb09" class="outline-4">
+<h4 id="org0e1bb09">第 7～8 節（第 4 週）：判斷結構</h4>
+<div class="outline-text-4" id="text-org0e1bb09">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">教學活動</th>
+<th scope="col" class="org-left">活動內容</th>
+<th scope="col" class="org-left">評量方式</th>
+<th scope="col" class="org-left">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">複習與引起動機（5 分鐘）</td>
+<td class="org-left">1. 複習上週重點<br>2. 以「成績幾分算及格、幾分要補考」引出程式需要做決定</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">條件判斷（40 分鐘）</td>
+<td class="org-left">1. if、if-else、if-elif-else<br>2. 縮排的意義與常見錯誤<br>3. Python 可以寫 60 &lt;= score &lt;= 100 這種連續比較</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">巢狀與 match（15 分鐘）</td>
+<td class="org-left">1. 巢狀 if（範例：判斷閏年）<br>2. match-case（Python 3.10 以上）與確認 Python 版本的方法</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">Moodle 作業（40 分鐘）</td>
+<td class="org-left">1. 做本週的 Moodle 作業（清單見下方）<br>2. 課堂上寫不完的回家寫，在繳交期限前完成</td>
+<td class="org-left">作業繳交／通過進度</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+本週 Moodle 作業：
+</p>
+<ul class="org-ul">
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7388">4A. Just If-ELSE</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7389">4B. 分數計算與結果判斷</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7390">4C. 分數大放送</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7391">4D. Got Bitten by YouBike</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7392">4E. Binary code（APCS，簡化版）</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7394">4F. 資安檢查啦</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7393">4G. 不知天上宮闕，今夕是何年？</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgeec2bec" class="outline-4">
+<h4 id="orgeec2bec">第 9～10 節（第 5 週）：迴圈／break／else</h4>
+<div class="outline-text-4" id="text-orgeec2bec">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">教學活動</th>
+<th scope="col" class="org-left">活動內容</th>
+<th scope="col" class="org-left">評量方式</th>
+<th scope="col" class="org-left">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">複習與引起動機（5 分鐘）</td>
+<td class="org-left">1. 複習上週重點<br>2. 以「逐一唸出全班分數」對比「讓電腦重複做」，引出迴圈</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">for 與 range（40 分鐘）</td>
+<td class="org-left">1. for 走訪字串<br>2. for 搭配 range 的三種寫法<br>3. for 走訪 List<br>4. 把一整列以空白分隔的數字讀進 List</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">控制迴圈（20 分鐘）</td>
+<td class="org-left">1. break、continue、pass<br>2. 迴圈的 else 子句在什麼時候執行</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">Moodle 作業（35 分鐘）</td>
+<td class="org-left">1. 做本週的 Moodle 作業（清單見下方）<br>2. 課堂上寫不完的回家寫，在繳交期限前完成</td>
+<td class="org-left">作業繳交／通過進度</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+本週 Moodle 作業：
+</p>
+<ul class="org-ul">
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7400">5A. 連續分數</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7401">5B. 因數和</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7402">5C. You shall not pass!!</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7403">5D. 市政質詢抽抽樂</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7404">5E. 秋節傳情</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7405">5F. 鞭在手，問天下誰是英雄</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7522">5G. 秋節傳情（進階版）</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org047cfe6" class="outline-4">
+<h4 id="org047cfe6">第 11～12 節（第 7 週）：List</h4>
+<div class="outline-text-4" id="text-org047cfe6">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">教學活動</th>
+<th scope="col" class="org-left">活動內容</th>
+<th scope="col" class="org-left">評量方式</th>
+<th scope="col" class="org-left">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">複習與引起動機（5 分鐘）</td>
+<td class="org-left">1. 複習上週重點<br>2. 5 個成績可以用 5 個變數，100 個或 N 個呢？引出「一個變數裝很多資料」</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">List 基礎（30 分鐘）</td>
+<td class="org-left">1. List 的基本概念<br>2. 元素的修改、存取與走訪<br>3. 切片<br>4. 用 in 判斷元素是否存在<br>5. 和字串的相同與不同（可變）</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">List 方法（20 分鐘）</td>
+<td class="org-left">1. append、extend、insert、remove、pop、clear、index、count、sort、reverse<br>2. 兩個坑：用 = 複製 List、走訪時修改元素<br>3. 視進度：join、zip、List comprehension、sorted 與 lambda</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">Moodle 作業（35 分鐘）</td>
+<td class="org-left">1. 做本週的 Moodle 作業（清單見下方）<br>2. 課堂上寫不完的回家寫，在繳交期限前完成</td>
+<td class="org-left">作業繳交／通過進度</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">期中考說明（10 分鐘）</td>
+<td class="org-left">考試範圍、上機測驗的進行方式與練習題</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+本週 Moodle 作業：
+</p>
+<ul class="org-ul">
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7410">5E. 點名系統實作</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7411">5F. Standard Deviation</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7412">5G. To pass or not to pass; that is a question.（APCS）</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7413">5H. 壞掉的鍵盤</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div id="outline-container-org4eb8a13" class="outline-3">
+<h3 id="org4eb8a13">期中考（第 9 週，2 節）</h3>
+<div class="outline-text-3" id="text-org4eb8a13">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">教學活動</th>
+<th scope="col" class="org-left">活動內容</th>
+<th scope="col" class="org-left">評量方式</th>
+<th scope="col" class="org-left">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">上機測驗（100 分鐘）</td>
+<td class="org-left">1. 範圍：單元 1～7<br>2. 在線上解題系統作答</td>
+<td class="org-left">期中上機考試</td>
+<td class="org-left">佔學期成績 40%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org42e5d1c" class="outline-3">
+<h3 id="org42e5d1c">單元二：迴圈進階與容器資料型別</h3>
+<div class="outline-text-3" id="text-org42e5d1c">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">項目</th>
+<th scope="col" class="org-left">內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">活動簡述</td>
+<td class="org-left">學會 while 與巢狀迴圈，認識 Tuple、Set、Dict，能依問題的性質選擇資料型別</td>
+</tr>
+
+<tr>
+<td class="org-left">時間</td>
+<td class="org-left">共 8 節，400 分鐘</td>
+</tr>
+
+<tr>
+<td class="org-left">學習目標</td>
+<td class="org-left">能使用 while 與巢狀迴圈處理重複與二維的問題；能說出四種容器的差異並正確使用</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="outline-container-org2c6e21c" class="outline-4">
+<h4 id="org2c6e21c">第 1～2 節（第 10 週）：While</h4>
+<div class="outline-text-4" id="text-org2c6e21c">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">教學活動</th>
+<th scope="col" class="org-left">活動內容</th>
+<th scope="col" class="org-left">評量方式</th>
+<th scope="col" class="org-left">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">期中考檢討（20 分鐘）</td>
+<td class="org-left">講解錯誤率高的題目與常見錯誤</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">while 迴圈（30 分鐘）</td>
+<td class="org-left">1. 計數型與條件型 while<br>2. while True 搭配 break<br>3. while…else<br>4. 和 for 怎麼選<br>5. 範例：輾轉相除法求最大公因數</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">多筆測資輸入（15 分鐘）</td>
+<td class="org-left">1. 讀到特定值為止<br>2. 用 try-except 攔截 EOFError，讀到沒有資料為止</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">Moodle 作業（35 分鐘）</td>
+<td class="org-left">1. 做本週的 Moodle 作業（清單見下方）<br>2. 課堂上寫不完的回家寫，在繳交期限前完成</td>
+<td class="org-left">作業繳交／通過進度</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+本週 Moodle 作業：
+</p>
+<ul class="org-ul">
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7420">6A. 所有位數和</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7421">6B. 求解</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7422">6C. 連續分數（APCS）</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7423">6D. 我猜、我猜、我猜猜猜</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7424">6E. 分數統計（EOF 的練習）</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7426">6F. 你快樂嗎？我很快樂（選做）</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7427">6G. The 3n+1 problem (ACM100)（選做）</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org01ba915" class="outline-4">
+<h4 id="org01ba915">第 3～4 節（第 11 週）：巢狀迴圈／巢狀 List</h4>
+<div class="outline-text-4" id="text-org01ba915">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">教學活動</th>
+<th scope="col" class="org-left">活動內容</th>
+<th scope="col" class="org-left">評量方式</th>
+<th scope="col" class="org-left">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">複習與引起動機（5 分鐘）</td>
+<td class="org-left">1. 複習上週重點<br>2. 九九乘法表有幾列、每列有幾個？引出「迴圈裡面還有迴圈」</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">巢狀迴圈（35 分鐘）</td>
+<td class="org-left">1. 外層與內層各跑幾次<br>2. 逐步追蹤變數的變化<br>3. 範例：99 乘法表</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">二維 List（25 分鐘）</td>
+<td class="org-left">1. 二維 List 的範例與走訪<br>2. 建立與初始化（3×4、內容都是 0）<br>3. 把多列輸入讀進二維 List</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">Moodle 作業（35 分鐘）</td>
+<td class="org-left">1. 做本週的 Moodle 作業（清單見下方）<br>2. 課堂上寫不完的回家寫，在繳交期限前完成</td>
+<td class="org-left">作業繳交／通過進度</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+本週 Moodle 作業：
+</p>
+<ul class="org-ul">
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7437">7A. Super Mario（簡化版）</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7438">7B. Super Mario（原題）</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7441">7C. 換座位</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7439">7D. It’s Not Enough to Be Right—You Also Have to Be Fast</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7440">7E. 來自㝠界的連署書</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7442">7F. No one is perfect（選做）</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7443">7G. Drunk cockroach（選做）</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org743a709" class="outline-4">
+<h4 id="org743a709">第 5～6 節（第 12 週）：資料型別（Tuple／Set）</h4>
+<div class="outline-text-4" id="text-org743a709">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">教學活動</th>
+<th scope="col" class="org-left">活動內容</th>
+<th scope="col" class="org-left">評量方式</th>
+<th scope="col" class="org-left">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">複習與引起動機（5 分鐘）</td>
+<td class="org-left">1. 複習上週重點<br>2. 兩個社團的名單，怎麼找出同時參加兩個社團的人</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">Tuple（25 分鐘）</td>
+<td class="org-left">1. 為什麼需要不能改的資料型別<br>2. 建立與存取<br>3. List 與 Tuple 的差異<br>4. Tuple 與 Dict 的關係（可以當 key）</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">Set（35 分鐘）</td>
+<td class="org-left">1. 不重複、沒有順序<br>2. 空集合要用 set()<br>3. 新增與刪除（remove 找不到元素會出錯）<br>4. 用 in 判斷<br>5. 走訪<br>6. 交集、聯集、差集</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">Moodle 作業（35 分鐘）</td>
+<td class="org-left">1. 做本週的 Moodle 作業（清單見下方）<br>2. 課堂上寫不完的回家寫，在繳交期限前完成</td>
+<td class="org-left">作業繳交／通過進度</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+本週 Moodle 作業：
+</p>
+<ul class="org-ul">
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7538">8A. 段考成績凍結（TUPLE）</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7540">8B. 社團重疊名單（SET）</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7456">8C. 小孩才選擇，我全都要（SET）</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7541">8D. 重複報名偵測器（SET）</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7539">8E. 健康檢查排行榜：二維 List 排序（選做）</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org9555ab9" class="outline-4">
+<h4 id="org9555ab9">第 7～8 節（第 13 週）：資料型別（Dict）</h4>
+<div class="outline-text-4" id="text-org9555ab9">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">教學活動</th>
+<th scope="col" class="org-left">活動內容</th>
+<th scope="col" class="org-left">評量方式</th>
+<th scope="col" class="org-left">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">複習與引起動機（5 分鐘）</td>
+<td class="org-left">1. 複習上週重點<br>2. 從生活例子引入：座號對姓名、商品對價格</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">Dict 基礎（35 分鐘）</td>
+<td class="org-left">1. 鍵值對<br>2. 建立空字典<br>3. 新增、取值、刪除、update()<br>4. 為什麼要用 get() 取值</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">走訪與轉換（25 分鐘）</td>
+<td class="org-left">1. 用 items() 走訪<br>2. 由 value 找 key<br>3. fromkeys<br>4. 字串、List、Tuple、Set、Dict 之間的轉換</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">Moodle 作業（35 分鐘）</td>
+<td class="org-left">1. 做本週的 Moodle 作業（清單見下方）<br>2. 課堂上寫不完的回家寫，在繳交期限前完成</td>
+<td class="org-left">作業繳交／通過進度</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+本週 Moodle 作業：
+</p>
+<ul class="org-ul">
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7457">9A. 萬丈高樓平地起（DICT）</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7459">9B. 敗家無罪、shopping 有理（DICT）</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7460">9C. 飲料分帳小幫手：用 dict 幫同學算錢（DICT）</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7542">9D. 班長選舉開票系統（DICT）</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7461">9E. TF-IDF 向量分析器（選做）</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div id="outline-container-org4ff7b8f" class="outline-3">
+<h3 id="org4ff7b8f">單元三：函式、遞迴與綜合應用</h3>
+<div class="outline-text-3" id="text-org4ff7b8f">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">項目</th>
+<th scope="col" class="org-left">內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">活動簡述</td>
+<td class="org-left">學會把程式包成函式、理解遞迴，並以綜合題目整合整學期所學</td>
+</tr>
+
+<tr>
+<td class="org-left">時間</td>
+<td class="org-left">共 8 節，400 分鐘</td>
+</tr>
+
+<tr>
+<td class="org-left">學習目標</td>
+<td class="org-left">能設計有參數與回傳值的函式；能說明遞迴的兩個必要條件；能整合多個單元解題</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="outline-container-orgad939cf" class="outline-4">
+<h4 id="orgad939cf">第 1～2 節（第 14 週）：Function</h4>
+<div class="outline-text-4" id="text-orgad939cf">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">教學活動</th>
+<th scope="col" class="org-left">活動內容</th>
+<th scope="col" class="org-left">評量方式</th>
+<th scope="col" class="org-left">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">複習與引起動機（5 分鐘）</td>
+<td class="org-left">1. 複習上週重點<br>2. 以作業 2B 三角形面積為例，看寫成函式後程式怎麼變簡單</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">定義函式（35 分鐘）</td>
+<td class="org-left">1. 自定義函式與呼叫<br>2. def 與 return<br>3. 參數（parameter）與引數（argument）<br>4. 多參數函式<br>5. 多回傳值函式</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">變數範圍與模組（20 分鐘）</td>
+<td class="org-left">1. 引數的傳遞：傳值與傳址<br>2. 全域變數<br>3. 匯入模組與自訂模組</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">Moodle 作業（40 分鐘）</td>
+<td class="org-left">1. 做本週的 Moodle 作業（清單見下方）<br>2. 課堂上寫不完的回家寫，在繳交期限前完成</td>
+<td class="org-left">作業繳交／通過進度</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+本週 Moodle 作業：
+</p>
+<ul class="org-ul">
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7470">10A. Function TEST</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7471">10B. isPrime</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7472">10C. magic function</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7473">10D. Find max number</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7474">10E. It's Not Enough to Be Right—You Also Have to Be Fast</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7475">10F. 選擇最佳外出日：基於空氣品質的策略性決策</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7476">10G. 最省錢的購物方案</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7477">10H. 人工智慧分類器中的 Hello World：KNN 分類器實作（選做）</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org8539d95" class="outline-4">
+<h4 id="org8539d95">第 3～4 節（第 15 週）：Recursive</h4>
+<div class="outline-text-4" id="text-org8539d95">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">教學活動</th>
+<th scope="col" class="org-left">活動內容</th>
+<th scope="col" class="org-left">評量方式</th>
+<th scope="col" class="org-left">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">複習與引起動機（5 分鐘）</td>
+<td class="org-left">1. 複習上週重點<br>2. 用「從前有座山，山上有座廟」的故事引出「自己呼叫自己」</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">遞迴的想法（40 分鐘）</td>
+<td class="org-left">1. function 呼叫自己會發生什麼事（停不下來）<br>2. 兩個必要條件：自我呼叫、停止條件<br>3. 逐層追蹤 N! 的呼叫過程</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">例題（20 分鐘）</td>
+<td class="org-left">1. 費氏數列<br>2. 最大公因數、組合數 C(n, r) 的遞迴寫法<br>3. 和迴圈寫法比較</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">Moodle 作業（35 分鐘）</td>
+<td class="org-left">1. 做本週的 Moodle 作業（清單見下方）<br>2. 課堂上寫不完的回家寫，在繳交期限前完成</td>
+<td class="org-left">作業繳交／通過進度</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+本週 Moodle 作業：
+</p>
+<ul class="org-ul">
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7482">AA. Harmonic sum</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7483">AB. Recursive calculation</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7484">AC. Sum of interger list（選做）</a></li>
+<li><a href="https://moodle.tnfsh.tn.edu.tw/mod/vpl/view.php?id=7485">AD. 這不是斯巴達，也不是巴斯卡（選做）</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org4067628" class="outline-4">
+<h4 id="org4067628">第 5～6 節（第 16 週）：綜合應用實作</h4>
+<div class="outline-text-4" id="text-org4067628">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">教學活動</th>
+<th scope="col" class="org-left">活動內容</th>
+<th scope="col" class="org-left">評量方式</th>
+<th scope="col" class="org-left">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">題目說明（15 分鐘）</td>
+<td class="org-left">1. 說明兩個小型題目：迷你計算機、文字遊戲<br>2. 示範如何把題目拆成函式</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">實作（75 分鐘）</td>
+<td class="org-left">學生擇一完成，教師巡視個別指導</td>
+<td class="org-left">程式能正確執行</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">分享（10 分鐘）</td>
+<td class="org-left">請兩三位學生展示作品與遇到的問題</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org2c689d5" class="outline-4">
+<h4 id="org2c689d5">第 7～8 節（第 17 週）：綜合應用實作與期末考複習</h4>
+<div class="outline-text-4" id="text-org2c689d5">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">教學活動</th>
+<th scope="col" class="org-left">活動內容</th>
+<th scope="col" class="org-left">評量方式</th>
+<th scope="col" class="org-left">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">重點整理（30 分鐘）</td>
+<td class="org-left">回顧單元 8～13 的重點與容易出錯的地方</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">練習題（60 分鐘）</td>
+<td class="org-left">在線上解題系統完成期末考練習題</td>
+<td class="org-left">作業繳交／通過進度</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">考試說明（10 分鐘）</td>
+<td class="org-left">考試範圍與進行方式</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="outline-container-orga6bece2" class="outline-3">
+<h3 id="orga6bece2">期末考（第 18 週，2 節）</h3>
+<div class="outline-text-3" id="text-orga6bece2">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">教學活動</th>
+<th scope="col" class="org-left">活動內容</th>
+<th scope="col" class="org-left">評量方式</th>
+<th scope="col" class="org-left">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">上機測驗（100 分鐘）</td>
+<td class="org-left">1. 範圍：全學期，以單元 8～13 為主<br>2. 在線上解題系統作答</td>
+<td class="org-left">期末上機考試</td>
+<td class="org-left">佔學期成績 40%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="outline-container-orga976721" class="outline-2">
+<h2 id="orga976721">六、教材</h2>
+<div class="outline-text-2" id="text-orga976721">
+<ul class="org-ul">
+<li>單元 1～11：<a href="https://letranger.github.io/PythonCourse/PythonBasic.html">https://letranger.github.io/PythonCourse/PythonBasic.html</a></li>
+<li>單元 12～13：<a href="https://letranger.github.io/PythonCourse/PythonAdvanced.html">https://letranger.github.io/PythonCourse/PythonAdvanced.html</a></li>
+<li>教材網站首頁：<a href="https://letranger.github.io/PythonCourse/">https://letranger.github.io/PythonCourse/</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="author">&#20316;&#32773;: <a href="https://letranger.github.io/" rel="author">顏永進</a></p>
+<p class="date">Created: 2026-12-08 Tue 12:13</p>
+</div>
+</body>
+</html>

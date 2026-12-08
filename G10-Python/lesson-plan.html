@@ -1,0 +1,633 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-TW" xml:lang="zh-TW">
+<head>
+<!-- 2026-12-08 Tue 12:04 -->
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>高一下 Python for AI 教案</title>
+<meta name="author" content="顏永進" />
+<meta name="generator" content="Org Mode" />
+<style type="text/css">
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'JavaScript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
+</style>
+<link rel="stylesheet" type="text/css" href="../../css/muse.css" />
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">高一下 Python for AI 教案</h1>
+<div id="table-of-contents" role="doc-toc">
+<h2>&#30446;&#37636;</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org1dc34ff">1. 設計原則</a></li>
+<li><a href="#orgccf63b3">2. 網站的最終樣貌</a></li>
+<li><a href="#orgd867651">3. 課堂示範：臺南天氣小站</a></li>
+<li><a href="#orgf4313b7">4. 每週規畫</a></li>
+<li><a href="#org82b7a6d">5. 公開發佈的規則</a></li>
+</ul>
+</div>
+</div>
+<p>
+課程內容、學習目標、評量與教材見 <a href="syllabus.html">課程大綱</a>；本檔放教學設計與每週的詳細規畫。
+</p>
+<div id="outline-container-org1dc34ff" class="outline-2">
+<h2 id="org1dc34ff"><span class="section-number-2">1.</span> 設計原則</h2>
+<div class="outline-text-2" id="text-1">
+<ul class="org-ul">
+<li>每位學生整學期只做一個作品：一個 Streamlit 多頁網站，放在自己的 GitHub，用 Streamlit Community Cloud 發佈。</li>
+<li>每學完一個主題就完成一頁，頁面內容是「能操作的東西」，不是筆記。</li>
+<li>每位學生選一份自己的公開資料當主題，貫穿所有頁面。期末專題另選一個新主題，從頭做一個新的網站並發佈到線上，不是修改這個網站。</li>
+<li>期中之前手寫程式；期中之後開放與 AI 協作（Vibe Coding）。</li>
+<li>樣板只給能跑的空首頁；側欄的頁面由學生每週自己加，頁面名稱與圖示自己取，所以每個人的網站長得不一樣。</li>
+<li>首頁與五個主題頁都分「必做」與「選做」：必做全有即及格，選做（從清單挑至少兩項）決定高低。</li>
+<li>樣板 repo：<a href="https://github.com/letranger/python-for-ai-template">https://github.com/letranger/python-for-ai-template</a></li>
+<li>示範成品 repo：<a href="https://github.com/letranger/python-for-ai-showcase">https://github.com/letranger/python-for-ai-showcase</a> ，線上版：<a href="https://python-for-ai-showcase.streamlit.app/">https://python-for-ai-showcase.streamlit.app/</a></li>
+<li>課堂示範用另一個較簡單的題目「臺南天氣小站」：每週老師先帶全班一步一步做出天氣版的那一頁，學生再用自己的資料做同一種頁面。教材：<a href="https://letranger.github.io/PythonCourse/WeatherSite.html">https://letranger.github.io/PythonCourse/WeatherSite.html</a> ，程式在 <code>python-for-ai-weather/</code>。</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgccf63b3" class="outline-2">
+<h2 id="orgccf63b3"><span class="section-number-2">2.</span> 網站的最終樣貌</h2>
+<div class="outline-text-2" id="text-2">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-right" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">頁面</th>
+<th scope="col" class="org-left">對應主題</th>
+<th scope="col" class="org-right">完成週</th>
+<th scope="col" class="org-left">頁面要能做什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">首頁</td>
+<td class="org-left">選題與發佈</td>
+<td class="org-right">3</td>
+<td class="org-left">主題介紹、資料來源、資料預覽，加兩項自選功能</td>
+</tr>
+
+<tr>
+<td class="org-left">1. 數字實驗室</td>
+<td class="org-left">NumPy</td>
+<td class="org-right">4</td>
+<td class="org-left">用滑桿調參數，即時顯示陣列運算與統計結果</td>
+</tr>
+
+<tr>
+<td class="org-left">2. 資料瀏覽器</td>
+<td class="org-left">Pandas</td>
+<td class="org-right">5</td>
+<td class="org-left">載入自己的 CSV，可篩選、分組、看摘要表</td>
+</tr>
+
+<tr>
+<td class="org-left">3. 圖表室</td>
+<td class="org-left">Matplotlib</td>
+<td class="org-right">6</td>
+<td class="org-left">下拉選單選欄位與圖表類型，畫出對應的圖</td>
+</tr>
+
+<tr>
+<td class="org-left">4. 資料更新</td>
+<td class="org-left">網路爬蟲</td>
+<td class="org-right">7</td>
+<td class="org-left">按鈕抓取最新資料並顯示</td>
+</tr>
+
+<tr>
+<td class="org-left">5. AI 助手</td>
+<td class="org-left">生成式 AI API</td>
+<td class="org-right">9</td>
+<td class="org-left">聊天機器人；上傳文字檔並指定輸出格式</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+起點是學生從樣板建立 repo 後跑起來的樣子，終點是學期初給學生看的示範成品「臺南登革熱觀察站」（頁名換成登革熱主題，與上表一一對應）。
+</p>
+
+
+<div id="org7fa5f92" class="figure">
+<p><img src="images/streamlit-template-start.png" alt="streamlit-template-start.png" width="600" />
+</p>
+<p><span class="figure-number">Figure 1: </span>起點：樣板只有一個空的首頁</p>
+</div>
+
+
+<div id="orgf4cf01f" class="figure">
+<p><img src="images/streamlit-showcase-final.png" alt="streamlit-showcase-final.png" width="600" />
+</p>
+<p><span class="figure-number">Figure 2: </span>終點：示範成品的首頁，左邊的選單是首頁加五個主題頁</p>
+</div>
+</div>
+</div>
+<div id="outline-container-orgd867651" class="outline-2">
+<h2 id="orgd867651"><span class="section-number-2">3.</span> 課堂示範：臺南天氣小站</h2>
+<div class="outline-text-2" id="text-3">
+<p>
+三個網站各有用途：樣板是學生的起點；「臺南天氣小站」是課堂上帶著做的示範；「臺南登革熱觀察站」是學期初給學生看的完整成品，上課不逐步講解。
+</p>
+
+<p>
+天氣小站的資料全部來自 Open-Meteo（免註冊、免金鑰）。它的歷史資料是氣象模式回推的結果，不是氣象署測站的實測值。
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-right" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-right">週</th>
+<th scope="col" class="org-left">主題</th>
+<th scope="col" class="org-left">天氣小站的頁面</th>
+<th scope="col" class="org-left">資料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-right">3</td>
+<td class="org-left">首頁</td>
+<td class="org-left">首頁</td>
+<td class="org-left">老師先抓好的 2025 年 7 月資料檔（=tainan_2025_07.csv=）</td>
+</tr>
+
+<tr>
+<td class="org-right">4</td>
+<td class="org-left">NumPy</td>
+<td class="org-left">七月氣溫計算機</td>
+<td class="org-left">同一個資料檔，用 <code>np.loadtxt</code> 讀成 31×3 的陣列，不用 Pandas</td>
+</tr>
+
+<tr>
+<td class="org-right">5</td>
+<td class="org-left">Pandas</td>
+<td class="org-left">整年天氣查詢</td>
+<td class="org-left"><code>pd.read_csv(網址)</code> 直接線上抓 2025 整年</td>
+</tr>
+
+<tr>
+<td class="org-right">6</td>
+<td class="org-left">Matplotlib</td>
+<td class="org-left">天氣圖表</td>
+<td class="org-left">同上；折線、長條、直方、散布四種圖</td>
+</tr>
+
+<tr>
+<td class="org-right">7</td>
+<td class="org-left">網路爬蟲</td>
+<td class="org-left">一週預報</td>
+<td class="org-left"><code>requests</code> 抓未來 7 天預報（JSON）</td>
+</tr>
+
+<tr>
+<td class="org-right">8</td>
+<td class="org-left">生成式 AI API</td>
+<td class="org-left">AI 天氣小幫手</td>
+<td class="org-left">把一週預報放進 system prompt，用校內 EXO-LLM 做聊天機器人</td>
+</tr>
+
+<tr>
+<td class="org-right">9</td>
+<td class="org-left">生成式 AI API</td>
+<td class="org-left">AI 天氣小幫手</td>
+<td class="org-left">上傳文字檔，指定輸出格式（條列、表格、JSON）</td>
+</tr>
+</tbody>
+</table>
+
+<ul class="org-ul">
+<li>每一頁的程式分成數個 Step，檔案裡的 <code># ===== Step N =====</code> 註解對應教材的步驟；除了第 6 週的 <code>st.pyplot(fig)</code> 要先打在最後一行，其餘都是接在檔案最後面。</li>
+<li>資料檔放在教材網站的 <code>datasets/</code>，學生第 3 週下載後放進自己專案的 <code>data/</code>。</li>
+<li>AI 天氣小幫手用的是校內語言模型，放到 Community Cloud 之後連不到校內，那一頁在雲端不會回答。</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgf4313b7" class="outline-2">
+<h2 id="orgf4313b7"><span class="section-number-2">4.</span> 每週規畫</h2>
+<div class="outline-text-2" id="text-4">
+<p>
+日期依 2027 年政府行事曆與媒體整理的 115 學年度日期（2/11 開學、6/30 休業式）推算，以 2/12 為第 1 次上課；南一中實際行事曆公告後再對。
+</p>
+<ul class="org-ul">
+<li>下學期星期五只有一個國定假日：第 12 週 4/30 勞動節補假。春節（2/4–2/10）、228（3/1 補假）、兒童清明（4/3–4/6）、端午（6/9）都不在星期五。</li>
+<li>生成式 AI API 排兩週（第 8、9 週），用掉原本留在第 9 週的彈性週；段考若排在星期五，進度順延，18 週之後還有 6/18、6/25 兩個星期五可備用。</li>
+<li>Vibe Coding 三週（第 11、13、14 週）依我的 Vibe Coding 教材設計：先踩坑，再給解法，用規格驅動的方式把同一個題目重做一次，最後比較兩個版本。這三週由老師強制分組（三人一組，輪流當 PM、開發者、QA），在同一個小組 repo 上協作，目的之一是練習 GitHub 的 push 與 pull；小組 app 另開 repo，不放在個人網站裡。人數不足三人的組依教材的分法處理。全班同一個題目：中午訂便當（每天都會用到，取代教材原本的班級飲料團購）。</li>
+<li>第 4～8 週每週固定四步：在 <code>pages/</code> 建這週的檔案 → 在 <code>app.py</code> 加一行 <code>st.Page(...)</code> → 寫這一頁 → push 後打開網址確認。</li>
+<li>首頁的必做與選做清單寫在樣板的 README；五個主題頁的清單尚未設計。</li>
+</ul>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-right" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-right">週</th>
+<th scope="col" class="org-left">日期（五）</th>
+<th scope="col" class="org-left">主題</th>
+<th scope="col" class="org-left">內容</th>
+<th scope="col" class="org-left">這週結束時網站上要有</th>
+<th scope="col" class="org-left">&nbsp;</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-right">1</td>
+<td class="org-left">2/12</td>
+<td class="org-left">帳號與 repo</td>
+<td class="org-left">第一節：課程目標與評量；註冊 GitHub；從樣板建立自己的 repo。第二節：PyCharm clone、建環境、在本機跑起來</td>
+<td class="org-left">自己的 repo 網址；本機看得到只有首頁的網站</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-right">2</td>
+<td class="org-left">2/19</td>
+<td class="org-left">改、push、發佈；Streamlit 語法</td>
+<td class="org-left">第一節：在 <code>home.py</code> 填編號、取網站名稱；commit、push；登入 Streamlit Community Cloud 發佈。第二節：=st.write=、=st.columns=、=st.slider=、=st.selectbox=（第 3 週選做清單會用到的元件）</td>
+<td class="org-left">公開網址，上面有自己的編號和網站名稱</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-right">3</td>
+<td class="org-left">2/26</td>
+<td class="org-left">選題與首頁</td>
+<td class="org-left">第一節：什麼是 GUI、Python 的 GUI 套件（Tkinter、PyQt、Gradio、Streamlit）比較（短講）；選定資料主題，找公開資料放進 =data/=。第二節：完成首頁的必做三項與選做兩項</td>
+<td class="org-left">首頁完成（主題介紹、資料來源、資料預覽）；資料檔在 repo 裡</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-right">4</td>
+<td class="org-left">3/5</td>
+<td class="org-left">NumPy</td>
+<td class="org-left">陣列建立、索引、切片；向量化與廣播；隨機數與統計函式；把運算接上滑桿；第一次自己加頁，留 15 分鐘除錯</td>
+<td class="org-left">第 1 頁「數字實驗室」完成</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-right">5</td>
+<td class="org-left">3/12</td>
+<td class="org-left">Pandas</td>
+<td class="org-left">Series、DataFrame、CSV 載入、條件查詢；缺失值、groupby；=st.dataframe= 加篩選器</td>
+<td class="org-left">第 2 頁「資料瀏覽器」完成</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-right">6</td>
+<td class="org-left">3/19</td>
+<td class="org-left">Matplotlib</td>
+<td class="org-left">折線、長條、散布、直方圖；標題、軸、圖例；=st.pyplot=；用選單切換圖表</td>
+<td class="org-left">第 3 頁「圖表室」完成</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-right">7</td>
+<td class="org-left">3/26</td>
+<td class="org-left">網路爬蟲</td>
+<td class="org-left">requests + BeautifulSoup 或網頁背後的 JSON API；=st.cache_data=；爬蟲倫理與 robots.txt</td>
+<td class="org-left">第 4 頁「資料更新」完成</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-right">8</td>
+<td class="org-left">4/2</td>
+<td class="org-left">生成式 AI API（一）：聊天機器人</td>
+<td class="org-left">用 OpenAI 相容寫法呼叫校內 EXO-LLM（或 Gemini／Claude）；金鑰放 Streamlit 的 Secrets；=st.chat_input=、=st.chat_message=；用 <code>st.session_state</code> 保存對話紀錄；用 system prompt 設定機器人的角色</td>
+<td class="org-left">第 5 頁有一個能連續對話的聊天機器人</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-right">9</td>
+<td class="org-left">4/9</td>
+<td class="org-left">生成式 AI API（二）：文件處理應用</td>
+<td class="org-left"><code>st.file_uploader</code> 上傳文字檔，把內容放進提示；控制輸出格式：指定條列、表格或 JSON，JSON 用 <code>json.loads</code> 解析後以 <code>st.dataframe</code> 呈現；用選單調整長度與語氣；限制輸入長度</td>
+<td class="org-left">第 5 頁「AI 助手」完成（聊天與文件處理兩個頁籤）</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-right">10</td>
+<td class="org-left">4/16</td>
+<td class="org-left">期中展示</td>
+<td class="org-left">每人用自己的網址展示首頁加五頁；同儕互評</td>
+<td class="org-left">期中版本</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-right">11</td>
+<td class="org-left">4/23</td>
+<td class="org-left">Vibe Coding（一）：踩坑、看見問題、寫規格</td>
+<td class="org-left">老師指定分組（三人一組）；各組先用網頁版 AI 無章法地做出「中午訂便當」，兩組互測、記下缺口；從症狀反推病因；什麼是 vibe coding、SDLC 與四步循環（規格 → 任務拆解 → 小步實作 → 測試與驗收）；組長建小組 repo、邀組員當 Collaborator，每人 clone 後跑一輪 pull → 改 → push 接力；小組寫 <code>SPEC.md</code>：給誰用、做什麼、不做清單、驗收條件</td>
+<td class="org-left">小組 repo 裡每位組員各有一次 push；=SPEC.md= 初稿（放假那週修完）</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-right">12</td>
+<td class="org-left">4/30</td>
+<td class="org-left">國定假日放假</td>
+<td class="org-left">4/30（五）勞動節補假（5/1 為星期六）</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-right">13</td>
+<td class="org-left">5/7</td>
+<td class="org-left">Vibe Coding（二）：任務拆解、小步實作</td>
+<td class="org-left">規格點評與修訂；三個角色各管各的檔案，每輪輪換：PM 改 <code>TASKS.md</code>、開發者指揮 Codex 寫程式並維護 <code>AGENTS.md</code>、QA 照驗收條件試並寫 <code>BUGS.md</code>；每輪固定 PM 推 → 開發者拉、做、推 → QA 試、拉、推；第 1 輪把小組 app 部署到 Streamlit Community Cloud</td>
+<td class="org-left">每人三種角色各輪過一次；至少兩條任務通過驗收，小組 app 有網址</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-right">14</td>
+<td class="org-left">5/14</td>
+<td class="org-left">Vibe Coding（三）：測試、審查、交叉驗收</td>
+<td class="org-left">請 AI 依驗收條件寫測試，看紅綠；程式碼審查：要 AI 逐檔說明、對照規格自我檢查，把 AI 的毛病寫進 <code>AGENTS.md</code>；兩組交換，只看對方的規格操作對方的 app，回饋推進對方的 repo；回顧無章法版和照流程版差在哪</td>
+<td class="org-left">交叉驗收紀錄與修正後的小組 app；300 字個人反思；個人網站放上小組 app 的連結</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-right">15</td>
+<td class="org-left">5/21</td>
+<td class="org-left">期末專題（一）</td>
+<td class="org-left">選定新主題，規劃要解決的問題、要用的資料與頁面；開新的 repo，建立新網站並發佈到 Streamlit Community Cloud</td>
+<td class="org-left">整合版初稿</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-right">16</td>
+<td class="org-left">5/28</td>
+<td class="org-left">期末專題（二）</td>
+<td class="org-left">補完功能、寫 README；教師個別輔導</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-right">17</td>
+<td class="org-left">6/4</td>
+<td class="org-left">期末專題（三）</td>
+<td class="org-left">檢查線上版本、修正同儕回饋</td>
+<td class="org-left">期末版本</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-right">18</td>
+<td class="org-left">6/11</td>
+<td class="org-left">期末成果展</td>
+<td class="org-left">各人以網址發表；同儕互評與心得</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org82b7a6d" class="outline-2">
+<h2 id="org82b7a6d"><span class="section-number-2">5.</span> 公開發佈的規則</h2>
+<div class="outline-text-2" id="text-5">
+<ul class="org-ul">
+<li>repo 與網站是公開的：只用公開資料；作者欄只填編號（學校-年份-班級-座號），不放真實姓名或真實成績。</li>
+<li>教室電腦共用：下課前登出 GitHub。</li>
+<li>API 金鑰不可寫進程式或 push 到 GitHub；第 5 頁要加密碼或次數限制。</li>
+<li>Community Cloud 的網站一段時間沒人看會休眠，展示前先打開喚醒。</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="author">&#20316;&#32773;: <a href="https://letranger.github.io/" rel="author">顏永進</a></p>
+<p class="date">Created: 2026-12-08 Tue 12:04</p>
+</div>
+</body>
+</html>

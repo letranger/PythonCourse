@@ -1,0 +1,2603 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-TW" xml:lang="zh-TW">
+<head>
+<!-- 2026-12-08 Tue 12:13 -->
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>教案完整版｜高一下：Python for AI</title>
+<meta name="author" content="顏永進" />
+<meta name="generator" content="Org Mode" />
+<style type="text/css">
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'JavaScript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
+</style>
+<link rel="stylesheet" type="text/css" href="../../css/muse.css" />
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">教案完整版｜高一下：Python for AI
+<br />
+<span class="subtitle">115學年度高級中等學校新興科技教育課程教案　國立臺南第一高級中學</span>
+</h1>
+<div id="table-of-contents" role="doc-toc">
+<h2>&#30446;&#37636;</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#orga0eb2cf">一、設計理念</a></li>
+<li><a href="#org09d7a03">二、與聯盟所選之新興科技教育主題的定位和連結</a></li>
+<li><a href="#org62a2bdb">三、教案概述</a>
+<ul>
+<li><a href="#org701642f">基本資料</a></li>
+<li><a href="#org2796372">課程架構圖</a></li>
+<li><a href="#org93fc324">教學綱要</a></li>
+<li><a href="#orgc858e07">融入之學習領域</a></li>
+<li><a href="#org3a4f7ec">融入之重大議題</a></li>
+<li><a href="#org905383a">學習目標</a></li>
+</ul>
+</li>
+<li><a href="#org095a3e2">四、評量方式</a>
+<ul>
+<li><a href="#org241e9d2">各學習目標之具體評量方式</a></li>
+<li><a href="#org6b53012">評量工具與評量規準</a></li>
+<li><a href="#orgcdd8a53">專案評量規準</a></li>
+<li><a href="#org101dcf6">成績計算</a></li>
+</ul>
+</li>
+<li><a href="#org1fe4401">五、教學活動設計</a>
+<ul>
+<li><a href="#org2371cec">課程資料</a></li>
+<li><a href="#org542e545">跨域素養</a></li>
+<li><a href="#org7ade83d">學習目標</a></li>
+<li><a href="#org7a7a0e8">教學大綱</a></li>
+<li><a href="#orgf2f44ba">單元一：發佈自己的網站</a></li>
+<li><a href="#org1f529a7">單元二：資料處理與視覺化</a></li>
+<li><a href="#org8302029">單元三：資料蒐集與生成式 AI</a></li>
+<li><a href="#orgfe4272a">期中展示（第 10 週，2 節）</a></li>
+<li><a href="#org6489595">單元四：Vibe Coding</a></li>
+<li><a href="#orgd4f6882">單元五：期末專題</a></li>
+<li><a href="#org9d60933">期末成果展（第 18 週，2 節）</a></li>
+</ul>
+</li>
+<li><a href="#org36c02b3">六、教材</a></li>
+</ul>
+</div>
+</div>
+<p>
+這是草稿，供逐步修訂。課程內容依 <a href="syllabus.html">課程大綱</a> 與 <a href="lesson-plan.html">高一下教案（設計原則與每週規畫）</a>；上學期見 <a href="full-plan-1-python-intro.html">教案完整版｜高一上：Python簡介</a>。
+</p>
+<div id="outline-container-orga0eb2cf" class="outline-2">
+<h2 id="orga0eb2cf">一、設計理念</h2>
+<div class="outline-text-2" id="text-orga0eb2cf">
+<p>
+上學期學生學會了 Python 的語法，這學期要讓他們用 Python「做出東西」。整學期的主線是一個累積作品：每位學生選一份自己有興趣的公開資料，用 Streamlit 做一個公開的多頁網站，每學完一個主題就加一頁。期末專題不是修補這個網站，而是另選一個新主題，從頭做一個新的網站，同樣發佈到線上。
+</p>
+
+<ol class="org-ol">
+<li>一個累積作品貫穿各單元：NumPy、Pandas、Matplotlib、網路爬蟲、生成式 AI 不是五個分開的單元，而是同一個網站的五頁，用的是同一份資料。</li>
+<li>做出「能操作的東西」：每一頁都要有滑桿、選單或按鈕，讓使用者能改變畫面上的結果，不是把筆記貼上網頁。</li>
+<li>先會寫，再和 AI 協作：期中之前手寫程式，期中之後才開放與 AI 協作（Vibe Coding），讓學生看得懂 AI 寫出來的程式，並學會用規格、任務拆解、驗收來管理 AI 的產出。</li>
+<li>公開發佈：作品放在學生自己的 GitHub，用 Streamlit Community Cloud 發佈成任何人都打得開的網址，評分以線上網址為準。</li>
+<li>期末專題重新做一次：前 14 週是跟著示範一頁一頁做，期末專題換一個新主題、開一個新的 repo，讓學生自己把選題、取得資料、處理、呈現到發佈的流程完整走一遍。</li>
+</ol>
+
+<p>
+課堂上由老師每週帶著全班一步一步做一頁「臺南天氣小站」當示範，學生看懂做法後，用自己的資料在自己的網站做出同一種頁面。
+</p>
+</div>
+</div>
+<div id="outline-container-org09d7a03" class="outline-2">
+<h2 id="org09d7a03">二、與聯盟所選之新興科技教育主題的定位和連結</h2>
+<div class="outline-text-2" id="text-org09d7a03">
+<p>
+本課程屬於八大主題中的「人工智慧與自動化技術」，是基礎端課程，承接高一上「Python簡介」，並為高二進階端的「AI偵探社」系列奠定基礎。學生在這學期學到 AI 課程需要的資料處理能力（NumPy、Pandas、Matplotlib、資料蒐集），並從應用面接觸生成式 AI（呼叫語言模型 API、提示設計、與 AI 協作開發），高二再回頭學原理。
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">學期</th>
+<th scope="col" class="org-left">課程</th>
+<th scope="col" class="org-left">在主題樹中的位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">高一上</td>
+<td class="org-left">Python簡介</td>
+<td class="org-left">基礎端</td>
+</tr>
+
+<tr>
+<td class="org-left">高一下</td>
+<td class="org-left">Python for AI（本課程）</td>
+<td class="org-left">基礎端</td>
+</tr>
+
+<tr>
+<td class="org-left">高二上</td>
+<td class="org-left">AI偵探社#1：AI入門</td>
+<td class="org-left">進階端</td>
+</tr>
+
+<tr>
+<td class="org-left">高二下</td>
+<td class="org-left">AI偵探社#2：生成式AI理論與實務</td>
+<td class="org-left">進階端</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org62a2bdb" class="outline-2">
+<h2 id="org62a2bdb">三、教案概述</h2>
+<div class="outline-text-2" id="text-org62a2bdb">
+</div>
+<div id="outline-container-org701642f" class="outline-3">
+<h3 id="org701642f">基本資料</h3>
+<div class="outline-text-3" id="text-org701642f">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">項目</th>
+<th scope="col" class="org-left">內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">教案名稱</td>
+<td class="org-left">Python for AI（Python for AI Applications）</td>
+</tr>
+
+<tr>
+<td class="org-left">教案設計者</td>
+<td class="org-left">顏永進</td>
+</tr>
+
+<tr>
+<td class="org-left">新興科技教育主題</td>
+<td class="org-left">人工智慧與自動化技術</td>
+</tr>
+
+<tr>
+<td class="org-left">次主題</td>
+<td class="org-left">1-0 全部的基礎、1-1 生成式人工智慧</td>
+</tr>
+
+<tr>
+<td class="org-left">課程類型</td>
+<td class="org-left">■基礎端課程　□進階端課程　□應用端課程</td>
+</tr>
+
+<tr>
+<td class="org-left">實施對象</td>
+<td class="org-left">■普通高中　□技術型高中　□綜合高中</td>
+</tr>
+
+<tr>
+<td class="org-left">適用年級</td>
+<td class="org-left">高一</td>
+</tr>
+
+<tr>
+<td class="org-left">教學節數</td>
+<td class="org-left">34 節（18 週，每週 2 節；扣除勞動節補假 1 週，含期中展示與期末成果展各 2 節）</td>
+</tr>
+
+<tr>
+<td class="org-left">實施模式</td>
+<td class="org-left">□校訂必修課程　■選修課程，課程名稱：Python for AI　□彈性學習時間　□其他</td>
+</tr>
+
+<tr>
+<td class="org-left">先備知識</td>
+<td class="org-left">高一上「Python簡介」：流程控制、List、Dict、函式</td>
+</tr>
+
+<tr>
+<td class="org-left">教學設備</td>
+<td class="org-left">Mac mini、教學廣播系統、投影機、觸控式大螢幕、校內語言模型 EXO-LLM</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org2796372" class="outline-3">
+<h3 id="org2796372">課程架構圖</h3>
+<div class="outline-text-3" id="text-org2796372">
+
+<div id="org62bdee4" class="figure">
+<p><img src="images/arch-python-for-ai.png" alt="arch-python-for-ai.png" width="100%" />
+</p>
+<p><span class="figure-number">Figure 1: </span>課程架構圖：高一下 Python for AI</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org93fc324" class="outline-3">
+<h3 id="org93fc324">教學綱要</h3>
+<div class="outline-text-3" id="text-org93fc324">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-right" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">單元</th>
+<th scope="col" class="org-left">名稱</th>
+<th scope="col" class="org-right">節數</th>
+<th scope="col" class="org-left">週次</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">單元一</td>
+<td class="org-left">發佈自己的網站</td>
+<td class="org-right">6</td>
+<td class="org-left">第 1～3 週</td>
+</tr>
+
+<tr>
+<td class="org-left">單元二</td>
+<td class="org-left">資料處理與視覺化</td>
+<td class="org-right">6</td>
+<td class="org-left">第 4～6 週</td>
+</tr>
+
+<tr>
+<td class="org-left">單元三</td>
+<td class="org-left">資料蒐集與生成式 AI</td>
+<td class="org-right">6</td>
+<td class="org-left">第 7～9 週</td>
+</tr>
+
+<tr>
+<td class="org-left">－</td>
+<td class="org-left">期中展示</td>
+<td class="org-right">2</td>
+<td class="org-left">第 10 週</td>
+</tr>
+
+<tr>
+<td class="org-left">單元四</td>
+<td class="org-left">Vibe Coding</td>
+<td class="org-right">6</td>
+<td class="org-left">第 11、13、14 週</td>
+</tr>
+
+<tr>
+<td class="org-left">單元五</td>
+<td class="org-left">期末專題</td>
+<td class="org-right">6</td>
+<td class="org-left">第 15～17 週</td>
+</tr>
+
+<tr>
+<td class="org-left">－</td>
+<td class="org-left">期末成果展</td>
+<td class="org-right">2</td>
+<td class="org-left">第 18 週</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-orgc858e07" class="outline-3">
+<h3 id="orgc858e07">融入之學習領域</h3>
+<div class="outline-text-3" id="text-orgc858e07">
+<p>
+科技領域（資訊科技）。代碼依十二年國教科技領域課程綱要。
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">類別</th>
+<th scope="col" class="org-left">代碼</th>
+<th scope="col" class="org-left">內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">學習表現</td>
+<td class="org-left">運 t-V-2</td>
+<td class="org-left">能使用程式設計實現運算思維的解題方法</td>
+</tr>
+
+<tr>
+<td class="org-left">學習表現</td>
+<td class="org-left">運 c-V-1</td>
+<td class="org-left">能使用資訊科技增進團隊合作效率</td>
+</tr>
+
+<tr>
+<td class="org-left">學習表現</td>
+<td class="org-left">運 c-V-2</td>
+<td class="org-left">能認識專案管理的概念</td>
+</tr>
+
+<tr>
+<td class="org-left">學習表現</td>
+<td class="org-left">運 c-V-3</td>
+<td class="org-left">能整合適當的資訊科技與他人合作完成專題製作</td>
+</tr>
+
+<tr>
+<td class="org-left">學習表現</td>
+<td class="org-left">運 p-V-1</td>
+<td class="org-left">能整合資訊科技進行有效的溝通表達</td>
+</tr>
+
+<tr>
+<td class="org-left">學習表現</td>
+<td class="org-left">運 a-V-1</td>
+<td class="org-left">能實踐健康適切的數位公民生活</td>
+</tr>
+
+<tr>
+<td class="org-left">學習表現</td>
+<td class="org-left">運 a-V-2</td>
+<td class="org-left">能使用多元的觀點思辨資訊科技相關議題</td>
+</tr>
+
+<tr>
+<td class="org-left">學習表現</td>
+<td class="org-left">運 a-V-3</td>
+<td class="org-left">能探索新興的資訊科技</td>
+</tr>
+
+<tr>
+<td class="org-left">學習內容</td>
+<td class="org-left">資 P-V-2</td>
+<td class="org-left">陣列資料結構的程式設計實作</td>
+</tr>
+
+<tr>
+<td class="org-left">學習內容</td>
+<td class="org-left">資 D-V-1</td>
+<td class="org-left">巨量資料的概念</td>
+</tr>
+
+<tr>
+<td class="org-left">學習內容</td>
+<td class="org-left">資 D-V-2</td>
+<td class="org-left">資料探勘與機器學習的基本概念</td>
+</tr>
+
+<tr>
+<td class="org-left">學習內容</td>
+<td class="org-left">資 T-V-1</td>
+<td class="org-left">數位合作共創的概念與工具使用</td>
+</tr>
+
+<tr>
+<td class="org-left">學習內容</td>
+<td class="org-left">資 H-V-1</td>
+<td class="org-left">資訊科技的合理使用原則</td>
+</tr>
+
+<tr>
+<td class="org-left">學習內容</td>
+<td class="org-left">資 H-V-2</td>
+<td class="org-left">個人資料的保護</td>
+</tr>
+
+<tr>
+<td class="org-left">學習內容</td>
+<td class="org-left">資 I-V-1</td>
+<td class="org-left">程式設計專題實作（加深加廣選修）</td>
+</tr>
+
+<tr>
+<td class="org-left">學習內容</td>
+<td class="org-left">資 I-V-2</td>
+<td class="org-left">程式除錯（加深加廣選修）</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org3a4f7ec" class="outline-3">
+<h3 id="org3a4f7ec">融入之重大議題</h3>
+<div class="outline-text-3" id="text-org3a4f7ec">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">議題</th>
+<th scope="col" class="org-left">學習主題</th>
+<th scope="col" class="org-left">實質內涵</th>
+<th scope="col" class="org-left">融入方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">環境教育</td>
+<td class="org-left">氣候變遷與災害防救</td>
+<td class="org-left">環 U9：分析實際監測數據，探究天然災害頻率的趨勢與預估</td>
+<td class="org-left">課堂示範「臺南天氣小站」以一整年的實際氣溫與雨量資料，讓學生用程式整理、分析並畫圖，觀察季節變化與降雨集中的月份；第 6 週以散布圖討論氣溫與雨量的關係</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org905383a" class="outline-3">
+<h3 id="org905383a">學習目標</h3>
+<div class="outline-text-3" id="text-org905383a">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">項次</th>
+<th scope="col" class="org-left">目標內涵</th>
+<th scope="col" class="org-left">對應之學習表現代碼</th>
+<th scope="col" class="org-left">對應之學習內容代碼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">一</td>
+<td class="org-left">熟練 NumPy、Pandas 等資料運算與處理套件</td>
+<td class="org-left">運 t-V-2</td>
+<td class="org-left">資 P-V-2、資 D-V-1</td>
+</tr>
+
+<tr>
+<td class="org-left">二</td>
+<td class="org-left">能以 Matplotlib 進行資料視覺化</td>
+<td class="org-left">運 p-V-1</td>
+<td class="org-left">資 D-V-2</td>
+</tr>
+
+<tr>
+<td class="org-left">三</td>
+<td class="org-left">能撰寫網路爬蟲蒐集真實資料，並遵守爬蟲倫理</td>
+<td class="org-left">運 t-V-2、運 a-V-1</td>
+<td class="org-left">資 H-V-1</td>
+</tr>
+
+<tr>
+<td class="org-left">四</td>
+<td class="org-left">能以 Streamlit 建構互動式應用，並用 GitHub 管理與發佈</td>
+<td class="org-left">運 p-V-1、運 c-V-1</td>
+<td class="org-left">資 T-V-1</td>
+</tr>
+
+<tr>
+<td class="org-left">五</td>
+<td class="org-left">能與生成式 AI 協作開發程式，並用規格、任務拆解與驗收管理 AI 的產出</td>
+<td class="org-left">運 a-V-3、運 c-V-2、運 a-V-2</td>
+<td class="org-left">資 T-V-1、資 I-V-2</td>
+</tr>
+
+<tr>
+<td class="org-left">六</td>
+<td class="org-left">完成一份整合資料蒐集、處理、分析、呈現的期末專題</td>
+<td class="org-left">運 c-V-3、運 p-V-1</td>
+<td class="org-left">資 I-V-1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="outline-container-org095a3e2" class="outline-2">
+<h2 id="org095a3e2">四、評量方式</h2>
+<div class="outline-text-2" id="text-org095a3e2">
+</div>
+<div id="outline-container-org241e9d2" class="outline-3">
+<h3 id="org241e9d2">各學習目標之具體評量方式</h3>
+<div class="outline-text-3" id="text-org241e9d2">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">學習目標項次</th>
+<th scope="col" class="org-left">具體評量方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">一、資料運算與處理</td>
+<td class="org-left">累積作業網站第 1、2 頁</td>
+</tr>
+
+<tr>
+<td class="org-left">二、資料視覺化</td>
+<td class="org-left">累積作業網站第 3 頁</td>
+</tr>
+
+<tr>
+<td class="org-left">三、網路爬蟲</td>
+<td class="org-left">累積作業網站第 4 頁</td>
+</tr>
+
+<tr>
+<td class="org-left">四、Streamlit 與 GitHub</td>
+<td class="org-left">累積作業網站首頁與線上網址；期中展示</td>
+</tr>
+
+<tr>
+<td class="org-left">五、與生成式 AI 協作</td>
+<td class="org-left">累積作業網站第 5 頁；Vibe Coding 小組 repo、交叉驗收表與課後心得</td>
+</tr>
+
+<tr>
+<td class="org-left">六、期末專題</td>
+<td class="org-left">專案評量規準</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org6b53012" class="outline-3">
+<h3 id="org6b53012">評量工具與評量規準</h3>
+<div class="outline-text-3" id="text-org6b53012">
+<p>
+累積作業網站的首頁與五個主題頁都分「必做」與「選做」，評分以學生的線上網址為準。
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">評量工具</th>
+<th scope="col" class="org-left">評量重點</th>
+<th scope="col" class="org-left">優秀</th>
+<th scope="col" class="org-left">通過</th>
+<th scope="col" class="org-left">待加強</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">累積作業網站（每頁）</td>
+<td class="org-left">線上網址打得開；必做與選做的完成情形</td>
+<td class="org-left">必做全部完成，選做超過兩項或有自己的延伸</td>
+<td class="org-left">必做全部完成，選做完成兩項</td>
+<td class="org-left">必做有缺，或線上網址打不開</td>
+</tr>
+
+<tr>
+<td class="org-left">期中展示</td>
+<td class="org-left">能操作並說明自己網站的每一頁</td>
+<td class="org-left">每一頁都能說明做法與資料來源，並回答同學提問</td>
+<td class="org-left">能操作並說明大部分頁面</td>
+<td class="org-left">多數頁面無法操作或無法說明</td>
+</tr>
+
+<tr>
+<td class="org-left">Vibe Coding 小組實作</td>
+<td class="org-left">規格、任務、實作與驗收是否照流程進行</td>
+<td class="org-left">三種角色都確實輪過，驗收紀錄完整並完成修正</td>
+<td class="org-left">有規格與驗收紀錄，任務大致完成</td>
+<td class="org-left">沒有規格或沒有驗收紀錄</td>
+</tr>
+
+<tr>
+<td class="org-left">課後心得</td>
+<td class="org-left">比較無章法版與照流程版的差異</td>
+<td class="org-left">有具體例子，並說明自己之後會怎麼做</td>
+<td class="org-left">能說出兩個版本的差異</td>
+<td class="org-left">內容空泛或未繳交</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+（五個主題頁的必做與選做清單尚未設計，完成後補在這裡。）
+</p>
+</div>
+</div>
+<div id="outline-container-orgcdd8a53" class="outline-3">
+<h3 id="orgcdd8a53">專案評量規準</h3>
+<div class="outline-text-3" id="text-orgcdd8a53">
+<p>
+期末專題：另選一個新主題（不能和累積作業網站相同），開一個新的 repo，從頭做一個新的 Streamlit 網站，發佈到 Streamlit Community Cloud，以線上網址發表。網站至少要用到這學期學的資料處理與視覺化；期末專題不是修改累積作業網站。
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-right" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">評量項目</th>
+<th scope="col" class="org-right">權重</th>
+<th scope="col" class="org-left">優 (10–8)</th>
+<th scope="col" class="org-left">佳 (7–6)</th>
+<th scope="col" class="org-left">可 (5–3)</th>
+<th scope="col" class="org-left">待改進 (2–1)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">1. 專題動機與實用性：主題是否有應用價值，動機是否清楚</td>
+<td class="org-right">15%</td>
+<td class="org-left">解決實際需求，應用場景具說服力</td>
+<td class="org-left">應用方向明確，針對特定問題</td>
+<td class="org-left">僅具個人化需求，應用場景模糊</td>
+<td class="org-left">動機薄弱，缺乏應用價值</td>
+</tr>
+
+<tr>
+<td class="org-left">2. 資料蒐集與處理：資料來源是否清楚，處理是否正確</td>
+<td class="org-right">20%</td>
+<td class="org-left">多個來源或含即時資料，處理正確並說明限制</td>
+<td class="org-left">來源清楚，處理正確</td>
+<td class="org-left">來源交代不清，或處理有小錯</td>
+<td class="org-left">沒有說明來源，或資料處理錯誤</td>
+</tr>
+
+<tr>
+<td class="org-left">3. 網站完整度與互動設計：各頁是否整合，操作是否順暢</td>
+<td class="org-right">20%</td>
+<td class="org-left">各頁圍繞同一主題，互動設計能幫助理解資料</td>
+<td class="org-left">各頁完整，互動元件運作正常</td>
+<td class="org-left">頁面各自獨立，互動有限</td>
+<td class="org-left">有頁面無法操作</td>
+</tr>
+
+<tr>
+<td class="org-left">4. 程式與 README 品質：程式結構、可讀性與說明文件</td>
+<td class="org-right">15%</td>
+<td class="org-left">結構清楚，README 完整，別人能照著執行</td>
+<td class="org-left">程式大致清楚，README 有基本說明</td>
+<td class="org-left">結構雜亂，README 不足</td>
+<td class="org-left">沒有 README，程式難以理解</td>
+</tr>
+
+<tr>
+<td class="org-left">5. 發表與 Demo：是否清楚呈現作品與重點</td>
+<td class="org-right">15%</td>
+<td class="org-left">說明流暢，Demo 操作順利並能回答提問</td>
+<td class="org-left">說明清楚，Demo 具體有效</td>
+<td class="org-left">講解略混亂，Demo 略偏離主題</td>
+<td class="org-left">講解不清或缺乏準備</td>
+</tr>
+
+<tr>
+<td class="org-left">6. 同儕互評品質：是否合理評分他人，分數與多數人的一致性</td>
+<td class="org-right">15%</td>
+<td class="org-left">評分合理、有依據，與多數一致性高</td>
+<td class="org-left">評分大致合理</td>
+<td class="org-left">評分偏離明顯，略顯主觀</td>
+<td class="org-left">評分隨意，與多數落差大</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org101dcf6" class="outline-3">
+<h3 id="org101dcf6">成績計算</h3>
+<div class="outline-text-3" id="text-org101dcf6">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-right" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">項目</th>
+<th scope="col" class="org-right">比例</th>
+<th scope="col" class="org-left">說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">累積作業網站</td>
+<td class="org-right">50%</td>
+<td class="org-left">首頁加五個主題頁，以線上網址為準</td>
+</tr>
+
+<tr>
+<td class="org-left">期末專題</td>
+<td class="org-right">50%</td>
+<td class="org-left">依專案評量規準</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="outline-container-org1fe4401" class="outline-2">
+<h2 id="org1fe4401">五、教學活動設計</h2>
+<div class="outline-text-2" id="text-org1fe4401">
+</div>
+<div id="outline-container-org2371cec" class="outline-3">
+<h3 id="org2371cec">課程資料</h3>
+<div class="outline-text-3" id="text-org2371cec">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">項目</th>
+<th scope="col" class="org-left">內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">科目名稱</td>
+<td class="org-left">中文：Python for AI　英文：Python for AI Applications</td>
+</tr>
+
+<tr>
+<td class="org-left">教師</td>
+<td class="org-left">顏永進</td>
+</tr>
+
+<tr>
+<td class="org-left">開課年段</td>
+<td class="org-left">□高一上　■高一下　□高二上　□高二下</td>
+</tr>
+
+<tr>
+<td class="org-left">預定修課人數上限</td>
+<td class="org-left">■25 人　□36 人　□其他</td>
+</tr>
+
+<tr>
+<td class="org-left">課程屬性</td>
+<td class="org-left">■專題探究　□跨領域/科目專題　□跨領域/科目統整　■實作(實驗)　□探索體驗　□其他</td>
+</tr>
+
+<tr>
+<td class="org-left">師資來源</td>
+<td class="org-left">■校內單科　□校內跨科協同　□跨校協同　□外聘(大學)　□外聘(其他)</td>
+</tr>
+
+<tr>
+<td class="org-left">核心素養</td>
+<td class="org-left">■A2 系統思考與解決問題　■A3 規劃執行與創新應變　■B2 科技資訊與媒體素養　■C2 人際關係與團隊合作</td>
+</tr>
+
+<tr>
+<td class="org-left">學生圖像</td>
+<td class="org-left">■團隊合作　■創新能力　■解決問題　■自主學習　■規劃執行</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org542e545" class="outline-3">
+<h3 id="org542e545">跨域素養</h3>
+<div class="outline-text-3" id="text-org542e545">
+<ul class="org-ul">
+<li>資訊科技
+<ul class="org-ul">
+<li>運 t-V-2：能使用程式設計實現運算思維的解題方法。</li>
+<li>運 c-V-3：能整合適當的資訊科技與他人合作完成專題製作。</li>
+<li>運 p-V-1：能整合資訊科技進行有效的溝通表達（含資料視覺化）。</li>
+<li>運 a-V-2：能使用多元的觀點思辨資訊科技相關議題。</li>
+<li>運 a-V-3：能探索新興的資訊科技（生成式 AI）。</li>
+</ul></li>
+<li>環境教育
+<ul class="org-ul">
+<li>環 U9：分析實際監測數據，探究天然災害頻率的趨勢與預估（以臺南一整年的氣溫與雨量資料為例）。</li>
+</ul></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org7ade83d" class="outline-3">
+<h3 id="org7ade83d">學習目標</h3>
+<div class="outline-text-3" id="text-org7ade83d">
+<ol class="org-ol">
+<li>熟練 NumPy、Pandas 等資料運算與處理套件。</li>
+<li>能以 Matplotlib 進行資料視覺化。</li>
+<li>能撰寫網路爬蟲蒐集真實資料。</li>
+<li>能以 Streamlit 建構互動式應用，並用 GitHub 管理與發佈。</li>
+<li>能與生成式 AI（Gemini、Claude）協作開發程式。</li>
+<li>完成一份整合資料蒐集、處理、分析、呈現的期末專題。</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org7a7a0e8" class="outline-3">
+<h3 id="org7a7a0e8">教學大綱</h3>
+<div class="outline-text-3" id="text-org7a7a0e8">
+<p>
+日期暫以 2/12 為第 1 次上課推算，待學校行事曆公告後再對。
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-right" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-right">週次</th>
+<th scope="col" class="org-left">日期（五）</th>
+<th scope="col" class="org-left">單元／主題</th>
+<th scope="col" class="org-left">內容綱要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-right">1</td>
+<td class="org-left">2/12</td>
+<td class="org-left">課程簡介、GitHub 與開發環境</td>
+<td class="org-left">課程目標與評量；GitHub 帳號與 repo；PyCharm 與 Python 環境</td>
+</tr>
+
+<tr>
+<td class="org-right">2</td>
+<td class="org-left">2/19</td>
+<td class="org-left">Streamlit 基礎與網站發佈</td>
+<td class="org-left">commit 與 push；Streamlit Community Cloud 發佈；基本元件</td>
+</tr>
+
+<tr>
+<td class="org-right">3</td>
+<td class="org-left">2/26</td>
+<td class="org-left">GUI 概念與選題</td>
+<td class="org-left">Python GUI 套件比較（Tkinter、PyQt、Gradio、Streamlit）；公開資料與主題選定；網站首頁</td>
+</tr>
+
+<tr>
+<td class="org-right">4</td>
+<td class="org-left">3/5</td>
+<td class="org-left">NumPy</td>
+<td class="org-left">陣列建立、索引、切片；向量化與廣播；隨機數與統計函式</td>
+</tr>
+
+<tr>
+<td class="org-right">5</td>
+<td class="org-left">3/12</td>
+<td class="org-left">Pandas</td>
+<td class="org-left">Series、DataFrame、CSV 載入；條件查詢、缺失值、groupby</td>
+</tr>
+
+<tr>
+<td class="org-right">6</td>
+<td class="org-left">3/19</td>
+<td class="org-left">Matplotlib</td>
+<td class="org-left">折線、長條、散布、直方圖；標題、軸、圖例</td>
+</tr>
+
+<tr>
+<td class="org-right">7</td>
+<td class="org-left">3/26</td>
+<td class="org-left">網路爬蟲</td>
+<td class="org-left">requests、BeautifulSoup、JSON API；爬蟲倫理與 robots.txt</td>
+</tr>
+
+<tr>
+<td class="org-right">8</td>
+<td class="org-left">4/2</td>
+<td class="org-left">生成式 AI API（一）：聊天機器人</td>
+<td class="org-left">呼叫語言模型 API；金鑰管理；對話紀錄與 system prompt</td>
+</tr>
+
+<tr>
+<td class="org-right">9</td>
+<td class="org-left">4/9</td>
+<td class="org-left">生成式 AI API（二）：文件處理應用</td>
+<td class="org-left">檔案上傳與提示設計；輸出格式控制（條列、表格、JSON）</td>
+</tr>
+
+<tr>
+<td class="org-right">10</td>
+<td class="org-left">4/16</td>
+<td class="org-left">期中展示</td>
+<td class="org-left">個人網站展示與同儕互評</td>
+</tr>
+
+<tr>
+<td class="org-right">11</td>
+<td class="org-left">4/23</td>
+<td class="org-left">Vibe Coding（一）：無章法版</td>
+<td class="org-left">分組；用網頁版 AI 做出「中午訂便當」並上線；個人心得</td>
+</tr>
+
+<tr>
+<td class="org-right">12</td>
+<td class="org-left">4/30</td>
+<td class="org-left">國定假日放假</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-right">13</td>
+<td class="org-left">5/7</td>
+<td class="org-left">Vibe Coding（二）：踩坑與軟體開發</td>
+<td class="org-left">互打 App；什麼是 vibe coding、軟體開發與 SDLC；第一次 git 接力；SPEC.md 初稿</td>
+</tr>
+
+<tr>
+<td class="org-right">14</td>
+<td class="org-left">5/14</td>
+<td class="org-left">Vibe Coding（三）：照規格重做</td>
+<td class="org-left">SPEC 點評；分角色用 Codex 小步實作；交叉驗收；比較兩個版本</td>
+</tr>
+
+<tr>
+<td class="org-right">15</td>
+<td class="org-left">5/21</td>
+<td class="org-left">期末專題（一）</td>
+<td class="org-left">新主題選定與規劃；建立新網站並發佈</td>
+</tr>
+
+<tr>
+<td class="org-right">16</td>
+<td class="org-left">5/28</td>
+<td class="org-left">期末專題（二）</td>
+<td class="org-left">功能實作與 README 撰寫</td>
+</tr>
+
+<tr>
+<td class="org-right">17</td>
+<td class="org-left">6/4</td>
+<td class="org-left">期末專題（三）</td>
+<td class="org-left">線上版本檢查與修正</td>
+</tr>
+
+<tr>
+<td class="org-right">18</td>
+<td class="org-left">6/11</td>
+<td class="org-left">期末成果展</td>
+<td class="org-left">發表、同儕互評與心得</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-orgf2f44ba" class="outline-3">
+<h3 id="orgf2f44ba">單元一：發佈自己的網站</h3>
+<div class="outline-text-3" id="text-orgf2f44ba">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">項目</th>
+<th scope="col" class="org-left">內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">活動簡述</td>
+<td class="org-left">每位學生從樣板建立自己的 repo，把網站發佈到網路上，選定這學期的資料主題並完成首頁</td>
+</tr>
+
+<tr>
+<td class="org-left">時間</td>
+<td class="org-left">共 6 節，300 分鐘</td>
+</tr>
+
+<tr>
+<td class="org-left">學習目標</td>
+<td class="org-left">能用 GitHub 管理程式並發佈 Streamlit 網站；能選定一份公開資料並說明來源</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="outline-container-org9638b00" class="outline-4">
+<h4 id="org9638b00">第 1～2 節（第 1 週）：帳號與 repo</h4>
+<div class="outline-text-4" id="text-org9638b00">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">教學活動</th>
+<th scope="col" class="org-left">活動內容</th>
+<th scope="col" class="org-left">評量方式</th>
+<th scope="col" class="org-left">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">課程簡介（10 分鐘）</td>
+<td class="org-left">1. 複習上週重點<br>2. 課程目標與評量<br>3. 展示完整成品「臺南登革熱觀察站」，說明學期結束時每個人都會有這樣一個網站</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">成品線上版見教材</td>
+</tr>
+
+<tr>
+<td class="org-left">GitHub 帳號（20 分鐘）</td>
+<td class="org-left">1. 註冊 GitHub 帳號<br>2. 說明 repo 是什麼、公開的意思</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">教室電腦共用，下課前登出</td>
+</tr>
+
+<tr>
+<td class="org-left">建立 repo（15 分鐘）</td>
+<td class="org-left">從樣板按 Use this template 建立自己的 repo</td>
+<td class="org-left">繳交自己的 repo 網址</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">本機執行（45 分鐘）</td>
+<td class="org-left">用 PyCharm clone、建立環境、安裝套件，在本機跑起來</td>
+<td class="org-left">本機看得到只有首頁的網站</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">總結（10 分鐘）</td>
+<td class="org-left">1. 檢查每個人的進度<br>2. 預告下週要把網站發佈到網路上</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+本週作業：
+</p>
+<ul class="org-ul">
+<li>從樣板建立自己的 repo（選 Public），繳交 repo 網址</li>
+<li>用 PyCharm clone 到電腦，在本機跑起來，看得到只有首頁的網站</li>
+</ul>
+
+<p>
+教材：
+</p>
+<ul class="org-ul">
+<li><a href="https://github.com/letranger/python-for-ai-template#readme">樣板 README：第 1 週要做的事</a></li>
+<li><a href="https://python-for-ai-showcase.streamlit.app/">完整成品示範：臺南登革熱觀察站</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgcd55615" class="outline-4">
+<h4 id="orgcd55615">第 3～4 節（第 2 週）：改、push、發佈；Streamlit 語法</h4>
+<div class="outline-text-4" id="text-orgcd55615">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">教學活動</th>
+<th scope="col" class="org-left">活動內容</th>
+<th scope="col" class="org-left">評量方式</th>
+<th scope="col" class="org-left">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">改與 push（25 分鐘）</td>
+<td class="org-left">1. 在 <code>home.py</code> 填編號、取網站名稱<br>2. commit、push</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">作者欄只填編號，不放真實姓名</td>
+</tr>
+
+<tr>
+<td class="org-left">發佈（25 分鐘）</td>
+<td class="org-left">登入 Streamlit Community Cloud，選自己的 repo 發佈</td>
+<td class="org-left">繳交公開網址</td>
+<td class="org-left">網站一段時間沒人看會休眠</td>
+</tr>
+
+<tr>
+<td class="org-left">Streamlit 元件（35 分鐘）</td>
+<td class="org-left">1. <code>st.write</code>、 <code>st.columns</code>、 <code>st.slider</code>、 <code>st.selectbox</code> <br>2. 每改一次就 push 確認</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">總結（15 分鐘）</td>
+<td class="org-left">強調固定流程：改 → commit → push → 重新整理網站確認</td>
+<td class="org-left">網址上有編號和網站名稱</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+本週作業：
+</p>
+<ul class="org-ul">
+<li>在 <code>home.py</code> 填上自己的編號，幫網站取名字</li>
+<li>commit、push 後發佈到 Streamlit Community Cloud，繳交公開網址</li>
+</ul>
+
+<p>
+教材：
+</p>
+<ul class="org-ul">
+<li><a href="https://github.com/letranger/python-for-ai-template#readme">樣板 README：第 2 週要做的事</a></li>
+<li><a href="https://letranger.github.io/PythonCourse/Streamlit.html">Streamlit 教材</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org5cb9059" class="outline-4">
+<h4 id="org5cb9059">第 5～6 節（第 3 週）：選題與首頁</h4>
+<div class="outline-text-4" id="text-org5cb9059">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">教學活動</th>
+<th scope="col" class="org-left">活動內容</th>
+<th scope="col" class="org-left">評量方式</th>
+<th scope="col" class="org-left">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">GUI 短講（15 分鐘）</td>
+<td class="org-left">1. 什麼是 GUI<br>2. Tkinter、PyQt、Gradio、Streamlit 的比較</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">選題（35 分鐘）</td>
+<td class="org-left">1. 說明選題規則（只用公開資料）<br>2. 學生找一份公開資料放進 <code>data/</code></td>
+<td class="org-left">資料檔在 repo 裡</td>
+<td class="org-left">選題規則待補</td>
+</tr>
+
+<tr>
+<td class="org-left">示範首頁（20 分鐘）</td>
+<td class="org-left">老師帶做天氣小站的首頁： <br>1. 編號和網站名稱<br>2. 必做 1：介紹主題<br>3. 必做 2：資料來源<br>4. 必做 3：預覽資料<br>5. 選做：三個數字和可以展開的區塊</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">教材第 3 週</td>
+</tr>
+
+<tr>
+<td class="org-left">完成首頁（30 分鐘）</td>
+<td class="org-left">學生完成自己首頁的必做三項與選做兩項，push 後確認</td>
+<td class="org-left">首頁完成</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+本週作業：
+</p>
+<ul class="org-ul">
+<li>選一份公開資料當這學期的主題，把 CSV 放進 <code>data/</code></li>
+<li>首頁必做三項：主題介紹、資料來源、資料預覽</li>
+<li>首頁選做：從清單挑至少兩項</li>
+</ul>
+
+<p>
+教材：
+</p>
+<ul class="org-ul">
+<li><a href="https://letranger.github.io/PythonCourse/WeatherSite.html#ws-home">天氣小站教材：第 3 週 首頁</a></li>
+<li><a href="https://github.com/letranger/python-for-ai-template#readme">樣板 README：首頁選做清單</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div id="outline-container-org1f529a7" class="outline-3">
+<h3 id="org1f529a7">單元二：資料處理與視覺化</h3>
+<div class="outline-text-3" id="text-org1f529a7">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">項目</th>
+<th scope="col" class="org-left">內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">活動簡述</td>
+<td class="org-left">每週學一個套件並完成一頁：NumPy（數字實驗室）、Pandas（資料瀏覽器）、Matplotlib（圖表室）</td>
+</tr>
+
+<tr>
+<td class="org-left">時間</td>
+<td class="org-left">共 6 節，300 分鐘</td>
+</tr>
+
+<tr>
+<td class="org-left">學習目標</td>
+<td class="org-left">能用 NumPy 做陣列運算、用 Pandas 篩選與分組、用 Matplotlib 畫圖，並做成可操作的頁面</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+這個單元每週固定四步：在 <code>pages/</code> 建這週的檔案 → 在 <code>app.py</code> 加一行 <code>st.Page(...)</code> → 寫這一頁 → push 後打開網址確認。
+</p>
+</div>
+<div id="outline-container-orgd51d91a" class="outline-4">
+<h4 id="orgd51d91a">第 1～2 節（第 4 週）：NumPy</h4>
+<div class="outline-text-4" id="text-orgd51d91a">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">教學活動</th>
+<th scope="col" class="org-left">活動內容</th>
+<th scope="col" class="org-left">評量方式</th>
+<th scope="col" class="org-left">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">複習與引起動機（5 分鐘）</td>
+<td class="org-left">1. 複習上週重點<br>2. 31 天的氣溫要算平均、找最熱的一天，用 List 加迴圈和用陣列各要寫幾行</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">示範（45 分鐘）</td>
+<td class="org-left">老師帶做天氣小站「七月氣溫計算機」，學生跟著打： <br>1. 用 <code>np.loadtxt</code> 把檔案讀成 31×3 的陣列<br>2. 切出最高溫、最低溫、雨量三個一維陣列<br>3. 統計函式：mean、max、argmax、sum<br>4. 向量化：兩個陣列相減、攝氏轉華氏<br>5. 用條件挑出資料（布林陣列）<br>6. 切片：用範圍滑桿只看其中幾天</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">教材第 4 週；資料檔由老師提供</td>
+</tr>
+
+<tr>
+<td class="org-left">學生實作（35 分鐘）</td>
+<td class="org-left">1. 用自己的資料做第 1 頁（要求見下方「本週作業」）<br>2. 教師巡視個別指導</td>
+<td class="org-left">第 1 頁「數字實驗室」完成</td>
+<td class="org-left">第一次自己加頁</td>
+</tr>
+
+<tr>
+<td class="org-left">除錯與確認（15 分鐘）</td>
+<td class="org-left">1. 處理檔名、路徑打錯造成的錯誤<br>2. push 後確認網址多了一頁</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+本週作業：
+</p>
+<ul class="org-ul">
+<li>在 <code>pages/</code> 新增 <code>p1_numpy.py</code>，並在 <code>app.py</code> 加一行</li>
+<li>從自己的 CSV 挑一到三個數字欄讀成陣列，做出統計數字</li>
+<li>至少加一個滑桿，讓畫面上的數字跟著變</li>
+<li>push 後打開自己的網址，確認左邊多了一頁</li>
+</ul>
+
+<p>
+教材：
+</p>
+<ul class="org-ul">
+<li><a href="https://letranger.github.io/PythonCourse/WeatherSite.html#ws-numpy">天氣小站教材：第 4 週 NumPy</a></li>
+<li><a href="https://letranger.github.io/PythonCourse/Numpy.html">NumPy 教材</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org0373f38" class="outline-4">
+<h4 id="org0373f38">第 3～4 節（第 5 週）：Pandas</h4>
+<div class="outline-text-4" id="text-org0373f38">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">教學活動</th>
+<th scope="col" class="org-left">活動內容</th>
+<th scope="col" class="org-left">評量方式</th>
+<th scope="col" class="org-left">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">複習與引起動機（5 分鐘）</td>
+<td class="org-left">1. 複習上週重點<br>2. 陣列只能放數字，日期和文字怎麼辦？展示一張有欄位名稱的表格</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">示範（45 分鐘）</td>
+<td class="org-left">老師帶做天氣小站「整年天氣查詢」，學生跟著打： <br>1. 用 <code>pd.read_csv(網址)</code> 讀進整年資料，加上 <code>st.cache_data</code> <br>2. 篩選：只看某一個月<br>3. 再加一個條件：只看有下雨的日子<br>4. 用 groupby 分組，12 個月比一比<br>5. 檢查有沒有缺資料</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">教材第 5 週；資料線上抓</td>
+</tr>
+
+<tr>
+<td class="org-left">學生實作（40 分鐘）</td>
+<td class="org-left">1. 用自己的資料做第 2 頁（要求見下方「本週作業」）<br>2. 教師巡視個別指導</td>
+<td class="org-left">第 2 頁「資料瀏覽器」完成</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">確認（10 分鐘）</td>
+<td class="org-left">push 後確認線上版本</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+本週作業：
+</p>
+<ul class="org-ul">
+<li>在 <code>pages/</code> 新增 <code>p2_pandas.py</code>，並在 <code>app.py</code> 加一行</li>
+<li>用 <code>pd.read_csv</code> 讀自己的 CSV</li>
+<li>至少一個篩選條件</li>
+<li>至少一個分組統計</li>
+<li>push 後確認線上版本</li>
+</ul>
+
+<p>
+教材：
+</p>
+<ul class="org-ul">
+<li><a href="https://letranger.github.io/PythonCourse/WeatherSite.html#ws-pandas">天氣小站教材：第 5 週 Pandas</a></li>
+<li><a href="https://letranger.github.io/PythonCourse/Pandas.html">Pandas 教材</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orge0de549" class="outline-4">
+<h4 id="orge0de549">第 5～6 節（第 6 週）：Matplotlib</h4>
+<div class="outline-text-4" id="text-orge0de549">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">教學活動</th>
+<th scope="col" class="org-left">活動內容</th>
+<th scope="col" class="org-left">評量方式</th>
+<th scope="col" class="org-left">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">複習與引起動機（5 分鐘）</td>
+<td class="org-left">1. 複習上週重點<br>2. 同一份整年資料，看表格和看圖，哪一個比較快看出哪個月最熱</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">示範（45 分鐘）</td>
+<td class="org-left">老師帶做天氣小站「天氣圖表」，學生跟著打： <br>1. 讀資料、設定中文字型<br>2. 用選單決定要畫哪一種圖<br>3. 折線圖，並先打好最後一行 <code>st.pyplot(fig)</code> <br>4. 長條圖（先用 groupby 算每月雨量）<br>5. 直方圖（用滑桿改組數）<br>6. 散布圖：討論「下大雨的日子，最高溫比較高還是比較低？為什麼？」</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">教材第 6 週；融入環境教育（環 U9）</td>
+</tr>
+
+<tr>
+<td class="org-left">學生實作（40 分鐘）</td>
+<td class="org-left">1. 用自己的資料做第 3 頁（要求見下方「本週作業」）<br>2. 教師巡視個別指導</td>
+<td class="org-left">第 3 頁「圖表室」完成</td>
+<td class="org-left">要加 <code>packages.txt</code> 才有中文字型</td>
+</tr>
+
+<tr>
+<td class="org-left">確認（10 分鐘）</td>
+<td class="org-left">push 後確認線上版本的中文字沒有變成方塊</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+本週作業：
+</p>
+<ul class="org-ul">
+<li>在 <code>pages/</code> 新增 <code>p3_charts.py</code>，並在 <code>app.py</code> 加一行</li>
+<li>在專案最上層新增 <code>packages.txt</code>，讓雲端有中文字型</li>
+<li>用自己的資料畫至少兩種圖，每張圖都要有標題和兩個軸的名稱</li>
+<li>用一個選單或滑桿改變圖的內容</li>
+<li>push 後確認線上版本的中文字沒有變成方塊</li>
+</ul>
+
+<p>
+教材：
+</p>
+<ul class="org-ul">
+<li><a href="https://letranger.github.io/PythonCourse/WeatherSite.html#ws-charts">天氣小站教材：第 6 週 Matplotlib</a></li>
+<li><a href="https://letranger.github.io/PythonCourse/Matplotlib.html">Matplotlib 教材</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div id="outline-container-org8302029" class="outline-3">
+<h3 id="org8302029">單元三：資料蒐集與生成式 AI</h3>
+<div class="outline-text-3" id="text-org8302029">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">項目</th>
+<th scope="col" class="org-left">內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">活動簡述</td>
+<td class="org-left">用程式抓取會更新的資料，並呼叫語言模型做聊天機器人與文件處理，完成網站的第 4、5 頁</td>
+</tr>
+
+<tr>
+<td class="org-left">時間</td>
+<td class="org-left">共 6 節，300 分鐘</td>
+</tr>
+
+<tr>
+<td class="org-left">學習目標</td>
+<td class="org-left">能用 requests 取得 JSON 資料並遵守爬蟲倫理；能呼叫語言模型 API、妥善保管金鑰、用提示控制輸出格式</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="outline-container-org4bad5c2" class="outline-4">
+<h4 id="org4bad5c2">第 1～2 節（第 7 週）：網路爬蟲</h4>
+<div class="outline-text-4" id="text-org4bad5c2">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">教學活動</th>
+<th scope="col" class="org-left">活動內容</th>
+<th scope="col" class="org-left">評量方式</th>
+<th scope="col" class="org-left">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">複習與引起動機（5 分鐘）</td>
+<td class="org-left">1. 複習上週重點<br>2. 前兩週的資料是固定的<br>3. 怎麼讓網站顯示「現在」的資料</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">示範（45 分鐘）</td>
+<td class="org-left">老師帶做天氣小站「一週預報」，學生跟著打： <br>1. 用 requests 向網站要資料，加上 <code>st.cache_data(ttl=3600)</code> <br>2. 按了按鈕才去抓，失敗時顯示看得懂的訊息<br>3. 用 <code>st.json</code> 看抓回來的 JSON 長什麼樣子<br>4. 把需要的部分整理成表格<br>5. 用抓到的資料做判斷（哪幾天要帶傘）</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">教材第 7 週</td>
+</tr>
+
+<tr>
+<td class="org-left">爬蟲倫理（10 分鐘）</td>
+<td class="org-left">只抓公開允許的資料、不要抓太頻繁、robots.txt</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">學生實作（40 分鐘）</td>
+<td class="org-left">1. 用自己的主題做第 4 頁（要求見下方「本週作業」）<br>2. 教師巡視個別指導</td>
+<td class="org-left">第 4 頁「資料更新」完成</td>
+<td class="org-left"><code>requirements.txt</code> 要加套件</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+本週作業：
+</p>
+<ul class="org-ul">
+<li>在 <code>pages/</code> 新增 <code>p4_crawler.py</code>，並在 <code>app.py</code> 加一行</li>
+<li>在 <code>requirements.txt</code> 加上 <code>requests</code></li>
+<li>找一個和自己主題有關、會更新的公開資料來源</li>
+<li>做一個按鈕，把最新資料抓回來顯示</li>
+<li>push 後確認線上版本</li>
+</ul>
+
+<p>
+教材：
+</p>
+<ul class="org-ul">
+<li><a href="https://letranger.github.io/PythonCourse/WeatherSite.html#ws-crawler">天氣小站教材：第 7 週 網路爬蟲</a></li>
+<li><a href="https://letranger.github.io/PythonCourse/Crawler.html">網路爬蟲教材</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org5961a92" class="outline-4">
+<h4 id="org5961a92">第 3～4 節（第 8 週）：生成式 AI API（一）：聊天機器人</h4>
+<div class="outline-text-4" id="text-org5961a92">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">教學活動</th>
+<th scope="col" class="org-left">活動內容</th>
+<th scope="col" class="org-left">評量方式</th>
+<th scope="col" class="org-left">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">複習與引起動機（5 分鐘）</td>
+<td class="org-left">1. 複習上週重點<br>2. 平常在網頁上用的聊天機器人，背後也是程式在呼叫語言模型</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">金鑰管理（15 分鐘）</td>
+<td class="org-left">1. 金鑰放在 Streamlit 的 Secrets<br>2. 確認 <code>secrets.toml</code> 不會被 push</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">金鑰不可寫進程式或上傳</td>
+</tr>
+
+<tr>
+<td class="org-left">示範（40 分鐘）</td>
+<td class="org-left">老師帶做天氣小站「AI 天氣小幫手」，學生跟著打： <br>1. 連上校內 EXO-LLM，寫出 <code>ask</code> 函式（含次數限制）<br>2. 把一週預報整理成文字，放進 system prompt<br>3. 聊天機器人：用 <code>st.session_state</code> 保存對話紀錄</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">教材第 8 週；只能在校內網路使用</td>
+</tr>
+
+<tr>
+<td class="org-left">學生實作（40 分鐘）</td>
+<td class="org-left">1. 用自己的主題做第 5 頁的聊天機器人（要求見下方「本週作業」）<br>2. 教師巡視個別指導</td>
+<td class="org-left">第 5 頁有能連續對話的聊天機器人</td>
+<td class="org-left">要加次數限制或密碼</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+本週作業：
+</p>
+<ul class="org-ul">
+<li>在 <code>pages/</code> 新增 <code>p5_ai.py</code>，並在 <code>app.py</code> 加一行</li>
+<li>在 <code>requirements.txt</code> 加上 <code>openai</code></li>
+<li>金鑰放在 <code>.streamlit/secrets.toml</code>，push 前確認它不在上傳清單裡</li>
+<li>把自己的資料整理成一段文字放進 system prompt，做一個只回答自己主題的聊天機器人</li>
+<li>加上次數限制或密碼</li>
+</ul>
+
+<p>
+教材：
+</p>
+<ul class="org-ul">
+<li><a href="https://letranger.github.io/PythonCourse/WeatherSite.html#ws-ai-chat">天氣小站教材：第 8 週 聊天機器人</a></li>
+<li><a href="https://letranger.github.io/exo-llm/">EXO-LLM 介紹與使用教學</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org024a1ec" class="outline-4">
+<h4 id="org024a1ec">第 5～6 節（第 9 週）：生成式 AI API（二）：文件處理應用</h4>
+<div class="outline-text-4" id="text-org024a1ec">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">教學活動</th>
+<th scope="col" class="org-left">活動內容</th>
+<th scope="col" class="org-left">評量方式</th>
+<th scope="col" class="org-left">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">複習與引起動機（5 分鐘）</td>
+<td class="org-left">回顧上週的 <code>ask</code> 函式與對話紀錄的結構</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">示範（45 分鐘）</td>
+<td class="org-left">老師帶做文件處理，學生跟著打： <br>1. 上傳文字檔，只取前 3000 個字<br>2. 在提示裡指定輸出格式（條列、表格、JSON）<br>3. 用 <code>json.loads</code> 把 JSON 變成表格，失敗時顯示原文<br>4. 用 <code>st.tabs</code> 分成聊天和整理文件兩個頁籤</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">教材第 9 週</td>
+</tr>
+
+<tr>
+<td class="org-left">學生實作（40 分鐘）</td>
+<td class="org-left">1. 用自己的主題做第 5 頁的文件處理（要求見下方「本週作業」）<br>2. 教師巡視個別指導</td>
+<td class="org-left">第 5 頁「AI 助手」完成</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">期中展示說明（10 分鐘）</td>
+<td class="org-left">下週展示的方式與同儕互評表</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+本週作業：
+</p>
+<ul class="org-ul">
+<li>做一個和自己主題有關的文件處理功能，放進第 5 頁的第二個頁籤</li>
+<li>至少讓使用者選一種輸出格式</li>
+<li>檢查首頁加五頁在線上都能操作，準備下週的期中展示</li>
+</ul>
+
+<p>
+教材：
+</p>
+<ul class="org-ul">
+<li><a href="https://letranger.github.io/PythonCourse/WeatherSite.html#ws-ai-doc">天氣小站教材：第 9 週 文件處理</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div id="outline-container-orgfe4272a" class="outline-3">
+<h3 id="orgfe4272a">期中展示（第 10 週，2 節）</h3>
+<div class="outline-text-3" id="text-orgfe4272a">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">教學活動</th>
+<th scope="col" class="org-left">活動內容</th>
+<th scope="col" class="org-left">評量方式</th>
+<th scope="col" class="org-left">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">個人展示（80 分鐘）</td>
+<td class="org-left">每人用自己的網址展示首頁加五頁，說明資料與做法</td>
+<td class="org-left">期中展示、同儕互評</td>
+<td class="org-left">展示前先打開網站喚醒</td>
+</tr>
+
+<tr>
+<td class="org-left">回饋與預告（20 分鐘）</td>
+<td class="org-left">1. 整理共同的問題<br>2. 預告下半學期改成小組與 AI 協作</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+展示前確認：
+</p>
+<ul class="org-ul">
+<li>展示前先打開自己的網址把網站喚醒</li>
+<li>首頁加五頁都能操作，首頁有寫資料來源</li>
+<li>填寫同儕互評表</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org6489595" class="outline-3">
+<h3 id="org6489595">單元四：Vibe Coding</h3>
+<div class="outline-text-3" id="text-org6489595">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">項目</th>
+<th scope="col" class="org-left">內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">活動簡述</td>
+<td class="org-left">小組用 AI 開發同一個題目兩次：第 11 週用網頁版 AI 無章法地做出並上線；第 13 週互測、看見問題，學軟體開發與 SDLC，完成第一次 git 接力；第 14 週照規格、分角色用 Codex 重做，交叉驗收後比較兩個版本</td>
+</tr>
+
+<tr>
+<td class="org-left">時間</td>
+<td class="org-left">共 6 節，300 分鐘</td>
+</tr>
+
+<tr>
+<td class="org-left">學習目標</td>
+<td class="org-left">能說明 vibe coding 的意義與限制；能說明軟體開發流程的四步循環；能寫出可操作、可判斷的驗收條件；能在小組 repo 上以 push、pull 交接</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+全班同一個題目：中午訂便當。老師指定分組，三人一組（PM＝組長、開發者、QA），第 14 週每輪輪換角色；小組 app 另開 repo，不放在個人網站裡。各步驟的做法依教材 <a href="https://letranger.github.io/PythonCourse/Week1.html">Vibe Coding 第 1 週</a> 與 <a href="https://letranger.github.io/PythonCourse/Week2.html">第 2 週</a>；時間不夠時，第 13 週的實作暖身與第 14 週可改用 <a href="https://letranger.github.io/PythonCourse/Week1-2%E5%90%88%E4%BD%B5.html">第 1～2 週合併版</a>，在一次兩節課內完成。
+</p>
+</div>
+<div id="outline-container-orgc39ae4f" class="outline-4">
+<h4 id="orgc39ae4f">第 1～2 節（第 11 週）：無章法版──用網頁版 AI 做出 App</h4>
+<div class="outline-text-4" id="text-orgc39ae4f">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">教學活動</th>
+<th scope="col" class="org-left">活動內容</th>
+<th scope="col" class="org-left">評量方式</th>
+<th scope="col" class="org-left">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">分組與題目說明（10 分鐘）</td>
+<td class="org-left">1. 公布分組名單（三人一組） <br>2. 說明題目「中午訂便當」的要求：網址打得開、能登記姓名／便當品項／金額、統計總份數和總金額</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">用網頁版 AI 做出 App（55 分鐘）</td>
+<td class="org-left">1. 各組用 ChatGPT 或 Gemini 網頁版，把需求丟給它，一次生出整個 App <br>2. 在自己的電腦上跑起來、試用、再請 AI 修改 <br>3. 保留和 AI 的對話連結</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">不規定做法，讓學生自然踩坑</td>
+</tr>
+
+<tr>
+<td class="org-left">部署上線（20 分鐘）</td>
+<td class="org-left">1. 照期中前學過的流程 push 到 GitHub、發佈到 Streamlit Community Cloud <br>2. 把網址貼到 Padlet 的「各組App網址」欄</td>
+<td class="org-left">小組 App 網址</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">個人心得（15 分鐘）</td>
+<td class="org-left">1. 每人寫「遇到的問題」 <br>2. 每人寫「重來一次會怎麼做」</td>
+<td class="org-left">心得繳交</td>
+<td class="org-left">第 13 週分享時會用到</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+本週作業：
+</p>
+<ul class="org-ul">
+<li>小組 App 上線，網址貼在 Padlet</li>
+<li>每人一份心得：遇到的問題、重來一次會怎麼做</li>
+</ul>
+
+<p>
+教材：
+</p>
+<ul class="org-ul">
+<li><a href="https://letranger.github.io/PythonCourse/StreamlitProject.html#sp-ai">Streamlit 專題入門：和 AI 一起寫（怎麼跟 AI 說）</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orge1a9901" class="outline-4">
+<h4 id="orge1a9901">第 3～4 節（第 13 週）：踩坑、看見問題、第一次接力</h4>
+<div class="outline-text-4" id="text-orge1a9901">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">教學活動</th>
+<th scope="col" class="org-left">活動內容</th>
+<th scope="col" class="org-left">評量方式</th>
+<th scope="col" class="org-left">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">互打 App（25 分鐘）</td>
+<td class="org-left">1. 看投影的輪流表，打開別組的網址當客戶 <br>2. 不看程式碼，照 QA 題庫一條一條試 <br>3. 記錄員把結果分三欄貼 Padlet：🧋 題目有要求沒做到、🌟 多做的亮點、❓ 題目沒說的 <br>4. 第 20 分鐘各組 Reboot 自己的 App，再看訂單還在不在</td>
+<td class="org-left">Padlet 紀錄</td>
+<td class="org-left">QA 題庫要改成便當版</td>
+</tr>
+
+<tr>
+<td class="org-left">分享：我們踩到的坑（15 分鐘）</td>
+<td class="org-left">1. 每組 2 分鐘：別組發現了什麼、從心得挑一個「遇到的問題」 <br>2. 每人從心得複製一句貼到「📝 我們自己踩的坑」欄（先不解釋）</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">什麼是 vibe coding（20 分鐘）</td>
+<td class="org-left">1. 一句話定義與三個常見誤解 <br>2. 你還是要會的三件事 <br>3. 什麼時候適合、什麼時候不適合 <br>4. 工具：Web-based 和 Terminal-based</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">什麼是軟體開發與 SDLC（18 分鐘）</td>
+<td class="org-left">1. 寫程式 ≠ 軟體開發；一個軟體團隊裡有誰 <br>2. 規格是客戶和工程師之間的合約；驗收條件；範圍蔓延與不做清單 <br>3. 傳統 SDLC 六個階段；AI 時代人做什麼、AI 做什麼 <br>4. 本課的四步循環：規格 → 任務拆解 → 小步實作 → 測試與驗收 <br>5. 回頭看自己的心得：「重來一次會怎麼做」</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">❓ 欄不是那一組的錯，是規格沒寫</td>
+</tr>
+
+<tr>
+<td class="org-left">實作暖身：第一次接力（20 分鐘）</td>
+<td class="org-left">1. 分工：組長（PM）、開發者、QA <br>2. 一次性設定：組長建小組 repo、邀組員當 Collaborator；每人登入、clone <br>3. 接力一輪：pull → 改 → push，每人各推一次</td>
+<td class="org-left">repo 的 Commits 有三個不同作者</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">交代作業、登出（2 分鐘）</td>
+<td class="org-left">1. 說明回家寫 SPEC.md 初稿 <br>2. gh auth logout，瀏覽器的 GitHub 也要登出</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">教室電腦共用</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+本週作業：
+</p>
+<ul class="org-ul">
+<li>小組 repo 裡每位組員各有一次 push</li>
+<li>小組寫 <code>SPEC.md</code> 初稿，照五欄寫：給誰用、功能清單（必要最多 4 項）、畫面與資料、怎樣算做完（驗收條件至少 6 條，要可操作、可判斷）、不做清單</li>
+<li>可以用 ChatGPT 或 Gemini 討論、請它挑規格的漏洞，但不准請它寫程式</li>
+</ul>
+
+<p>
+教材：
+</p>
+<ul class="org-ul">
+<li><a href="https://letranger.github.io/PythonCourse/Week1.html">Vibe Coding 第 1 週：從踩坑到軟體開發</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orge5b92ce" class="outline-4">
+<h4 id="orge5b92ce">第 5～6 節（第 14 週）：照規格，用 Codex 重做一次</h4>
+<div class="outline-text-4" id="text-orge5b92ce">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">教學活動</th>
+<th scope="col" class="org-left">活動內容</th>
+<th scope="col" class="org-left">評量方式</th>
+<th scope="col" class="org-left">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">回顧與 SPEC 點評（10 分鐘）</td>
+<td class="org-left">1. 回顧四步循環 <br>2. 點評一份驗收條件寫得模糊的 SPEC：這條驗收條件 AI 看得懂嗎？ <br>3. 各組修訂，PM 在 GitHub 網頁改 SPEC.md</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">範例 SPEC 先徵求該組同意或匿名</td>
+</tr>
+
+<tr>
+<td class="org-left">分工與拉最新版（10 分鐘）</td>
+<td class="org-left">1. 三個角色各管各的檔案，每輪輪換 <br>2. 回到上週的 repo：登入、拉最新版</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">人數不足三人的組依教材的分法</td>
+</tr>
+
+<tr>
+<td class="org-left">開工前：三個人各推一次（15 分鐘）</td>
+<td class="org-left">1. 開發者：叫 Codex 建 AGENTS.md（工作守則）、讀 SPEC 拆出 TASKS.md，推上去 <br>2. PM：審任務清單，推上去 <br>3. QA：建 BUGS.md，推上去</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">小步實作（45 分鐘）</td>
+<td class="org-left">1. 每一輪：PM 推 → 開發者拉、叫 Codex 做一條任務、推 → QA 照驗收條件試、寫 BUGS.md、推 <br>2. 第 1 輪做完順便部署到 Streamlit Community Cloud <br>3. 跑第 2～3 輪，每輪輪換角色</td>
+<td class="org-left">每人三種角色各輪過一次</td>
+<td class="org-left">時間不夠就少跑一輪</td>
+</tr>
+
+<tr>
+<td class="org-left">交叉驗收（12 分鐘）</td>
+<td class="org-left">1. 兩組交換，只看對方的 SPEC 操作對方的 App <br>2. 填驗收表 <br>3. QA 把回饋推進對方的 repo，PM 把 SPEC 改清楚</td>
+<td class="org-left">交叉驗收表</td>
+<td class="org-left">不能砍</td>
+</tr>
+
+<tr>
+<td class="org-left">回顧與繳交（8 分鐘）</td>
+<td class="org-left">1. 在 Padlet「🔁 Codex 版還有這個問題嗎？」欄各組貼一張 <br>2. 填繳交表單 <br>3. gh auth logout、codex logout，瀏覽器也要登出</td>
+<td class="org-left">repo 網址、App 網址</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+本週作業：
+</p>
+<ul class="org-ul">
+<li>繳交表單：GitHub repo 網址（看得到每個人的存檔點）、Streamlit 網址（Codex 版）、交叉驗收表（拍照或截圖）</li>
+<li>每人一份課後心得：比較第 11 週和第 14 週兩種做法，每題 3～5 句，一定要舉這次專案實際發生的例子</li>
+<li>在個人網站放上小組 App 的連結</li>
+</ul>
+
+<p>
+教材：
+</p>
+<ul class="org-ul">
+<li><a href="https://letranger.github.io/PythonCourse/Week2.html">Vibe Coding 第 2 週：照規格，用 Codex 重做一次</a></li>
+<li><a href="https://letranger.github.io/PythonCourse/Week1-2%E5%90%88%E4%BD%B5.html">Vibe Coding 第 1～2 週合併版（時間不夠時用）</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div id="outline-container-orgd4f6882" class="outline-3">
+<h3 id="orgd4f6882">單元五：期末專題</h3>
+<div class="outline-text-3" id="text-orgd4f6882">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">項目</th>
+<th scope="col" class="org-left">內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">活動簡述</td>
+<td class="org-left">另選一個新主題，從頭做一個新的網站並發佈到線上（不是修改累積作業網站），補齊功能與說明文件，準備在期末成果展發表</td>
+</tr>
+
+<tr>
+<td class="org-left">時間</td>
+<td class="org-left">共 6 節，300 分鐘</td>
+</tr>
+
+<tr>
+<td class="org-left">學習目標</td>
+<td class="org-left">能規劃並完成一份整合資料蒐集、處理、分析、呈現的專題；能清楚發表並評論他人作品</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="outline-container-orgbefb933" class="outline-4">
+<h4 id="orgbefb933">第 1～2 節（第 15 週）：新主題選定與建立新網站</h4>
+<div class="outline-text-4" id="text-orgbefb933">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">教學活動</th>
+<th scope="col" class="org-left">活動內容</th>
+<th scope="col" class="org-left">評量方式</th>
+<th scope="col" class="org-left">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">說明（15 分鐘）</td>
+<td class="org-left">1. 期末專題的要求與評量規準 <br>2. 期末專題是新主題、新網站，不是修改累積作業網站</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">選題與規劃（35 分鐘）</td>
+<td class="org-left">1. 選一個新主題與資料來源，不能和累積作業網站相同 <br>2. 寫下要解決的問題、要用的資料與頁面</td>
+<td class="org-left">專題規劃</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">建立新網站（50 分鐘）</td>
+<td class="org-left">1. 開一個新的 repo，做出首頁 <br>2. 發佈到 Streamlit Community Cloud，繳交新網址</td>
+<td class="org-left">新網站的線上網址</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+本週作業：
+</p>
+<ul class="org-ul">
+<li>寫下專題規劃：新主題、要解決的問題、要用的資料與頁面</li>
+<li>開一個新的 repo，做出新網站的首頁並發佈到 Streamlit Community Cloud，繳交新網址</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org3c30e1f" class="outline-4">
+<h4 id="org3c30e1f">第 3～4 節（第 16 週）：功能實作與 README</h4>
+<div class="outline-text-4" id="text-org3c30e1f">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">教學活動</th>
+<th scope="col" class="org-left">活動內容</th>
+<th scope="col" class="org-left">評量方式</th>
+<th scope="col" class="org-left">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">實作（70 分鐘）</td>
+<td class="org-left">1. 補完功能<br>2. 教師個別輔導</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">README（30 分鐘）</td>
+<td class="org-left">撰寫 README：主題、資料來源、怎麼執行</td>
+<td class="org-left">README 完成</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+本週作業：
+</p>
+<ul class="org-ul">
+<li>補完專題功能</li>
+<li>寫好 README：主題、資料來源、怎麼執行</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org55ecb3e" class="outline-4">
+<h4 id="org55ecb3e">第 5～6 節（第 17 週）：線上版本檢查與修正</h4>
+<div class="outline-text-4" id="text-org55ecb3e">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">教學活動</th>
+<th scope="col" class="org-left">活動內容</th>
+<th scope="col" class="org-left">評量方式</th>
+<th scope="col" class="org-left">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">同儕試用（40 分鐘）</td>
+<td class="org-left">兩兩交換網址試用，寫下回饋</td>
+<td class="org-left">同儕回饋</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">修正（50 分鐘）</td>
+<td class="org-left">檢查期末專題的線上版本、修正同儕回饋</td>
+<td class="org-left">期末版本</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">發表說明（10 分鐘）</td>
+<td class="org-left">成果展的流程與發表順序</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+本週作業：
+</p>
+<ul class="org-ul">
+<li>依同儕回饋修正，完成期末版本</li>
+<li>確認線上版本每一頁都能操作</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="outline-container-org9d60933" class="outline-3">
+<h3 id="org9d60933">期末成果展（第 18 週，2 節）</h3>
+<div class="outline-text-3" id="text-org9d60933">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">教學活動</th>
+<th scope="col" class="org-left">活動內容</th>
+<th scope="col" class="org-left">評量方式</th>
+<th scope="col" class="org-left">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">發表與同儕互評（80 分鐘）</td>
+<td class="org-left">1. 各人以網址發表作品 <br>2. 台下同學邊聽邊填同儕互評表</td>
+<td class="org-left">專案評量規準、同儕互評</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="org-left">心得（20 分鐘）</td>
+<td class="org-left">1. 繳交同儕互評表 <br>2. 填寫學期心得</td>
+<td class="org-left">心得</td>
+<td class="org-left">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+本週要完成：
+</p>
+<ul class="org-ul">
+<li>以期末專題的網址發表作品</li>
+<li>聽其他同學發表時填寫同儕互評表</li>
+<li>填寫學期心得</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="outline-container-org36c02b3" class="outline-2">
+<h2 id="org36c02b3">六、教材</h2>
+<div class="outline-text-2" id="text-org36c02b3">
+<ul class="org-ul">
+<li>上課流程（每週一頁、一步一步做）：<a href="https://letranger.github.io/PythonCourse/WeatherSite.html">臺南天氣小站</a></li>
+<li>完整成品示範：<a href="https://python-for-ai-showcase.streamlit.app/">臺南登革熱觀察站</a>，程式在 <a href="https://github.com/letranger/python-for-ai-showcase">https://github.com/letranger/python-for-ai-showcase</a></li>
+<li>套件教材：
+<ul class="org-ul">
+<li><a href="https://letranger.github.io/PythonCourse/Numpy.html">https://letranger.github.io/PythonCourse/Numpy.html</a></li>
+<li><a href="https://letranger.github.io/PythonCourse/Pandas.html">https://letranger.github.io/PythonCourse/Pandas.html</a></li>
+<li><a href="https://letranger.github.io/PythonCourse/Matplotlib.html">https://letranger.github.io/PythonCourse/Matplotlib.html</a></li>
+<li><a href="https://letranger.github.io/PythonCourse/Crawler.html">https://letranger.github.io/PythonCourse/Crawler.html</a></li>
+<li><a href="https://letranger.github.io/PythonCourse/Streamlit.html">https://letranger.github.io/PythonCourse/Streamlit.html</a></li>
+</ul></li>
+<li>Vibe Coding：<a href="https://letranger.github.io/PythonCourse/Week1.html">第 1 週：從踩坑到軟體開發</a>、<a href="https://letranger.github.io/PythonCourse/Week2.html">第 2 週：照規格，用 Codex 重做一次</a></li>
+<li>校內語言模型：<a href="https://letranger.github.io/exo-llm/">EXO-LLM 介紹與使用教學</a></li>
+<li>教材網站首頁：<a href="https://letranger.github.io/PythonCourse/">https://letranger.github.io/PythonCourse/</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="author">&#20316;&#32773;: <a href="https://letranger.github.io/" rel="author">顏永進</a></p>
+<p class="date">Created: 2026-12-08 Tue 12:13</p>
+</div>
+</body>
+</html>
