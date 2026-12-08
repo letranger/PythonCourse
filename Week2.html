@@ -3,10 +3,10 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="zh-TW" xml:lang="zh-TW">
 <head>
-<!-- 2026-12-05 六 16:29 -->
+<!-- 2026-12-08 Tue 12:19 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Vibe Coding 第 2 週：照規格，用 Codex 重做一次</title>
+<title>Vibe Coding 第 2 週：照規格開工，跑完第一輪</title>
 <meta name="author" content="顏永進" />
 <meta name="generator" content="Org Mode" />
 <style type="text/css">
@@ -199,100 +199,91 @@
 </head>
 <body>
 <div id="content" class="content">
-<h1 class="title">Vibe Coding 第 2 週：照規格，用 Codex 重做一次
+<h1 class="title">Vibe Coding 第 2 週：照規格開工，跑完第一輪
 <br />
-<span class="subtitle">SPEC → TASKS → 小步實作 → 驗收 · GitHub 協作</span>
+<span class="subtitle">SPEC → 分工 → TASKS → 第 1 輪與部署 · GitHub 協作</span>
 </h1>
 <div id="table-of-contents" role="doc-toc">
 <h2>&#30446;&#37636;</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org1e318ad">1. 一、回顧與 SPEC 修訂</a>
+<li><a href="#orgd6463a6">1. 一、回顧與 SPEC 修訂</a>
 <ul>
-<li><a href="#orge29df56">1.1. 上週我們學到的四步循環</a></li>
-<li><a href="#org9e9836d">1.2. SPEC 點評：這條驗收條件 AI 看得懂嗎？</a></li>
-<li><a href="#org38d7ed4">1.3. 各組修訂（5 分鐘）</a></li>
+<li><a href="#org0fab682">1.1. 上週我們學到的四步循環</a></li>
+<li><a href="#orgc8b3b16">1.2. SPEC 點評：這條驗收條件 AI 看得懂嗎？</a></li>
+<li><a href="#org5594eb2">1.3. 各組修訂（10 分鐘）</a></li>
 </ul>
 </li>
-<li><a href="#org22c7247">2. 二、這週的分工</a>
+<li><a href="#orgc73d249">2. 二、這週的分工</a>
 <ul>
-<li><a href="#orgaa228d4">2.1. 三個角色，各管各的檔案</a></li>
-<li><a href="#orga21d42d">2.2. 人數不同怎麼分</a></li>
+<li><a href="#orgea9e751">2.1. 三個角色，各管各的檔案</a></li>
+<li><a href="#org753eefa">2.2. 人數不同怎麼分</a></li>
 </ul>
 </li>
-<li><a href="#org0c5c32f">3. 三、GitHub 協作：回到上週的 repo</a>
+<li><a href="#org1a7bb0a">3. 三、GitHub 協作：回到上週的 repo</a>
 <ul>
-<li><a href="#org17de4aa">3.1. 重新登入、拉最新版（約 5 分鐘）</a></li>
-<li><a href="#orgc197547">3.2. PM、QA：自己動手的四步</a></li>
-<li><a href="#org7d4b225">3.3. 選用：連 git 也用 PyCharm 的按鈕</a></li>
-<li><a href="#org48832d8">3.4. 開發者：交給 Codex 的四句話</a></li>
-<li><a href="#orgd98f542">3.5. 不打架：接力棒規則</a></li>
+<li><a href="#org9bf598e">3.1. 重新登入、拉最新版（約 5 分鐘）</a></li>
+<li><a href="#orgbc11f69">3.2. PM、QA：自己動手的四步</a></li>
+<li><a href="#orgfb0c648">3.3. 選用：連 git 也用 PyCharm 的按鈕</a></li>
+<li><a href="#org0df40cb">3.4. 開發者：交給 Codex 的四句話</a></li>
+<li><a href="#orgf19c55a">3.5. 不打架：接力棒規則</a></li>
 </ul>
 </li>
-<li><a href="#org4da59b0">4. 四、開工前：立班規、拆任務（三個人各推一次）</a>
+<li><a href="#org905215c">4. 四、開工前：立班規、拆任務（三個人各推一次）</a>
 <ul>
-<li><a href="#orgfd0a4b9">4.1. ① 開發者：建班規、拆任務，推上去</a></li>
-<li><a href="#org5020ccb">4.2. AGENTS.md：Codex 的班規</a></li>
-<li><a href="#org0ed1693">4.3. ② PM：審任務清單，推上去</a></li>
-<li><a href="#org5adddfd">4.4. ③ QA：建 BUGS.md，推上去</a></li>
+<li><a href="#org57edb17">4.1. ① 開發者：建班規、拆任務，推上去</a></li>
+<li><a href="#org469b086">4.2. AGENTS.md：Codex 的班規</a></li>
+<li><a href="#org6c0405c">4.3. ② PM：審任務清單，推上去</a></li>
+<li><a href="#org03c5cd7">4.4. ③ QA：建 BUGS.md，推上去</a></li>
 </ul>
 </li>
-<li><a href="#org2f5554c">5. 五、小步實作循環</a>
+<li><a href="#org1c6e48f">5. 五、第 1 輪：做 T1，順便部署</a>
 <ul>
-<li><a href="#org08fb089">5.1. 每一輪的流程（約 12 分鐘）</a></li>
-<li><a href="#org90a3c75">5.2. 每一步誰做什麼</a></li>
-<li><a href="#org10ae5b5">5.3. TASKS.md 長這樣（PM 只改「狀態」那一行）</a></li>
-<li><a href="#orgfd63d21">5.4. BUGS.md 怎麼寫（QA）</a></li>
-<li><a href="#org68d6bbe">5.5. 第 1 輪多做一件事：部署到 Streamlit</a></li>
+<li><a href="#org3d5496e">5.1. 一輪的流程</a></li>
+<li><a href="#org2a59989">5.2. ② 開發者：叫 Codex 做 T1</a></li>
+<li><a href="#orgbc60521">5.3. ③ 組長：部署到 Streamlit</a></li>
+<li><a href="#org3fdc517">5.4. ④ QA：照驗收條件試，再亂試三種</a></li>
+<li><a href="#org1e7b12f">5.5. BUGS.md 怎麼寫（QA）</a></li>
+<li><a href="#org1450997">5.6. TASKS.md 長這樣（PM 只改「狀態」那一行）</a></li>
 </ul>
 </li>
-<li><a href="#org59904bb">6. 六、交叉驗收（12 分鐘）</a>
+<li><a href="#orgab18d17">6. 六、第 1 輪檢討與下週預告</a>
 <ul>
-<li><a href="#orgd1215a0">6.1. 規則</a></li>
-<li><a href="#orgb599440">6.2. 流程</a></li>
-<li><a href="#orgb6a89bd">6.3. 驗收時組內怎麼分</a></li>
-<li><a href="#org69aed21">6.4. 驗收表</a></li>
-<li><a href="#org721af7f">6.5. 收尾：把回饋推進自己的 repo</a></li>
+<li><a href="#org7ff9151">6.1. 檢討（每組 1 分鐘）</a></li>
+<li><a href="#orga3483bc">6.2. 下週要做什麼</a></li>
+<li><a href="#org0825d8f">6.3. 下課前：確認推上去、登出</a></li>
 </ul>
 </li>
-<li><a href="#orgf520fc1">7. 七、回顧：兩個版本差在哪</a>
+<li><a href="#orgce43d31">7. 附錄：GitHub 急救&nbsp;&nbsp;&nbsp<span class="tag"><span class="noslide">noslide</span></span></a>
 <ul>
-<li><a href="#org517eec5">7.1. 回到 Padlet</a></li>
-<li><a href="#orgaee8bb8">7.2. 三個問題（每組 1 分鐘）</a></li>
-<li><a href="#org285f60a">7.3. 帶走一句話</a></li>
-</ul>
-</li>
-<li><a href="#org434b55e">8. 八、繳交</a></li>
-<li><a href="#orgd0b6dce">9. 附錄：GitHub 急救&nbsp;&nbsp;&nbsp<span class="tag"><span class="noslide">noslide</span></span></a>
-<ul>
-<li><a href="#orgbcca72d">9.1. Codex 額度用完：換人接力</a></li>
-<li><a href="#org9b4f1f6">9.2. 在家裡自己的電腦跑 clone 下來的專案</a></li>
+<li><a href="#orga18a165">7.1. Codex 額度用完：換人接力</a></li>
+<li><a href="#orgfc102b6">7.2. 在家裡自己的電腦跑 clone 下來的專案</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org1e318ad" class="outline-2">
-<h2 id="org1e318ad"><span class="section-number-2">1.</span> 一、回顧與 SPEC 修訂</h2>
+<div id="outline-container-orgd6463a6" class="outline-2">
+<h2 id="orgd6463a6"><span class="section-number-2">1.</span> 一、回顧與 SPEC 修訂</h2>
 <div class="outline-text-2" id="text-1">
 </div>
-<div id="outline-container-orge29df56" class="outline-3">
-<h3 id="orge29df56"><span class="section-number-3">1.1.</span> 上週我們學到的四步循環</h3>
+<div id="outline-container-org0fab682" class="outline-3">
+<h3 id="org0fab682"><span class="section-number-3">1.1.</span> 上週我們學到的四步循環</h3>
 <div class="outline-text-3" id="text-1-1">
 
-<div id="org7ed1a56" class="figure">
+<div id="org310bd3c" class="figure">
 <p><img src="images/sdlc-loop.png" alt="sdlc-loop.png" width="800" />
 </p>
 </div>
 
 <p>
 上週的 ChatGPT 版，我們是「想到什麼就叫 AI 做什麼」。
-這週同一個題目——班級飲料團購統計 App—— <b>照這四步重做一次</b>，最後比較兩個版本。
+這週和下週，同一個題目——班級飲料團購統計 App—— <b>照這四步重做一次</b>：這週把規格、任務準備好，跑完第 1 輪並上線；下週用 Codex 開發、除錯、加任務，最後比較兩個版本。
 </p>
 </div>
 </div>
-<div id="outline-container-org9e9836d" class="outline-3">
-<h3 id="org9e9836d"><span class="section-number-3">1.2.</span> SPEC 點評：這條驗收條件 AI 看得懂嗎？</h3>
+<div id="outline-container-orgc8b3b16" class="outline-3">
+<h3 id="orgc8b3b16"><span class="section-number-3">1.2.</span> SPEC 點評：這條驗收條件 AI 看得懂嗎？</h3>
 <div class="outline-text-3" id="text-1-2">
 <p>
 拿一份 SPEC.md 來看，每條驗收條件問三個問題：
@@ -348,8 +339,8 @@
 </table>
 </div>
 </div>
-<div id="outline-container-org38d7ed4" class="outline-3">
-<h3 id="org38d7ed4"><span class="section-number-3">1.3.</span> 各組修訂（5 分鐘）</h3>
+<div id="outline-container-org5594eb2" class="outline-3">
+<h3 id="org5594eb2"><span class="section-number-3">1.3.</span> 各組修訂（10 分鐘）</h3>
 <div class="outline-text-3" id="text-1-3">
 <p>
 PM 在 GitHub 網頁上打開 <code>SPEC.md</code> → 鉛筆 ✏️ 直接改 → <b>Commit changes</b>。
@@ -366,15 +357,15 @@ PM 在 GitHub 網頁上打開 <code>SPEC.md</code> → 鉛筆 ✏️ 直接改 �
 </div>
 </div>
 </div>
-<div id="outline-container-org22c7247" class="outline-2">
-<h2 id="org22c7247"><span class="section-number-2">2.</span> 二、這週的分工</h2>
+<div id="outline-container-orgc73d249" class="outline-2">
+<h2 id="orgc73d249"><span class="section-number-2">2.</span> 二、這週的分工</h2>
 <div class="outline-text-2" id="text-2">
 </div>
-<div id="outline-container-orgaa228d4" class="outline-3">
-<h3 id="orgaa228d4"><span class="section-number-3">2.1.</span> 三個角色，各管各的檔案</h3>
+<div id="outline-container-orgea9e751" class="outline-3">
+<h3 id="orgea9e751"><span class="section-number-3">2.1.</span> 三個角色，各管各的檔案</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
-上週暖身已經分過角色、跑過一次接力；這週照同樣的分工， <b>每輪輪換</b>。
+上週暖身已經分過角色、跑過一次接力；這週照同樣的分工，下週開始 <b>每輪輪換</b>。
 每個人都在自己的電腦上做事，透過 GitHub 交接。
 每個角色只改自己負責的檔案，改完自己推上去：
 </p>
@@ -434,8 +425,8 @@ PM 在 GitHub 網頁上打開 <code>SPEC.md</code> → 鉛筆 ✏️ 直接改 �
 </p>
 </div>
 </div>
-<div id="outline-container-orga21d42d" class="outline-3">
-<h3 id="orga21d42d"><span class="section-number-3">2.2.</span> 人數不同怎麼分</h3>
+<div id="outline-container-org753eefa" class="outline-3">
+<h3 id="org753eefa"><span class="section-number-3">2.2.</span> 人數不同怎麼分</h3>
 <div class="outline-text-3" id="text-2-2">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
@@ -501,12 +492,12 @@ PM 在 GitHub 網頁上打開 <code>SPEC.md</code> → 鉛筆 ✏️ 直接改 �
 </div>
 </div>
 </div>
-<div id="outline-container-org0c5c32f" class="outline-2">
-<h2 id="org0c5c32f"><span class="section-number-2">3.</span> 三、GitHub 協作：回到上週的 repo</h2>
+<div id="outline-container-org1a7bb0a" class="outline-2">
+<h2 id="org1a7bb0a"><span class="section-number-2">3.</span> 三、GitHub 協作：回到上週的 repo</h2>
 <div class="outline-text-2" id="text-3">
 </div>
-<div id="outline-container-org17de4aa" class="outline-3">
-<h3 id="org17de4aa"><span class="section-number-3">3.1.</span> 重新登入、拉最新版（約 5 分鐘）</h3>
+<div id="outline-container-org9bf598e" class="outline-3">
+<h3 id="org9bf598e"><span class="section-number-3">3.1.</span> 重新登入、拉最新版（約 5 分鐘）</h3>
 <div class="outline-text-3" id="text-3-1">
 <p>
 repo、邀請上週暖身都做過了。這週每個人只要：
@@ -532,8 +523,8 @@ repo、邀請上週暖身都做過了。這週每個人只要：
 桌面上 <b>還有</b> 上週的資料夾：
 </p>
 <div class="org-src-container">
-<pre class="src src-sh"><code><span class="org-builtin">cd</span> ~/Desktop/drink-app-v2
-git pull                           <span class="org-comment-delimiter"># </span><span class="org-comment">&#25343;&#21040; PM &#22238;&#23478;&#25913;&#22909;&#30340; SPEC.md</span>
+<pre class="src src-sh"><code><span class="org-type">cd</span> ~/Desktop/drink-app-v2
+<span class="org-type">git</span> pull                           <span class="org-comment-delimiter"># </span><span class="org-comment">&#25343;&#21040; PM &#22238;&#23478;&#25913;&#22909;&#30340; SPEC.md</span>
 </code></pre>
 </div></li>
 <li>資料夾 <b>不見了</b>（學校電腦會清桌面，或你換了座位）：照第 1 週的步驟 5、6 重新 clone、設定 <code>git config</code>。</li>
@@ -549,8 +540,8 @@ git pull                           <span class="org-comment-delimiter"># </span>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgc197547" class="outline-3">
-<h3 id="orgc197547"><span class="section-number-3">3.2.</span> PM、QA：自己動手的四步</h3>
+<div id="outline-container-orgbc11f69" class="outline-3">
+<h3 id="orgbc11f69"><span class="section-number-3">3.2.</span> PM、QA：自己動手的四步</h3>
 <div class="outline-text-3" id="text-3-2">
 <p>
 PM 和 QA 只改 .md 檔，不用 Codex，自己來。跟上週暖身一樣： <b>檔案在 PyCharm 改，git 指令在 PyCharm 的 Terminal 打</b>。
@@ -561,7 +552,7 @@ PM 和 QA 只改 .md 檔，不用 Codex，自己來。跟上週暖身一樣： <
 <b>先拉最新版</b>（Terminal）
 </p>
 <div class="org-src-container">
-<pre class="src src-sh"><code>git pull
+<pre class="src src-sh"><code><span class="org-type">git</span> pull
 </code></pre>
 </div></li>
 <li><b>在 PyCharm 改檔案</b>：左邊點 <code>TASKS.md</code>（QA 點 <code>BUGS.md</code>）直接改，PyCharm 會自動存檔。
@@ -570,15 +561,15 @@ PM 和 QA 只改 .md 檔，不用 Codex，自己來。跟上週暖身一樣： <
 <b>存檔點</b>（Terminal）
 </p>
 <div class="org-src-container">
-<pre class="src src-sh"><code>git add TASKS.md                  <span class="org-comment-delimiter"># </span><span class="org-comment">QA &#25563;&#25104; BUGS.md
-</span>git commit -m <span class="org-string">"PM&#65306;&#36889;&#36650;&#20570; T3"</span>     <span class="org-comment-delimiter"># </span><span class="org-comment">&#24341;&#34399;&#35041;&#23531;&#20320;&#20570;&#20102;&#20160;&#40636;</span>
+<pre class="src src-sh"><code><span class="org-type">git</span> add TASKS.md                  <span class="org-comment-delimiter"># </span><span class="org-comment">QA &#25563;&#25104; BUGS.md
+</span><span class="org-type">git</span> commit -m <span class="org-string">"PM&#65306;&#36889;&#36650;&#20570; T3"</span>     <span class="org-comment-delimiter"># </span><span class="org-comment">&#24341;&#34399;&#35041;&#23531;&#20320;&#20570;&#20102;&#20160;&#40636;</span>
 </code></pre>
 </div></li>
 <li><p>
 <b>推上去</b>（Terminal）
 </p>
 <div class="org-src-container">
-<pre class="src src-sh"><code>git push
+<pre class="src src-sh"><code><span class="org-type">git</span> push
 </code></pre>
 </div></li>
 </ol>
@@ -588,8 +579,8 @@ PM 和 QA 只改 .md 檔，不用 Codex，自己來。跟上週暖身一樣： <
 </p>
 </div>
 </div>
-<div id="outline-container-org7d4b225" class="outline-3">
-<h3 id="org7d4b225"><span class="section-number-3">3.3.</span> 選用：連 git 也用 PyCharm 的按鈕</h3>
+<div id="outline-container-orgfb0c648" class="outline-3">
+<h3 id="orgfb0c648"><span class="section-number-3">3.3.</span> 選用：連 git 也用 PyCharm 的按鈕</h3>
 <div class="outline-text-3" id="text-3-3">
 <p>
 不想打 git 指令的 PM、QA，可以用 PyCharm 的選單做同樣的事（可以和指令混著用）：
@@ -639,8 +630,8 @@ PM 和 QA 只改 .md 檔，不用 Codex，自己來。跟上週暖身一樣： <
 </ul>
 </div>
 </div>
-<div id="outline-container-org48832d8" class="outline-3">
-<h3 id="org48832d8"><span class="section-number-3">3.4.</span> 開發者：交給 Codex 的四句話</h3>
+<div id="outline-container-org0df40cb" class="outline-3">
+<h3 id="org0df40cb"><span class="section-number-3">3.4.</span> 開發者：交給 Codex 的四句話</h3>
 <div class="outline-text-3" id="text-3-4">
 <p>
 開發者在 PyCharm 的 Terminal 輸入 <code>codex</code> 啟動，git 的事都請 Codex 代勞：
@@ -689,8 +680,8 @@ Codex 要執行 git 指令前會先問你同意—— <b>看一眼它要跑什�
 </p>
 </div>
 </div>
-<div id="outline-container-orgd98f542" class="outline-3">
-<h3 id="orgd98f542"><span class="section-number-3">3.5.</span> 不打架：接力棒規則</h3>
+<div id="outline-container-orgf19c55a" class="outline-3">
+<h3 id="orgf19c55a"><span class="section-number-3">3.5.</span> 不打架：接力棒規則</h3>
 <div class="outline-text-3" id="text-3-5">
 <p>
 兩個人同時改同一個檔案，git 會「打架」（衝突，conflict）。用三條規則避開：
@@ -708,12 +699,12 @@ PM、QA 遇到就找開發者或老師。
 </div>
 </div>
 </div>
-<div id="outline-container-org4da59b0" class="outline-2">
-<h2 id="org4da59b0"><span class="section-number-2">4.</span> 四、開工前：立班規、拆任務（三個人各推一次）</h2>
+<div id="outline-container-org905215c" class="outline-2">
+<h2 id="org905215c"><span class="section-number-2">4.</span> 四、開工前：立班規、拆任務（三個人各推一次）</h2>
 <div class="outline-text-2" id="text-4">
 </div>
-<div id="outline-container-orgfd0a4b9" class="outline-3">
-<h3 id="orgfd0a4b9"><span class="section-number-3">4.1.</span> ① 開發者：建班規、拆任務，推上去</h3>
+<div id="outline-container-org57edb17" class="outline-3">
+<h3 id="org57edb17"><span class="section-number-3">4.1.</span> ① 開發者：建班規、拆任務，推上去</h3>
 <div class="outline-text-3" id="text-4-1">
 <p>
 在 Codex 裡：
@@ -724,7 +715,7 @@ PM、QA 遇到就找開發者或老師。
 <li>請 Codex 建立 <code>AGENTS.md</code>（內容見下一頁）。</li>
 <li>請 Codex 拆任務：</li>
 </ol>
-<pre class="example" id="org3692e35">
+<pre class="example" id="org55bdbe9">
 讀 SPEC.md 和 app.py（上週已做好點單畫面），把還沒做的必要功能拆成 5～8 條任務，寫進 TASKS.md。
 每條任務用下面的格式，編號 T1、T2……，按照先後順序排列。不要開始寫程式。
 
@@ -737,15 +728,15 @@ PM、QA 遇到就找開發者或老師。
 </ol>
 </div>
 </div>
-<div id="outline-container-org5020ccb" class="outline-3">
-<h3 id="org5020ccb"><span class="section-number-3">4.2.</span> AGENTS.md：Codex 的班規</h3>
+<div id="outline-container-org469b086" class="outline-3">
+<h3 id="org469b086"><span class="section-number-3">4.2.</span> AGENTS.md：Codex 的班規</h3>
 <div class="outline-text-3" id="text-4-2">
 <p>
 Codex 每次啟動都會自動讀專案資料夾裡的 <code>AGENTS.md</code>：
 </p>
 <div class="org-src-container">
-<pre class="src src-markdown"><code><span class="org-markdown-header-delimiter"># </span><span class="org-markdown-header-face-1">&#29677;&#35215;</span>
-<span class="org-markdown-list">-</span> &#19968;&#24459;&#29992;&#32321;&#39636;&#20013;&#25991;&#22238;&#31572;&#65292;&#29992;&#39640;&#20013;&#29983;&#32893;&#24471;&#25026;&#30340;&#35441;
+<pre class="src src-markdown"><code><span class="org-markdown-header-face-1"># &#29677;&#35215;
+</span><span class="org-markdown-list">-</span> &#19968;&#24459;&#29992;&#32321;&#39636;&#20013;&#25991;&#22238;&#31572;&#65292;&#29992;&#39640;&#20013;&#29983;&#32893;&#24471;&#25026;&#30340;&#35441;
 <span class="org-markdown-list">-</span> &#21205;&#25163;&#21069;&#20808;&#35712; SPEC.md&#65292;&#21482;&#20570; TASKS.md &#35041;&#12300;&#29376;&#24907;&#65306;&#9654; &#36889;&#36650;&#20570;&#12301;&#30340;&#37027;&#19968;&#26781;
 <span class="org-markdown-list">-</span> &#19968;&#27425;&#21482;&#25913;&#19968;&#20214;&#20107;&#65292;&#25913;&#23436;&#21578;&#35380;&#25105;&#25913;&#20102;&#21738;&#20123;&#27284;&#26696;&#12289;&#28858;&#20160;&#40636;
 <span class="org-markdown-list">-</span> SPEC.md &#31532; 5 &#27396;&#12300;&#19981;&#20570;&#28165;&#21934;&#12301;&#21015;&#30340;&#21151;&#33021;&#65292;&#23601;&#31639;&#20320;&#35258;&#24471;&#26377;&#29992;&#20063;&#19981;&#35201;&#20570;&#65307;&#24819;&#21152;&#21151;&#33021;&#20808;&#21839;&#25105;
@@ -777,8 +768,8 @@ Codex 每次啟動都會自動讀專案資料夾裡的 <code>AGENTS.md</code>：
 </p>
 </div>
 </div>
-<div id="outline-container-org0ed1693" class="outline-3">
-<h3 id="org0ed1693"><span class="section-number-3">4.3.</span> ② PM：審任務清單，推上去</h3>
+<div id="outline-container-org6c0405c" class="outline-3">
+<h3 id="org6c0405c"><span class="section-number-3">4.3.</span> ② PM：審任務清單，推上去</h3>
 <div class="outline-text-3" id="text-4-3">
 <ol class="org-ol">
 <li><code>git pull</code>，在 PyCharm 點開 TASKS.md，全組一起看：
@@ -791,8 +782,8 @@ Codex 每次啟動都會自動讀專案資料夾裡的 <code>AGENTS.md</code>：
 </ol>
 </div>
 </div>
-<div id="outline-container-org5adddfd" class="outline-3">
-<h3 id="org5adddfd"><span class="section-number-3">4.4.</span> ③ QA：建 BUGS.md，推上去</h3>
+<div id="outline-container-org03c5cd7" class="outline-3">
+<h3 id="org03c5cd7"><span class="section-number-3">4.4.</span> ③ QA：建 BUGS.md，推上去</h3>
 <div class="outline-text-3" id="text-4-4">
 <ol class="org-ol">
 <li><code>git pull</code>，確認資料夾裡有 SPEC.md、AGENTS.md、TASKS.md。</li>
@@ -800,7 +791,7 @@ Codex 每次啟動都會自動讀專案資料夾裡的 <code>AGENTS.md</code>：
 在 PyCharm 點開 <code>BUGS.md</code>，把上週暖身的紀錄刪掉，只留第一行：
 </p>
 <div class="org-src-container">
-<pre class="src src-markdown"><code><span class="org-markdown-header-delimiter"># </span><span class="org-markdown-header-face-1">&#39511;&#25910;&#32000;&#37636;</span>
+<pre class="src src-markdown"><code><span class="org-markdown-header-face-1"># &#39511;&#25910;&#32000;&#37636;</span>
 </code></pre>
 </div></li>
 <li><code>git add BUGS.md</code> → <code>git commit -m "QA：清空驗收紀錄"</code> → <code>git push</code> → 喊「QA 推好了」。</li>
@@ -812,23 +803,24 @@ Codex 每次啟動都會自動讀專案資料夾裡的 <code>AGENTS.md</code>：
 </div>
 </div>
 </div>
-<div id="outline-container-org2f5554c" class="outline-2">
-<h2 id="org2f5554c"><span class="section-number-2">5.</span> 五、小步實作循環</h2>
+<div id="outline-container-org1c6e48f" class="outline-2">
+<h2 id="org1c6e48f"><span class="section-number-2">5.</span> 五、第 1 輪：做 T1，順便部署</h2>
 <div class="outline-text-2" id="text-5">
 </div>
-<div id="outline-container-org08fb089" class="outline-3">
-<h3 id="org08fb089"><span class="section-number-3">5.1.</span> 每一輪的流程（約 12 分鐘）</h3>
+<div id="outline-container-org3d5496e" class="outline-3">
+<h3 id="org3d5496e"><span class="section-number-3">5.1.</span> 一輪的流程</h3>
 <div class="outline-text-3" id="text-5-1">
 
-<div id="org9db0d23" class="figure">
+<div id="org43680ff" class="figure">
 <p><img src="images/week2-round.png" alt="week2-round.png" width="800" />
 </p>
 </div>
-</div>
-</div>
-<div id="outline-container-org90a3c75" class="outline-3">
-<h3 id="org90a3c75"><span class="section-number-3">5.2.</span> 每一步誰做什麼</h3>
-<div class="outline-text-3" id="text-5-2">
+
+<p>
+一輪做 TASKS.md 的 <b>一條</b>：PM → 開發者 → QA 依序做，前一位推好、喊出來，下一位才動手。
+今天只跑 <b>第 1 輪</b>，把 T1 做完並上線；下週每一輪換一次角色，跑第 2～5 輪。
+</p>
+
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -838,112 +830,107 @@ Codex 每次啟動都會自動讀專案資料夾裡的 <code>AGENTS.md</code>：
 <col  class="org-left" />
 
 <col  class="org-left" />
+
+<col  class="org-left" />
 </colgroup>
 <thead>
 <tr>
-<th scope="col" class="org-left">步驟</th>
+<th scope="col" class="org-left">順序</th>
 <th scope="col" class="org-left">誰</th>
-<th scope="col" class="org-left">做什麼</th>
+<th scope="col" class="org-left">產生或修改哪個檔</th>
+<th scope="col" class="org-left">怎麼做</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="org-left">①</td>
 <td class="org-left">PM</td>
-<td class="org-left"><code>git pull</code>；看 BUGS.md：上一條過了就把狀態改成 <code>✅ 完成</code>，下一條改成 <code>▶ 這輪做</code>；</td>
-</tr>
-
-<tr>
-<td class="org-left">&nbsp;</td>
-<td class="org-left">&nbsp;</td>
-<td class="org-left">沒過就把那一條改成 <code>▶ 這輪做（修 B1）</code>。存檔、 <code>git add/commit/push</code>，喊「PM 推好了」</td>
+<td class="org-left">（這輪跳過）</td>
+<td class="org-left">開工前已經把 T1 標成「▶ 這輪做」</td>
 </tr>
 
 <tr>
 <td class="org-left">②</td>
 <td class="org-left">開發者</td>
-<td class="org-left">對 Codex：「先 git pull」→「讀 SPEC.md 和 AGENTS.md，完成 TASKS.md 裡『▶ 這輪做』的那一條」</td>
-</tr>
-
-<tr>
-<td class="org-left">&nbsp;</td>
-<td class="org-left">&nbsp;</td>
-<td class="org-left">讀 Codex 的回報， <b>用自己的話</b> 跟組員說它改了什麼</td>
-</tr>
-
-<tr>
-<td class="org-left">&nbsp;</td>
-<td class="org-left">&nbsp;</td>
-<td class="org-left">對 Codex：「commit，訊息寫『T3 完成』，然後 push」，喊「開發者推好了」</td>
+<td class="org-left"><code>app.py</code> 等程式</td>
+<td class="org-left">叫 Codex 照 T1 寫程式，自己試跑後叫 Codex 推</td>
 </tr>
 
 <tr>
 <td class="org-left">③</td>
-<td class="org-left">QA</td>
-<td class="org-left">等網站更新（約 1 分鐘），照驗收條件試，再亂試三種</td>
-</tr>
-
-<tr>
-<td class="org-left">&nbsp;</td>
-<td class="org-left">&nbsp;</td>
-<td class="org-left"><code>git pull</code>，在 BUGS.md 寫下結果（通過或 bug），存檔、 <code>git add/commit/push</code>，喊「QA 推好了」</td>
+<td class="org-left">組長</td>
+<td class="org-left">Streamlit 網站</td>
+<td class="org-left">第一次部署，拿到網址</td>
 </tr>
 
 <tr>
 <td class="org-left">④</td>
-<td class="org-left">全組</td>
-<td class="org-left">換角色（PM→開發者→QA→PM），從 ① 開始</td>
+<td class="org-left">QA</td>
+<td class="org-left"><code>BUGS.md</code>（加一段 T1 的結果）</td>
+<td class="org-left">照驗收條件試網址，手寫結果，自己推</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<div id="outline-container-org10ae5b5" class="outline-3">
-<h3 id="org10ae5b5"><span class="section-number-3">5.3.</span> TASKS.md 長這樣（PM 只改「狀態」那一行）</h3>
+<div id="outline-container-org2a59989" class="outline-3">
+<h3 id="org2a59989"><span class="section-number-3">5.2.</span> ② 開發者：叫 Codex 做 T1</h3>
+<div class="outline-text-3" id="text-5-2">
+<p>
+照下面一步一步跟 Codex 說（Codex 視窗開著就好，不用重開）。
+</p>
+
+<p>
+<b>步驟 1：拉最新版</b>
+</p>
+<pre class="example" id="orga4af0d1">
+你　　：先 git pull
+</pre>
+
+<p>
+<b>步驟 2：做這輪的任務</b>
+</p>
+<pre class="example" id="orga5fbb17">
+你　　：讀 SPEC.md 和 AGENTS.md，完成 TASKS.md 裡「▶ 這輪做」的那一條
+Codex ：（讀檔，問可不可以修改 app.py）→ 看一眼它要改什麼，同意
+</pre>
+
+<p>
+<b>步驟 3：問清楚它做了什麼</b>
+</p>
+<pre class="example" id="orga922733">
+你　　：用三句話告訴我：你改了哪些檔案、做了什麼、我要怎麼試
+</pre>
+<p>
+看完 <b>用自己的話</b> 跟組員說一次。
+</p>
+
+<p>
+<b>步驟 4：推之前自己跑一次</b>。在 PyCharm 的 Terminal 上方按 <code>+</code> 開新分頁：
+</p>
+<div class="org-src-container">
+<pre class="src src-sh"><code>python3 -m streamlit run app.py
+</code></pre>
+</div>
+<p>
+瀏覽器出現畫面就好（仔細驗收是 QA 的事），回到這個分頁按 <code>Ctrl + C</code> 結束，再切回 Codex 的分頁。
+整頁紅字？把紅字貼給 Codex：「跑起來出現這個錯誤：（紅字），幫我修」，修好再跑一次。
+</p>
+
+<p>
+<b>步驟 5：推上去</b>
+</p>
+<pre class="example" id="org1645ec8">
+你　　：commit，訊息寫「T1 完成」，然後 push
+</pre>
+<p>
+喊「開發者推好了」。
+</p>
+</div>
+</div>
+<div id="outline-container-orgbc60521" class="outline-3">
+<h3 id="orgbc60521"><span class="section-number-3">5.3.</span> ③ 組長：部署到 Streamlit</h3>
 <div class="outline-text-3" id="text-5-3">
-<div class="org-src-container">
-<pre class="src src-markdown"><code><span class="org-markdown-header-delimiter">## </span><span class="org-markdown-header-face-2">T1 &#30059;&#38754;&#65306;&#27161;&#38988;&#65291;&#40670;&#21934;&#34920;&#21934;</span>
-<span class="org-markdown-list">-</span> &#39511;&#25910;&#26781;&#20214;&#65306;&#25171;&#38283;&#32178;&#22336;&#30475;&#24471;&#21040;&#22995;&#21517;&#12289;&#39154;&#26009;&#12289;&#29980;&#24230;&#12289;&#20912;&#22602;&#12289;&#37329;&#38989;&#27396;&#20301;&#21644;&#12300;&#36865;&#20986;&#12301;&#25353;&#37397;
-<span class="org-markdown-list">-</span> &#29376;&#24907;&#65306;&#9989; &#23436;&#25104;
-
-<span class="org-markdown-header-delimiter">## </span><span class="org-markdown-header-face-2">T2 &#36865;&#20986;&#24460;&#34920;&#26684;&#22810;&#19968;&#31558;</span>
-<span class="org-markdown-list">-</span> &#39511;&#25910;&#26781;&#20214;&#65306;&#22635;&#22909;&#25353;&#36865;&#20986;&#65292;&#19979;&#26041;&#34920;&#26684;&#22810;&#19968;&#31558;&#65292;&#27396;&#20301;&#20839;&#23481;&#27491;&#30906;
-<span class="org-markdown-list">-</span> &#29376;&#24907;&#65306;&#9654; &#36889;&#36650;&#20570;
-
-<span class="org-markdown-header-delimiter">## </span><span class="org-markdown-header-face-2">T3 &#32113;&#35336;&#32317;&#26479;&#25976;&#12289;&#32317;&#37329;&#38989;</span>
-<span class="org-markdown-list">-</span> &#39511;&#25910;&#26781;&#20214;&#65306;&#26032;&#22686; 3 &#31558; 50 &#20803;&#65292;&#39023;&#31034;&#32317;&#26479;&#25976; 3&#12289;&#32317;&#37329;&#38989; 150
-<span class="org-markdown-list">-</span> &#29376;&#24907;&#65306;&#24453;&#20570;
-</code></pre>
-</div>
-</div>
-</div>
-<div id="outline-container-orgfd63d21" class="outline-3">
-<h3 id="orgfd63d21"><span class="section-number-3">5.4.</span> BUGS.md 怎麼寫（QA）</h3>
-<div class="outline-text-3" id="text-5-4">
-<div class="org-src-container">
-<pre class="src src-markdown"><code><span class="org-markdown-header-delimiter"># </span><span class="org-markdown-header-face-1">&#39511;&#25910;&#32000;&#37636;</span>
-
-<span class="org-markdown-header-delimiter">## </span><span class="org-markdown-header-face-2">T1&#65306;&#36890;&#36942;</span>
-
-<span class="org-markdown-header-delimiter">## </span><span class="org-markdown-header-face-2">T2&#65306;&#27794;&#36942; &#8594; B1</span>
-<span class="org-markdown-list">-</span> &#25105;&#20570;&#20102;&#20160;&#40636;&#65306;&#37329;&#38989;&#22635; -50&#65292;&#25353;&#36865;&#20986;
-<span class="org-markdown-list">-</span> &#25105;&#38928;&#26399;&#65306;&#36339;&#20986;&#25552;&#31034;&#65292;&#19981;&#26032;&#22686;&#35330;&#21934;
-<span class="org-markdown-list">-</span> &#23526;&#38555;&#30332;&#29983;&#65306;&#26032;&#22686;&#25104;&#21151;&#65292;&#32317;&#37329;&#38989;&#35722;&#23569; 50 &#20803;
-</code></pre>
-</div>
-<p>
-下一輪的 PM 看到 B1，就把 T2 改成 <code>▶ 這輪做（修 B1）</code>；
-開發者跟 Codex 說：「先 git pull，修正 BUGS.md 的 B1」。
-</p>
-
-<p>
-（1 人組：你的 QA 夥伴用一樣的方式，把 BUGS.md 推進你的 repo。）
-</p>
-</div>
-</div>
-<div id="outline-container-org68d6bbe" class="outline-3">
-<h3 id="org68d6bbe"><span class="section-number-3">5.5.</span> 第 1 輪多做一件事：部署到 Streamlit</h3>
-<div class="outline-text-3" id="text-5-5">
 <p>
 T1 推上去之後，由 <b>組長</b> 部署一次，之後每次推上去網站都會自動更新：
 </p>
@@ -956,333 +943,119 @@ Main file path 填 <code>app.py</code>。</li>
 </ol>
 
 <p>
-上週的 ChatGPT 版網址 <b>不要刪</b>，最後要拿來比較。
+上週的 ChatGPT 版網址 <b>不要刪</b>，下週最後要拿來比較。
 </p>
 </div>
 </div>
-</div>
-<div id="outline-container-org59904bb" class="outline-2">
-<h2 id="org59904bb"><span class="section-number-2">6.</span> 六、交叉驗收（12 分鐘）</h2>
-<div class="outline-text-2" id="text-6">
-</div>
-<div id="outline-container-orgd1215a0" class="outline-3">
-<h3 id="orgd1215a0"><span class="section-number-3">6.1.</span> 規則</h3>
-<div class="outline-text-3" id="text-6-1">
+<div id="outline-container-org3fdc517" class="outline-3">
+<h3 id="org3fdc517"><span class="section-number-3">5.4.</span> ④ QA：照驗收條件試，再亂試三種</h3>
+<div class="outline-text-3" id="text-5-4">
 <p>
-兩組互測（老師配對），只拿對方的 <b>SPEC.md</b> 和 <b>App 網址</b>：
+等開發者推好、組長部署好再開始。 <b>全程不點開 app.py</b>。
 </p>
-<ul class="org-ul">
-<li><b>只看規格</b>，照對方的驗收條件一條一條試。</li>
-<li>不看程式碼，不問對方「這個要怎麼用」——照規格做不出來，就是 <b>規格的問題</b>。</li>
-</ul>
-</div>
-</div>
-<div id="outline-container-orgb599440" class="outline-3">
-<h3 id="orgb599440"><span class="section-number-3">6.2.</span> 流程</h3>
-<div class="outline-text-3" id="text-6-2">
-<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-
-
-<colgroup>
-<col  class="org-left" />
-
-<col  class="org-left" />
-
-<col  class="org-left" />
-</colgroup>
-<thead>
-<tr>
-<th scope="col" class="org-left">步驟</th>
-<th scope="col" class="org-left">時間</th>
-<th scope="col" class="org-left">做什麼</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="org-left">1. 交換網址</td>
-<td class="org-left">1 分鐘</td>
-<td class="org-left">給對方兩個網址： <b>GitHub repo</b>（在網頁上讀 SPEC.md，不用 clone）＋ <b>Streamlit 網址</b></td>
-</tr>
-
-<tr>
-<td class="org-left">2. 驗收</td>
-<td class="org-left">7 分鐘</td>
-<td class="org-left">照對方的驗收條件一條一條試，填驗收表；再跑 QA 題庫四題</td>
-</tr>
-
-<tr>
-<td class="org-left">3. 回饋</td>
-<td class="org-left">2 分鐘</td>
-<td class="org-left">兩組面對面，各說一條「失敗」（給開發者）、一條「規格寫不清楚」（給 PM）</td>
-</tr>
-
-<tr>
-<td class="org-left">4. 收尾再推一次</td>
-<td class="org-left">2 分鐘</td>
-<td class="org-left">被測組的 QA、PM 把對方的回饋寫進自己的檔案，推上去</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<div id="outline-container-orgb6a89bd" class="outline-3">
-<h3 id="orgb6a89bd"><span class="section-number-3">6.3.</span> 驗收時組內怎麼分</h3>
-<div class="outline-text-3" id="text-6-3">
-<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-
-
-<colgroup>
-<col  class="org-left" />
-
-<col  class="org-left" />
-</colgroup>
-<thead>
-<tr>
-<th scope="col" class="org-left">工作</th>
-<th scope="col" class="org-left">做什麼</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="org-left">唸規格</td>
-<td class="org-left">在 GitHub 網頁打開對方的 SPEC.md，一條一條唸出驗收條件</td>
-</tr>
-
-<tr>
-<td class="org-left">操作</td>
-<td class="org-left"><b>只照唸出來的內容</b> 操作對方的 App</td>
-</tr>
-
-<tr>
-<td class="org-left">記錄</td>
-<td class="org-left">在驗收表勾「通過／失敗／規格寫不清楚」，失敗的寫下實際發生什麼</td>
-</tr>
-</tbody>
-</table>
-<p>
-2 人組：一人唸＋記錄、一人操作。1 人組：自己操作、自己記錄。
-</p>
-
-<p>
-驗收條件試完，再跑上週 QA 題庫的 <b>A1～A6</b>，
-以及 <b>對方 SPEC 有寫要做</b> 的 B 題（SPEC 沒寫的 B 題，沒做到不算錯）。
-</p>
-</div>
-</div>
-<div id="outline-container-org69aed21" class="outline-3">
-<h3 id="org69aed21"><span class="section-number-3">6.4.</span> 驗收表</h3>
-<div class="outline-text-3" id="text-6-4">
-<p>
-受測組：＿＿＿＿　驗收組：＿＿＿＿
-</p>
-
-<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-
-
-<colgroup>
-<col  class="org-right" />
-
-<col  class="org-left" />
-
-<col  class="org-left" />
-
-<col  class="org-left" />
-
-<col  class="org-left" />
-
-<col  class="org-left" />
-</colgroup>
-<thead>
-<tr>
-<th scope="col" class="org-right">#</th>
-<th scope="col" class="org-left">驗收條件（抄對方 SPEC）</th>
-<th scope="col" class="org-left">通過</th>
-<th scope="col" class="org-left">失敗</th>
-<th scope="col" class="org-left">規格寫不清楚</th>
-<th scope="col" class="org-left">實際發生什麼</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="org-right">1</td>
-<td class="org-left">&nbsp;</td>
-<td class="org-left">&nbsp;</td>
-<td class="org-left">&nbsp;</td>
-<td class="org-left">&nbsp;</td>
-<td class="org-left">&nbsp;</td>
-</tr>
-
-<tr>
-<td class="org-right">2</td>
-<td class="org-left">&nbsp;</td>
-<td class="org-left">&nbsp;</td>
-<td class="org-left">&nbsp;</td>
-<td class="org-left">&nbsp;</td>
-<td class="org-left">&nbsp;</td>
-</tr>
-
-<tr>
-<td class="org-right">3</td>
-<td class="org-left">&nbsp;</td>
-<td class="org-left">&nbsp;</td>
-<td class="org-left">&nbsp;</td>
-<td class="org-left">&nbsp;</td>
-<td class="org-left">&nbsp;</td>
-</tr>
-
-<tr>
-<td class="org-right">4</td>
-<td class="org-left">&nbsp;</td>
-<td class="org-left">&nbsp;</td>
-<td class="org-left">&nbsp;</td>
-<td class="org-left">&nbsp;</td>
-<td class="org-left">&nbsp;</td>
-</tr>
-
-<tr>
-<td class="org-right">5</td>
-<td class="org-left">&nbsp;</td>
-<td class="org-left">&nbsp;</td>
-<td class="org-left">&nbsp;</td>
-<td class="org-left">&nbsp;</td>
-<td class="org-left">&nbsp;</td>
-</tr>
-
-<tr>
-<td class="org-right">6</td>
-<td class="org-left">&nbsp;</td>
-<td class="org-left">&nbsp;</td>
-<td class="org-left">&nbsp;</td>
-<td class="org-left">&nbsp;</td>
-<td class="org-left">&nbsp;</td>
-</tr>
-
-<tr>
-<td class="org-right">題庫</td>
-<td class="org-left">A1～A6＋SPEC 有寫的 B 題</td>
-<td class="org-left">&nbsp;</td>
-<td class="org-left">&nbsp;</td>
-<td class="org-left">&nbsp;</td>
-<td class="org-left">&nbsp;</td>
-</tr>
-</tbody>
-</table>
-<p>
-「規格寫不清楚」是給 <b>PM</b> 的回饋，不是給程式的。
-</p>
-</div>
-</div>
-<div id="outline-container-org721af7f" class="outline-3">
-<h3 id="org721af7f"><span class="section-number-3">6.5.</span> 收尾：把回饋推進自己的 repo</h3>
-<div class="outline-text-3" id="text-6-5">
-<p>
-聽完對方的回饋，被測組（你們自己）：
-</p>
-<ul class="org-ul">
-<li><p>
-<b>QA</b>：把對方抓到的失敗抄進 <code>BUGS.md</code>，標上來源，然後推上去：
-</p>
-<div class="org-src-container">
-<pre class="src src-markdown"><code><span class="org-markdown-header-delimiter">## </span><span class="org-markdown-header-face-2">B5&#65288;&#20132;&#21449;&#39511;&#25910;&#65292;&#31532; 4 &#32068;&#25235;&#21040;&#65289;</span>
-<span class="org-markdown-list">-</span> &#25105;&#20570;&#20102;&#20160;&#40636;&#65306;&#8230;&#8230;
-<span class="org-markdown-list">-</span> &#25105;&#38928;&#26399;&#65306;&#8230;&#8230;
-<span class="org-markdown-list">-</span> &#23526;&#38555;&#30332;&#29983;&#65306;&#8230;&#8230;
-</code></pre>
-</div></li>
-<li><b>PM</b>：把「規格寫不清楚」的那條驗收條件改清楚，推上去。</li>
-</ul>
-
-<p>
-這些 bug 課堂上來不及修，留作回家作業，也是下一段「兩個版本差在哪」的討論素材。
-</p>
-</div>
-</div>
-</div>
-<div id="outline-container-orgf520fc1" class="outline-2">
-<h2 id="orgf520fc1"><span class="section-number-2">7.</span> 七、回顧：兩個版本差在哪</h2>
-<div class="outline-text-2" id="text-7">
-</div>
-<div id="outline-container-org517eec5" class="outline-3">
-<h3 id="org517eec5"><span class="section-number-3">7.1.</span> 回到 Padlet</h3>
-<div class="outline-text-3" id="text-7-1">
-<p>
-打開 Padlet 最右邊新的一欄「🔁 Codex 版還有這個問題嗎？」，各組貼一張：
-</p>
-<ul class="org-ul">
-<li>上週 🧋、❓ 欄那些問題，這週還有嗎？（只算你們 SPEC 寫了要做的）</li>
-<li>如果還有，是哪一步沒做好？（規格沒寫？驗收沒試？）</li>
-</ul>
-</div>
-</div>
-<div id="outline-container-orgaee8bb8" class="outline-3">
-<h3 id="orgaee8bb8"><span class="section-number-3">7.2.</span> 三個問題（每組 1 分鐘）</h3>
-<div class="outline-text-3" id="text-7-2">
 <ol class="org-ol">
-<li>跟上週的 ChatGPT 版相比，這次哪裡不一樣？</li>
-<li>Codex 犯過什麼錯？你們加了哪一條班規？</li>
-<li>壞掉的時候，這次知不知道要退回哪裡？</li>
+<li><code>git pull</code>，在 TASKS.md 找到「▶ 這輪做」那一條，看它的驗收條件。</li>
+<li>打開 Streamlit 網址，驗收條件寫什麼就做什麼。</li>
+<li><b>亂試三種</b>：想像一個不小心或故意搗蛋的同學，例如什麼都不填就按送出、
+欄位只打空白（英文、中文輸入法各試一次）、用手機打開看畫面會不會跑掉。</li>
+<li>把結果寫進 BUGS.md。</li>
 </ol>
 </div>
 </div>
-<div id="outline-container-org285f60a" class="outline-3">
-<h3 id="org285f60a"><span class="section-number-3">7.3.</span> 帶走一句話</h3>
-<div class="outline-text-3" id="text-7-3">
-<blockquote>
+<div id="outline-container-org1e7b12f" class="outline-3">
+<h3 id="org1e7b12f"><span class="section-number-3">5.5.</span> BUGS.md 怎麼寫（QA）</h3>
+<div class="outline-text-3" id="text-5-5">
+<div class="org-src-container">
+<pre class="src src-markdown"><code><span class="org-markdown-header-face-1"># &#39511;&#25910;&#32000;&#37636;
+</span>
+<span class="org-markdown-header-face-2">## T1&#65306;&#36890;&#36942;</span>
+</code></pre>
+</div>
 <p>
-你的價值從「寫程式」，移到了「說清楚、拆小、驗收」。
+有沒過的（驗收條件沒過，或亂試出問題），編一個 B 號，三行寫清楚：
 </p>
-</blockquote>
+<div class="org-src-container">
+<pre class="src src-markdown"><code><span class="org-markdown-header-face-2">## T1&#65306;&#27794;&#36942; &#8594; B1
+</span><span class="org-markdown-list">-</span> &#25105;&#20570;&#20102;&#20160;&#40636;&#65306;&#22995;&#21517;&#19981;&#22635;&#65292;&#30452;&#25509;&#25353;&#36865;&#20986;
+<span class="org-markdown-list">-</span> &#25105;&#38928;&#26399;&#65306;&#39023;&#31034;&#12300;&#35531;&#20808;&#36664;&#20837;&#22995;&#21517;&#12301;&#65292;&#19981;&#26032;&#22686;&#35330;&#21934;
+<span class="org-markdown-list">-</span> &#23526;&#38555;&#30332;&#29983;&#65306;&#26032;&#22686;&#20102;&#19968;&#31558;&#22995;&#21517;&#31354;&#30333;&#30340;&#35330;&#21934;
+</code></pre>
+</div>
 <p>
-這套流程也是專題企劃書、科展計畫書的骨架：給誰用、做什麼、不做什麼、怎樣算成功。
+「我做了什麼」要寫到 <b>別人照著做會出現一樣的問題</b>：下週開發者會把這三行直接交給 Codex。
+</p>
+
+<p>
+寫好推上去，喊「QA 推好了」：
+</p>
+<div class="org-src-container">
+<pre class="src src-sh"><code><span class="org-type">git</span> add BUGS.md
+<span class="org-type">git</span> commit -m <span class="org-string">"QA&#65306;T1 &#39511;&#25910;&#36890;&#36942;"</span>       <span class="org-comment-delimiter"># </span><span class="org-comment">&#27794;&#36942;&#23601;&#23531; "QA&#65306;T1 &#27794;&#36942;&#65292;&#35352; B1"
+</span><span class="org-type">git</span> push
+</code></pre>
+</div>
+<p>
+（1 人組：你的 QA 夥伴用一樣的方式，把 BUGS.md 推進你的 repo。）
+</p>
+
+<p>
+<b>今天找到的 bug 先不修</b>，留在 BUGS.md 裡，下週第一件事就是處理它。
 </p>
 </div>
 </div>
+<div id="outline-container-org1450997" class="outline-3">
+<h3 id="org1450997"><span class="section-number-3">5.6.</span> TASKS.md 長這樣（PM 只改「狀態」那一行）</h3>
+<div class="outline-text-3" id="text-5-6">
+<div class="org-src-container">
+<pre class="src src-markdown"><code><span class="org-markdown-header-face-2">## T1 &#36865;&#20986;&#24460;&#34920;&#26684;&#22810;&#19968;&#31558;
+</span><span class="org-markdown-list">-</span> &#39511;&#25910;&#26781;&#20214;&#65306;&#22635;&#22909;&#25353;&#36865;&#20986;&#65292;&#19979;&#26041;&#34920;&#26684;&#22810;&#19968;&#31558;&#65292;&#27396;&#20301;&#20839;&#23481;&#27491;&#30906;
+<span class="org-markdown-list">-</span> &#29376;&#24907;&#65306;&#9654; &#36889;&#36650;&#20570;
+
+<span class="org-markdown-header-face-2">## T2 &#32113;&#35336;&#32317;&#26479;&#25976;&#12289;&#32317;&#37329;&#38989;
+</span><span class="org-markdown-list">-</span> &#39511;&#25910;&#26781;&#20214;&#65306;&#26032;&#22686; 3 &#31558; 50 &#20803;&#65292;&#39023;&#31034;&#32317;&#26479;&#25976; 3&#12289;&#32317;&#37329;&#38989; 150
+<span class="org-markdown-list">-</span> &#29376;&#24907;&#65306;&#24453;&#20570;
+</code></pre>
 </div>
-<div id="outline-container-org434b55e" class="outline-2">
-<h2 id="org434b55e"><span class="section-number-2">8.</span> 八、繳交</h2>
-<div class="outline-text-2" id="text-8">
+</div>
+</div>
+</div>
+<div id="outline-container-orgab18d17" class="outline-2">
+<h2 id="orgab18d17"><span class="section-number-2">6.</span> 六、第 1 輪檢討與下週預告</h2>
+<div class="outline-text-2" id="text-6">
+</div>
+<div id="outline-container-org7ff9151" class="outline-3">
+<h3 id="org7ff9151"><span class="section-number-3">6.1.</span> 檢討（每組 1 分鐘）</h3>
+<div class="outline-text-3" id="text-6-1">
+<ol class="org-ol">
+<li>這一輪 Codex 有沒有做了你們沒要求的事，或沒照班規做？</li>
+<li>有的話，開發者請 Codex 在 AGENTS.md 最後加一條規則，推上去。</li>
+<li>QA 寫的三行，換一個人照著做，會出現一樣的問題嗎？</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-orga3483bc" class="outline-3">
+<h3 id="orga3483bc"><span class="section-number-3">6.2.</span> 下週要做什麼</h3>
+<div class="outline-text-3" id="text-6-2">
 <p>
-每組填 Google 表單（老師另發）：
+下週兩節課都在跑循環： <b>開發 → 除錯 → 新增任務 → 開發 → 除錯</b>，每一輪換一次角色，最後兩組交叉驗收。
 </p>
-<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-
-
-<colgroup>
-<col  class="org-left" />
-
-<col  class="org-left" />
-</colgroup>
-<thead>
-<tr>
-<th scope="col" class="org-left">項目</th>
-<th scope="col" class="org-left">說明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="org-left">GitHub repo 網址</td>
-<td class="org-left"><code>drink-app-v2</code>，要看得到每個人的存檔點</td>
-</tr>
-
-<tr>
-<td class="org-left">Streamlit 網址（Codex 版）</td>
-<td class="org-left">能打開、能用</td>
-</tr>
-
-<tr>
-<td class="org-left">交叉驗收表</td>
-<td class="org-left">拍照或截圖</td>
-</tr>
-
-<tr>
-<td class="org-left">個人反思（每人）</td>
-<td class="org-left">兩個版本差在哪？你當三種角色時各有什麼體會？</td>
-</tr>
-</tbody>
-</table>
+<ul class="org-ul">
+<li>今天 QA 記下的 bug，下週第一輪就要處理。</li>
+<li>每個人下週都會當到開發者：先想一想，今天看開發者跟 Codex 對話，哪一句話最有用。</li>
+<li>回家可以想：這個 App 真的拿去訂飲料，還缺什麼？下週 PM 可以加 <b>一條</b> 新任務。</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org0825d8f" class="outline-3">
+<h3 id="org0825d8f"><span class="section-number-3">6.3.</span> 下課前：確認推上去、登出</h3>
+<div class="outline-text-3" id="text-6-3">
+<ul class="org-ul">
+<li>三個人都 <code>git status</code> 看一次，沒有還沒推的修改。</li>
+<li>組長確認 Streamlit 網址打得開，把網址交到 Google Classroom。</li>
+</ul>
 
 <p>
-下課前： <b>學校電腦是大家共用的</b>，不登出的話，下一位同學就能用你的帳號推東西。
+<b>學校電腦是大家共用的</b>，不登出的話，下一位同學就能用你的帳號推東西。
 </p>
 <div class="org-src-container">
 <pre class="src src-sh"><code>gh auth logout     <span class="org-comment-delimiter"># </span><span class="org-comment">&#30331;&#20986; GitHub
@@ -1294,9 +1067,10 @@ Main file path 填 <code>app.py</code>。</li>
 </p>
 </div>
 </div>
-<div id="outline-container-orgd0b6dce" class="outline-2">
-<h2 id="orgd0b6dce"><span class="section-number-2">9.</span> 附錄：GitHub 急救&nbsp;&nbsp;&nbsp<span class="tag"><span class="noslide">noslide</span></span></h2>
-<div class="outline-text-2" id="text-9">
+</div>
+<div id="outline-container-orgce43d31" class="outline-2">
+<h2 id="orgce43d31"><span class="section-number-2">7.</span> 附錄：GitHub 急救&nbsp;&nbsp;&nbsp<span class="tag"><span class="noslide">noslide</span></span></h2>
+<div class="outline-text-2" id="text-7">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -1399,9 +1173,9 @@ Main file path 填 <code>app.py</code>。</li>
 </tbody>
 </table>
 </div>
-<div id="outline-container-orgbcca72d" class="outline-3">
-<h3 id="orgbcca72d"><span class="section-number-3">9.1.</span> Codex 額度用完：換人接力</h3>
-<div class="outline-text-3" id="text-9-1">
+<div id="outline-container-orga18a165" class="outline-3">
+<h3 id="orga18a165"><span class="section-number-3">7.1.</span> Codex 額度用完：換人接力</h3>
+<div class="outline-text-3" id="text-7-1">
 <p>
 進度存在 <b>檔案和 git</b> 裡，不在 Codex 的對話裡——換一個人登入，讀完 SPEC.md、TASKS.md、AGENTS.md 就能接著做。
 </p>
@@ -1410,7 +1184,7 @@ Main file path 填 <code>app.py</code>。</li>
 <b>1. 先處理改到一半的程式</b>（額度用完，Codex 不能幫你跑 git，自己打）
 </p>
 <div class="org-src-container">
-<pre class="src src-sh"><code>git status                     <span class="org-comment-delimiter"># </span><span class="org-comment">&#30475; Codex &#25913;&#20102;&#21738;&#20123;&#27284;&#26696;</span>
+<pre class="src src-sh"><code><span class="org-type">git</span> status                     <span class="org-comment-delimiter"># </span><span class="org-comment">&#30475; Codex &#25913;&#20102;&#21738;&#20123;&#27284;&#26696;</span>
 </code></pre>
 </div>
 <ul class="org-ul">
@@ -1418,9 +1192,9 @@ Main file path 填 <code>app.py</code>。</li>
 改得差不多了 → 自己存檔推上去：
 </p>
 <div class="org-src-container">
-<pre class="src src-sh"><code>git add app.py
-git commit -m <span class="org-string">"T3 &#20570;&#21040;&#19968;&#21322;&#65288;&#38989;&#24230;&#29992;&#23436;&#65292;&#25563;&#20154;&#25509;&#65289;"</span>
-git push
+<pre class="src src-sh"><code><span class="org-type">git</span> add app.py
+<span class="org-type">git</span> commit -m <span class="org-string">"T3 &#20570;&#21040;&#19968;&#21322;&#65288;&#38989;&#24230;&#29992;&#23436;&#65292;&#25563;&#20154;&#25509;&#65289;"</span>
+<span class="org-type">git</span> push
 </code></pre>
 </div></li>
 <li>改壞了、看不懂改了什麼 → 丟掉，回到上一個存檔點： <code>git restore .</code></li>
@@ -1437,7 +1211,7 @@ git push
 <p>
 <b>3. 對新的 Codex 說</b>
 </p>
-<pre class="example" id="orgd6067ad">
+<pre class="example" id="orgf6c3b7c">
 先執行 git status 和 git log -3，看上一個人做到哪。
 再讀 AGENTS.md 和 TASKS.md，繼續做「▶ 這輪做」那一條。
 </pre>
@@ -1453,14 +1227,14 @@ git push
 </ul>
 </div>
 </div>
-<div id="outline-container-org9b4f1f6" class="outline-3">
-<h3 id="org9b4f1f6"><span class="section-number-3">9.2.</span> 在家裡自己的電腦跑 clone 下來的專案</h3>
-<div class="outline-text-3" id="text-9-2">
+<div id="outline-container-orgfc102b6" class="outline-3">
+<h3 id="orgfc102b6"><span class="section-number-3">7.2.</span> 在家裡自己的電腦跑 clone 下來的專案</h3>
+<div class="outline-text-3" id="text-7-2">
 <p>
 clone 下來只有程式碼， <b>沒有套件</b>（ <code>.venv</code> 不會推上 GitHub）。第一次要：
 </p>
 <div class="org-src-container">
-<pre class="src src-sh"><code><span class="org-builtin">cd</span> &#23560;&#26696;&#36039;&#26009;&#22846;
+<pre class="src src-sh"><code><span class="org-type">cd</span> &#23560;&#26696;&#36039;&#26009;&#22846;
 python3 -m venv .venv               <span class="org-comment-delimiter"># </span><span class="org-comment">&#24314;&#19968;&#20491;&#36889;&#20491;&#23560;&#26696;&#23560;&#29992;&#30340; Python &#29872;&#22659;
 </span>.venv/bin/pip install -r requirements.txt   <span class="org-comment-delimiter"># </span><span class="org-comment">&#29031;&#28165;&#21934;&#35037;&#22871;&#20214;
 </span>.venv/bin/python -m streamlit run app.py    <span class="org-comment-delimiter"># </span><span class="org-comment">&#36305;&#36215;&#20358;</span>
@@ -1476,7 +1250,7 @@ python3 -m venv .venv               <span class="org-comment-delimiter"># </span
 </div>
 <div id="postamble" class="status">
 <p class="author">&#20316;&#32773;: <a href="https://letranger.github.io/" rel="author">顏永進</a></p>
-<p class="date">Created: 2026-12-05 六 16:29</p>
+<p class="date">Created: 2026-12-08 Tue 12:19</p>
 </div>
 </body>
 </html>
