@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-11-26 Thu 14:21 -->
+<!-- 2026-12-09 Wed 08:28 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Streamlit 專題入門：零用錢記帳本</title>
@@ -195,6 +195,9 @@
   .org-svg { }
 </style>
 <link rel="stylesheet" type="text/css" href="../css/muse.css" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4EJ3V5BG0Z"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-4EJ3V5BG0Z', {cookie_domain: 'none'});</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "19668562332a4a18914824d1dca86d07"}'></script>
 <script src="../css/copy_code.js"></script>
 </head>
 <body>
@@ -210,8 +213,8 @@
 <li><a href="#sp-goal">1. 這兩節課要做什麼</a></li>
 <li><a href="#sp-setup">2. 開始之前</a>
 <ul>
-<li><a href="#org4dedfe4">2.1. 執行方式</a></li>
-<li><a href="#org6cbdab8">2.2. 改程式不用重新執行</a></li>
+<li><a href="#orgf4a06ac">2.1. 執行方式</a></li>
+<li><a href="#org3529e74">2.2. 改程式不用重新執行</a></li>
 <li><a href="#sp-rerun">2.3. 最重要的觀念：整支程式會一直重跑</a></li>
 </ul>
 </li>
@@ -220,8 +223,8 @@
 <li><a href="#sp-step3">5. Step 3：按鈕──資料怎麼不見了？</a></li>
 <li><a href="#sp-step4">6. Step 4：存進 JSON 檔</a>
 <ul>
-<li><a href="#org899bcfb">6.1. JSON 是什麼</a></li>
-<li><a href="#orgfd2c031">6.2. 用表單一次送出</a></li>
+<li><a href="#org461d86c">6.1. JSON 是什麼</a></li>
+<li><a href="#orgb4a0f57">6.2. 用表單一次送出</a></li>
 </ul>
 </li>
 <li><a href="#sp-step5">7. Step 5：算出收入、支出、餘額</a></li>
@@ -230,21 +233,21 @@
 <li><a href="#sp-step8">10. Step 8：延伸──刪除與下載備份</a></li>
 <li><a href="#sp-deploy">11. 第二節：註冊 GitHub，把 App 發佈到網路上</a>
 <ul>
-<li><a href="#org07964fd">11.1. 準備要上傳的檔案</a></li>
-<li><a href="#orgd6cee6f">11.2. 部署 1：註冊 GitHub 帳號</a></li>
-<li><a href="#orgce0d7d6">11.3. 部署 2：建立 repository，上傳程式</a></li>
-<li><a href="#org078d7d1">11.4. 部署 3：部署到 Streamlit Community Cloud</a></li>
-<li><a href="#org402d1e5">11.5. 部署 4：測試你的網址</a></li>
-<li><a href="#org69a2419">11.6. 程式改了怎麼更新</a></li>
-<li><a href="#org094347e">11.7. 部署常見問題</a></li>
+<li><a href="#org096a0e3">11.1. 準備要上傳的檔案</a></li>
+<li><a href="#orgb938aa6">11.2. 部署 1：註冊 GitHub 帳號</a></li>
+<li><a href="#org90dd8b0">11.3. 部署 2：建立 repository，上傳程式</a></li>
+<li><a href="#org2482942">11.4. 部署 3：部署到 Streamlit Community Cloud</a></li>
+<li><a href="#org8ecc185">11.5. 部署 4：測試你的網址</a></li>
+<li><a href="#org65ff3f1">11.6. 程式改了怎麼更新</a></li>
+<li><a href="#orga26fa0b">11.7. 部署常見問題</a></li>
 </ul>
 </li>
 <li><a href="#sp-ai">12. 專題時間：和 AI 一起寫</a>
 <ul>
-<li><a href="#orga8e627d">12.1. 題目點子</a></li>
-<li><a href="#org83b9f76">12.2. 怎麼跟 AI 說</a></li>
-<li><a href="#orgb176619">12.3. 好習慣</a></li>
-<li><a href="#orgb2de8ce">12.4. 常見錯誤</a></li>
+<li><a href="#orgb663698">12.1. 題目點子</a></li>
+<li><a href="#orgc3992e3">12.2. 怎麼跟 AI 說</a></li>
+<li><a href="#org4ff556e">12.3. 好習慣</a></li>
+<li><a href="#orgcabfbfd">12.4. 常見錯誤</a></li>
 </ul>
 </li>
 <li><a href="#sp-cheatsheet">13. 元件速查表</a></li>
@@ -363,8 +366,8 @@ Streamlit 可以讓你 <code>只用 Python</code> 就做出一個網頁 App，�
 <h2 id="sp-setup"><span class="section-number-2">2.</span> 開始之前</h2>
 <div class="outline-text-2" id="text-sp-setup">
 </div>
-<div id="outline-container-org4dedfe4" class="outline-3">
-<h3 id="org4dedfe4"><span class="section-number-3">2.1.</span> 執行方式</h3>
+<div id="outline-container-orgf4a06ac" class="outline-3">
+<h3 id="orgf4a06ac"><span class="section-number-3">2.1.</span> 執行方式</h3>
 <div class="outline-text-3" id="text-2-1">
 <ol class="org-ol">
 <li>新增一個資料夾（例如 <code>ledger=），在裡面新增檔案 =app.py</code><br /></li>
@@ -387,8 +390,8 @@ Streamlit 可以讓你 <code>只用 Python</code> 就做出一個網頁 App，�
 </blockquote>
 </div>
 </div>
-<div id="outline-container-org6cbdab8" class="outline-3">
-<h3 id="org6cbdab8"><span class="section-number-3">2.2.</span> 改程式不用重新執行</h3>
+<div id="outline-container-org3529e74" class="outline-3">
+<h3 id="org3529e74"><span class="section-number-3">2.2.</span> 改程式不用重新執行</h3>
 <div class="outline-text-3" id="text-2-2">
 <p>
 App 開著的時候，修改 <code>app.py</code> 並存檔，網頁右上角會出現 <code>Rerun</code> 按鈕，按下去就會套用新程式。選 <code>Always rerun</code> 的話，之後每次存檔都會自動更新。<br />
@@ -598,8 +601,8 @@ Streamlit 和你之前寫的程式很不一樣： <code>每當使用者按一下
 <h2 id="sp-step4"><span class="section-number-2">6.</span> Step 4：存進 JSON 檔</h2>
 <div class="outline-text-2" id="text-sp-step4">
 </div>
-<div id="outline-container-org899bcfb" class="outline-3">
-<h3 id="org899bcfb"><span class="section-number-3">6.1.</span> JSON 是什麼</h3>
+<div id="outline-container-org461d86c" class="outline-3">
+<h3 id="org461d86c"><span class="section-number-3">6.1.</span> JSON 是什麼</h3>
 <div class="outline-text-3" id="text-6-1">
 <p>
 JSON 是一種很常見的資料檔格式，長得幾乎跟 Python 的 list 和 dict 一模一樣。我們的記帳資料存起來會像這樣：<br />
@@ -647,8 +650,8 @@ Python 內建的 <code>json</code> 模組只要記兩個函式：<br />
 </ul>
 </div>
 </div>
-<div id="outline-container-orgfd2c031" class="outline-3">
-<h3 id="orgfd2c031"><span class="section-number-3">6.2.</span> 用表單一次送出</h3>
+<div id="outline-container-orgb4a0f57" class="outline-3">
+<h3 id="orgb4a0f57"><span class="section-number-3">6.2.</span> 用表單一次送出</h3>
 <div class="outline-text-3" id="text-6-2">
 <p>
 <code>st.form</code> 會把裡面的欄位包成一張表單，按下 <code>st.form_submit_button</code> 才一起送出。 <code>clear_on_submit=True</code> 會在送出後清空欄位，方便記下一筆。<br />
@@ -1223,8 +1226,8 @@ Python 內建的 <code>json</code> 模組只要記兩個函式：<br />
 GitHub 是放程式碼的網站，Streamlit Community Cloud 會到你的 GitHub 抓程式下來執行，所以一定要先有 GitHub 帳號。<br />
 </p>
 </div>
-<div id="outline-container-org07964fd" class="outline-3">
-<h3 id="org07964fd"><span class="section-number-3">11.1.</span> 準備要上傳的檔案</h3>
+<div id="outline-container-org096a0e3" class="outline-3">
+<h3 id="org096a0e3"><span class="section-number-3">11.1.</span> 準備要上傳的檔案</h3>
 <div class="outline-text-3" id="text-11-1">
 <p>
 在電腦上的 <code>ledger</code> 資料夾準備好這三個檔案：<br />
@@ -1302,8 +1305,8 @@ GitHub 是放程式碼的網站，Streamlit Community Cloud 會到你的 GitHub 
 </blockquote>
 </div>
 </div>
-<div id="outline-container-orgd6cee6f" class="outline-3">
-<h3 id="orgd6cee6f"><span class="section-number-3">11.2.</span> 部署 1：註冊 GitHub 帳號</h3>
+<div id="outline-container-orgb938aa6" class="outline-3">
+<h3 id="orgb938aa6"><span class="section-number-3">11.2.</span> 部署 1：註冊 GitHub 帳號</h3>
 <div class="outline-text-3" id="text-11-2">
 <ol class="org-ol">
 <li>打開 <a href="https://github.com/signup">https://github.com/signup</a><br /></li>
@@ -1327,8 +1330,8 @@ GitHub 是放程式碼的網站，Streamlit Community Cloud 會到你的 GitHub 
 </blockquote>
 </div>
 </div>
-<div id="outline-container-orgce0d7d6" class="outline-3">
-<h3 id="orgce0d7d6"><span class="section-number-3">11.3.</span> 部署 2：建立 repository，上傳程式</h3>
+<div id="outline-container-org90dd8b0" class="outline-3">
+<h3 id="org90dd8b0"><span class="section-number-3">11.3.</span> 部署 2：建立 repository，上傳程式</h3>
 <div class="outline-text-3" id="text-11-3">
 <p>
 repository（簡稱 repo）就是 GitHub 上放一個專案的資料夾。<br />
@@ -1355,8 +1358,8 @@ repository（簡稱 repo）就是 GitHub 上放一個專案的資料夾。<br />
 </blockquote>
 </div>
 </div>
-<div id="outline-container-org078d7d1" class="outline-3">
-<h3 id="org078d7d1"><span class="section-number-3">11.4.</span> 部署 3：部署到 Streamlit Community Cloud</h3>
+<div id="outline-container-org2482942" class="outline-3">
+<h3 id="org2482942"><span class="section-number-3">11.4.</span> 部署 3：部署到 Streamlit Community Cloud</h3>
 <div class="outline-text-3" id="text-11-4">
 <ol class="org-ol">
 <li>打開 <a href="https://share.streamlit.io/">https://share.streamlit.io/</a><br /></li>
@@ -1378,8 +1381,8 @@ repository（簡稱 repo）就是 GitHub 上放一個專案的資料夾。<br />
 </p>
 </div>
 </div>
-<div id="outline-container-org402d1e5" class="outline-3">
-<h3 id="org402d1e5"><span class="section-number-3">11.5.</span> 部署 4：測試你的網址</h3>
+<div id="outline-container-org8ecc185" class="outline-3">
+<h3 id="org8ecc185"><span class="section-number-3">11.5.</span> 部署 4：測試你的網址</h3>
 <div class="outline-text-3" id="text-11-5">
 <ul class="org-ul">
 <li>把網址傳到手機打開，確認 App 能正常使用、圖上的中文正常顯示。<br /></li>
@@ -1388,16 +1391,16 @@ repository（簡稱 repo）就是 GitHub 上放一個專案的資料夾。<br />
 </ul>
 </div>
 </div>
-<div id="outline-container-org69a2419" class="outline-3">
-<h3 id="org69a2419"><span class="section-number-3">11.6.</span> 程式改了怎麼更新</h3>
+<div id="outline-container-org65ff3f1" class="outline-3">
+<h3 id="org65ff3f1"><span class="section-number-3">11.6.</span> 程式改了怎麼更新</h3>
 <div class="outline-text-3" id="text-11-6">
 <p>
 在 GitHub 的 repo 頁面重新 <code>Add file</code> → <code>Upload files</code>，上傳同名的新 <code>app.py</code> 並 <code>Commit changes</code>，覆蓋舊檔。Streamlit 會自動抓到新程式，等一下重新整理網頁就是新版。<br />
 </p>
 </div>
 </div>
-<div id="outline-container-org094347e" class="outline-3">
-<h3 id="org094347e"><span class="section-number-3">11.7.</span> 部署常見問題</h3>
+<div id="outline-container-orga26fa0b" class="outline-3">
+<h3 id="orga26fa0b"><span class="section-number-3">11.7.</span> 部署常見問題</h3>
 <div class="outline-text-3" id="text-11-7">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
@@ -1463,8 +1466,8 @@ repository（簡稱 repo）就是 GitHub 上放一個專案的資料夾。<br />
 接下來的課程，你要做出一個 <code>自己的 Streamlit App</code>。不會寫的地方可以請 AI 幫忙，但程式是你的，你要能說出每一段在做什麼。<br />
 </p>
 </div>
-<div id="outline-container-orga8e627d" class="outline-3">
-<h3 id="orga8e627d"><span class="section-number-3">12.1.</span> 題目點子</h3>
+<div id="outline-container-orgb663698" class="outline-3">
+<h3 id="orgb663698"><span class="section-number-3">12.1.</span> 題目點子</h3>
 <div class="outline-text-3" id="text-12-1">
 <p>
 記帳本的骨架（輸入 → 存 JSON → 統計 → 畫圖）幾乎可以套到任何主題：<br />
@@ -1480,13 +1483,13 @@ repository（簡稱 repo）就是 GitHub 上放一個專案的資料夾。<br />
 </ul>
 </div>
 </div>
-<div id="outline-container-org83b9f76" class="outline-3">
-<h3 id="org83b9f76"><span class="section-number-3">12.2.</span> 怎麼跟 AI 說</h3>
+<div id="outline-container-orgc3992e3" class="outline-3">
+<h3 id="orgc3992e3"><span class="section-number-3">12.2.</span> 怎麼跟 AI 說</h3>
 <div class="outline-text-3" id="text-12-2">
 <p>
 AI 不知道你學過什麼、程式長什麼樣子，所以 <code>說得越清楚，它給的程式越好用</code>。可以參考這個範本：<br />
 </p>
-<pre class="example" id="org0c695a3">
+<pre class="example" id="org5dce87f">
 我是高中生，正在用 Python 的 Streamlit 做一個「______」App，
 資料存在 records.json（格式是 list of dict）。
 我學過 numpy 和 matplotlib，請不要用 pandas。
@@ -1499,8 +1502,8 @@ AI 不知道你學過什麼、程式長什麼樣子，所以 <code>說得越清�
 </pre>
 </div>
 </div>
-<div id="outline-container-orgb176619" class="outline-3">
-<h3 id="orgb176619"><span class="section-number-3">12.3.</span> 好習慣</h3>
+<div id="outline-container-org4ff556e" class="outline-3">
+<h3 id="org4ff556e"><span class="section-number-3">12.3.</span> 好習慣</h3>
 <div class="outline-text-3" id="text-12-3">
 <ul class="org-ul">
 <li><code>一次只加一個功能</code>：一次要求太多，出錯時你會不知道是哪裡壞掉<br /></li>
@@ -1511,8 +1514,8 @@ AI 不知道你學過什麼、程式長什麼樣子，所以 <code>說得越清�
 </ul>
 </div>
 </div>
-<div id="outline-container-orgb2de8ce" class="outline-3">
-<h3 id="orgb2de8ce"><span class="section-number-3">12.4.</span> 常見錯誤</h3>
+<div id="outline-container-orgcabfbfd" class="outline-3">
+<h3 id="orgcabfbfd"><span class="section-number-3">12.4.</span> 常見錯誤</h3>
 <div class="outline-text-3" id="text-12-4">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
@@ -1747,7 +1750,7 @@ AI 不知道你學過什麼、程式長什麼樣子，所以 <code>說得越清�
 </div>
 <div id="postamble" class="status">
 <p class="author">Author: <a href="https://letranger.github.io/" rel="author">顏永進</a></p>
-<p class="date">Created: 2026-11-26 Thu 14:21</p>
+<p class="date">Created: 2026-12-09 Wed 08:28</p>
 </div>
 </body>
 </html>

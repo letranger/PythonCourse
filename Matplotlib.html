@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-09-01 二 20:01 -->
+<!-- 2026-12-08 Tue 20:21 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Matplotlib</title>
@@ -57,6 +57,7 @@
   pre.src-asymptote:before { content: 'Asymptote'; }
   pre.src-awk:before { content: 'Awk'; }
   pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
   pre.src-C:before { content: 'C'; }
   /* pre.src-C++ doesn't work in CSS */
   pre.src-clojure:before { content: 'Clojure'; }
@@ -71,7 +72,7 @@
   pre.src-haskell:before { content: 'Haskell'; }
   pre.src-hledger:before { content: 'hledger'; }
   pre.src-java:before { content: 'Java'; }
-  pre.src-js:before { content: 'Javascript'; }
+  pre.src-js:before { content: 'JavaScript'; }
   pre.src-latex:before { content: 'LaTeX'; }
   pre.src-ledger:before { content: 'Ledger'; }
   pre.src-lisp:before { content: 'Lisp'; }
@@ -194,6 +195,9 @@
   .org-svg { }
 </style>
 <link rel="stylesheet" type="text/css" href="../css/muse.css" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4EJ3V5BG0Z"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-4EJ3V5BG0Z', {cookie_domain: 'none'});</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "19668562332a4a18914824d1dca86d07"}'></script>
 <script src="../css/copy_code.js"></script>
 <script>
   window.MathJax = {
@@ -238,119 +242,119 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgc782e98">1. Matplotlib 簡介</a>
+<li><a href="#org37faa88">1. Matplotlib 簡介</a>
 <ul>
-<li><a href="#org77aa464">1.1. Matplotlib 是什麼？</a></li>
-<li><a href="#org8f27983">1.2. 兩個重要模組：pylab 和 pyplot</a></li>
-<li><a href="#org04edf82">1.3. 為什麼使用 Matplotlib？</a></li>
-<li><a href="#orgac406a2">1.4. 官方資源：</a></li>
+<li><a href="#orgb7cca4a">1.1. Matplotlib 是什麼？</a></li>
+<li><a href="#orgd06752d">1.2. 兩個重要模組：pylab 和 pyplot</a></li>
+<li><a href="#org15f542d">1.3. 為什麼使用 Matplotlib？</a></li>
+<li><a href="#org6a443ba">1.4. 官方資源：</a></li>
 </ul>
 </li>
-<li><a href="#orgf2a39c5">2. Matplotlib 基本語法</a>
+<li><a href="#orgea99f80">2. Matplotlib 基本語法</a>
 <ul>
-<li><a href="#orgf0bbc3f">2.1. 基本語法:</a></li>
-<li><a href="#org3a4eac0">2.2. 範例:簡單的 sin 圖形</a></li>
-<li><a href="#orgf6752ff">2.3. plot 官方語法</a></li>
+<li><a href="#org1544eb8">2.1. 基本語法:</a></li>
+<li><a href="#org6470f56">2.2. 範例:簡單的 sin 圖形</a></li>
+<li><a href="#org51ce983">2.3. plot 官方語法</a></li>
 </ul>
 </li>
-<li><a href="#org1739a75">3. 參數控制</a>
+<li><a href="#org65029c9">3. 參數控制</a>
 <ul>
-<li><a href="#org95aeb82">3.1. fmt 控制參數</a></li>
-<li><a href="#orge0fabd9">3.2. kwarg 參數</a></li>
+<li><a href="#org1b3730e">3.1. fmt 控制參數</a></li>
+<li><a href="#orgcce205b">3.2. kwarg 參數</a></li>
 </ul>
 </li>
-<li><a href="#orgab4df71">4. 中文問題</a>
+<li><a href="#orgc74148f">4. 中文問題</a>
 <ul>
-<li><a href="#org98c848f">4.1. 在 PyCharm 中使用中文</a></li>
-<li><a href="#org2f45db2">4.2. 在 colab 中使用中文</a></li>
+<li><a href="#orgfb08e43">4.1. 在 PyCharm 中使用中文</a></li>
+<li><a href="#org2eefd7c">4.2. 在 colab 中使用中文</a></li>
 </ul>
 </li>
-<li><a href="#orge80701f">5. Legend</a>
+<li><a href="#orgcec796e">5. Legend</a>
 <ul>
-<li><a href="#org38b947f">5.1. plt.legend() 基本語法</a></li>
-<li><a href="#org95bf9d1">5.2. 範例</a></li>
+<li><a href="#org52b095a">5.1. plt.legend() 基本語法</a></li>
+<li><a href="#orgdb20331">5.2. 範例</a></li>
 </ul>
 </li>
-<li><a href="#orgbe32460">6. Line Chart</a>
+<li><a href="#org2b6aa59">6. Line Chart</a>
 <ul>
-<li><a href="#org49f97fa">6.1. 範例 #1</a></li>
-<li><a href="#orgf93b9af">6.2. 範例 #2</a></li>
-<li><a href="#orgb1e1305">6.3. 範例 #3</a></li>
-<li><a href="#orgc45adea">6.4. 範例 #4</a></li>
-<li><a href="#org23639fa">6.5. 範例 #5</a></li>
-<li><a href="#orgabb3898">6.6. [課堂練習]繪製折線圖&#xa0;&#xa0;&#xa0;<span class="tag"><span class="TNFSH">TNFSH</span></span></a></li>
-<li><a href="#orgc574ee6">6.7. [課堂作業]圖表美化&#xa0;&#xa0;&#xa0;<span class="tag"><span class="TNFSH">TNFSH</span></span></a></li>
-<li><a href="#org3a696ce">6.8. [課堂練習]全班成績統計圖&#xa0;&#xa0;&#xa0;<span class="tag"><span class="TNFSH">TNFSH</span></span></a></li>
+<li><a href="#org6b3e9d1">6.1. 範例 #1</a></li>
+<li><a href="#org8a803f9">6.2. 範例 #2</a></li>
+<li><a href="#org6bc37d6">6.3. 範例 #3</a></li>
+<li><a href="#org8dc7493">6.4. 範例 #4</a></li>
+<li><a href="#org341e31b">6.5. 範例 #5</a></li>
+<li><a href="#orgd60a689">6.6. [課堂練習]繪製折線圖&nbsp;&nbsp;&nbsp<span class="tag"><span class="TNFSH">TNFSH</span></span></a></li>
+<li><a href="#orgad451c1">6.7. [課堂作業]圖表美化&nbsp;&nbsp;&nbsp<span class="tag"><span class="TNFSH">TNFSH</span></span></a></li>
+<li><a href="#org359d7b5">6.8. [課堂練習]全班成績統計圖&nbsp;&nbsp;&nbsp<span class="tag"><span class="TNFSH">TNFSH</span></span></a></li>
 </ul>
 </li>
-<li><a href="#orge323869">7. 長條圖 (Bar Chart)</a>
+<li><a href="#org5633efe">7. 長條圖 (Bar Chart)</a>
 <ul>
-<li><a href="#orgcb2bce7">7.1. 語法</a></li>
-<li><a href="#org8baa808">7.2. 範例</a></li>
+<li><a href="#org5962893">7.1. 語法</a></li>
+<li><a href="#org8442f20">7.2. 範例</a></li>
 </ul>
 </li>
-<li><a href="#org73ba73e">8. 圓餅圖 (Pie Chart)</a>
+<li><a href="#org4fabee8">8. 圓餅圖 (Pie Chart)</a>
 <ul>
-<li><a href="#org2636e95">8.1. 語法： </a></li>
-<li><a href="#orgbf65189">8.2. 參數：</a></li>
-<li><a href="#orgecd4b77">8.3. 範例</a></li>
+<li><a href="#org863386d">8.1. 語法： </a></li>
+<li><a href="#org89a2036">8.2. 參數：</a></li>
+<li><a href="#org0b8f9e6">8.3. 範例</a></li>
 </ul>
 </li>
-<li><a href="#orge89cb2a">9. 其它圖表</a>
+<li><a href="#orge4f5cef">9. 其它圖表</a>
 <ul>
-<li><a href="#org1e217ab">9.1. 散佈圖 (Scatter)</a></li>
-<li><a href="#orgd311cc4">9.2. 直方圖 (Histogram)</a></li>
-<li><a href="#org9138930">9.3. 進階資源</a></li>
+<li><a href="#orgceecddb">9.1. 散佈圖 (Scatter)</a></li>
+<li><a href="#orgbd7978d">9.2. 直方圖 (Histogram)</a></li>
+<li><a href="#org2d0b66d">9.3. 進階資源</a></li>
 </ul>
 </li>
-<li><a href="#org8115478">10. 文字註解: plt.text()</a>
+<li><a href="#org6c91b70">10. 文字註解: plt.text()</a>
 <ul>
-<li><a href="#org6db09bb">10.1. 語法</a></li>
-<li><a href="#org9e1a1af">10.2. 常用參數</a></li>
-<li><a href="#org7a5c901">10.3. 範例</a></li>
+<li><a href="#org9f4e484">10.1. 語法</a></li>
+<li><a href="#org31ed96b">10.2. 常用參數</a></li>
+<li><a href="#org11fe2b7">10.3. 範例</a></li>
 </ul>
 </li>
-<li><a href="#org7d6e4c0">11. 子圖表: plt.subplot()</a>
+<li><a href="#orgbd0608d">11. 子圖表: plt.subplot()</a>
 <ul>
-<li><a href="#org5fbe96a">11.1. subplot 語法</a></li>
-<li><a href="#org0222eef">11.2. subplots_adjust 語法</a></li>
-<li><a href="#orge4ff4ce">11.3. 範例</a></li>
-<li><a href="#orgc510767">11.4. 進階設定</a></li>
+<li><a href="#orgc6b5965">11.1. subplot 語法</a></li>
+<li><a href="#org5253568">11.2. subplots_adjust 語法</a></li>
+<li><a href="#org0dc90aa">11.3. 範例</a></li>
+<li><a href="#org418f97e">11.4. 進階設定</a></li>
 </ul>
 </li>
-<li><a href="#orgf3c98c7">12. [課堂練習]實作&#xa0;&#xa0;&#xa0;<span class="tag"><span class="TNFSH">TNFSH</span></span></a>
+<li><a href="#orgd0e43b7">12. [課堂練習]實作&nbsp;&nbsp;&nbsp<span class="tag"><span class="TNFSH">TNFSH</span></span></a>
 <ul>
-<li><a href="#org83eaafb">12.1. 方程式圖形</a></li>
-<li><a href="#orgf0e032f">12.2. 成績處理</a></li>
-<li><a href="#orgbb1741d">12.3. 盒鬚圖 (Boxplot)</a></li>
+<li><a href="#orgf4a918c">12.1. 方程式圖形</a></li>
+<li><a href="#org34b0afb">12.2. 成績處理</a></li>
+<li><a href="#org8c8e533">12.3. 盒鬚圖 (Boxplot)</a></li>
 </ul>
 </li>
-<li><a href="#org595a3ff">13. 其他視覺化模組</a>
+<li><a href="#org45b8530">13. 其他視覺化模組</a>
 <ul>
-<li><a href="#org04c708d">13.1. pylab</a></li>
-<li><a href="#org8a2977e">13.2. Bokeh</a></li>
-<li><a href="#org7864aab">13.3. seaborn</a></li>
-<li><a href="#orgf253f98">13.4. Altair</a></li>
+<li><a href="#org08f5904">13.1. pylab</a></li>
+<li><a href="#org2a36bda">13.2. Bokeh</a></li>
+<li><a href="#org37dfe40">13.3. seaborn</a></li>
+<li><a href="#org2d00f9e">13.4. Altair</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
 <a href="https://hits.sh/letranger.github.io/PythonCourse/Matplotlib.html/"><img align="right" alt="Hits" src="https://hits.sh/letranger.github.io/PythonCourse/Matplotlib.html.svg"/></a>
-<div id="outline-container-orgc782e98" class="outline-2">
-<h2 id="orgc782e98"><span class="section-number-2">1.</span> Matplotlib 簡介</h2>
+<div id="outline-container-org37faa88" class="outline-2">
+<h2 id="org37faa88"><span class="section-number-2">1.</span> Matplotlib 簡介</h2>
 <div class="outline-text-2" id="text-1">
 </div>
-<div id="outline-container-org77aa464" class="outline-3">
-<h3 id="org77aa464"><span class="section-number-3">1.1.</span> Matplotlib 是什麼？</h3>
+<div id="outline-container-orgb7cca4a" class="outline-3">
+<h3 id="orgb7cca4a"><span class="section-number-3">1.1.</span> Matplotlib 是什麼？</h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 Matplotlib 是 Python 中一個非常流行的繪圖套件，主要用來產生各種 2D 圖表（也支援部份3D圖表）。這個工具讓我們可以用程式碼很容易地繪製各種類型的圖形，像是折線圖、長條圖、圓餅圖等。它在學術界和資料科學領域非常受歡迎，因為它強大的功能和簡單的使用方式。<br />
 </p>
 </div>
 </div>
-<div id="outline-container-org8f27983" class="outline-3">
-<h3 id="org8f27983"><span class="section-number-3">1.2.</span> 兩個重要模組：pylab 和 pyplot</h3>
+<div id="outline-container-orgd06752d" class="outline-3">
+<h3 id="orgd06752d"><span class="section-number-3">1.2.</span> 兩個重要模組：pylab 和 pyplot</h3>
 <div class="outline-text-3" id="text-1-2">
 <ul class="org-ul">
 <li>pylab：這個模組實作了許多 Matlab 的功能，讓學術界的人能夠輕鬆轉換到 Python 上進行繪圖。pylab 可以被視為 Python 版的 Matlab 繪圖工具。<br /></li>
@@ -358,8 +362,8 @@ Matplotlib 是 Python 中一個非常流行的繪圖套件，主要用來產生�
 </ul>
 </div>
 </div>
-<div id="outline-container-org04edf82" class="outline-3">
-<h3 id="org04edf82"><span class="section-number-3">1.3.</span> 為什麼使用 Matplotlib？</h3>
+<div id="outline-container-org15f542d" class="outline-3">
+<h3 id="org15f542d"><span class="section-number-3">1.3.</span> 為什麼使用 Matplotlib？</h3>
 <div class="outline-text-3" id="text-1-3">
 <ul class="org-ul">
 <li>簡單易用：Matplotlib 的語法非常簡單，初學者可以輕鬆上手。<br /></li>
@@ -370,8 +374,8 @@ Matplotlib 是 Python 中一個非常流行的繪圖套件，主要用來產生�
 </ul>
 </div>
 </div>
-<div id="outline-container-orgac406a2" class="outline-3">
-<h3 id="orgac406a2"><span class="section-number-3">1.4.</span> 官方資源：</h3>
+<div id="outline-container-org6a443ba" class="outline-3">
+<h3 id="org6a443ba"><span class="section-number-3">1.4.</span> 官方資源：</h3>
 <div class="outline-text-3" id="text-1-4">
 <ul class="org-ul">
 <li><a href="https://matplotlib.org/stable/index.html">Matplotlib 官網</a><br /></li>
@@ -381,29 +385,29 @@ Matplotlib 是 Python 中一個非常流行的繪圖套件，主要用來產生�
 </div>
 </div>
 </div>
-<div id="outline-container-orgf2a39c5" class="outline-2">
-<h2 id="orgf2a39c5"><span class="section-number-2">2.</span> Matplotlib 基本語法</h2>
+<div id="outline-container-orgea99f80" class="outline-2">
+<h2 id="orgea99f80"><span class="section-number-2">2.</span> Matplotlib 基本語法</h2>
 <div class="outline-text-2" id="text-2">
 </div>
-<div id="outline-container-orgf0bbc3f" class="outline-3">
-<h3 id="orgf0bbc3f"><span class="section-number-3">2.1.</span> 基本語法:</h3>
+<div id="outline-container-org1544eb8" class="outline-3">
+<h3 id="org1544eb8"><span class="section-number-3">2.1.</span> 基本語法:</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 在 Matplotlib 中，我們可以使用 matplotlib.pyplot 來繪製各種圖形。最常用的函式是 plt.plot()，它可以用來繪製折線圖、函數曲線等。<br />
 </p>
 </div>
-<div id="outline-container-org65aeaf8" class="outline-4">
-<h4 id="org65aeaf8"><span class="section-number-4">2.1.1.</span> plt.plot()</h4>
+<div id="outline-container-orgc7c9cc3" class="outline-4">
+<h4 id="orgc7c9cc3"><span class="section-number-4">2.1.1.</span> plt.plot()</h4>
 <div class="outline-text-4" id="text-2-1-1">
 <ul class="org-ul">
 <li>要使用 plt.plot() 繪製圖形，我們需要先匯入 matplotlib.pyplot，並使用 plot() 函式來繪製資料點的連接線條。<br /></li>
-<li>語法: plt.plot([x座標資料,] y座標資料 [, 參數1, 參數2, &#x2026;])<br /></li>
+<li>語法: plt.plot([x座標資料,] y座標資料 [, 參數1, 參數2, &hellip;])<br /></li>
 <li><a href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.plot.html">plt.plot()官網說明</a><br /></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orga6130d5" class="outline-4">
-<h4 id="orga6130d5"><span class="section-number-4">2.1.2.</span> plt.show() 函式</h4>
+<div id="outline-container-org2bded65" class="outline-4">
+<h4 id="org2bded65"><span class="section-number-4">2.1.2.</span> plt.show() 函式</h4>
 <div class="outline-text-4" id="text-2-1-2">
 <ul class="org-ul">
 <li>用來顯示圖形，是每次繪圖後都需要呼叫的函式。當你呼叫這個函式後，圖形會顯示在螢幕上。<br /></li>
@@ -412,8 +416,8 @@ Matplotlib 是 Python 中一個非常流行的繪圖套件，主要用來產生�
 </ul>
 </div>
 </div>
-<div id="outline-container-org25d5b24" class="outline-4">
-<h4 id="org25d5b24"><span class="section-number-4">2.1.3.</span> plt.savefig()</h4>
+<div id="outline-container-org6ec596c" class="outline-4">
+<h4 id="org6ec596c"><span class="section-number-4">2.1.3.</span> plt.savefig()</h4>
 <div class="outline-text-4" id="text-2-1-3">
 <ul class="org-ul">
 <li>plt.savefig()，()裡可以指定檔案名稱和格式，用來將繪製的圖形儲存為圖片檔案，還能指定解析度。<br /></li>
@@ -425,15 +429,15 @@ Matplotlib 是 Python 中一個非常流行的繪圖套件，主要用來產生�
 </div>
 </div>
 </div>
-<div id="outline-container-org3a4eac0" class="outline-3">
-<h3 id="org3a4eac0"><span class="section-number-3">2.2.</span> 範例:簡單的 sin 圖形</h3>
+<div id="outline-container-org6470f56" class="outline-3">
+<h3 id="org6470f56"><span class="section-number-3">2.2.</span> 範例:簡單的 sin 圖形</h3>
 <div class="outline-text-3" id="text-2-2">
 <ul class="org-ul">
 <li>np.sin()函式為 Numpy 模組求正弦值<br /></li>
 <li>請到<a href="https://numpy.org/doc/stable/reference/routines.math.html">官網</a>看看除了 sin()還有哪些 function 可以玩，畫出幾個函式曲線<br /></li>
 </ul>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
 <span class="linenr"> 2: </span><span class="org-keyword">import</span> numpy <span class="org-keyword">as</span> np
 <span class="linenr"> 3: </span>
 <span class="linenr"> 4: </span><span class="org-variable-name">x</span> <span class="org-operator">=</span> np.arange(<span class="org-operator">-</span>3, 3, 0.1)
@@ -444,18 +448,18 @@ Matplotlib 是 Python 中一個非常流行的繪圖套件，主要用來產生�
 <span class="linenr"> 9: </span><span class="org-comment-delimiter"># </span><span class="org-comment">&#33509;&#35201;&#23384;&#22294;&#65292;&#35201;&#20808;&#23384;&#27284;&#20877;&#39023;&#31034; # for pycharm
 <span class="linenr">10: </span></span><span class="org-comment-delimiter"># </span><span class="org-comment">plt.savefig('SimpleSin.png', dpi=300)
 <span class="linenr">11: </span></span><span class="org-comment-delimiter"># </span><span class="org-comment">plt.show()   # for PyCharm</span>
-</pre>
+</code></pre>
 </div>
 
-<div id="org9d4aa96" class="figure">
+<div id="org6bb2fe6" class="figure">
 <p><img src="images/simpleSin.png" alt="simpleSin.png" width="500" /><br />
 </p>
 <p><span class="figure-number">Figure 1: </span>簡單的 sin 圖形</p>
 </div>
 </div>
 </div>
-<div id="outline-container-orgf6752ff" class="outline-3">
-<h3 id="orgf6752ff"><span class="section-number-3">2.3.</span> plot 官方語法</h3>
+<div id="outline-container-org51ce983" class="outline-3">
+<h3 id="org51ce983"><span class="section-number-3">2.3.</span> plot 官方語法</h3>
 <div class="outline-text-3" id="text-2-3">
 <p>
 plot()函式控制輸出主要有以下兩類參數：<br />
@@ -469,35 +473,35 @@ plot()函式控制輸出主要有以下兩類參數：<br />
 </p>
 <ul class="org-ul">
 <li>plot([x], y, [fmt], *, data=None, **kwargs)<br /></li>
-<li>plot([x], y, [fmt], [x2], y2, [fmt2], &#x2026;, **kwargs)<br /></li>
+<li>plot([x], y, [fmt], [x2], y2, [fmt2], &hellip;, **kwargs)<br /></li>
 </ul>
 </div>
 </div>
 </div>
-<div id="outline-container-org1739a75" class="outline-2">
-<h2 id="org1739a75"><span class="section-number-2">3.</span> 參數控制</h2>
+<div id="outline-container-org65029c9" class="outline-2">
+<h2 id="org65029c9"><span class="section-number-2">3.</span> 參數控制</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 在 Matplotlib 中，我們可以透過 fmt 字串和 kwarg（keyword argument）來控制圖形的外觀。這些參數可以幫助我們設置線條顏色、標記、線型以及其他視覺元素，使得繪製的圖形更加美觀且具有區分性。以下介紹如何使用 fmt 字串和 kwarg 參數來自定義圖表。<br />
 </p>
 </div>
-<div id="outline-container-org95aeb82" class="outline-3">
-<h3 id="org95aeb82"><span class="section-number-3">3.1.</span> fmt 控制參數</h3>
+<div id="outline-container-org1b3730e" class="outline-3">
+<h3 id="org1b3730e"><span class="section-number-3">3.1.</span> fmt 控制參數</h3>
 <div class="outline-text-3" id="text-3-1">
 <p>
 fmt 是一個簡便的字串格式，用來設定線條的顏色、標記和線型。通過簡單的字元組合，我們可以快速控制圖形的基本格式。<br />
 </p>
 </div>
-<div id="outline-container-org9b90eb8" class="outline-4">
-<h4 id="org9b90eb8"><span class="section-number-4">3.1.1.</span> 基本語法</h4>
+<div id="outline-container-org3499aea" class="outline-4">
+<h4 id="org3499aea"><span class="section-number-4">3.1.1.</span> 基本語法</h4>
 <div class="outline-text-4" id="text-3-1-1">
 <div class="org-src-container">
-<pre class="src src-python">plt.plot(x&#24231;&#27161;, y&#24231;&#27161;, <span class="org-string">'fmt'</span>)
-</pre>
+<pre class="src src-python"><code>plt.plot(x&#24231;&#27161;, y&#24231;&#27161;, <span class="org-string">'fmt'</span>)
+</code></pre>
 </div>
 
 <p>
-fmt 字串由三個部分組成，依序為 <code>[顏色][標記][線型]</code> ，三者皆為可選，可任意組合：<br />
+fmt 字串由三個部分組成，依序為 <code>[顏色][標記][線型]</code>，三者皆為可選，可任意組合：<br />
 </p>
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
@@ -542,16 +546,16 @@ fmt 字串由三個部分組成，依序為 <code>[顏色][標記][線型]</code
 </table>
 
 <p>
-若只指定標記而省略線型（如 <code>'r+'</code> ），資料點之間不會連線；若只指定線型而省略標記（如 <code>'b--'</code> ），則只顯示線條而無標記。<br />
+若只指定標記而省略線型（如 <code>'r+'</code>），資料點之間不會連線；若只指定線型而省略標記（如 <code>'b--'</code>），則只顯示線條而無標記。<br />
 </p>
 
 <p>
 以下為各元素的參考表：<br />
 </p>
 <ul class="org-ul">
-<li>顏色（Color）：使用單個字母表示顏色，例如 'r' 表示紅色，'b' 表示藍色。<br /></li>
-<li>標記（Marker）：表示每個數據點的標記形狀，例如 '^' 表示上三角形，'o' 表示圓圈。<br /></li>
-<li>線型（Line Style）：表示連接數據點的線型，例如 '-' 表示實線，'&#x2013;' 表示虛線。<br /></li>
+<li>顏色（Color）：使用單個字母表示顏色，例如 &rsquo;r&rsquo; 表示紅色，&rsquo;b&rsquo; 表示藍色。<br /></li>
+<li>標記（Marker）：表示每個數據點的標記形狀，例如 &rsquo;^&rsquo; 表示上三角形，&rsquo;o&rsquo; 表示圓圈。<br /></li>
+<li>線型（Line Style）：表示連接數據點的線型，例如 &rsquo;-&rsquo; 表示實線，&rsquo;&ndash;&rsquo; 表示虛線。<br /></li>
 </ul>
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
@@ -581,121 +585,121 @@ fmt 字串由三個部分組成，依序為 <code>[顏色][標記][線型]</code
 </thead>
 <tbody>
 <tr>
-<td class="org-center">'b'</td>
+<td class="org-center">&rsquo;b&rsquo;</td>
 <td class="org-center">藍</td>
-<td class="org-center">'.'</td>
+<td class="org-center">&rsquo;.&rsquo;</td>
 <td class="org-center">點</td>
-<td class="org-center">'&#x2013;'(兩個-)</td>
+<td class="org-center">&rsquo;&ndash;&rsquo;(兩個-)</td>
 <td class="org-center">虛線</td>
 </tr>
 
 <tr>
-<td class="org-center">'g'</td>
+<td class="org-center">&rsquo;g&rsquo;</td>
 <td class="org-center">綠</td>
-<td class="org-center">'o'</td>
+<td class="org-center">&rsquo;o&rsquo;</td>
 <td class="org-center">圓圈</td>
-<td class="org-center">'-'</td>
+<td class="org-center">&rsquo;-&rsquo;</td>
 <td class="org-center">實線</td>
 </tr>
 
 <tr>
-<td class="org-center">'r'</td>
+<td class="org-center">&rsquo;r&rsquo;</td>
 <td class="org-center">紅</td>
-<td class="org-center">'v'</td>
+<td class="org-center">&rsquo;v&rsquo;</td>
 <td class="org-center">三角形(下)</td>
-<td class="org-center">'-.'</td>
+<td class="org-center">&rsquo;-.&rsquo;</td>
 <td class="org-center">-.-.-.-.</td>
 </tr>
 
 <tr>
-<td class="org-center">'c'</td>
+<td class="org-center">&rsquo;c&rsquo;</td>
 <td class="org-center">青</td>
-<td class="org-center">'^'</td>
+<td class="org-center">&rsquo;^&rsquo;</td>
 <td class="org-center">三角形(上)</td>
-<td class="org-center">&#xa0;</td>
-<td class="org-center">&#xa0;</td>
+<td class="org-center">&nbsp;</td>
+<td class="org-center">&nbsp;</td>
 </tr>
 
 <tr>
-<td class="org-center">'m'</td>
+<td class="org-center">&rsquo;m&rsquo;</td>
 <td class="org-center">洋紅</td>
-<td class="org-center">'&lt;'</td>
+<td class="org-center">&rsquo;&lt;&rsquo;</td>
 <td class="org-center">三角形(左)</td>
-<td class="org-center">&#xa0;</td>
-<td class="org-center">&#xa0;</td>
+<td class="org-center">&nbsp;</td>
+<td class="org-center">&nbsp;</td>
 </tr>
 
 <tr>
-<td class="org-center">'y'</td>
+<td class="org-center">&rsquo;y&rsquo;</td>
 <td class="org-center">黃</td>
-<td class="org-center">'&gt;'</td>
+<td class="org-center">&rsquo;&gt;&rsquo;</td>
 <td class="org-center">三角形(右)</td>
-<td class="org-center">&#xa0;</td>
-<td class="org-center">&#xa0;</td>
+<td class="org-center">&nbsp;</td>
+<td class="org-center">&nbsp;</td>
 </tr>
 
 <tr>
-<td class="org-center">'k'</td>
+<td class="org-center">&rsquo;k&rsquo;</td>
 <td class="org-center">黑</td>
-<td class="org-center">'s'</td>
+<td class="org-center">&rsquo;s&rsquo;</td>
 <td class="org-center">正方形</td>
-<td class="org-center">&#xa0;</td>
-<td class="org-center">&#xa0;</td>
+<td class="org-center">&nbsp;</td>
+<td class="org-center">&nbsp;</td>
 </tr>
 
 <tr>
-<td class="org-center">'w'</td>
+<td class="org-center">&rsquo;w&rsquo;</td>
 <td class="org-center">白</td>
-<td class="org-center">'p'</td>
+<td class="org-center">&rsquo;p&rsquo;</td>
 <td class="org-center">五邊形</td>
-<td class="org-center">&#xa0;</td>
-<td class="org-center">&#xa0;</td>
+<td class="org-center">&nbsp;</td>
+<td class="org-center">&nbsp;</td>
 </tr>
 
 <tr>
-<td class="org-center">&#xa0;</td>
-<td class="org-center">&#xa0;</td>
-<td class="org-center">'*'</td>
+<td class="org-center">&nbsp;</td>
+<td class="org-center">&nbsp;</td>
+<td class="org-center">&rsquo;*&rsquo;</td>
 <td class="org-center">*</td>
-<td class="org-center">&#xa0;</td>
-<td class="org-center">&#xa0;</td>
+<td class="org-center">&nbsp;</td>
+<td class="org-center">&nbsp;</td>
 </tr>
 
 <tr>
-<td class="org-center">&#xa0;</td>
-<td class="org-center">&#xa0;</td>
-<td class="org-center">'+'</td>
+<td class="org-center">&nbsp;</td>
+<td class="org-center">&nbsp;</td>
+<td class="org-center">&rsquo;+&rsquo;</td>
 <td class="org-center">+</td>
-<td class="org-center">&#xa0;</td>
-<td class="org-center">&#xa0;</td>
+<td class="org-center">&nbsp;</td>
+<td class="org-center">&nbsp;</td>
 </tr>
 
 <tr>
-<td class="org-center">&#xa0;</td>
-<td class="org-center">&#xa0;</td>
-<td class="org-center">'x'</td>
+<td class="org-center">&nbsp;</td>
+<td class="org-center">&nbsp;</td>
+<td class="org-center">&rsquo;x&rsquo;</td>
 <td class="org-center">x</td>
-<td class="org-center">&#xa0;</td>
-<td class="org-center">&#xa0;</td>
+<td class="org-center">&nbsp;</td>
+<td class="org-center">&nbsp;</td>
 </tr>
 
 <tr>
-<td class="org-center">&#xa0;</td>
-<td class="org-center">&#xa0;</td>
-<td class="org-center">'d'</td>
+<td class="org-center">&nbsp;</td>
+<td class="org-center">&nbsp;</td>
+<td class="org-center">&rsquo;d&rsquo;</td>
 <td class="org-center">鑽石</td>
-<td class="org-center">&#xa0;</td>
-<td class="org-center">&#xa0;</td>
+<td class="org-center">&nbsp;</td>
+<td class="org-center">&nbsp;</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<div id="outline-container-org75bdc0b" class="outline-4">
-<h4 id="org75bdc0b"><span class="section-number-4">3.1.2.</span> 範例 #1</h4>
+<div id="outline-container-orgbafb2df" class="outline-4">
+<h4 id="orgbafb2df"><span class="section-number-4">3.1.2.</span> 範例 #1</h4>
 <div class="outline-text-4" id="text-3-1-2">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
 <span class="linenr"> 2: </span><span class="org-keyword">import</span> numpy <span class="org-keyword">as</span> np
 <span class="linenr"> 3: </span>
 <span class="linenr"> 4: </span><span class="org-variable-name">x</span> <span class="org-operator">=</span> np.arange(<span class="org-operator">-</span>3, 3, 0.1)
@@ -706,21 +710,21 @@ fmt 字串由三個部分組成，依序為 <code>[顏色][標記][線型]</code
 <span class="linenr"> 9: </span><span class="org-comment-delimiter"># </span><span class="org-comment">saving figure
 <span class="linenr">10: </span></span><span class="org-comment-delimiter"># </span><span class="org-comment">plt.savefig('images/SimpleSin2.png', dpi=300)
 <span class="linenr">11: </span></span>
-</pre>
+</code></pre>
 </div>
 
-<div id="orgc994ea2" class="figure">
+<div id="orgd2aec37" class="figure">
 <p><img src="images/SimpleSin2.png" alt="SimpleSin2.png" width="500" /><br />
 </p>
 <p><span class="figure-number">Figure 2: </span>簡單的 sin 圖形</p>
 </div>
 </div>
 </div>
-<div id="outline-container-orgc07b932" class="outline-4">
-<h4 id="orgc07b932"><span class="section-number-4">3.1.3.</span> 範例 #2</h4>
+<div id="outline-container-org33bdc2e" class="outline-4">
+<h4 id="org33bdc2e"><span class="section-number-4">3.1.3.</span> 範例 #2</h4>
 <div class="outline-text-4" id="text-3-1-3">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
 <span class="linenr"> 2: </span><span class="org-keyword">import</span> numpy <span class="org-keyword">as</span> np
 <span class="linenr"> 3: </span>
 <span class="linenr"> 4: </span><span class="org-variable-name">x</span> <span class="org-operator">=</span> np.arange(<span class="org-operator">-</span>3, 3, 0.1)
@@ -730,21 +734,21 @@ fmt 字串由三個部分組成，依序為 <code>[顏色][標記][線型]</code
 <span class="linenr"> 8: </span>
 <span class="linenr"> 9: </span><span class="org-comment-delimiter"># </span><span class="org-comment">saving figure
 <span class="linenr">10: </span></span><span class="org-comment-delimiter"># </span><span class="org-comment">plt.savefig('images/SimpleCos.png', dpi=300)</span>
-</pre>
+</code></pre>
 </div>
 
-<div id="org43defc9" class="figure">
+<div id="org73d869b" class="figure">
 <p><img src="images/SimpleCos.png" alt="SimpleCos.png" width="500" /><br />
 </p>
 <p><span class="figure-number">Figure 3: </span>簡單的 cos 圖形</p>
 </div>
 </div>
 </div>
-<div id="outline-container-org31ae22c" class="outline-4">
-<h4 id="org31ae22c"><span class="section-number-4">3.1.4.</span> 範例: 多組資料</h4>
+<div id="outline-container-org86134ef" class="outline-4">
+<h4 id="org86134ef"><span class="section-number-4">3.1.4.</span> 範例: 多組資料</h4>
 <div class="outline-text-4" id="text-3-1-4">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
 <span class="linenr"> 2: </span><span class="org-keyword">import</span> numpy <span class="org-keyword">as</span> np
 <span class="linenr"> 3: </span>
 <span class="linenr"> 4: </span><span class="org-variable-name">x1</span> <span class="org-operator">=</span> np.arange(<span class="org-operator">-</span>3, <span class="org-operator">+</span>3, 0.1)
@@ -754,10 +758,10 @@ fmt 字串由三個部分組成，依序為 <code>[顏色][標記][線型]</code
 <span class="linenr"> 8: </span><span class="org-comment-delimiter">#</span><span class="org-comment">plt.plot(x1, y1, 'r^--', x1, y2, 'go-')
 <span class="linenr"> 9: </span></span>plt.plot(x1, y1, <span class="org-string">'r^--'</span>, x1, y2, <span class="org-string">'go-'</span>)
 <span class="linenr">10: </span>plt.savefig(<span class="org-string">'images/mline.png'</span>, dpi<span class="org-operator">=</span>300)
-</pre>
+</code></pre>
 </div>
 
-<div id="org67c8a03" class="figure">
+<div id="org8145db2" class="figure">
 <p><img src="images/mline.png" alt="mline.png" width="500" /><br />
 </p>
 <p><span class="figure-number">Figure 4: </span>多組圖形</p>
@@ -765,35 +769,35 @@ fmt 字串由三個部分組成，依序為 <code>[顏色][標記][線型]</code
 </div>
 </div>
 </div>
-<div id="outline-container-orge0fabd9" class="outline-3">
-<h3 id="orge0fabd9"><span class="section-number-3">3.2.</span> kwarg 參數</h3>
+<div id="outline-container-orgcce205b" class="outline-3">
+<h3 id="orgcce205b"><span class="section-number-3">3.2.</span> kwarg 參數</h3>
 <div class="outline-text-3" id="text-3-2">
 <p>
 kwarg 是 Matplotlib 中用來設定繪圖細節的參數，例如顏色、線型、標記、標籤等。<br />
 </p>
 </div>
-<div id="outline-container-orgf57443a" class="outline-4">
-<h4 id="orgf57443a"><span class="section-number-4">3.2.1.</span> 常見的kwarg參數</h4>
+<div id="outline-container-orgf6a7711" class="outline-4">
+<h4 id="orgf6a7711"><span class="section-number-4">3.2.1.</span> 常見的kwarg參數</h4>
 <div class="outline-text-4" id="text-3-2-1">
 <ul class="org-ul">
 <li>color：設定線條的顏色，可以使用顏色名稱、字母代碼、色碼或 RGB 值。<br /></li>
-<li>linestyle：設定線型，如 '&#x2013;' 表示虛線，'-' 表示實線。<br /></li>
-<li>marker：設定數據點的標記樣式，如 'o' 表示圓圈，'^' 表示上三角形。<br /></li>
-<li>linewidth（縮寫 lw）：設定線條寬度，數值越大線條越粗，例如 <code>linewidth=3</code> 。<br /></li>
-<li>markersize（縮寫 ms）：設定標記大小，例如 <code>markersize=10</code> 。<br /></li>
-<li>alpha：設定透明度，範圍 0（完全透明）~ 1（完全不透明），例如 <code>alpha=0.5</code> 。<br /></li>
+<li>linestyle：設定線型，如 &rsquo;&ndash;&rsquo; 表示虛線，&rsquo;-&rsquo; 表示實線。<br /></li>
+<li>marker：設定數據點的標記樣式，如 &rsquo;o&rsquo; 表示圓圈，&rsquo;^&rsquo; 表示上三角形。<br /></li>
+<li>linewidth（縮寫 lw）：設定線條寬度，數值越大線條越粗，例如 <code>linewidth=3</code>。<br /></li>
+<li>markersize（縮寫 ms）：設定標記大小，例如 <code>markersize=10</code>。<br /></li>
+<li>alpha：設定透明度，範圍 0（完全透明）~ 1（完全不透明），例如 <code>alpha=0.5</code>。<br /></li>
 <li>label：設定線條標籤，用於圖例顯示。<br /></li>
-<li>若 fmt 和 kwarg 設定衝突時，以 kwarg 為主。例如 <code>plt.plot(x, y, 'r--', color</code>'blue')= 最終會顯示藍色（kwarg 覆蓋 fmt 的紅色）。<br /></li>
+<li>若 fmt 和 kwarg 設定衝突時，以 kwarg 為主。例如 <code>plt.plot(x, y, 'r--', color</code>&rsquo;blue&rsquo;)= 最終會顯示藍色（kwarg 覆蓋 fmt 的紅色）。<br /></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgfb0c0d4" class="outline-4">
-<h4 id="orgfb0c0d4"><span class="section-number-4">3.2.2.</span> color</h4>
+<div id="outline-container-orgea43825" class="outline-4">
+<h4 id="orgea43825"><span class="section-number-4">3.2.2.</span> color</h4>
 <div class="outline-text-4" id="text-3-2-2">
 <ul class="org-ul">
-<li>單字，如 g：color = 'lime'<br /></li>
-<li>字母，如 g：color = 'k'<br /></li>
-<li>色碼，如 g：color = '#FF0000'<br /></li>
+<li>單字，如 g：color = &rsquo;lime&rsquo;<br /></li>
+<li>字母，如 g：color = &rsquo;k&rsquo;<br /></li>
+<li>色碼，如 g：color = &rsquo;#FF0000&rsquo;<br /></li>
 <li>RGB 值(0~1 之間)，如：color = (1, 0, 0)<br /></li>
 </ul>
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
@@ -812,50 +816,50 @@ kwarg 是 Matplotlib 中用來設定繪圖細節的參數，例如顏色、線�
 </thead>
 <tbody>
 <tr>
-<td class="org-center">'b'</td>
+<td class="org-center">&rsquo;b&rsquo;</td>
 <td class="org-center">藍色</td>
 </tr>
 
 <tr>
-<td class="org-center">'g'</td>
+<td class="org-center">&rsquo;g&rsquo;</td>
 <td class="org-center">綠色</td>
 </tr>
 
 <tr>
-<td class="org-center">'r'</td>
+<td class="org-center">&rsquo;r&rsquo;</td>
 <td class="org-center">紅</td>
 </tr>
 
 <tr>
-<td class="org-center">'c'</td>
+<td class="org-center">&rsquo;c&rsquo;</td>
 <td class="org-center">青色</td>
 </tr>
 
 <tr>
-<td class="org-center">'m'</td>
+<td class="org-center">&rsquo;m&rsquo;</td>
 <td class="org-center">品紅</td>
 </tr>
 
 <tr>
-<td class="org-center">'y'</td>
+<td class="org-center">&rsquo;y&rsquo;</td>
 <td class="org-center">黃色</td>
 </tr>
 
 <tr>
-<td class="org-center">'k'</td>
+<td class="org-center">&rsquo;k&rsquo;</td>
 <td class="org-center">黑</td>
 </tr>
 
 <tr>
-<td class="org-center">'w'</td>
+<td class="org-center">&rsquo;w&rsquo;</td>
 <td class="org-center">白色</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<div id="outline-container-orgcfd5d57" class="outline-4">
-<h4 id="orgcfd5d57"><span class="section-number-4">3.2.3.</span> marker</h4>
+<div id="outline-container-orgbda5d97" class="outline-4">
+<h4 id="orgbda5d97"><span class="section-number-4">3.2.3.</span> marker</h4>
 <div class="outline-text-4" id="text-3-2-3">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
@@ -873,120 +877,120 @@ kwarg 是 Matplotlib 中用來設定繪圖細節的參數，例如顏色、線�
 </thead>
 <tbody>
 <tr>
-<td class="org-center">'.'</td>
+<td class="org-center">&rsquo;.&rsquo;</td>
 <td class="org-center">點標記</td>
 </tr>
 
 <tr>
-<td class="org-center">','</td>
+<td class="org-center">&rsquo;,&rsquo;</td>
 <td class="org-center">畫素標記</td>
 </tr>
 
 <tr>
-<td class="org-center">'o'</td>
+<td class="org-center">&rsquo;o&rsquo;</td>
 <td class="org-center">圓圈標記</td>
 </tr>
 
 <tr>
-<td class="org-center">'v'</td>
+<td class="org-center">&rsquo;v&rsquo;</td>
 <td class="org-center">triangle_down 標記</td>
 </tr>
 
 <tr>
-<td class="org-center">'^'</td>
+<td class="org-center">&rsquo;^&rsquo;</td>
 <td class="org-center">triangle_up 標記</td>
 </tr>
 
 <tr>
-<td class="org-center">'&lt;'</td>
+<td class="org-center">&rsquo;&lt;&rsquo;</td>
 <td class="org-center">triangle_left 標記</td>
 </tr>
 
 <tr>
-<td class="org-center">'&gt;'</td>
+<td class="org-center">&rsquo;&gt;&rsquo;</td>
 <td class="org-center">triangle_right 標記</td>
 </tr>
 
 <tr>
-<td class="org-center">'1'</td>
+<td class="org-center">&rsquo;1&rsquo;</td>
 <td class="org-center">tri_down 標記</td>
 </tr>
 
 <tr>
-<td class="org-center">'2'</td>
+<td class="org-center">&rsquo;2&rsquo;</td>
 <td class="org-center">tri_up 標記</td>
 </tr>
 
 <tr>
-<td class="org-center">'3'</td>
+<td class="org-center">&rsquo;3&rsquo;</td>
 <td class="org-center">tri_left 標記</td>
 </tr>
 
 <tr>
-<td class="org-center">'4'</td>
+<td class="org-center">&rsquo;4&rsquo;</td>
 <td class="org-center">tri_right 標記</td>
 </tr>
 
 <tr>
-<td class="org-center">'s'</td>
+<td class="org-center">&rsquo;s&rsquo;</td>
 <td class="org-center">方形標記</td>
 </tr>
 
 <tr>
-<td class="org-center">'p'</td>
+<td class="org-center">&rsquo;p&rsquo;</td>
 <td class="org-center">五邊形標記</td>
 </tr>
 
 <tr>
-<td class="org-center">'*'</td>
+<td class="org-center">&rsquo;*&rsquo;</td>
 <td class="org-center">星形標記</td>
 </tr>
 
 <tr>
-<td class="org-center">'h'</td>
+<td class="org-center">&rsquo;h&rsquo;</td>
 <td class="org-center">hexagon1 標記</td>
 </tr>
 
 <tr>
-<td class="org-center">'H'</td>
+<td class="org-center">&rsquo;H&rsquo;</td>
 <td class="org-center">hexagon2 標記</td>
 </tr>
 
 <tr>
-<td class="org-center">'+'</td>
+<td class="org-center">&rsquo;+&rsquo;</td>
 <td class="org-center">加號標記</td>
 </tr>
 
 <tr>
-<td class="org-center">'x'</td>
+<td class="org-center">&rsquo;x&rsquo;</td>
 <td class="org-center">x 標記</td>
 </tr>
 
 <tr>
-<td class="org-center">'D'</td>
+<td class="org-center">&rsquo;D&rsquo;</td>
 <td class="org-center">鑽石標記</td>
 </tr>
 
 <tr>
-<td class="org-center">'d'</td>
+<td class="org-center">&rsquo;d&rsquo;</td>
 <td class="org-center">thin_diamond 標記</td>
 </tr>
 
 <tr>
-<td class="org-center">'&vert;'</td>
+<td class="org-center">&rsquo;&vert;&rsquo;</td>
 <td class="org-center">豎線標記</td>
 </tr>
 
 <tr>
-<td class="org-center">'_'</td>
+<td class="org-center">&rsquo;_&rsquo;</td>
 <td class="org-center">橫線標記</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<div id="outline-container-orgccfd289" class="outline-4">
-<h4 id="orgccfd289"><span class="section-number-4">3.2.4.</span> linestyle</h4>
+<div id="outline-container-org9b73563" class="outline-4">
+<h4 id="org9b73563"><span class="section-number-4">3.2.4.</span> linestyle</h4>
 <div class="outline-text-4" id="text-3-2-4">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
@@ -1004,56 +1008,56 @@ kwarg 是 Matplotlib 中用來設定繪圖細節的參數，例如顏色、線�
 </thead>
 <tbody>
 <tr>
-<td class="org-center">'-'</td>
+<td class="org-center">&rsquo;-&rsquo;</td>
 <td class="org-center">實線樣式</td>
 </tr>
 
 <tr>
-<td class="org-center">'&#x2013;'</td>
+<td class="org-center">&rsquo;&ndash;&rsquo;</td>
 <td class="org-center">虛線樣式</td>
 </tr>
 
 <tr>
-<td class="org-center">'-.'</td>
+<td class="org-center">&rsquo;-.&rsquo;</td>
 <td class="org-center">破折號-點線樣式</td>
 </tr>
 
 <tr>
-<td class="org-center">':'</td>
+<td class="org-center">&rsquo;:&rsquo;</td>
 <td class="org-center">點線樣式</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<div id="outline-container-org9c06e9f" class="outline-4">
-<h4 id="org9c06e9f"><span class="section-number-4">3.2.5.</span> label</h4>
+<div id="outline-container-org3f4adc4" class="outline-4">
+<h4 id="org3f4adc4"><span class="section-number-4">3.2.5.</span> label</h4>
 <div class="outline-text-4" id="text-3-2-5">
 <ul class="org-ul">
-<li>用以呈現線條標籤，如 label = 'y = x^2'<br /></li>
+<li>用以呈現線條標籤，如 label = &rsquo;y = x^2&rsquo;<br /></li>
 <li>需搭配 plt.legend() 函式方能呈現 label<br /></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orge65a332" class="outline-4">
-<h4 id="orge65a332"><span class="section-number-4">3.2.6.</span> 其他常用函式</h4>
+<div id="outline-container-org825f69e" class="outline-4">
+<h4 id="org825f69e"><span class="section-number-4">3.2.6.</span> 其他常用函式</h4>
 <div class="outline-text-4" id="text-3-2-6">
 <ul class="org-ul">
-<li><code>plt.figure(figsize=(寬, 高), dpi=解析度)</code> ：建立新的圖表畫布。 <code>figsize</code> 的單位是英吋，例如 <code>figsize=(10, 6)</code> 表示寬 10 吋、高 6 吋。 <code>dpi</code> 為每英吋點數，預設 100。<br /></li>
-<li><code>plt.xlim(起始值, 終止值)</code> / <code>plt.ylim(起, 止)</code> ：設定 x / y 座標範圍。<br /></li>
-<li><code>plt.title(字串)</code> ：設定圖表標題。可加 <code>fontsize</code> 參數控制大小。<br /></li>
-<li><code>plt.xlabel(字串)</code> / <code>plt.ylabel(字串)</code> ：設定 x / y 座標軸標題。<br /></li>
-<li><code>plt.legend()</code> ：顯示 kwarg 參數裡的 label（圖例）。<br /></li>
-<li><code>plt.grid(True)</code> ：顯示格線。<br /></li>
-<li><code>plt.tight_layout()</code> ：自動調整子圖間距，避免標題、標籤被裁切。<br /></li>
+<li><code>plt.figure(figsize=(寬, 高), dpi=解析度)</code>：建立新的圖表畫布。 <code>figsize</code> 的單位是英吋，例如 <code>figsize=(10, 6)</code> 表示寬 10 吋、高 6 吋。 <code>dpi</code> 為每英吋點數，預設 100。<br /></li>
+<li><code>plt.xlim(起始值, 終止值)</code> / <code>plt.ylim(起, 止)</code>：設定 x / y 座標範圍。<br /></li>
+<li><code>plt.title(字串)</code>：設定圖表標題。可加 <code>fontsize</code> 參數控制大小。<br /></li>
+<li><code>plt.xlabel(字串)</code> / <code>plt.ylabel(字串)</code>：設定 x / y 座標軸標題。<br /></li>
+<li><code>plt.legend()</code>：顯示 kwarg 參數裡的 label（圖例）。<br /></li>
+<li><code>plt.grid(True)</code>：顯示格線。<br /></li>
+<li><code>plt.tight_layout()</code>：自動調整子圖間距，避免標題、標籤被裁切。<br /></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org9040103" class="outline-4">
-<h4 id="org9040103"><span class="section-number-4">3.2.7.</span> 範例</h4>
+<div id="outline-container-org5027f95" class="outline-4">
+<h4 id="org5027f95"><span class="section-number-4">3.2.7.</span> 範例</h4>
 <div class="outline-text-4" id="text-3-2-7">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
 <span class="linenr"> 2: </span><span class="org-keyword">import</span> numpy <span class="org-keyword">as</span> np
 <span class="linenr"> 3: </span>
 <span class="linenr"> 4: </span><span class="org-variable-name">x</span> <span class="org-operator">=</span> np.arange(<span class="org-operator">-</span>3, 3, 0.5)
@@ -1065,10 +1069,10 @@ kwarg 是 Matplotlib 中用來設定繪圖細節的參數，例如顏色、線�
 <span class="linenr">10: </span>
 <span class="linenr">11: </span>plt.savefig(<span class="org-string">'images/kwarg.png'</span>, dpi<span class="org-operator">=</span>300)
 <span class="linenr">12: </span>
-</pre>
+</code></pre>
 </div>
 
-<div id="org1a21287" class="figure">
+<div id="org4c93175" class="figure">
 <p><img src="images/kwarg.png" alt="kwarg.png" width="500" /><br />
 </p>
 <p><span class="figure-number">Figure 5: </span>kwarg 參數控制</p>
@@ -1077,8 +1081,8 @@ kwarg 是 Matplotlib 中用來設定繪圖細節的參數，例如顏色、線�
 </div>
 </div>
 </div>
-<div id="outline-container-orgab4df71" class="outline-2">
-<h2 id="orgab4df71"><span class="section-number-2">4.</span> 中文問題</h2>
+<div id="outline-container-orgc74148f" class="outline-2">
+<h2 id="orgc74148f"><span class="section-number-2">4.</span> 中文問題</h2>
 <div class="outline-text-2" id="text-4">
 <ul class="org-ul">
 <li>在使用 Python 進行資料視覺化時，如果想要顯示中文（如標題、標籤或圖例中的文字），有時會遇到字型問題，導致中文無法正常顯示。<br /></li>
@@ -1086,8 +1090,8 @@ kwarg 是 Matplotlib 中用來設定繪圖細節的參數，例如顏色、線�
 <li>這類指令無需特意記憶理解，只需在每次需要時上網查詢並複製貼上即可。<br /></li>
 </ul>
 </div>
-<div id="outline-container-org98c848f" class="outline-3">
-<h3 id="org98c848f"><span class="section-number-3">4.1.</span> 在 PyCharm 中使用中文</h3>
+<div id="outline-container-orgfb08e43" class="outline-3">
+<h3 id="orgfb08e43"><span class="section-number-3">4.1.</span> 在 PyCharm 中使用中文</h3>
 <div class="outline-text-3" id="text-4-1">
 <p>
 PyCharm 中顯示中文的方法主要分為兩步：<br />
@@ -1097,26 +1101,26 @@ PyCharm 中顯示中文的方法主要分為兩步：<br />
 <li>解決負號在座標軸上顯示的問題，這是 Matplotlib 中常見的一個問題，當顯示負數時，負號會被當作特殊符號處理。<br /></li>
 </ol>
 </div>
-<div id="outline-container-org49f52a5" class="outline-4">
-<h4 id="org49f52a5"><span class="section-number-4">4.1.1.</span> 範例</h4>
+<div id="outline-container-orgbe7d7e8" class="outline-4">
+<h4 id="orgbe7d7e8"><span class="section-number-4">4.1.1.</span> 範例</h4>
 <div class="outline-text-4" id="text-4-1-1">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">&#35299;&#27770;&#20013;&#25991;&#21839;&#38988;
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">&#35299;&#27770;&#20013;&#25991;&#21839;&#38988;
 <span class="linenr">2: </span></span>plt.<span class="org-variable-name">rcParams</span>[<span class="org-string">'font.sans-serif'</span>] <span class="org-operator">=</span> [<span class="org-string">'Arial Unicode MS'</span>] <span class="org-comment-delimiter"># </span><span class="org-comment">&#27493;&#39519;&#19968;&#65288;&#26367;&#25563;&#31995;&#32113;&#20013;&#30340;&#23383;&#22411;&#65292;&#36889;&#35041;&#29992;&#30340;&#26159;Mac OSX&#31995;&#32113;&#65289;
 <span class="linenr">3: </span></span>plt.<span class="org-variable-name">rcParams</span>[<span class="org-string">'axes.unicode_minus'</span>] <span class="org-operator">=</span> <span class="org-constant">False</span>  <span class="org-comment-delimiter"># </span><span class="org-comment">&#27493;&#39519;&#20108;&#65288;&#35299;&#27770;&#24231;&#27161;&#36600;&#36000;&#25976;&#30340;&#36000;&#34399;&#39023;&#31034;&#21839;&#38988;&#65289;</span>
-</pre>
+</code></pre>
 </div>
 
 <p>
 <code>plt.rcParams</code> 是 Matplotlib 的全域設定字典，可以修改各種預設行為：<br />
 </p>
 <ul class="org-ul">
-<li><code>font.sans-serif</code> ：指定無襯線字型的優先清單，Matplotlib 預設字型不支援中文，所以要換成有中文的字型。Mac 系統可用 <code>'Arial Unicode MS'</code> ，Windows 可用 <code>'Microsoft JhengHei'</code> （微軟正黑體）。<br /></li>
-<li><code>axes.unicode_minus</code> ：設為 <code>False</code> 時，座標軸的負號會用普通的減號 (-) 顯示，而非 Unicode 的 minus 符號（某些中文字型不支援該符號，會顯示為方塊）。<br /></li>
+<li><code>font.sans-serif</code>：指定無襯線字型的優先清單，Matplotlib 預設字型不支援中文，所以要換成有中文的字型。Mac 系統可用 <code>'Arial Unicode MS'</code>，Windows 可用 <code>'Microsoft JhengHei'</code>（微軟正黑體）。<br /></li>
+<li><code>axes.unicode_minus</code>：設為 <code>False</code> 時，座標軸的負號會用普通的減號 (-) 顯示，而非 Unicode 的 minus 符號（某些中文字型不支援該符號，會顯示為方塊）。<br /></li>
 <li>實際示例<br /></li>
 </ul>
 
-<div id="org69c80d9" class="figure">
+<div id="org6cdde7a" class="figure">
 <p><img src="images/marriage.png" alt="marriage.png" width="500" /><br />
 </p>
 <p><span class="figure-number">Figure 6: </span>簡單的折線圖及圖例</p>
@@ -1124,8 +1128,8 @@ PyCharm 中顯示中文的方法主要分為兩步：<br />
 </div>
 </div>
 </div>
-<div id="outline-container-org2f45db2" class="outline-3">
-<h3 id="org2f45db2"><span class="section-number-3">4.2.</span> 在 colab 中使用中文</h3>
+<div id="outline-container-org2eefd7c" class="outline-3">
+<h3 id="org2eefd7c"><span class="section-number-3">4.2.</span> 在 colab 中使用中文</h3>
 <div class="outline-text-3" id="text-4-2">
 <p>
 在 Google Colab 中使用中文的過程比較特別，因為 Colab 預設的環境沒有支援繁體中文的字型。我們可以下載一個支援繁體中文的字型，並將其加入到 Matplotlib 的字型列表中來解決這個問題。<br />
@@ -1135,14 +1139,14 @@ PyCharm 中顯示中文的方法主要分為兩步：<br />
 <li>使用 fontManager.addfont() 函式將該字型加入到 Matplotlib 的字型列表中，然後設定為默認字型。<br /></li>
 </ol>
 </div>
-<div id="outline-container-orgf794ab6" class="outline-4">
-<h4 id="orgf794ab6"><span class="section-number-4">4.2.1.</span> 範例</h4>
+<div id="outline-container-orgf078167" class="outline-4">
+<h4 id="orgf078167"><span class="section-number-4">4.2.1.</span> 範例</h4>
 <div class="outline-text-4" id="text-4-2-1">
 <p>
 colab在plot()前先加入下列 cell並執行<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">Colab &#36914;&#34892;matplotlib&#32362;&#22294;&#26178;&#39023;&#31034;&#32321;&#39636;&#20013;&#25991;
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">Colab &#36914;&#34892;matplotlib&#32362;&#22294;&#26178;&#39023;&#31034;&#32321;&#39636;&#20013;&#25991;
 <span class="linenr"> 2: </span></span><span class="org-comment-delimiter"># </span><span class="org-comment">&#19979;&#36617;&#21488;&#21271;&#24605;&#28304;&#40657;&#39636;&#20006;&#21629;&#21517;taipei_sans_tc_beta.ttf&#65292;&#31227;&#33267;&#25351;&#23450;&#36335;&#24465;
 <span class="linenr"> 3: </span></span>!wget <span class="org-operator">-</span>O TaipeiSansTCBeta<span class="org-operator">-</span>Regular.ttf https:<span class="org-operator">//</span>drive.google.com<span class="org-operator">/</span>uc?<span class="org-builtin">id</span><span class="org-operator">=</span>1eGAsTN1HBpJAkeVM57_C7ccp7hbgSz3_<span class="org-operator">&amp;</span><span class="org-variable-name">export</span><span class="org-operator">=</span>download
 <span class="linenr"> 4: </span>
@@ -1152,40 +1156,40 @@ colab在plot()前先加入下列 cell並執行<br />
 <span class="linenr"> 8: </span>
 <span class="linenr"> 9: </span>fontManager.addfont(<span class="org-string">'TaipeiSansTCBeta-Regular.ttf'</span>)
 <span class="linenr">10: </span>mpl.rc(<span class="org-string">'font'</span>, family<span class="org-operator">=</span><span class="org-string">'Taipei Sans TC Beta'</span>)
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div id="outline-container-orge80701f" class="outline-2">
-<h2 id="orge80701f"><span class="section-number-2">5.</span> Legend</h2>
+<div id="outline-container-orgcec796e" class="outline-2">
+<h2 id="orgcec796e"><span class="section-number-2">5.</span> Legend</h2>
 <div class="outline-text-2" id="text-5">
 <p>
 在資料視覺化過程中，圖例（Legend）是一個非常重要的元素，特別當你繪製多條線或多組資料時。圖例可以幫助讀者理解每條線或每組資料所代表的意義。在 Matplotlib 中，我們可以使用 plt.legend() 函式來添加圖例，並自定義圖例的位置。<br />
 </p>
 </div>
-<div id="outline-container-org38b947f" class="outline-3">
-<h3 id="org38b947f"><span class="section-number-3">5.1.</span> plt.legend() 基本語法</h3>
+<div id="outline-container-org52b095a" class="outline-3">
+<h3 id="org52b095a"><span class="section-number-3">5.1.</span> plt.legend() 基本語法</h3>
 <div class="outline-text-3" id="text-5-1">
 <ul class="org-ul">
-<li>plt.legend([label1, label2, &#x2026;])：這個函式用來為每條線添加標籤。標籤的數量應與圖中繪製的線條數一致。<br /></li>
+<li>plt.legend([label1, label2, &hellip;])：這個函式用來為每條線添加標籤。標籤的數量應與圖中繪製的線條數一致。<br /></li>
 <li>loc 參數：用來指定圖例的位置。常用的位置選項有：<br />
 <ul class="org-ul">
-<li>"upper left"：左上角<br /></li>
-<li>"upper right"：右上角<br /></li>
-<li>"lower left"：左下角<br /></li>
-<li>"lower right"：右下角<br /></li>
-<li>"best"：Matplotlib 會自動選擇最佳位置，避免與圖形重疊。<br /></li>
+<li>&ldquo;upper left&rdquo;：左上角<br /></li>
+<li>&ldquo;upper right&rdquo;：右上角<br /></li>
+<li>&ldquo;lower left&rdquo;：左下角<br /></li>
+<li>&ldquo;lower right&rdquo;：右下角<br /></li>
+<li>&ldquo;best&rdquo;：Matplotlib 會自動選擇最佳位置，避免與圖形重疊。<br /></li>
 </ul></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org95bf9d1" class="outline-3">
-<h3 id="org95bf9d1"><span class="section-number-3">5.2.</span> 範例</h3>
+<div id="outline-container-orgdb20331" class="outline-3">
+<h3 id="orgdb20331"><span class="section-number-3">5.2.</span> 範例</h3>
 <div class="outline-text-3" id="text-5-2">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
 <span class="linenr"> 2: </span><span class="org-keyword">import</span> numpy <span class="org-keyword">as</span> np
 <span class="linenr"> 3: </span>
 <span class="linenr"> 4: </span><span class="org-variable-name">x</span> <span class="org-operator">=</span> np.arange(<span class="org-operator">-</span>3, 3, 0.1)
@@ -1198,11 +1202,11 @@ colab在plot()前先加入下列 cell並執行<br />
 <span class="linenr">11: </span>
 <span class="linenr">12: </span><span class="org-comment-delimiter"># </span><span class="org-comment">&#33509;&#35201;&#23384;&#22294;&#65292;&#35201;&#20808;&#23384;&#27284;&#20877;&#39023;&#31034; # for PyCharm
 <span class="linenr">13: </span></span>plt.savefig(<span class="org-string">'images/sincoslegend.png'</span>, dpi<span class="org-operator">=</span>300)
-</pre>
+</code></pre>
 </div>
 
 
-<div id="org6c2204c" class="figure">
+<div id="orgc281ae2" class="figure">
 <p><img src="images/sincoslegend.png" alt="sincoslegend.png" width="500" /><br />
 </p>
 <p><span class="figure-number">Figure 7: </span>sin 與 cos 曲線及圖例</p>
@@ -1210,12 +1214,12 @@ colab在plot()前先加入下列 cell並執行<br />
 </div>
 </div>
 </div>
-<div id="outline-container-orgbe32460" class="outline-2">
-<h2 id="orgbe32460"><span class="section-number-2">6.</span> Line Chart</h2>
+<div id="outline-container-org2b6aa59" class="outline-2">
+<h2 id="org2b6aa59"><span class="section-number-2">6.</span> Line Chart</h2>
 <div class="outline-text-2" id="text-6">
 </div>
-<div id="outline-container-org49f97fa" class="outline-3">
-<h3 id="org49f97fa"><span class="section-number-3">6.1.</span> 範例 #1</h3>
+<div id="outline-container-org6b3e9d1" class="outline-3">
+<h3 id="org6b3e9d1"><span class="section-number-3">6.1.</span> 範例 #1</h3>
 <div class="outline-text-3" id="text-6-1">
 <p>
 如何繪製多組資料的折線圖，包括使用列表和 NumPy 生成資料，並為每條線設置不同的樣式和顏色。<br />
@@ -1225,7 +1229,7 @@ colab在plot()前先加入下列 cell並執行<br />
 當一次繪製多組資料時，使用 <code>plt.plot(x1, y1, fmt1, x2, y2, fmt2, ...)</code> 的語法，依序傳入各組的 x、y 資料和 fmt：<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
 <span class="linenr"> 2: </span><span class="org-keyword">import</span> numpy <span class="org-keyword">as</span> np
 <span class="linenr"> 3: </span>
 <span class="linenr"> 4: </span><span class="org-variable-name">x1</span> <span class="org-operator">=</span> [1, 2, 3, 4, 5, 6]
@@ -1237,7 +1241,7 @@ colab在plot()前先加入下列 cell並執行<br />
 <span class="linenr">10: </span><span class="org-comment-delimiter"># </span><span class="org-comment">'c-p': &#38738;&#33394;+&#23526;&#32218;+&#20116;&#37002;&#24418;, 'ms:': &#27915;&#32005;+&#26041;&#24418;+&#40670;&#32218;, '-*': &#23526;&#32218;+&#26143;&#24418;
 <span class="linenr">11: </span></span>plt.plot(y1, <span class="org-string">'c-p'</span>, x2, x2<span class="org-operator">**</span>2, <span class="org-string">'ms:'</span>, x3, x3<span class="org-operator">+</span>3, <span class="org-string">'-*'</span>)
 <span class="linenr">12: </span>plt.savefig(<span class="org-string">'images/line2.png'</span>, dpi<span class="org-operator">=</span>300)
-</pre>
+</code></pre>
 </div>
 <pre class="example">
 [[0 1 2 3]
@@ -1246,22 +1250,21 @@ colab在plot()前先加入下列 cell並執行<br />
  [ 7  8  9 10]]
 </pre>
 
-
-<div id="org1c4f4f2" class="figure">
+<div id="org5d45613" class="figure">
 <p><img src="images/line2.png" alt="line2.png" width="500" /><br />
 </p>
 <p><span class="figure-number">Figure 8: </span>簡單的折線圖形 2</p>
 </div>
 </div>
 </div>
-<div id="outline-container-orgf93b9af" class="outline-3">
-<h3 id="orgf93b9af"><span class="section-number-3">6.2.</span> 範例 #2</h3>
+<div id="outline-container-org8a803f9" class="outline-3">
+<h3 id="org8a803f9"><span class="section-number-3">6.2.</span> 範例 #2</h3>
 <div class="outline-text-3" id="text-6-2">
 <p>
 如何使用一個簡單的數學函數（線性函數）繪製折線圖，並為圖表設置標籤與範圍。<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
 <span class="linenr"> 2: </span><span class="org-keyword">import</span> numpy <span class="org-keyword">as</span> np
 <span class="linenr"> 3: </span>
 <span class="linenr"> 4: </span><span class="org-keyword">def</span> <span class="org-function-name">angdeg</span>(x):
@@ -1277,25 +1280,25 @@ colab在plot()前先加入下列 cell並執行<br />
 <span class="linenr">14: </span>plt.xlim(0,21)
 <span class="linenr">15: </span>ax.set_xticks(x)
 <span class="linenr">16: </span>plt.savefig(<span class="org-string">'images/angrymam-1.png'</span>, dpi<span class="org-operator">=</span>300)
-</pre>
+</code></pre>
 </div>
 
 
-<div id="org94ec8c4" class="figure">
+<div id="org5b0ef6f" class="figure">
 <p><img src="images/angrymam-1.png" alt="angrymam-1.png" width="500" /><br />
 </p>
 <p><span class="figure-number">Figure 9: </span>Angry Mam</p>
 </div>
 </div>
 </div>
-<div id="outline-container-orgb1e1305" class="outline-3">
-<h3 id="orgb1e1305"><span class="section-number-3">6.3.</span> 範例 #3</h3>
+<div id="outline-container-org6bc37d6" class="outline-3">
+<h3 id="org6bc37d6"><span class="section-number-3">6.3.</span> 範例 #3</h3>
 <div class="outline-text-3" id="text-6-3">
 <p>
 如何使用非線性函數繪製折線圖，並設置 Y 軸範圍以顯示更大區間的資料。<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
 <span class="linenr"> 2: </span><span class="org-keyword">import</span> numpy <span class="org-keyword">as</span> np
 <span class="linenr"> 3: </span>
 <span class="linenr"> 4: </span><span class="org-keyword">def</span> <span class="org-function-name">angdeg</span>(x):
@@ -1315,25 +1318,25 @@ colab在plot()前先加入下列 cell並執行<br />
 <span class="linenr">18: </span>plt.ylim(0,2201)
 <span class="linenr">19: </span>ax.set_xticks(x)
 <span class="linenr">20: </span>plt.savefig(<span class="org-string">'images/angrymam-2.png'</span>, dpi<span class="org-operator">=</span>300)
-</pre>
+</code></pre>
 </div>
 
 
-<div id="orge4434f8" class="figure">
+<div id="org984e3ac" class="figure">
 <p><img src="images/angrymam-2.png" alt="angrymam-2.png" width="500" /><br />
 </p>
 <p><span class="figure-number">Figure 10: </span>Angry Mam</p>
 </div>
 </div>
 </div>
-<div id="outline-container-orgc45adea" class="outline-3">
-<h3 id="orgc45adea"><span class="section-number-3">6.4.</span> 範例 #4</h3>
+<div id="outline-container-org8dc7493" class="outline-3">
+<h3 id="org8dc7493"><span class="section-number-3">6.4.</span> 範例 #4</h3>
 <div class="outline-text-3" id="text-6-4">
 <p>
 根據條件設定點的顏色、並依資料類型加上legend<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
 <span class="linenr"> 2: </span><span class="org-keyword">import</span> numpy <span class="org-keyword">as</span> np
 <span class="linenr"> 3: </span><span class="org-keyword">import</span> pandas <span class="org-keyword">as</span> pd
 <span class="linenr"> 4: </span>
@@ -1370,22 +1373,22 @@ colab在plot()前先加入下列 cell並執行<br />
 <span class="linenr">35: </span>plt.legend([<span class="org-string">'&#34389;&#32624;'</span>,<span class="org-string">'&#24179;&#23433;'</span>])
 <span class="linenr">36: </span>plt.plot(x, 20<span class="org-operator">-</span>x, linewidth<span class="org-operator">=</span>3)
 <span class="linenr">37: </span>plt.savefig(<span class="org-string">'images/angrymam-3.png'</span>, dpi<span class="org-operator">=</span>300)
-</pre>
+</code></pre>
 </div>
 
 
-<div id="orga412bbf" class="figure">
+<div id="orge8809ab" class="figure">
 <p><img src="images/angrymam-3.png" alt="angrymam-3.png" width="500" /><br />
 </p>
 <p><span class="figure-number">Figure 11: </span>Angry Mam</p>
 </div>
 </div>
 </div>
-<div id="outline-container-org23639fa" class="outline-3">
-<h3 id="org23639fa"><span class="section-number-3">6.5.</span> 範例 #5</h3>
+<div id="outline-container-org341e31b" class="outline-3">
+<h3 id="org341e31b"><span class="section-number-3">6.5.</span> 範例 #5</h3>
 <div class="outline-text-3" id="text-6-5">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
 <span class="linenr"> 2: </span><span class="org-keyword">import</span> numpy <span class="org-keyword">as</span> np
 <span class="linenr"> 3: </span><span class="org-keyword">import</span> pandas <span class="org-keyword">as</span> pd
 <span class="linenr"> 4: </span>
@@ -1435,7 +1438,7 @@ colab在plot()前先加入下列 cell並執行<br />
 <span class="linenr">48: </span>ax.set_xticks(<span class="org-builtin">range</span>(21))
 <span class="linenr">49: </span>ax.set_yticks(<span class="org-builtin">range</span>(21))
 <span class="linenr">50: </span>plt.savefig(<span class="org-string">'images/angrymam-4.png'</span>, dpi<span class="org-operator">=</span>300)
-</pre>
+</code></pre>
 </div>
 
 <pre class="example">
@@ -1448,16 +1451,15 @@ z: [False False False False  True  True  True False  True  True  True False
 </pre>
 
 
-
-<div id="org7548503" class="figure">
+<div id="orgd126c78" class="figure">
 <p><img src="images/angrymam-4.png" alt="angrymam-4.png" width="500" /><br />
 </p>
 <p><span class="figure-number">Figure 12: </span>Angry Mam</p>
 </div>
 </div>
 </div>
-<div id="outline-container-orgabb3898" class="outline-3">
-<h3 id="orgabb3898"><span class="section-number-3">6.6.</span> [課堂練習]繪製折線圖&#xa0;&#xa0;&#xa0;<span class="tag"><span class="TNFSH">TNFSH</span></span></h3>
+<div id="outline-container-orgd60a689" class="outline-3">
+<h3 id="orgd60a689"><span class="section-number-3">6.6.</span> [課堂練習]繪製折線圖&nbsp;&nbsp;&nbsp<span class="tag"><span class="TNFSH">TNFSH</span></span></h3>
 <div class="outline-text-3" id="text-6-6">
 <ol class="org-ol">
 <li>利用 list 繪製 <br />
@@ -1475,8 +1477,8 @@ z: [False False False False  True  True  True False  True  True  True False
 </ol>
 </div>
 </div>
-<div id="outline-container-orgc574ee6" class="outline-3">
-<h3 id="orgc574ee6"><span class="section-number-3">6.7.</span> [課堂作業]圖表美化&#xa0;&#xa0;&#xa0;<span class="tag"><span class="TNFSH">TNFSH</span></span></h3>
+<div id="outline-container-orgad451c1" class="outline-3">
+<h3 id="orgad451c1"><span class="section-number-3">6.7.</span> [課堂作業]圖表美化&nbsp;&nbsp;&nbsp<span class="tag"><span class="TNFSH">TNFSH</span></span></h3>
 <div class="outline-text-3" id="text-6-7">
 <p>
 請將下列資料繪成折線圖(男女折線不同顏色、樣式，加標記)<br />
@@ -1534,15 +1536,15 @@ z: [False False False False  True  True  True False  True  True  True False
 <li>結果示例<br /></li>
 </ul>
 
-<div id="org8b07b69" class="figure">
+<div id="orgc8aff5b" class="figure">
 <p><img src="images/marriage.png" alt="marriage.png" width="500" /><br />
 </p>
 <p><span class="figure-number">Figure 13: </span>簡單的折線圖及圖例</p>
 </div>
 </div>
 </div>
-<div id="outline-container-org3a696ce" class="outline-3">
-<h3 id="org3a696ce"><span class="section-number-3">6.8.</span> [課堂練習]全班成績統計圖&#xa0;&#xa0;&#xa0;<span class="tag"><span class="TNFSH">TNFSH</span></span></h3>
+<div id="outline-container-org359d7b5" class="outline-3">
+<h3 id="org359d7b5"><span class="section-number-3">6.8.</span> [課堂練習]全班成績統計圖&nbsp;&nbsp;&nbsp<span class="tag"><span class="TNFSH">TNFSH</span></span></h3>
 <div class="outline-text-3" id="text-6-8">
 <p>
 使用 numpy 隨機生成 30 位同學、5 科（國文、英文、數學、自然、社會）的成績，繪製以下圖表：<br />
@@ -1557,18 +1559,18 @@ z: [False False False False  True  True  True False  True  True  True False
 指定 seed：<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-keyword">import</span> numpy <span class="org-keyword">as</span> np
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-keyword">import</span> numpy <span class="org-keyword">as</span> np
 <span class="linenr">2: </span>np.random.seed(4321)
 <span class="linenr">3: </span>
 <span class="linenr">4: </span><span class="org-variable-name">subs</span> <span class="org-operator">=</span> [<span class="org-string">'&#22283;&#25991;'</span>, <span class="org-string">'&#33521;&#25991;'</span>, <span class="org-string">'&#25976;&#23416;'</span>, <span class="org-string">'&#33258;&#28982;'</span>, <span class="org-string">'&#31038;&#26371;'</span>]
 <span class="linenr">5: </span><span class="org-variable-name">scores</span> <span class="org-operator">=</span> np.random.randint(40, 100, size<span class="org-operator">=</span>(30, 5))
-</pre>
+</code></pre>
 </div>
 
 <p>
 結果範例（文字部分）<br />
 </p>
-<pre class="example" id="orgbcb2ebd">
+<pre class="example" id="org36ce721">
 === 全班成績統計 ===
 國文: 平均=66.6, 最高=97, 最低=40
 英文: 平均=68.3, 最高=99, 最低=42
@@ -1586,20 +1588,20 @@ z: [False False False False  True  True  True False  True  True  True False
 </div>
 </div>
 </div>
-<div id="outline-container-orge323869" class="outline-2">
-<h2 id="orge323869"><span class="section-number-2">7.</span> 長條圖 (Bar Chart)</h2>
+<div id="outline-container-org5633efe" class="outline-2">
+<h2 id="org5633efe"><span class="section-number-2">7.</span> 長條圖 (Bar Chart)</h2>
 <div class="outline-text-2" id="text-7">
 <p>
 在 Matplotlib 中，長條圖有兩種常見形式：垂直長條圖和水平長條圖，分別使用 plt.bar() 和 plt.barh() 函式來繪製。<br />
 </p>
 </div>
-<div id="outline-container-orgcb2bce7" class="outline-3">
-<h3 id="orgcb2bce7"><span class="section-number-3">7.1.</span> 語法</h3>
+<div id="outline-container-org5962893" class="outline-3">
+<h3 id="org5962893"><span class="section-number-3">7.1.</span> 語法</h3>
 <div class="outline-text-3" id="text-7-1">
 <div class="org-src-container">
-<pre class="src src-python">plt.bar( x&#24231;&#27161;&#36039;&#26009;, y&#24231;&#27161;&#36039;&#26009; [, &#21443;&#25976;1, &#21443;&#25976;2, ...] )
+<pre class="src src-python"><code>plt.bar( x&#24231;&#27161;&#36039;&#26009;, y&#24231;&#27161;&#36039;&#26009; [, &#21443;&#25976;1, &#21443;&#25976;2, ...] )
 plt.barh( x&#24231;&#27161;&#36039;&#26009;, y&#24231;&#27161;&#36039;&#26009; [, &#21443;&#25976;1, &#21443;&#25976;2, ...] )
-</pre>
+</code></pre>
 </div>
 <p>
 <code>plt.bar()</code> 繪製垂直長條圖， <code>plt.barh()</code> 繪製水平長條圖。常用參數如下：<br />
@@ -1609,16 +1611,16 @@ plt.barh( x&#24231;&#27161;&#36039;&#26009;, y&#24231;&#27161;&#36039;&#26009; [
 <li>color：長條的填充色，可用單一顏色或顏色 list（為每根長條分別指定）。<br /></li>
 <li>edgecolor：長條的邊框顏色。<br /></li>
 <li>alpha：透明度，0~1 之間。<br /></li>
-<li>align：對齊方式，='center'= （預設，長條置中於 x 座標）或 <code>'edge'</code> （左邊緣對齊 x 座標）。<br /></li>
+<li>align：對齊方式，=&rsquo;center&rsquo;= （預設，長條置中於 x 座標）或 <code>'edge'</code>（左邊緣對齊 x 座標）。<br /></li>
 <li>label：圖例標籤，搭配 <code>plt.legend()</code> 使用。<br /></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org8baa808" class="outline-3">
-<h3 id="org8baa808"><span class="section-number-3">7.2.</span> 範例</h3>
+<div id="outline-container-org8442f20" class="outline-3">
+<h3 id="org8442f20"><span class="section-number-3">7.2.</span> 範例</h3>
 <div class="outline-text-3" id="text-7-2">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
 <span class="linenr"> 2: </span><span class="org-keyword">import</span> numpy <span class="org-keyword">as</span> np
 <span class="linenr"> 3: </span>
 <span class="linenr"> 4: </span><span class="org-variable-name">objects</span> <span class="org-operator">=</span> (<span class="org-string">'Python'</span>, <span class="org-string">'C++'</span>, <span class="org-string">'Java'</span>, <span class="org-string">'Perl'</span>, <span class="org-string">'Scala'</span>, <span class="org-string">'Lisp'</span>)
@@ -1629,10 +1631,10 @@ plt.barh( x&#24231;&#27161;&#36039;&#26009;, y&#24231;&#27161;&#36039;&#26009; [
 <span class="linenr"> 9: </span>plt.title(<span class="org-string">'Programming language usage'</span>)
 <span class="linenr">10: </span><span class="org-comment-delimiter">#</span><span class="org-comment">plt.show()
 <span class="linenr">11: </span></span>plt.savefig(<span class="org-string">'images/barChart.png'</span>, dpi<span class="org-operator">=</span>300)
-</pre>
+</code></pre>
 </div>
 
-<div id="org32e6564" class="figure">
+<div id="org41d0539" class="figure">
 <p><img src="images/barChart.png" alt="barChart.png" width="500" /><br />
 </p>
 <p><span class="figure-number">Figure 14: </span>barChart Demo</p>
@@ -1640,33 +1642,33 @@ plt.barh( x&#24231;&#27161;&#36039;&#26009;, y&#24231;&#27161;&#36039;&#26009; [
 </div>
 </div>
 </div>
-<div id="outline-container-org73ba73e" class="outline-2">
-<h2 id="org73ba73e"><span class="section-number-2">8.</span> 圓餅圖 (Pie Chart)</h2>
+<div id="outline-container-org4fabee8" class="outline-2">
+<h2 id="org4fabee8"><span class="section-number-2">8.</span> 圓餅圖 (Pie Chart)</h2>
 <div class="outline-text-2" id="text-8">
 <p>
 圓餅圖（Pie Chart）是一種常用的視覺化工具，用來展示各部分在整體中所佔的比例。Matplotlib 提供了強大的 plt.pie() 函式，能夠輕鬆製作出美觀的圓餅圖。<br />
 </p>
 </div>
-<div id="outline-container-org2636e95" class="outline-3">
-<h3 id="org2636e95"><span class="section-number-3">8.1.</span> 語法： </h3>
+<div id="outline-container-org863386d" class="outline-3">
+<h3 id="org863386d"><span class="section-number-3">8.1.</span> 語法： </h3>
 <div class="outline-text-3" id="text-8-1">
 <div class="org-src-container">
-<pre class="src src-python">plt.pie( &#27604;&#20363;&#21015;&#34920; [, &#21443;&#25976; 1, &#21443;&#25976; 2, ...] )
-</pre>
+<pre class="src src-python"><code>plt.pie( &#27604;&#20363;&#21015;&#34920; [, &#21443;&#25976; 1, &#21443;&#25976; 2, ...] )
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-orgbf65189" class="outline-3">
-<h3 id="orgbf65189"><span class="section-number-3">8.2.</span> 參數：</h3>
+<div id="outline-container-org89a2036" class="outline-3">
+<h3 id="org89a2036"><span class="section-number-3">8.2.</span> 參數：</h3>
 <div class="outline-text-3" id="text-8-2">
 <ul class="org-ul">
-<li>colors：設置每個部分的顏色，使用 list 形式，例如 ['red', 'blue', 'green']。<br /></li>
+<li>colors：設置每個部分的顏色，使用 list 形式，例如 [&rsquo;red&rsquo;, &rsquo;blue&rsquo;, &rsquo;green&rsquo;]。<br /></li>
 <li>labels：設置每個部分的標籤名稱，使用 list 形式。<br /></li>
 <li>explode：設置部分的突出效果，數值越大，部分突出越明顯，使用 list 形式。<br /></li>
-<li>autopct：自動顯示每個部分的百分比，格式可以為 '%3.2f%%' 表示顯示到小數點後兩位。<br /></li>
+<li>autopct：自動顯示每個部分的百分比，格式可以為 &rsquo;%3.2f%%&rsquo; 表示顯示到小數點後兩位。<br /></li>
 <li>startangle：設置繪製的起始角度，預設為 0 度。<br /></li>
-<li>plt.axis('equal')：確保圖形為正圓形。<br /></li>
-<li>plt.legend(loc='位置代碼')：為圖表添加圖例，並設定圖例的位置。<br /></li>
+<li>plt.axis(&rsquo;equal&rsquo;)：確保圖形為正圓形。<br /></li>
+<li>plt.legend(loc=&rsquo;位置代碼&rsquo;)：為圖表添加圖例，並設定圖例的位置。<br /></li>
 <li>legend location<br /></li>
 </ul>
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
@@ -1685,68 +1687,68 @@ plt.barh( x&#24231;&#27161;&#36039;&#26009;, y&#24231;&#27161;&#36039;&#26009; [
 </thead>
 <tbody>
 <tr>
-<td class="org-center">'best'</td>
+<td class="org-center">&rsquo;best&rsquo;</td>
 <td class="org-center">0</td>
 </tr>
 
 <tr>
-<td class="org-center">'upper right'</td>
+<td class="org-center">&rsquo;upper right&rsquo;</td>
 <td class="org-center">1</td>
 </tr>
 
 <tr>
-<td class="org-center">'upper left'</td>
+<td class="org-center">&rsquo;upper left&rsquo;</td>
 <td class="org-center">2</td>
 </tr>
 
 <tr>
-<td class="org-center">'lower left'</td>
+<td class="org-center">&rsquo;lower left&rsquo;</td>
 <td class="org-center">3</td>
 </tr>
 
 <tr>
-<td class="org-center">'lower right'</td>
+<td class="org-center">&rsquo;lower right&rsquo;</td>
 <td class="org-center">4</td>
 </tr>
 
 <tr>
-<td class="org-center">'right'</td>
+<td class="org-center">&rsquo;right&rsquo;</td>
 <td class="org-center">5</td>
 </tr>
 
 <tr>
-<td class="org-center">'center left'</td>
+<td class="org-center">&rsquo;center left&rsquo;</td>
 <td class="org-center">6</td>
 </tr>
 
 <tr>
-<td class="org-center">'center right'</td>
+<td class="org-center">&rsquo;center right&rsquo;</td>
 <td class="org-center">7</td>
 </tr>
 
 <tr>
-<td class="org-center">'lower center'</td>
+<td class="org-center">&rsquo;lower center&rsquo;</td>
 <td class="org-center">8</td>
 </tr>
 
 <tr>
-<td class="org-center">'upper center'</td>
+<td class="org-center">&rsquo;upper center&rsquo;</td>
 <td class="org-center">9</td>
 </tr>
 
 <tr>
-<td class="org-center">'center'</td>
+<td class="org-center">&rsquo;center&rsquo;</td>
 <td class="org-center">10</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<div id="outline-container-orgecd4b77" class="outline-3">
-<h3 id="orgecd4b77"><span class="section-number-3">8.3.</span> 範例</h3>
+<div id="outline-container-org0b8f9e6" class="outline-3">
+<h3 id="org0b8f9e6"><span class="section-number-3">8.3.</span> 範例</h3>
 <div class="outline-text-3" id="text-8-3">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
 <span class="linenr"> 2: </span><span class="org-keyword">import</span> numpy <span class="org-keyword">as</span> np
 <span class="linenr"> 3: </span>
 <span class="linenr"> 4: </span><span class="org-variable-name">parts</span> <span class="org-operator">=</span> [35.35, 23, 26.65, 15]
@@ -1759,10 +1761,10 @@ plt.barh( x&#24231;&#27161;&#36039;&#26009;, y&#24231;&#27161;&#36039;&#26009; [
 <span class="linenr">11: </span>
 <span class="linenr">12: </span><span class="org-comment-delimiter">#</span><span class="org-comment">plt.show()
 <span class="linenr">13: </span></span>plt.savefig(<span class="org-string">'images/simplePie.png'</span>, dpi<span class="org-operator">=</span>300)
-</pre>
+</code></pre>
 </div>
 
-<div id="orgcfe2b65" class="figure">
+<div id="orgb489cc1" class="figure">
 <p><img src="images/simplePie.png" alt="simplePie.png" width="500" /><br />
 </p>
 <p><span class="figure-number">Figure 15: </span>簡單的 pie chart</p>
@@ -1770,19 +1772,19 @@ plt.barh( x&#24231;&#27161;&#36039;&#26009;, y&#24231;&#27161;&#36039;&#26009; [
 </div>
 </div>
 </div>
-<div id="outline-container-orge89cb2a" class="outline-2">
-<h2 id="orge89cb2a"><span class="section-number-2">9.</span> 其它圖表</h2>
+<div id="outline-container-orge4f5cef" class="outline-2">
+<h2 id="orge4f5cef"><span class="section-number-2">9.</span> 其它圖表</h2>
 <div class="outline-text-2" id="text-9">
 </div>
-<div id="outline-container-org1e217ab" class="outline-3">
-<h3 id="org1e217ab"><span class="section-number-3">9.1.</span> 散佈圖 (Scatter)</h3>
+<div id="outline-container-orgceecddb" class="outline-3">
+<h3 id="orgceecddb"><span class="section-number-3">9.1.</span> 散佈圖 (Scatter)</h3>
 <div class="outline-text-3" id="text-9-1">
 <p>
 散佈圖用來呈現兩組數據之間的群聚關係，每個點代表一筆資料。<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python">plt.scatter(x&#24231;&#27161;, y&#24231;&#27161; [, s<span class="org-operator">=</span>&#40670;&#22823;&#23567;, c<span class="org-operator">=</span>&#38991;&#33394;, alpha<span class="org-operator">=</span>&#36879;&#26126;&#24230;, marker<span class="org-operator">=</span>&#27161;&#35352;])
-</pre>
+<pre class="src src-python"><code>plt.scatter(x&#24231;&#27161;, y&#24231;&#27161; [, s<span class="org-operator">=</span>&#40670;&#22823;&#23567;, c<span class="org-operator">=</span>&#38991;&#33394;, alpha<span class="org-operator">=</span>&#36879;&#26126;&#24230;, marker<span class="org-operator">=</span>&#27161;&#35352;])
+</code></pre>
 </div>
 <ul class="org-ul">
 <li>s：點的大小（面積），可以是單一數值或與資料等長的 list/array。<br /></li>
@@ -1791,15 +1793,15 @@ plt.barh( x&#24231;&#27161;&#36039;&#26009;, y&#24231;&#27161;&#36039;&#26009; [
 </ul>
 </div>
 </div>
-<div id="outline-container-orgd311cc4" class="outline-3">
-<h3 id="orgd311cc4"><span class="section-number-3">9.2.</span> 直方圖 (Histogram)</h3>
+<div id="outline-container-orgbd7978d" class="outline-3">
+<h3 id="orgbd7978d"><span class="section-number-3">9.2.</span> 直方圖 (Histogram)</h3>
 <div class="outline-text-3" id="text-9-2">
 <p>
 直方圖用來呈現資料的分佈情況，將數據分成若干區間（bin），統計落入各區間的次數。<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python">plt.hist(&#36039;&#26009;, bins<span class="org-operator">=</span>&#21312;&#38291;&#25976; [, color<span class="org-operator">=</span>&#38991;&#33394;, edgecolor<span class="org-operator">=</span>&#37002;&#26694;&#33394;, alpha<span class="org-operator">=</span>&#36879;&#26126;&#24230;])
-</pre>
+<pre class="src src-python"><code>plt.hist(&#36039;&#26009;, bins<span class="org-operator">=</span>&#21312;&#38291;&#25976; [, color<span class="org-operator">=</span>&#38991;&#33394;, edgecolor<span class="org-operator">=</span>&#37002;&#26694;&#33394;, alpha<span class="org-operator">=</span>&#36879;&#26126;&#24230;])
+</code></pre>
 </div>
 <ul class="org-ul">
 <li>bins：區間數量，預設為 10。數值越大，區間劃分越細。<br /></li>
@@ -1807,8 +1809,8 @@ plt.barh( x&#24231;&#27161;&#36039;&#26009;, y&#24231;&#27161;&#36039;&#26009; [
 </ul>
 </div>
 </div>
-<div id="outline-container-org9138930" class="outline-3">
-<h3 id="org9138930"><span class="section-number-3">9.3.</span> 進階資源</h3>
+<div id="outline-container-org2d0b66d" class="outline-3">
+<h3 id="org2d0b66d"><span class="section-number-3">9.3.</span> 進階資源</h3>
 <div class="outline-text-3" id="text-9-3">
 <ul class="org-ul">
 <li><a href="https://matplotlib.org/stable/gallery/index.html">Matplotlib Gallery</a> — 更多圖表類型範例<br /></li>
@@ -1816,41 +1818,41 @@ plt.barh( x&#24231;&#27161;&#36039;&#26009;, y&#24231;&#27161;&#36039;&#26009; [
 </div>
 </div>
 </div>
-<div id="outline-container-org8115478" class="outline-2">
-<h2 id="org8115478"><span class="section-number-2">10.</span> 文字註解: plt.text()</h2>
+<div id="outline-container-org6c91b70" class="outline-2">
+<h2 id="org6c91b70"><span class="section-number-2">10.</span> 文字註解: plt.text()</h2>
 <div class="outline-text-2" id="text-10">
 <p>
 在資料視覺化過程中，添加文字註解可以幫助讀者更直觀地了解數據的具體數值或特殊位置。在 Matplotlib 中，我們可以使用 plt.text() 函式來將文字註解放置在圖表上的指定位置。這是一個非常實用的工具，尤其是在展示具體數據點或強調特定資訊時。<br />
 </p>
 </div>
-<div id="outline-container-org6db09bb" class="outline-3">
-<h3 id="org6db09bb"><span class="section-number-3">10.1.</span> 語法</h3>
+<div id="outline-container-org9f4e484" class="outline-3">
+<h3 id="org9f4e484"><span class="section-number-3">10.1.</span> 語法</h3>
 <div class="outline-text-3" id="text-10-1">
 <div class="org-src-container">
-<pre class="src src-python">plt.text(x&#30456;&#23565;&#24231;&#27161;, y&#30456;&#23565;&#24231;&#27161;, <span class="org-string">'&#25991;&#23383;&#23383;&#20018;'</span>, [&#20854;&#23427;&#21443;&#25976;])
-</pre>
+<pre class="src src-python"><code>plt.text(x&#30456;&#23565;&#24231;&#27161;, y&#30456;&#23565;&#24231;&#27161;, <span class="org-string">'&#25991;&#23383;&#23383;&#20018;'</span>, [&#20854;&#23427;&#21443;&#25976;])
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org9e1a1af" class="outline-3">
-<h3 id="org9e1a1af"><span class="section-number-3">10.2.</span> 常用參數</h3>
+<div id="outline-container-org31ed96b" class="outline-3">
+<h3 id="org31ed96b"><span class="section-number-3">10.2.</span> 常用參數</h3>
 <div class="outline-text-3" id="text-10-2">
 <ul class="org-ul">
-<li>fontsize：設定字體大小，例如 <code>fontsize=12</code> 。<br /></li>
-<li>color：設定文字顏色，例如 <code>color</code>'blue'= 。<br /></li>
-<li>fontweight：設定字體粗細，如 <code>'bold'</code> 、 <code>'normal'</code> 。<br /></li>
+<li>fontsize：設定字體大小，例如 <code>fontsize=12</code>。<br /></li>
+<li>color：設定文字顏色，例如 <code>color</code>&rsquo;blue&rsquo;= 。<br /></li>
+<li>fontweight：設定字體粗細，如 <code>'bold'</code>、 <code>'normal'</code>。<br /></li>
 <li>ha（horizontalalignment）：水平對齊方式。<br />
 <ul class="org-ul">
-<li><code>'left'</code> ：文字左邊緣對齊指定的 x 座標。<br /></li>
-<li><code>'center'</code> ：文字中心對齊 x 座標。<br /></li>
-<li><code>'right'</code> ：文字右邊緣對齊 x 座標。<br /></li>
+<li><code>'left'</code>：文字左邊緣對齊指定的 x 座標。<br /></li>
+<li><code>'center'</code>：文字中心對齊 x 座標。<br /></li>
+<li><code>'right'</code>：文字右邊緣對齊 x 座標。<br /></li>
 </ul></li>
 <li>va（verticalalignment）：垂直對齊方式。<br />
 <ul class="org-ul">
-<li><code>'top'</code> ：文字頂部對齊 y 座標。<br /></li>
-<li><code>'center'</code> ：文字中心對齊 y 座標。<br /></li>
-<li><code>'bottom'</code> ：文字底部對齊 y 座標（預設值）。<br /></li>
-<li><code>'baseline'</code> ：文字基線對齊 y 座標。<br /></li>
+<li><code>'top'</code>：文字頂部對齊 y 座標。<br /></li>
+<li><code>'center'</code>：文字中心對齊 y 座標。<br /></li>
+<li><code>'bottom'</code>：文字底部對齊 y 座標（預設值）。<br /></li>
+<li><code>'baseline'</code>：文字基線對齊 y 座標。<br /></li>
 </ul></li>
 </ul>
 
@@ -1859,11 +1861,11 @@ x、y 座標使用的是「資料座標」，也就是跟你的圖表數據同�
 </p>
 </div>
 </div>
-<div id="outline-container-org7a5c901" class="outline-3">
-<h3 id="org7a5c901"><span class="section-number-3">10.3.</span> 範例</h3>
+<div id="outline-container-org11fe2b7" class="outline-3">
+<h3 id="org11fe2b7"><span class="section-number-3">10.3.</span> 範例</h3>
 <div class="outline-text-3" id="text-10-3">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
 <span class="linenr">2: </span>
 <span class="linenr">3: </span><span class="org-variable-name">x</span> <span class="org-operator">=</span> [1, 2, 3, 4, 5, 6, 7, 8]
 <span class="linenr">4: </span><span class="org-variable-name">y</span> <span class="org-operator">=</span> [1, 4, 9, 16, 25, 36, 49, 64]
@@ -1872,11 +1874,11 @@ x、y 座標使用的是「資料座標」，也就是跟你的圖表數據同�
 <span class="linenr">7: </span>    plt.text(x<span class="org-operator">-</span>0.2, y<span class="org-operator">+</span>0.6, <span class="org-string">'(%d, %d)'</span> <span class="org-operator">%</span>(x, y))
 <span class="linenr">8: </span><span class="org-comment-delimiter">#</span><span class="org-comment">plt.show()
 <span class="linenr">9: </span></span>plt.savefig(<span class="org-string">'images/simpleText.png'</span>, dpi <span class="org-operator">=</span> 300)
-</pre>
+</code></pre>
 </div>
 
 
-<div id="orgadf3d98" class="figure">
+<div id="org8022a08" class="figure">
 <p><img src="images/simpleText.png" alt="simpleText.png" width="500" /><br />
 </p>
 <p><span class="figure-number">Figure 16: </span>簡單的文字註解</p>
@@ -1884,19 +1886,19 @@ x、y 座標使用的是「資料座標」，也就是跟你的圖表數據同�
 </div>
 </div>
 </div>
-<div id="outline-container-org7d6e4c0" class="outline-2">
-<h2 id="org7d6e4c0"><span class="section-number-2">11.</span> 子圖表: plt.subplot()</h2>
+<div id="outline-container-orgbd0608d" class="outline-2">
+<h2 id="orgbd0608d"><span class="section-number-2">11.</span> 子圖表: plt.subplot()</h2>
 <div class="outline-text-2" id="text-11">
 <p>
 Matplotlib 提供的 plt.subplot() 函式能夠方便地在一個視窗中繪製多個子圖，將整個繪圖區域劃分為多個區域進行展示。這使得我們可以有效利用圖表空間，同時展示多組不同的數據或圖表。<br />
 </p>
 </div>
-<div id="outline-container-org5fbe96a" class="outline-3">
-<h3 id="org5fbe96a"><span class="section-number-3">11.1.</span> subplot 語法</h3>
+<div id="outline-container-orgc6b5965" class="outline-3">
+<h3 id="orgc6b5965"><span class="section-number-3">11.1.</span> subplot 語法</h3>
 <div class="outline-text-3" id="text-11-1">
 <div class="org-src-container">
-<pre class="src src-python">plt.subplot(numRows, numCols, plotNum)
-</pre>
+<pre class="src src-python"><code>plt.subplot(numRows, numCols, plotNum)
+</code></pre>
 </div>
 <ul class="org-ul">
 <li>圖表的整個繪圖區域被分成 numRows 行和 numCols 列<br /></li>
@@ -1906,12 +1908,12 @@ Matplotlib 提供的 plt.subplot() 函式能夠方便地在一個視窗中繪製
 </ul>
 </div>
 </div>
-<div id="outline-container-org0222eef" class="outline-3">
-<h3 id="org0222eef"><span class="section-number-3">11.2.</span> subplots_adjust 語法</h3>
+<div id="outline-container-org5253568" class="outline-3">
+<h3 id="org5253568"><span class="section-number-3">11.2.</span> subplots_adjust 語法</h3>
 <div class="outline-text-3" id="text-11-2">
 <div class="org-src-container">
-<pre class="src src-python">plt.subplots_adjust(left<span class="org-operator">=</span><span class="org-constant">None</span>, bottom<span class="org-operator">=</span><span class="org-constant">None</span>, right<span class="org-operator">=</span><span class="org-constant">None</span>, top<span class="org-operator">=</span><span class="org-constant">None</span>, wspace<span class="org-operator">=</span><span class="org-constant">None</span>, hspace<span class="org-operator">=</span><span class="org-constant">None</span>)
-</pre>
+<pre class="src src-python"><code>plt.subplots_adjust(left<span class="org-operator">=</span><span class="org-constant">None</span>, bottom<span class="org-operator">=</span><span class="org-constant">None</span>, right<span class="org-operator">=</span><span class="org-constant">None</span>, top<span class="org-operator">=</span><span class="org-constant">None</span>, wspace<span class="org-operator">=</span><span class="org-constant">None</span>, hspace<span class="org-operator">=</span><span class="org-constant">None</span>)
+</code></pre>
 </div>
 <ul class="org-ul">
 <li>left：子圖與畫布左邊緣的距離（0 ~ 1 之間的值）。<br /></li>
@@ -1923,21 +1925,21 @@ Matplotlib 提供的 plt.subplot() 函式能夠方便地在一個視窗中繪製
 </ul>
 </div>
 </div>
-<div id="outline-container-orge4ff4ce" class="outline-3">
-<h3 id="orge4ff4ce"><span class="section-number-3">11.3.</span> 範例<sup><a id="fnr.1" class="footref" href="#fn.1" role="doc-backlink">1</a></sup></h3>
+<div id="outline-container-org0dc90aa" class="outline-3">
+<h3 id="org0dc90aa"><span class="section-number-3">11.3.</span> 範例<sup><a id="fnr.1" class="footref" href="#fn.1" role="doc-backlink">1</a></sup></h3>
 <div class="outline-text-3" id="text-11-3">
 <p>
 以下範例展示 4 種不同 Y 軸刻度（linear、log、symlog、logit）的子圖。範例中用到的幾個函式說明：<br />
 </p>
 <ul class="org-ul">
-<li><code>plt.figure()</code> ：建立新畫布。<br /></li>
-<li><code>plt.subplot(221)</code> ：在 2×2 格線中選第 1 格（左上），等同 <code>plt.subplot(2, 2, 1)</code> 。<br /></li>
-<li><code>plt.yscale('log')</code> ：將 Y 軸刻度設為對數刻度（還可用 <code>'linear'</code> 、 <code>'symlog'</code> 、 <code>'logit'</code> ）。<br /></li>
-<li><code>plt.grid(True)</code> ：顯示格線。<br /></li>
-<li><code>plt.gca()</code> ：取得目前的 Axes 物件（Get Current Axes），可對其進行更細緻的設定。<br /></li>
+<li><code>plt.figure()</code>：建立新畫布。<br /></li>
+<li><code>plt.subplot(221)</code>：在 2×2 格線中選第 1 格（左上），等同 <code>plt.subplot(2, 2, 1)</code>。<br /></li>
+<li><code>plt.yscale('log')</code>：將 Y 軸刻度設為對數刻度（還可用 <code>'linear'</code>、 <code>'symlog'</code>、 <code>'logit'</code>）。<br /></li>
+<li><code>plt.grid(True)</code>：顯示格線。<br /></li>
+<li><code>plt.gca()</code>：取得目前的 Axes 物件（Get Current Axes），可對其進行更細緻的設定。<br /></li>
 </ul>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> numpy <span class="org-keyword">as</span> np
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> numpy <span class="org-keyword">as</span> np
 <span class="linenr"> 2: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
 <span class="linenr"> 3: </span>
 <span class="linenr"> 4: </span><span class="org-keyword">from</span> matplotlib.ticker <span class="org-keyword">import</span> NullFormatter  <span class="org-comment-delimiter"># </span><span class="org-comment">useful for `logit` scale
@@ -1992,19 +1994,19 @@ Matplotlib 提供的 plt.subplot() 函式能夠方便地在一個視窗中繪製
 <span class="linenr">53: </span></span>plt.subplots_adjust(top<span class="org-operator">=</span>0.92, bottom<span class="org-operator">=</span>0.08, left<span class="org-operator">=</span>0.10, right<span class="org-operator">=</span>0.95, hspace<span class="org-operator">=</span>0.25, wspace<span class="org-operator">=</span>0.35)
 <span class="linenr">54: </span>
 <span class="linenr">55: </span>plt.savefig(<span class="org-string">'images/simpleSubplot.png'</span>, dpi <span class="org-operator">=</span> 300)
-</pre>
+</code></pre>
 </div>
 
 
-<div id="org0eb06da" class="figure">
+<div id="orgd0930cf" class="figure">
 <p><img src="images/simpleSubplot.png" alt="simpleSubplot.png" width="500" /><br />
 </p>
 <p><span class="figure-number">Figure 17: </span>簡單的子圖表</p>
 </div>
 </div>
 </div>
-<div id="outline-container-orgc510767" class="outline-3">
-<h3 id="orgc510767"><span class="section-number-3">11.4.</span> 進階設定</h3>
+<div id="outline-container-org418f97e" class="outline-3">
+<h3 id="org418f97e"><span class="section-number-3">11.4.</span> 進階設定</h3>
 <div class="outline-text-3" id="text-11-4">
 <ul class="org-ul">
 <li><a href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplot.html">官網</a><br /></li>
@@ -2015,38 +2017,38 @@ Matplotlib 提供的 plt.subplot() 函式能夠方便地在一個視窗中繪製
 </div>
 </div>
 </div>
-<div id="outline-container-orgf3c98c7" class="outline-2">
-<h2 id="orgf3c98c7"><span class="section-number-2">12.</span> [課堂練習]實作&#xa0;&#xa0;&#xa0;<span class="tag"><span class="TNFSH">TNFSH</span></span></h2>
+<div id="outline-container-orgd0e43b7" class="outline-2">
+<h2 id="orgd0e43b7"><span class="section-number-2">12.</span> [課堂練習]實作&nbsp;&nbsp;&nbsp<span class="tag"><span class="TNFSH">TNFSH</span></span></h2>
 <div class="outline-text-2" id="text-12">
 </div>
-<div id="outline-container-org83eaafb" class="outline-3">
-<h3 id="org83eaafb"><span class="section-number-3">12.1.</span> 方程式圖形</h3>
+<div id="outline-container-orgf4a918c" class="outline-3">
+<h3 id="orgf4a918c"><span class="section-number-3">12.1.</span> 方程式圖形</h3>
 <div class="outline-text-3" id="text-12-1">
 <p>
 輸入 a, b, c，畫出曲線圖：y=\(ax^2+bx+c\)，參考結果如下:<br />
 </p>
 
-<div id="org7a2cf1a" class="figure">
+<div id="org4faec39" class="figure">
 <p><img src="images/eqcurve.png" alt="eqcurve.png" width="800" /><br />
 </p>
 <p><span class="figure-number">Figure 18: </span>方程式曲線圖</p>
 </div>
 </div>
 </div>
-<div id="outline-container-orgf0e032f" class="outline-3">
-<h3 id="orgf0e032f"><span class="section-number-3">12.2.</span> 成績處理</h3>
+<div id="outline-container-org34b0afb" class="outline-3">
+<h3 id="org34b0afb"><span class="section-number-3">12.2.</span> 成績處理</h3>
 <div class="outline-text-3" id="text-12-2">
 <p>
 請複製底下的程式碼:<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="org-keyword">import</span> numpy <span class="org-keyword">as</span> np
+<pre class="src src-python"><code><span class="org-keyword">import</span> numpy <span class="org-keyword">as</span> np
 <span class="org-variable-name">scores</span> <span class="org-operator">=</span> [[ 26,  53,  49,  72,  38,  14,  95,  49, 100,  77,  30,  23,  50,  47,  45,  44,  52,  10,  72,  11,  61,  91,   8,  39,  70,  74,  40,  45,  86,   9,],
           [ 68, 100,  97,  80,  63,  31, 100,  45,  92, 100,  54,  20,  78,  52,  62,  65,  85,  48,  90,  60, 100, 100,  56,  56,  62, 100,  37,  55,  91,  46,],
           [ 95,  24,  49,  78,  68,  28,  80,  85,  93,  84,  70,  95,  46,  12,  10,  38,   9,  97,  59,  85,  38,  87,  15,  76,  71,  59,  22,  11,  47,  63,],
           [100,  26,  50,  86,  84,  26,  93,  92,  92,  92,  96, 100,  68,  14,  50,  51,  44, 100,  69, 100,  35,  93,  40,  71,  91,  78,  54,  19,  43,  91,],
           [100,  48,  69,  97,  96,  58, 100,  92,  92,  84,  86, 100,  54,  33,  62,  67,  25, 100,  82, 100,  73,  91,  35,  82,  83,  75,  45,  41,  48,  76,]]
-</pre>
+</code></pre>
 </div>
 <p>
 這是一個班級(30名學生)的期中考成績，五科科目名稱: 國文、英文、數學、理化、史地。<br />
@@ -2063,28 +2065,28 @@ Matplotlib 提供的 plt.subplot() 函式能夠方便地在一個視窗中繪製
 </ul>
 
 <p>
-愛心提示: 你最好先把scores這個二維的python list轉換為numpy矩陣，這樣會比較簡單一點&#x2026;..<br />
+愛心提示: 你最好先把scores這個二維的python list轉換為numpy矩陣，這樣會比較簡單一點&hellip;..<br />
 </p>
 
 <p>
 參考結果如下:<br />
 </p>
 
-<div id="org9ff699d" class="figure">
+<div id="org1722c30" class="figure">
 <p><img src="images/matplotlibscores.png" alt="matplotlibscores.png" width="500" /><br />
 </p>
 <p><span class="figure-number">Figure 19: </span>解答範例</p>
 </div>
 </div>
 </div>
-<div id="outline-container-orgbb1741d" class="outline-3">
-<h3 id="orgbb1741d"><span class="section-number-3">12.3.</span> 盒鬚圖 (Boxplot)</h3>
+<div id="outline-container-org8c8e533" class="outline-3">
+<h3 id="org8c8e533"><span class="section-number-3">12.3.</span> 盒鬚圖 (Boxplot)</h3>
 <div class="outline-text-3" id="text-12-3">
 <p>
-<b>請自行上網搜尋學習資源</b> ，<a href="images/scores.csv">下載這個檔案</a>，畫出以下圖形(提示: Google 關鍵字 matplotlib, boxplot)<br />
+<b>請自行上網搜尋學習資源</b>，<a href="images/scores.csv">下載這個檔案</a>，畫出以下圖形(提示: Google 關鍵字 matplotlib, boxplot)<br />
 </p>
 
-<div id="org088633a" class="figure">
+<div id="org6cc669c" class="figure">
 <p><img src="images/npbox.png" alt="npbox.png" width="500" /><br />
 </p>
 <p><span class="figure-number">Figure 20: </span>各科成績盒鬚圖</p>
@@ -2092,15 +2094,15 @@ Matplotlib 提供的 plt.subplot() 函式能夠方便地在一個視窗中繪製
 </div>
 </div>
 </div>
-<div id="outline-container-org595a3ff" class="outline-2">
-<h2 id="org595a3ff"><span class="section-number-2">13.</span> 其他視覺化模組</h2>
+<div id="outline-container-org45b8530" class="outline-2">
+<h2 id="org45b8530"><span class="section-number-2">13.</span> 其他視覺化模組</h2>
 <div class="outline-text-2" id="text-13">
 </div>
-<div id="outline-container-org04c708d" class="outline-3">
-<h3 id="org04c708d"><span class="section-number-3">13.1.</span> pylab</h3>
+<div id="outline-container-org08f5904" class="outline-3">
+<h3 id="org08f5904"><span class="section-number-3">13.1.</span> pylab</h3>
 <div class="outline-text-3" id="text-13-1">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> numpy <span class="org-keyword">as</span> np
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> numpy <span class="org-keyword">as</span> np
 <span class="linenr"> 2: </span><span class="org-keyword">import</span> pylab <span class="org-keyword">as</span> pl
 <span class="linenr"> 3: </span>
 <span class="linenr"> 4: </span><span class="org-variable-name">x</span> <span class="org-operator">=</span> np.arange(0.0, 2.0<span class="org-operator">*</span>np.pi, 0.01)
@@ -2113,7 +2115,7 @@ Matplotlib 提供的 plt.subplot() 函式能夠方便地在一個視窗中繪製
 <span class="linenr">11: </span>pl.ylabel(<span class="org-string">'y'</span>)
 <span class="linenr">12: </span>pl.title(<span class="org-string">'sin'</span>)
 <span class="linenr">13: </span>pl.savefig(<span class="org-string">"images/sinPlot.png"</span>)
-</pre>
+</code></pre>
 </div>
 
 <pre class="example">
@@ -2121,27 +2123,26 @@ x: [0.   0.01 0.02 0.03 0.04]
 y: [0.         0.00999983 0.01999867 0.0299955  0.03998933]
 </pre>
 
-
-<div id="org34a9dd1" class="figure">
+<div id="org2133d45" class="figure">
 <p><img src="images/sinPlot.png" alt="sinPlot.png" /><br />
 </p>
 <p><span class="figure-number">Figure 21: </span>sinPlot</p>
 </div>
 </div>
 </div>
-<div id="outline-container-org8a2977e" class="outline-3">
-<h3 id="org8a2977e"><span class="section-number-3">13.2.</span> Bokeh</h3>
+<div id="outline-container-org2a36bda" class="outline-3">
+<h3 id="org2a36bda"><span class="section-number-3">13.2.</span> Bokeh</h3>
 <div class="outline-text-3" id="text-13-2">
 <ul class="org-ul">
 <li>這是一個互動式視覺化模組，可以產生 HTML 檔案來顯示圖形。<br /></li>
 <li>這裡只示範最簡單的範例，更多功能請參考官網<a href="https://docs.bokeh.org/en/latest/">Bokeh Documentation</a><br /></li>
 </ul>
 </div>
-<div id="outline-container-orga169d9d" class="outline-4">
-<h4 id="orga169d9d"><span class="section-number-4">13.2.1.</span> 簡單範例</h4>
+<div id="outline-container-orgfbc8599" class="outline-4">
+<h4 id="orgfbc8599"><span class="section-number-4">13.2.1.</span> 簡單範例</h4>
 <div class="outline-text-4" id="text-13-2-1">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> numpy <span class="org-keyword">as</span> np
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> numpy <span class="org-keyword">as</span> np
 <span class="linenr"> 2: </span><span class="org-keyword">from</span> bokeh.plotting <span class="org-keyword">import</span> figure, show
 <span class="linenr"> 3: </span><span class="org-keyword">from</span> bokeh.io <span class="org-keyword">import</span> output_file, save
 <span class="linenr"> 4: </span>
@@ -2170,7 +2171,7 @@ y: [0.         0.00999983 0.01999867 0.0299955  0.03998933]
 <span class="linenr">27: </span>         fill_alpha<span class="org-operator">=</span>0.6, line_color<span class="org-operator">=</span><span class="org-constant">None</span>)
 <span class="linenr">28: </span>show(p) <span class="org-comment-delimiter"># </span><span class="org-comment">for PyCharm IDE
 <span class="linenr">29: </span></span>save(p) <span class="org-comment-delimiter">#</span><span class="org-comment">&#23384;&#27284;</span>
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -2179,19 +2180,19 @@ y: [0.         0.00999983 0.01999867 0.0299955  0.03998933]
 </div>
 </div>
 </div>
-<div id="outline-container-org7864aab" class="outline-3">
-<h3 id="org7864aab"><span class="section-number-3">13.3.</span> seaborn</h3>
+<div id="outline-container-org37dfe40" class="outline-3">
+<h3 id="org37dfe40"><span class="section-number-3">13.3.</span> seaborn</h3>
 <div class="outline-text-3" id="text-13-3">
 <ul class="org-ul">
 <li>這是一個基於 Matplotlib 的高階視覺化模組，提供更簡單的 API 來創建美觀的統計圖表。<br /></li>
 <li>更多功能請參考官網<a href="https://seaborn.pydata.org/">https://seaborn.pydata.org/</a><br /></li>
 </ul>
 </div>
-<div id="outline-container-org65ee64e" class="outline-4">
-<h4 id="org65ee64e"><span class="section-number-4">13.3.1.</span> 簡單範例</h4>
+<div id="outline-container-org2faa648" class="outline-4">
+<h4 id="org2faa648"><span class="section-number-4">13.3.1.</span> 簡單範例</h4>
 <div class="outline-text-4" id="text-13-3-1">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> seaborn <span class="org-keyword">as</span> sns
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> seaborn <span class="org-keyword">as</span> sns
 <span class="linenr"> 2: </span>sns.set_theme(style<span class="org-operator">=</span><span class="org-string">"ticks"</span>)  <span class="org-comment-delimiter"># </span><span class="org-comment">&#35387;&#65306;seaborn 0.13 &#36215; sns.set() &#20677;&#28858; set_theme() &#30340;&#21029;&#21517;&#65292;&#24314;&#35696;&#25913;&#29992; set_theme()
 <span class="linenr"> 3: </span></span>
 <span class="linenr"> 4: </span><span class="org-comment-delimiter">#</span><span class="org-comment">Load the example dataset for Anscombe's quartet
@@ -2203,11 +2204,11 @@ y: [0.         0.00999983 0.01999867 0.0299955  0.03998933]
 <span class="linenr">10: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
 <span class="linenr">11: </span><span class="org-comment-delimiter">#</span><span class="org-comment">sns.sns_plot.savefig("images/seabornPlot.png")
 <span class="linenr">12: </span></span>plt.savefig(<span class="org-string">"images/seabornPlot.png"</span>)
-</pre>
+</code></pre>
 </div>
 
 
-<div id="org89e36bf" class="figure">
+<div id="org99a236a" class="figure">
 <p><img src="images/seabornPlot.png" alt="seabornPlot.png" width="500" /><br />
 </p>
 <p><span class="figure-number">Figure 22: </span>seabornPlot</p>
@@ -2215,19 +2216,19 @@ y: [0.         0.00999983 0.01999867 0.0299955  0.03998933]
 </div>
 </div>
 </div>
-<div id="outline-container-orgf253f98" class="outline-3">
-<h3 id="orgf253f98"><span class="section-number-3">13.4.</span> Altair</h3>
+<div id="outline-container-org2d00f9e" class="outline-3">
+<h3 id="org2d00f9e"><span class="section-number-3">13.4.</span> Altair</h3>
 <div class="outline-text-3" id="text-13-4">
 <ul class="org-ul">
 <li>Altair 是一個基於宣告式語法的 Python 視覺化庫，使用 Vega 和 Vega-Lite 作為後端，適合用於創建交互式圖表。<br /></li>
 <li>更多功能請參考官網<a href="https://altair-viz.github.io/">https://altair-viz.github.io/</a><br /></li>
 </ul>
 </div>
-<div id="outline-container-org50204ff" class="outline-4">
-<h4 id="org50204ff"><span class="section-number-4">13.4.1.</span> 簡單範例</h4>
+<div id="outline-container-orgc1bcac4" class="outline-4">
+<h4 id="orgc1bcac4"><span class="section-number-4">13.4.1.</span> 簡單範例</h4>
 <div class="outline-text-4" id="text-13-4-1">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> altair <span class="org-keyword">as</span> alt
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> altair <span class="org-keyword">as</span> alt
 <span class="linenr"> 2: </span><span class="org-keyword">from</span> vega_datasets <span class="org-keyword">import</span> data
 <span class="linenr"> 3: </span>
 <span class="linenr"> 4: </span><span class="org-variable-name">cars</span> <span class="org-operator">=</span> data.cars()
@@ -2245,7 +2246,7 @@ y: [0.         0.00999983 0.01999867 0.0299955  0.03998933]
 <span class="linenr">16: </span>
 <span class="linenr">17: </span><span class="org-comment-delimiter"># </span><span class="org-comment">&#23384;&#25104; HTML
 <span class="linenr">18: </span></span>chart.save(<span class="org-string">'altairPlot.html'</span>)
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -2268,8 +2269,7 @@ y: [0.         0.00999983 0.01999867 0.0299955  0.03998933]
 </div></div>
 <div id="postamble" class="status">
 <p class="author">Author: <a href="https://letranger.github.io/" rel="author">顏永進</a></p>
-<p class="date">Created: 2026-09-01 二 20:01</p>
-<p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
+<p class="date">Created: 2026-12-08 Tue 20:21</p>
 </div>
 </body>
 </html>

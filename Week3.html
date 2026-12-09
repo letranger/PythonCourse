@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="zh-TW" xml:lang="zh-TW">
 <head>
-<!-- 2026-12-08 Tue 12:19 -->
+<!-- 2026-12-09 Wed 08:28 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Vibe Coding 第 3 週：用 Codex 開發、除錯、加任務</title>
@@ -196,6 +196,9 @@
 </style>
 <link rel="stylesheet" type="text/css" href="../css/muse.css" />
 <script src="../css/copy_code.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4EJ3V5BG0Z"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-4EJ3V5BG0Z', {cookie_domain: 'none'});</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "19668562332a4a18914824d1dca86d07"}'></script>
 </head>
 <body>
 <div id="content" class="content">
@@ -207,64 +210,64 @@
 <h2>&#30446;&#37636;</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org4cf3684">1. 一、今天的目標</a></li>
-<li><a href="#org5b739d3">2. 二、回到上週的 repo</a>
+<li><a href="#org7004b1f">1. 一、今天的目標</a></li>
+<li><a href="#orgff2120e">2. 二、回到上週的 repo</a>
 <ul>
-<li><a href="#org1da4999">2.1. 重新登入、拉最新版（約 5 分鐘）</a></li>
-<li><a href="#orgffff917">2.2. 今天每一輪誰當什麼</a></li>
+<li><a href="#orgbda1cbf">2.1. 重新登入、拉最新版（約 5 分鐘）</a></li>
+<li><a href="#org14261d7">2.2. 今天每一輪誰當什麼</a></li>
 </ul>
 </li>
-<li><a href="#orge8052bd">3. 三、第 2 輪：開發</a>
+<li><a href="#org22f89e7">3. 三、第 2 輪：開發</a>
 <ul>
-<li><a href="#orgbc8bef9">3.1. ① PM：決定這輪做哪一條</a></li>
-<li><a href="#org7ed291e">3.2. ② 開發者：叫 Codex 做這一條</a></li>
-<li><a href="#org9c1ddcf">3.3. ③ QA：照驗收條件試，再亂試三種</a></li>
+<li><a href="#org1eb1273">3.1. ① PM：決定這輪做哪一條</a></li>
+<li><a href="#orge9fc21d">3.2. ② 開發者：叫 Codex 做這一條</a></li>
+<li><a href="#orgf26e839">3.3. ③ QA：照驗收條件試，再亂試三種</a></li>
 </ul>
 </li>
-<li><a href="#orge0ce3b6">4. 四、第 3 輪：除錯</a>
+<li><a href="#org77a4e70">4. 四、第 3 輪：除錯</a>
 <ul>
-<li><a href="#org98b0e5f">4.1. 為什麼要專門花一輪修 bug</a></li>
-<li><a href="#org49e5f6a">4.2. ① PM：標出這輪要修哪一個</a></li>
-<li><a href="#orgd561bc9">4.3. ② 開發者：把 bug 交給 Codex</a></li>
-<li><a href="#org0789cb1">4.4. ③ QA：複驗</a></li>
-<li><a href="#org6083517">4.5. 這一輪沒有 bug 可以修？</a></li>
+<li><a href="#org7375572">4.1. 為什麼要專門花一輪修 bug</a></li>
+<li><a href="#org1df376d">4.2. ① PM：標出這輪要修哪一個</a></li>
+<li><a href="#org5953d7b">4.3. ② 開發者：把 bug 交給 Codex</a></li>
+<li><a href="#org0009f27">4.4. ③ QA：複驗</a></li>
+<li><a href="#org17355bd">4.5. 這一輪沒有 bug 可以修？</a></li>
 </ul>
 </li>
-<li><a href="#org632fa3a">5. 五、第 4 輪：新增任務，再開發</a>
+<li><a href="#org47d6a72">5. 五、第 4 輪：新增任務，再開發</a>
 <ul>
-<li><a href="#orgfcd9ced">5.1. 規則：新需求一律先經過 PM</a></li>
-<li><a href="#org73fb18f">5.2. ① PM：把新需求寫進規格和任務</a></li>
-<li><a href="#org626b752">5.3. ② 開發者：做新任務</a></li>
-<li><a href="#org0990f61">5.4. ③ QA：驗新任務，也驗舊功能</a></li>
+<li><a href="#org2235b61">5.1. 規則：新需求一律先經過 PM</a></li>
+<li><a href="#org8364158">5.2. ① PM：把新需求寫進規格和任務</a></li>
+<li><a href="#orgd744a5e">5.3. ② 開發者：做新任務</a></li>
+<li><a href="#orgbfa7a7a">5.4. ③ QA：驗新任務，也驗舊功能</a></li>
 </ul>
 </li>
-<li><a href="#org9438656">6. 六、第 5 輪：除錯</a>
+<li><a href="#org76fbe75">6. 六、第 5 輪：除錯</a>
 <ul>
-<li><a href="#org7d7ebfb">6.1. 時間到：收尾</a></li>
+<li><a href="#org9c797e2">6.1. 時間到：收尾</a></li>
 </ul>
 </li>
-<li><a href="#org5b9fe41">7. 七、交叉驗收（15 分鐘）</a>
+<li><a href="#org041bd45">7. 七、交叉驗收（15 分鐘）</a>
 <ul>
-<li><a href="#org099c4f1">7.1. 規則</a></li>
-<li><a href="#orgda51bb6">7.2. 流程</a></li>
-<li><a href="#org0ee57b7">7.3. 驗收時組內怎麼分</a></li>
-<li><a href="#orga43f15b">7.4. 驗收表</a></li>
-<li><a href="#orgf3edc96">7.5. 收尾：把回饋推進自己的 repo</a></li>
+<li><a href="#orgbb1fbb9">7.1. 規則</a></li>
+<li><a href="#orgf1d6d7d">7.2. 流程</a></li>
+<li><a href="#org78b5ba3">7.3. 驗收時組內怎麼分</a></li>
+<li><a href="#orgbaf4472">7.4. 驗收表</a></li>
+<li><a href="#org14b5184">7.5. 收尾：把回饋推進自己的 repo</a></li>
 </ul>
 </li>
-<li><a href="#org7541858">8. 八、回顧：兩個版本差在哪</a>
+<li><a href="#org861814e">8. 八、回顧：兩個版本差在哪</a>
 <ul>
-<li><a href="#orgbfb14f7">8.1. 回到 Padlet</a></li>
-<li><a href="#org911db1b">8.2. 四個問題（每組 1 分鐘）</a></li>
-<li><a href="#org9d36f55">8.3. 帶走一句話</a></li>
+<li><a href="#org059680d">8.1. 回到 Padlet</a></li>
+<li><a href="#org6b864e1">8.2. 四個問題（每組 1 分鐘）</a></li>
+<li><a href="#orgca9d69e">8.3. 帶走一句話</a></li>
 </ul>
 </li>
-<li><a href="#org0eacd13">9. 九、繳交與登出</a></li>
+<li><a href="#org8225026">9. 九、繳交與登出</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org4cf3684" class="outline-2">
-<h2 id="org4cf3684"><span class="section-number-2">1.</span> 一、今天的目標</h2>
+<div id="outline-container-org7004b1f" class="outline-2">
+<h2 id="org7004b1f"><span class="section-number-2">1.</span> 一、今天的目標</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 上週大家照規格開了工：SPEC.md、TASKS.md 都有了，第 1 輪做完了 T1，網站也上線了。
@@ -273,7 +276,7 @@
 </p>
 
 
-<div id="orgef2bab4" class="figure">
+<div id="org95a3592" class="figure">
 <p><img src="images/week3-loop.png" alt="week3-loop.png" width="900" />
 </p>
 </div>
@@ -327,7 +330,7 @@
 </p>
 
 
-<div id="org8925536" class="figure">
+<div id="orgc47672e" class="figure">
 <p><img src="images/week2-round.png" alt="week2-round.png" width="800" />
 </p>
 </div>
@@ -337,12 +340,12 @@
 </p>
 </div>
 </div>
-<div id="outline-container-org5b739d3" class="outline-2">
-<h2 id="org5b739d3"><span class="section-number-2">2.</span> 二、回到上週的 repo</h2>
+<div id="outline-container-orgff2120e" class="outline-2">
+<h2 id="orgff2120e"><span class="section-number-2">2.</span> 二、回到上週的 repo</h2>
 <div class="outline-text-2" id="text-2">
 </div>
-<div id="outline-container-org1da4999" class="outline-3">
-<h3 id="org1da4999"><span class="section-number-3">2.1.</span> 重新登入、拉最新版（約 5 分鐘）</h3>
+<div id="outline-container-orgbda1cbf" class="outline-3">
+<h3 id="orgbda1cbf"><span class="section-number-3">2.1.</span> 重新登入、拉最新版（約 5 分鐘）</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 <b>1. 重新登入</b>（單獨執行這一行，等它說登入成功）
@@ -376,8 +379,8 @@
 </p>
 </div>
 </div>
-<div id="outline-container-orgffff917" class="outline-3">
-<h3 id="orgffff917"><span class="section-number-3">2.2.</span> 今天每一輪誰當什麼</h3>
+<div id="outline-container-org14261d7" class="outline-3">
+<h3 id="org14261d7"><span class="section-number-3">2.2.</span> 今天每一輪誰當什麼</h3>
 <div class="outline-text-3" id="text-2-2">
 <p>
 上週第 1 輪是 A＝PM、B＝開發者、C＝QA。今天從第 2 輪開始，每輪往下換：
@@ -443,15 +446,15 @@
 </div>
 </div>
 </div>
-<div id="outline-container-orge8052bd" class="outline-2">
-<h2 id="orge8052bd"><span class="section-number-2">3.</span> 三、第 2 輪：開發</h2>
+<div id="outline-container-org22f89e7" class="outline-2">
+<h2 id="org22f89e7"><span class="section-number-2">3.</span> 三、第 2 輪：開發</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 這一輪做 TASKS.md 的下一條任務。
 </p>
 </div>
-<div id="outline-container-orgbc8bef9" class="outline-3">
-<h3 id="orgbc8bef9"><span class="section-number-3">3.1.</span> ① PM：決定這輪做哪一條</h3>
+<div id="outline-container-org1eb1273" class="outline-3">
+<h3 id="org1eb1273"><span class="section-number-3">3.1.</span> ① PM：決定這輪做哪一條</h3>
 <div class="outline-text-3" id="text-3-1">
 <ol class="org-ol">
 <li><code>git pull</code>，在 PyCharm 點開 BUGS.md，看上週 T1 的結果。</li>
@@ -476,8 +479,8 @@
 </p>
 </div>
 </div>
-<div id="outline-container-org7ed291e" class="outline-3">
-<h3 id="org7ed291e"><span class="section-number-3">3.2.</span> ② 開發者：叫 Codex 做這一條</h3>
+<div id="outline-container-orge9fc21d" class="outline-3">
+<h3 id="orge9fc21d"><span class="section-number-3">3.2.</span> ② 開發者：叫 Codex 做這一條</h3>
 <div class="outline-text-3" id="text-3-2">
 <p>
 在 PyCharm 的 Terminal 輸入 <code>codex</code> 啟動，照下面一步一步說：
@@ -486,14 +489,14 @@
 <p>
 <b>步驟 1：拉最新版</b>
 </p>
-<pre class="example" id="org6121a5d">
+<pre class="example" id="orga20fdc6">
 你　　：先 git pull
 </pre>
 
 <p>
 <b>步驟 2：做這輪的任務</b>
 </p>
-<pre class="example" id="orgb65240a">
+<pre class="example" id="orgf8db34a">
 你　　：讀 SPEC.md 和 AGENTS.md，完成 TASKS.md 裡「▶ 這輪做」的那一條
 Codex ：（讀檔，問可不可以修改 app.py）→ 看一眼它要改什麼，同意
 </pre>
@@ -501,7 +504,7 @@ Codex ：（讀檔，問可不可以修改 app.py）→ 看一眼它要改什麼
 <p>
 <b>步驟 3：問清楚它做了什麼</b>
 </p>
-<pre class="example" id="orgaef12c3">
+<pre class="example" id="org5663558">
 你　　：用三句話告訴我：你改了哪些檔案、做了什麼、我要怎麼試
 </pre>
 <p>
@@ -522,7 +525,7 @@ Codex ：（讀檔，問可不可以修改 app.py）→ 看一眼它要改什麼
 <p>
 <b>步驟 5：推上去</b>
 </p>
-<pre class="example" id="orgf4cccc2">
+<pre class="example" id="org3050530">
 你　　：commit，訊息寫「T2 完成：送出後表格多一筆」，然後 push
 </pre>
 <p>
@@ -530,8 +533,8 @@ Codex ：（讀檔，問可不可以修改 app.py）→ 看一眼它要改什麼
 </p>
 </div>
 </div>
-<div id="outline-container-org9c1ddcf" class="outline-3">
-<h3 id="org9c1ddcf"><span class="section-number-3">3.3.</span> ③ QA：照驗收條件試，再亂試三種</h3>
+<div id="outline-container-orgf26e839" class="outline-3">
+<h3 id="orgf26e839"><span class="section-number-3">3.3.</span> ③ QA：照驗收條件試，再亂試三種</h3>
 <div class="outline-text-3" id="text-3-3">
 <p>
 <b>全程不點開 app.py</b>。
@@ -559,15 +562,15 @@ Codex ：（讀檔，問可不可以修改 app.py）→ 看一眼它要改什麼
 </div>
 </div>
 </div>
-<div id="outline-container-orge0ce3b6" class="outline-2">
-<h2 id="orge0ce3b6"><span class="section-number-2">4.</span> 四、第 3 輪：除錯</h2>
+<div id="outline-container-org77a4e70" class="outline-2">
+<h2 id="org77a4e70"><span class="section-number-2">4.</span> 四、第 3 輪：除錯</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 QA 找到問題了，這一輪不做新功能， <b>只修 bug</b>。
 </p>
 </div>
-<div id="outline-container-org98b0e5f" class="outline-3">
-<h3 id="org98b0e5f"><span class="section-number-3">4.1.</span> 為什麼要專門花一輪修 bug</h3>
+<div id="outline-container-org7375572" class="outline-3">
+<h3 id="org7375572"><span class="section-number-3">4.1.</span> 為什麼要專門花一輪修 bug</h3>
 <div class="outline-text-3" id="text-4-1">
 <ul class="org-ul">
 <li>帶著 bug 往下做，新功能會蓋在壞掉的地方上面，之後更難找。</li>
@@ -575,8 +578,8 @@ QA 找到問題了，這一輪不做新功能， <b>只修 bug</b>。
 </ul>
 </div>
 </div>
-<div id="outline-container-org49e5f6a" class="outline-3">
-<h3 id="org49e5f6a"><span class="section-number-3">4.2.</span> ① PM：標出這輪要修哪一個</h3>
+<div id="outline-container-org1df376d" class="outline-3">
+<h3 id="org1df376d"><span class="section-number-3">4.2.</span> ① PM：標出這輪要修哪一個</h3>
 <div class="outline-text-3" id="text-4-2">
 <ol class="org-ol">
 <li><code>git pull</code>，看 BUGS.md 最下面那一段。</li>
@@ -593,10 +596,10 @@ QA 找到問題了，這一輪不做新功能， <b>只修 bug</b>。
 </ol>
 </div>
 </div>
-<div id="outline-container-orgd561bc9" class="outline-3">
-<h3 id="orgd561bc9"><span class="section-number-3">4.3.</span> ② 開發者：把 bug 交給 Codex</h3>
+<div id="outline-container-org5953d7b" class="outline-3">
+<h3 id="org5953d7b"><span class="section-number-3">4.3.</span> ② 開發者：把 bug 交給 Codex</h3>
 <div class="outline-text-3" id="text-4-3">
-<pre class="example" id="org19c15a8">
+<pre class="example" id="orgaf71625">
 你　　：先 git pull
 你　　：讀 BUGS.md 的 B1，修好它。只改跟 B1 有關的地方，其他不要動
 你　　：用三句話告訴我：為什麼會有這個 bug、你改了什麼、我要怎麼確認修好了
@@ -697,8 +700,8 @@ QA 找到問題了，這一輪不做新功能， <b>只修 bug</b>。
 </p>
 </div>
 </div>
-<div id="outline-container-org0789cb1" class="outline-3">
-<h3 id="org0789cb1"><span class="section-number-3">4.4.</span> ③ QA：複驗</h3>
+<div id="outline-container-org0009f27" class="outline-3">
+<h3 id="org0009f27"><span class="section-number-3">4.4.</span> ③ QA：複驗</h3>
 <div class="outline-text-3" id="text-4-4">
 <ul class="org-ul">
 <li>照 B1 的「我做了什麼」 <b>一模一樣再做一次</b>。</li>
@@ -715,8 +718,8 @@ QA 找到問題了，這一輪不做新功能， <b>只修 bug</b>。
 </div>
 </div>
 </div>
-<div id="outline-container-org6083517" class="outline-3">
-<h3 id="org6083517"><span class="section-number-3">4.5.</span> 這一輪沒有 bug 可以修？</h3>
+<div id="outline-container-org17355bd" class="outline-3">
+<h3 id="org17355bd"><span class="section-number-3">4.5.</span> 這一輪沒有 bug 可以修？</h3>
 <div class="outline-text-3" id="text-4-5">
 <ul class="org-ul">
 <li>先確認 QA 真的亂試過三種；再跑一次第 1 週 QA 題庫的 A1～A6。</li>
@@ -725,15 +728,15 @@ QA 找到問題了，這一輪不做新功能， <b>只修 bug</b>。
 </div>
 </div>
 </div>
-<div id="outline-container-org632fa3a" class="outline-2">
-<h2 id="org632fa3a"><span class="section-number-2">5.</span> 五、第 4 輪：新增任務，再開發</h2>
+<div id="outline-container-org47d6a72" class="outline-2">
+<h2 id="org47d6a72"><span class="section-number-2">5.</span> 五、第 4 輪：新增任務，再開發</h2>
 <div class="outline-text-2" id="text-5">
 <p>
 做到這裡，大家通常會冒出新點子：「可不可以加一個⋯⋯」。這一輪練習 <b>規格變了怎麼辦</b>。
 </p>
 </div>
-<div id="outline-container-orgfcd9ced" class="outline-3">
-<h3 id="orgfcd9ced"><span class="section-number-3">5.1.</span> 規則：新需求一律先經過 PM</h3>
+<div id="outline-container-org2235b61" class="outline-3">
+<h3 id="org2235b61"><span class="section-number-3">5.1.</span> 規則：新需求一律先經過 PM</h3>
 <div class="outline-text-3" id="text-5-1">
 <p>
 開發者 <b>不能</b> 直接跟 Codex 說「順便加一個刪除按鈕」。原因：
@@ -744,8 +747,8 @@ QA 找到問題了，這一輪不做新功能， <b>只修 bug</b>。
 </ul>
 </div>
 </div>
-<div id="outline-container-org73fb18f" class="outline-3">
-<h3 id="org73fb18f"><span class="section-number-3">5.2.</span> ① PM：把新需求寫進規格和任務</h3>
+<div id="outline-container-org8364158" class="outline-3">
+<h3 id="org8364158"><span class="section-number-3">5.2.</span> ① PM：把新需求寫進規格和任務</h3>
 <div class="outline-text-3" id="text-5-2">
 <ol class="org-ol">
 <li><b>全組先問一句：這是必要的嗎？</b> 從下面三個來源挑 <b>一個</b> 最值得做的：
@@ -794,8 +797,8 @@ QA 找到問題了，這一輪不做新功能， <b>只修 bug</b>。
 </p>
 </div>
 </div>
-<div id="outline-container-org626b752" class="outline-3">
-<h3 id="org626b752"><span class="section-number-3">5.3.</span> ② 開發者：做新任務</h3>
+<div id="outline-container-orgd744a5e" class="outline-3">
+<h3 id="orgd744a5e"><span class="section-number-3">5.3.</span> ② 開發者：做新任務</h3>
 <div class="outline-text-3" id="text-5-3">
 <p>
 和第三章一樣的五個步驟：拉 → 叫 Codex 做「▶ 這輪做」那一條 → 問清楚做了什麼 → 自己跑一次 → 推。
@@ -804,7 +807,7 @@ QA 找到問題了，這一輪不做新功能， <b>只修 bug</b>。
 <p>
 多注意一件事：新功能常常會動到舊的程式。請 Codex 回報時多說一句：
 </p>
-<pre class="example" id="orgc264851">
+<pre class="example" id="orgdcd84e5">
 你　　：這次的修改有沒有動到之前已經完成的功能？有的話是哪些
 </pre>
 <p>
@@ -812,8 +815,8 @@ QA 找到問題了，這一輪不做新功能， <b>只修 bug</b>。
 </p>
 </div>
 </div>
-<div id="outline-container-org0990f61" class="outline-3">
-<h3 id="org0990f61"><span class="section-number-3">5.4.</span> ③ QA：驗新任務，也驗舊功能</h3>
+<div id="outline-container-orgbfa7a7a" class="outline-3">
+<h3 id="orgbfa7a7a"><span class="section-number-3">5.4.</span> ③ QA：驗新任務，也驗舊功能</h3>
 <div class="outline-text-3" id="text-5-4">
 <ul class="org-ul">
 <li>照 T5 的驗收條件試，再亂試三種（例如：刪到一筆都不剩、連按兩次刪除）。</li>
@@ -823,8 +826,8 @@ QA 找到問題了，這一輪不做新功能， <b>只修 bug</b>。
 </div>
 </div>
 </div>
-<div id="outline-container-org9438656" class="outline-2">
-<h2 id="org9438656"><span class="section-number-2">6.</span> 六、第 5 輪：除錯</h2>
+<div id="outline-container-org76fbe75" class="outline-2">
+<h2 id="org76fbe75"><span class="section-number-2">6.</span> 六、第 5 輪：除錯</h2>
 <div class="outline-text-2" id="text-6">
 <p>
 新任務也會有 bug。做法和第四章完全一樣：
@@ -839,8 +842,8 @@ QA 找到問題了，這一輪不做新功能， <b>只修 bug</b>。
 沒有 bug 的組，繼續做 TASKS.md 裡還沒做的任務。
 </p>
 </div>
-<div id="outline-container-org7d7ebfb" class="outline-3">
-<h3 id="org7d7ebfb"><span class="section-number-3">6.1.</span> 時間到：收尾</h3>
+<div id="outline-container-org9c797e2" class="outline-3">
+<h3 id="org9c797e2"><span class="section-number-3">6.1.</span> 時間到：收尾</h3>
 <div class="outline-text-3" id="text-6-1">
 <p>
 第 2 節 <b>18 分</b> 一到，不管做到哪裡都停下來，準備交叉驗收：
@@ -853,12 +856,12 @@ QA 找到問題了，這一輪不做新功能， <b>只修 bug</b>。
 </div>
 </div>
 </div>
-<div id="outline-container-org5b9fe41" class="outline-2">
-<h2 id="org5b9fe41"><span class="section-number-2">7.</span> 七、交叉驗收（15 分鐘）</h2>
+<div id="outline-container-org041bd45" class="outline-2">
+<h2 id="org041bd45"><span class="section-number-2">7.</span> 七、交叉驗收（15 分鐘）</h2>
 <div class="outline-text-2" id="text-7">
 </div>
-<div id="outline-container-org099c4f1" class="outline-3">
-<h3 id="org099c4f1"><span class="section-number-3">7.1.</span> 規則</h3>
+<div id="outline-container-orgbb1fbb9" class="outline-3">
+<h3 id="orgbb1fbb9"><span class="section-number-3">7.1.</span> 規則</h3>
 <div class="outline-text-3" id="text-7-1">
 <p>
 兩組互測（老師配對），只拿對方的 <b>SPEC.md</b> 和 <b>App 網址</b>：
@@ -869,8 +872,8 @@ QA 找到問題了，這一輪不做新功能， <b>只修 bug</b>。
 </ul>
 </div>
 </div>
-<div id="outline-container-orgda51bb6" class="outline-3">
-<h3 id="orgda51bb6"><span class="section-number-3">7.2.</span> 流程</h3>
+<div id="outline-container-orgf1d6d7d" class="outline-3">
+<h3 id="orgf1d6d7d"><span class="section-number-3">7.2.</span> 流程</h3>
 <div class="outline-text-3" id="text-7-2">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
@@ -917,8 +920,8 @@ QA 找到問題了，這一輪不做新功能， <b>只修 bug</b>。
 </table>
 </div>
 </div>
-<div id="outline-container-org0ee57b7" class="outline-3">
-<h3 id="org0ee57b7"><span class="section-number-3">7.3.</span> 驗收時組內怎麼分</h3>
+<div id="outline-container-org78b5ba3" class="outline-3">
+<h3 id="org78b5ba3"><span class="section-number-3">7.3.</span> 驗收時組內怎麼分</h3>
 <div class="outline-text-3" id="text-7-3">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
@@ -962,8 +965,8 @@ QA 找到問題了，這一輪不做新功能， <b>只修 bug</b>。
 </p>
 </div>
 </div>
-<div id="outline-container-orga43f15b" class="outline-3">
-<h3 id="orga43f15b"><span class="section-number-3">7.4.</span> 驗收表</h3>
+<div id="outline-container-orgbaf4472" class="outline-3">
+<h3 id="orgbaf4472"><span class="section-number-3">7.4.</span> 驗收表</h3>
 <div class="outline-text-3" id="text-7-4">
 <p>
 受測組：＿＿＿＿　驗收組：＿＿＿＿
@@ -1074,8 +1077,8 @@ QA 找到問題了，這一輪不做新功能， <b>只修 bug</b>。
 </p>
 </div>
 </div>
-<div id="outline-container-orgf3edc96" class="outline-3">
-<h3 id="orgf3edc96"><span class="section-number-3">7.5.</span> 收尾：把回饋推進自己的 repo</h3>
+<div id="outline-container-org14b5184" class="outline-3">
+<h3 id="org14b5184"><span class="section-number-3">7.5.</span> 收尾：把回饋推進自己的 repo</h3>
 <div class="outline-text-3" id="text-7-5">
 <p>
 聽完對方的回饋，被測組（你們自己）：
@@ -1100,12 +1103,12 @@ QA 找到問題了，這一輪不做新功能， <b>只修 bug</b>。
 </div>
 </div>
 </div>
-<div id="outline-container-org7541858" class="outline-2">
-<h2 id="org7541858"><span class="section-number-2">8.</span> 八、回顧：兩個版本差在哪</h2>
+<div id="outline-container-org861814e" class="outline-2">
+<h2 id="org861814e"><span class="section-number-2">8.</span> 八、回顧：兩個版本差在哪</h2>
 <div class="outline-text-2" id="text-8">
 </div>
-<div id="outline-container-orgbfb14f7" class="outline-3">
-<h3 id="orgbfb14f7"><span class="section-number-3">8.1.</span> 回到 Padlet</h3>
+<div id="outline-container-org059680d" class="outline-3">
+<h3 id="org059680d"><span class="section-number-3">8.1.</span> 回到 Padlet</h3>
 <div class="outline-text-3" id="text-8-1">
 <p>
 打開 Padlet 最右邊新的一欄「🔁 Codex 版還有這個問題嗎？」，各組貼一張：
@@ -1116,8 +1119,8 @@ QA 找到問題了，這一輪不做新功能， <b>只修 bug</b>。
 </ul>
 </div>
 </div>
-<div id="outline-container-org911db1b" class="outline-3">
-<h3 id="org911db1b"><span class="section-number-3">8.2.</span> 四個問題（每組 1 分鐘）</h3>
+<div id="outline-container-org6b864e1" class="outline-3">
+<h3 id="org6b864e1"><span class="section-number-3">8.2.</span> 四個問題（每組 1 分鐘）</h3>
 <div class="outline-text-3" id="text-8-2">
 <ol class="org-ol">
 <li>跟 ChatGPT 版相比，這次哪裡不一樣？</li>
@@ -1127,8 +1130,8 @@ QA 找到問題了，這一輪不做新功能， <b>只修 bug</b>。
 </ol>
 </div>
 </div>
-<div id="outline-container-org9d36f55" class="outline-3">
-<h3 id="org9d36f55"><span class="section-number-3">8.3.</span> 帶走一句話</h3>
+<div id="outline-container-orgca9d69e" class="outline-3">
+<h3 id="orgca9d69e"><span class="section-number-3">8.3.</span> 帶走一句話</h3>
 <div class="outline-text-3" id="text-8-3">
 <blockquote>
 <p>
@@ -1141,8 +1144,8 @@ QA 找到問題了，這一輪不做新功能， <b>只修 bug</b>。
 </div>
 </div>
 </div>
-<div id="outline-container-org0eacd13" class="outline-2">
-<h2 id="org0eacd13"><span class="section-number-2">9.</span> 九、繳交與登出</h2>
+<div id="outline-container-org8225026" class="outline-2">
+<h2 id="org8225026"><span class="section-number-2">9.</span> 九、繳交與登出</h2>
 <div class="outline-text-2" id="text-9">
 <p>
 每組填 Google 表單（老師另發）：
@@ -1204,7 +1207,7 @@ GitHub 或 Codex 出狀況（push 被拒絕、衝突、額度用完）：見 <a 
 </div>
 <div id="postamble" class="status">
 <p class="author">&#20316;&#32773;: <a href="https://letranger.github.io/" rel="author">顏永進</a></p>
-<p class="date">Created: 2026-12-08 Tue 12:19</p>
+<p class="date">Created: 2026-12-09 Wed 08:28</p>
 </div>
 </body>
 </html>

@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-09-01 二 20:01 -->
+<!-- 2026-12-09 Wed 08:28 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Word Cloud</title>
@@ -57,6 +57,7 @@
   pre.src-asymptote:before { content: 'Asymptote'; }
   pre.src-awk:before { content: 'Awk'; }
   pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
   pre.src-C:before { content: 'C'; }
   /* pre.src-C++ doesn't work in CSS */
   pre.src-clojure:before { content: 'Clojure'; }
@@ -71,7 +72,7 @@
   pre.src-haskell:before { content: 'Haskell'; }
   pre.src-hledger:before { content: 'hledger'; }
   pre.src-java:before { content: 'Java'; }
-  pre.src-js:before { content: 'Javascript'; }
+  pre.src-js:before { content: 'JavaScript'; }
   pre.src-latex:before { content: 'LaTeX'; }
   pre.src-ledger:before { content: 'Ledger'; }
   pre.src-lisp:before { content: 'Lisp'; }
@@ -194,6 +195,9 @@
   .org-svg { }
 </style>
 <link rel="stylesheet" type="text/css" href="../css/muse.css" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4EJ3V5BG0Z"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-4EJ3V5BG0Z', {cookie_domain: 'none'});</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "19668562332a4a18914824d1dca86d07"}'></script>
 <script src="../css/copy_code.js"></script>
 </head>
 <body>
@@ -206,31 +210,31 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org6707b3c">1. 事前準備</a></li>
-<li><a href="#orgaef1f45">2. 產生文字雲</a></li>
+<li><a href="#org8c6d35e">1. 事前準備</a></li>
+<li><a href="#org13c5507">2. 產生文字雲</a></li>
 </ul>
 </div>
 </div>
 <a href="https://hits.sh/letranger.github.io/PythonCourse/WordCloud.html/"><img align="right" alt="Hits" src="https://hits.sh/letranger.github.io/PythonCourse/WordCloud.html.svg"/></a>
-<div id="outline-container-org6707b3c" class="outline-2">
-<h2 id="org6707b3c"><span class="section-number-2">1.</span> 事前準備</h2>
+<div id="outline-container-org8c6d35e" class="outline-2">
+<h2 id="org8c6d35e"><span class="section-number-2">1.</span> 事前準備</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 執行本範例前，請先把下列檔案放在教材（程式）所在目錄：<br />
 </p>
 <ul class="org-ul">
-<li><code>dict.txt.big</code> ：jieba 的繁體中文字典檔，可由 jieba 官方 GitHub 下載：<a href="https://github.com/fxsjy/jieba/raw/master/extra_dict/dict.txt.big">https://github.com/fxsjy/jieba/raw/master/extra_dict/dict.txt.big</a><br /></li>
-<li><code>stopwords.txt</code> ：停用詞清單（自行整理，一行一個詞）<br /></li>
-<li><code>NotoSansTC-Medium.otf</code> ：中文字型檔，可到 Google Fonts 搜尋「Noto Sans TC」下載（<a href="https://fonts.google.com/noto/specimen/Noto+Sans+TC">https://fonts.google.com/noto/specimen/Noto+Sans+TC</a> ），解壓縮後取出字型檔<br /></li>
-<li><code>article.txt</code> ：要製作文字雲的文章（UTF-8 純文字檔）<br /></li>
+<li><code>dict.txt.big</code>：jieba 的繁體中文字典檔，可由 jieba 官方 GitHub 下載：<a href="https://github.com/fxsjy/jieba/raw/master/extra_dict/dict.txt.big">https://github.com/fxsjy/jieba/raw/master/extra_dict/dict.txt.big</a><br /></li>
+<li><code>stopwords.txt</code>：停用詞清單（自行整理，一行一個詞）<br /></li>
+<li><code>NotoSansTC-Medium.otf</code>：中文字型檔，可到 Google Fonts 搜尋「Noto Sans TC」下載（<a href="https://fonts.google.com/noto/specimen/Noto+Sans+TC">https://fonts.google.com/noto/specimen/Noto+Sans+TC</a> ），解壓縮後取出字型檔<br /></li>
+<li><code>article.txt</code>：要製作文字雲的文章（UTF-8 純文字檔）<br /></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgaef1f45" class="outline-2">
-<h2 id="orgaef1f45"><span class="section-number-2">2.</span> 產生文字雲</h2>
+<div id="outline-container-org13c5507" class="outline-2">
+<h2 id="org13c5507"><span class="section-number-2">2.</span> 產生文字雲</h2>
 <div class="outline-text-2" id="text-2">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">from</span> wordcloud <span class="org-keyword">import</span> WordCloud, STOPWORDS
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">from</span> wordcloud <span class="org-keyword">import</span> WordCloud, STOPWORDS
 <span class="linenr"> 2: </span><span class="org-keyword">import</span> numpy <span class="org-keyword">as</span> np
 <span class="linenr"> 3: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
 <span class="linenr"> 4: </span><span class="org-keyword">from</span> PIL <span class="org-keyword">import</span> Image
@@ -265,15 +269,14 @@
 <span class="linenr">33: </span>plt.imshow(wordcloud, interpolation<span class="org-operator">=</span><span class="org-string">"bilinear"</span>)
 <span class="linenr">34: </span>plt.axis(<span class="org-string">"off"</span>)
 <span class="linenr">35: </span>plt.savefig(<span class="org-string">'wc.png'</span>, dpi<span class="org-operator">=</span>600)  <span class="org-comment-delimiter"># </span><span class="org-comment">&#23384;&#21040;&#30446;&#21069;&#30446;&#37636;</span>
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
 </div>
 <div id="postamble" class="status">
 <p class="author">Author: <a href="https://letranger.github.io/" rel="author">顏永進</a></p>
-<p class="date">Created: 2026-09-01 二 20:01</p>
-<p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
+<p class="date">Created: 2026-12-09 Wed 08:28</p>
 </div>
 </body>
 </html>

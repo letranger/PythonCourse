@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-09-01 二 20:01 -->
+<!-- 2026-12-09 Wed 08:28 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>GUI</title>
@@ -57,6 +57,7 @@
   pre.src-asymptote:before { content: 'Asymptote'; }
   pre.src-awk:before { content: 'Awk'; }
   pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
   pre.src-C:before { content: 'C'; }
   /* pre.src-C++ doesn't work in CSS */
   pre.src-clojure:before { content: 'Clojure'; }
@@ -71,7 +72,7 @@
   pre.src-haskell:before { content: 'Haskell'; }
   pre.src-hledger:before { content: 'hledger'; }
   pre.src-java:before { content: 'Java'; }
-  pre.src-js:before { content: 'Javascript'; }
+  pre.src-js:before { content: 'JavaScript'; }
   pre.src-latex:before { content: 'LaTeX'; }
   pre.src-ledger:before { content: 'Ledger'; }
   pre.src-lisp:before { content: 'Lisp'; }
@@ -194,6 +195,9 @@
   .org-svg { }
 </style>
 <link rel="stylesheet" type="text/css" href="../css/muse.css" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4EJ3V5BG0Z"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-4EJ3V5BG0Z', {cookie_domain: 'none'});</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "19668562332a4a18914824d1dca86d07"}'></script>
 <script src="../css/copy_code.js"></script>
 </head>
 <body>
@@ -206,70 +210,70 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgc1f9164">1. Streamlit</a>
+<li><a href="#org02e0516">1. Streamlit</a>
 <ul>
-<li><a href="#org6ef2122">1.1. 特點：</a></li>
-<li><a href="#orgdfdc84b">1.2. 適用場景：</a></li>
-<li><a href="#org91f9c93">1.3. 開發環境設定（本機）</a></li>
-<li><a href="#orgb1cf93f">1.4. 替代方案：在 Google Colab 中執行 Streamlit</a></li>
-<li><a href="#org0b7d2a7">1.5. 秀資料</a></li>
-<li><a href="#org6777d4d">1.6. 文字輸入與核取方塊</a></li>
-<li><a href="#orgec4b91e">1.7. 在 Streamlit 中使用 Matplotlib</a></li>
-<li><a href="#org56311eb">1.8. 上傳檔案</a></li>
-<li><a href="#orgc4b0a26">1.9. 版面配置</a></li>
-<li><a href="#org93090f9">1.10. 顯示圖片</a></li>
-<li><a href="#org0b75049">1.11. 常用元件速查表</a></li>
-<li><a href="#org36ce6e4">1.12. 側邊欄 (Sidebar)</a></li>
-<li><a href="#org77b10b1">1.13. 選單</a></li>
-<li><a href="#org3da3c45">1.14. 地圖</a></li>
-<li><a href="#orgfdbb1dd">1.15. 照相</a></li>
-<li><a href="#orgef4cacc">1.16. 部署應用程式 (Deploy your app)</a></li>
-<li><a href="#orga13a662">1.17. 研習用範例</a></li>
-<li><a href="#org5190693">1.18. 執行結果</a></li>
+<li><a href="#org83a91c0">1.1. 特點：</a></li>
+<li><a href="#org5f41e22">1.2. 適用場景：</a></li>
+<li><a href="#org4eb5b36">1.3. 開發環境設定（本機）</a></li>
+<li><a href="#org92e5676">1.4. 替代方案：在 Google Colab 中執行 Streamlit</a></li>
+<li><a href="#orgc061cf1">1.5. 秀資料</a></li>
+<li><a href="#orgb0c6a8b">1.6. 文字輸入與核取方塊</a></li>
+<li><a href="#orgb6dda0c">1.7. 在 Streamlit 中使用 Matplotlib</a></li>
+<li><a href="#org7f26854">1.8. 上傳檔案</a></li>
+<li><a href="#org1bd3c66">1.9. 版面配置</a></li>
+<li><a href="#org18e9ef0">1.10. 顯示圖片</a></li>
+<li><a href="#orgf711226">1.11. 常用元件速查表</a></li>
+<li><a href="#org4e3b4ff">1.12. 側邊欄 (Sidebar)</a></li>
+<li><a href="#org9db3d4b">1.13. 選單</a></li>
+<li><a href="#org2781cad">1.14. 地圖</a></li>
+<li><a href="#org52e3323">1.15. 照相</a></li>
+<li><a href="#org1319259">1.16. 部署應用程式 (Deploy your app)</a></li>
+<li><a href="#org0e6f3b3">1.17. 研習用範例</a></li>
+<li><a href="#orgb3eb70f">1.18. 執行結果</a></li>
 </ul>
 </li>
-<li><a href="#orgd6ea999">2. Gradio</a>
+<li><a href="#orgdbf563e">2. Gradio</a>
 <ul>
-<li><a href="#org57899da">2.1. 安裝套件</a></li>
-<li><a href="#orge260fd3">2.2. Hello world</a></li>
-<li><a href="#org5e19ba2">2.3. 數字 I/O</a></li>
-<li><a href="#org5b26164">2.4. 文字 I/O</a></li>
-<li><a href="#org9721297">2.5. 多資料 I/O</a></li>
-<li><a href="#orgc450f23">2.6. 圖形 I/O</a></li>
-<li><a href="#org6471026">2.7. 按鈕 (Button)</a></li>
-<li><a href="#orgaf5f529">2.8. Radio</a></li>
-<li><a href="#orgec0d5d2">2.9. Tab(分頁)</a></li>
+<li><a href="#orgbbe1ffc">2.1. 安裝套件</a></li>
+<li><a href="#org14c2739">2.2. Hello world</a></li>
+<li><a href="#org9ef86f4">2.3. 數字 I/O</a></li>
+<li><a href="#org32357b1">2.4. 文字 I/O</a></li>
+<li><a href="#org6eb1656">2.5. 多資料 I/O</a></li>
+<li><a href="#org9e3dc68">2.6. 圖形 I/O</a></li>
+<li><a href="#org033660d">2.7. 按鈕 (Button)</a></li>
+<li><a href="#orgcb7bac0">2.8. Radio</a></li>
+<li><a href="#org96f3b17">2.9. Tab(分頁)</a></li>
 </ul>
 </li>
-<li><a href="#orga92c302">3. Flask</a>
+<li><a href="#orgc5b6b80">3. Flask</a>
 <ul>
-<li><a href="#org863f804">3.1. 按鈕 (Button)</a></li>
-<li><a href="#orgdcc8d7b">3.2. 輸入表單 (Input form)</a></li>
-<li><a href="#org2f85390">3.3. [課堂練習]Flask 自我介紹網站&#xa0;&#xa0;&#xa0;<span class="tag"><span class="TNFSH">TNFSH</span></span></a></li>
+<li><a href="#orge3633b4">3.1. 按鈕 (Button)</a></li>
+<li><a href="#orgdcf242b">3.2. 輸入表單 (Input form)</a></li>
+<li><a href="#org9ffca15">3.3. [課堂練習]Flask 自我介紹網站&nbsp;&nbsp;&nbsp<span class="tag"><span class="TNFSH">TNFSH</span></span></a></li>
 </ul>
 </li>
-<li><a href="#org3130ddd">4. tkinter</a>
+<li><a href="#orgfaf7837">4. tkinter</a>
 <ul>
-<li><a href="#org5825a5a">4.1. 安裝</a></li>
-<li><a href="#orgeed4bea">4.2. 範例 #1</a></li>
-<li><a href="#orgd664244">4.3. 範例 #2</a></li>
-<li><a href="#orgf1bc812">4.4. [課堂練習]簡易計算機&#xa0;&#xa0;&#xa0;<span class="tag"><span class="TNFSH">TNFSH</span></span></a></li>
+<li><a href="#org2a1f941">4.1. 安裝</a></li>
+<li><a href="#org0118830">4.2. 範例 #1</a></li>
+<li><a href="#orgf4d3dcc">4.3. 範例 #2</a></li>
+<li><a href="#org6d18be0">4.4. [課堂練習]簡易計算機&nbsp;&nbsp;&nbsp<span class="tag"><span class="TNFSH">TNFSH</span></span></a></li>
 </ul>
 </li>
-<li><a href="#org56ff469">5. PyInstaller</a>
+<li><a href="#orgc58c82b">5. PyInstaller</a>
 <ul>
-<li><a href="#orgcb47ae2">5.1. 安裝pyinstaller</a></li>
-<li><a href="#orga42f831">5.2. 準備要打包的檔案</a></li>
-<li><a href="#org08e150c">5.3. 打包</a></li>
+<li><a href="#org68ccbb8">5.1. 安裝pyinstaller</a></li>
+<li><a href="#orgeb38877">5.2. 準備要打包的檔案</a></li>
+<li><a href="#org0e1e1f2">5.3. 打包</a></li>
 </ul>
 </li>
-<li><a href="#org0bf716f">6. Resources</a></li>
+<li><a href="#org6b3d58e">6. Resources</a></li>
 </ul>
 </div>
 </div>
 <a href="https://hits.sh/letranger.github.io/PythonCourse/gui.html/"><img align="right" alt="Hits" src="https://hits.sh/letranger.github.io/PythonCourse/gui.html.svg"/></a>
-<div id="outline-container-orgc1f9164" class="outline-2">
-<h2 id="orgc1f9164"><span class="section-number-2">1.</span> Streamlit</h2>
+<div id="outline-container-org02e0516" class="outline-2">
+<h2 id="org02e0516"><span class="section-number-2">1.</span> Streamlit</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 完整的 Streamlit 教學請見 <a href="Streamlit.html">Streamlit 專章</a>，本節為簡要版。<br />
@@ -279,8 +283,8 @@
 Streamlit 是一個開源的 Python 函式庫，專為資料科學家、機器學習工程師和開發者設計，能夠快速構建美觀且功能強大的網頁應用程式。它最大的優勢在於不需要複雜的前端開發技術，只需用簡單的 Python 程式碼即可生成互動式的網頁應用。Streamlit 常被用於展示資料分析結果、機器學習模型或互動式儀表板。<br />
 </p>
 </div>
-<div id="outline-container-org6ef2122" class="outline-3">
-<h3 id="org6ef2122"><span class="section-number-3">1.1.</span> 特點：</h3>
+<div id="outline-container-org83a91c0" class="outline-3">
+<h3 id="org83a91c0"><span class="section-number-3">1.1.</span> 特點：</h3>
 <div class="outline-text-3" id="text-1-1">
 <ul class="org-ul">
 <li>簡單易用：只需要使用 Python 程式碼，無需學習 HTML、CSS 或 JavaScript 等前端技術。<br /></li>
@@ -290,8 +294,8 @@ Streamlit 是一個開源的 Python 函式庫，專為資料科學家、機器�
 </ul>
 </div>
 </div>
-<div id="outline-container-orgdfdc84b" class="outline-3">
-<h3 id="orgdfdc84b"><span class="section-number-3">1.2.</span> 適用場景：</h3>
+<div id="outline-container-org5f41e22" class="outline-3">
+<h3 id="org5f41e22"><span class="section-number-3">1.2.</span> 適用場景：</h3>
 <div class="outline-text-3" id="text-1-2">
 <ul class="org-ul">
 <li>資料展示與視覺化：簡單地展示資料分析結果，透過圖表和文字解說進行報告。<br /></li>
@@ -300,59 +304,59 @@ Streamlit 是一個開源的 Python 函式庫，專為資料科學家、機器�
 </ul>
 </div>
 </div>
-<div id="outline-container-org91f9c93" class="outline-3">
-<h3 id="org91f9c93"><span class="section-number-3">1.3.</span> 開發環境設定（本機）</h3>
+<div id="outline-container-org4eb5b36" class="outline-3">
+<h3 id="org4eb5b36"><span class="section-number-3">1.3.</span> 開發環境設定（本機）</h3>
 <div class="outline-text-3" id="text-1-3">
 <p>
 建議在自己的電腦上開發 Streamlit 應用，這是最簡單、最穩定的方式。<br />
 </p>
 </div>
-<div id="outline-container-org167b078" class="outline-4">
-<h4 id="org167b078"><span class="section-number-4">1.3.1.</span> 1. 安裝套件</h4>
+<div id="outline-container-org6085f7e" class="outline-4">
+<h4 id="org6085f7e"><span class="section-number-4">1.3.1.</span> 1. 安裝套件</h4>
 <div class="outline-text-4" id="text-1-3-1">
 <p>
 在 PyCharm 或 VS Code 的終端機輸入：<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-shell"><span class="linenr">1: </span>pip3 install streamlit
-</pre>
+<pre class="src src-shell"><code><span class="linenr">1: </span>pip3 install streamlit
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org54ac921" class="outline-4">
-<h4 id="org54ac921"><span class="section-number-4">1.3.2.</span> 2. 建立程式檔案</h4>
+<div id="outline-container-orgfcb8ac9" class="outline-4">
+<h4 id="orgfcb8ac9"><span class="section-number-4">1.3.2.</span> 2. 建立程式檔案</h4>
 <div class="outline-text-4" id="text-1-3-2">
 <p>
 新增一個 Python 檔案，檔名先叫 =main.py=，輸入下列程式並存檔：<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr">2: </span>
 <span class="linenr">3: </span>st.title(<span class="org-string">'&#28204;&#35430;python&#30340;web&#29609;&#20855;'</span>)
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-orgcb78e59" class="outline-4">
-<h4 id="orgcb78e59"><span class="section-number-4">1.3.3.</span> 3. 執行</h4>
+<div id="outline-container-orge0b0bf9" class="outline-4">
+<h4 id="orge0b0bf9"><span class="section-number-4">1.3.3.</span> 3. 執行</h4>
 <div class="outline-text-4" id="text-1-3-3">
 <p>
 在終端機輸入以下指令，瀏覽器會自動開啟：<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-shell"><span class="linenr">1: </span>streamlit run main.py
-</pre>
+<pre class="src src-shell"><code><span class="linenr">1: </span>streamlit run main.py
+</code></pre>
 </div>
 <p>
 程式修改後存檔，網頁會自動重新載入，不需要重新執行指令。<br />
 </p>
 </div>
 </div>
-<div id="outline-container-orga2b672e" class="outline-4">
-<h4 id="orga2b672e"><span class="section-number-4">1.3.4.</span> 結果</h4>
+<div id="outline-container-org27b6cc6" class="outline-4">
+<h4 id="org27b6cc6"><span class="section-number-4">1.3.4.</span> 結果</h4>
 <div class="outline-text-4" id="text-1-3-4">
 
-<div id="org829c105" class="figure">
+<div id="orgd2bbc1d" class="figure">
 <p><img src="images/Streamlit/2024-07-24_13-58-48_2024-07-24_13-58-19.png" alt="2024-07-24_13-58-48_2024-07-24_13-58-19.png" width="300" /><br />
 </p>
 <p><span class="figure-number">Figure 1: </span>Streamlit 執行畫面</p>
@@ -360,24 +364,24 @@ Streamlit 是一個開源的 Python 函式庫，專為資料科學家、機器�
 </div>
 </div>
 </div>
-<div id="outline-container-orgb1cf93f" class="outline-3">
-<h3 id="orgb1cf93f"><span class="section-number-3">1.4.</span> 替代方案：在 Google Colab 中執行 Streamlit</h3>
+<div id="outline-container-org92e5676" class="outline-3">
+<h3 id="org92e5676"><span class="section-number-3">1.4.</span> 替代方案：在 Google Colab 中執行 Streamlit</h3>
 <div class="outline-text-3" id="text-1-4">
 <p>
 如果你的電腦無法安裝 Python 環境，可以用 Google Colab 來開發 Streamlit 應用。但由於 Colab 不支援直接開啟網頁服務，需要透過 localtunnel 將應用暴露到網路上，步驟較繁瑣，建議*優先使用本機開發*。<br />
 </p>
 </div>
-<div id="outline-container-org8447ee5" class="outline-4">
-<h4 id="org8447ee5"><span class="section-number-4">1.4.1.</span> Step 1：安裝套件</h4>
+<div id="outline-container-org0be0731" class="outline-4">
+<h4 id="org0be0731"><span class="section-number-4">1.4.1.</span> Step 1：安裝套件</h4>
 <div class="outline-text-4" id="text-1-4-1">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span>!pip install streamlit <span class="org-operator">-</span>q
-</pre>
+<pre class="src src-python"><code><span class="linenr">1: </span>!pip install streamlit <span class="org-operator">-</span>q
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org737f209" class="outline-4">
-<h4 id="org737f209"><span class="section-number-4">1.4.2.</span> Step 2：撰寫程式</h4>
+<div id="outline-container-orgff5f707" class="outline-4">
+<h4 id="orgff5f707"><span class="section-number-4">1.4.2.</span> Step 2：撰寫程式</h4>
 <div class="outline-text-4" id="text-1-4-2">
 <p>
 使用 <code>%%writefile</code> 將程式碼寫入檔案：<br />
@@ -421,7 +425,7 @@ Streamlit 是一個開源的 Python 函式庫，專為資料科學家、機器�
 
 <tr>
 <td class="org-left"><code>value</code></td>
-<td class="org-left">預設值（未指定時預設為 <code>min_value</code> ，若也沒設 <code>min_value</code> 則為 0.0）</td>
+<td class="org-left">預設值（未指定時預設為 <code>min_value</code>，若也沒設 <code>min_value</code> 則為 0.0）</td>
 </tr>
 
 <tr>
@@ -436,23 +440,23 @@ Streamlit 是一個開源的 Python 函式庫，專為資料科學家、機器�
 </p>
 
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-operator">%%</span>writefile app.py
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-operator">%%</span>writefile app.py
 <span class="linenr">2: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr">3: </span>st.write(<span class="org-string">'# Streamlit&#35336;&#31639;&#27231;'</span>)
 <span class="linenr">4: </span><span class="org-variable-name">num1</span> <span class="org-operator">=</span> st.number_input(<span class="org-string">'&#25976;&#23383;1'</span>)
 <span class="linenr">5: </span><span class="org-variable-name">num2</span> <span class="org-operator">=</span> st.number_input(<span class="org-string">'&#25976;&#23383;2'</span>)
 <span class="linenr">6: </span><span class="org-variable-name">num3</span> <span class="org-operator">=</span> num1 <span class="org-operator">+</span> num2
 <span class="linenr">7: </span>st.write(<span class="org-string">'# &#31572;&#26696;'</span>, num3)
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org6f2e9cc" class="outline-4">
-<h4 id="org6f2e9cc"><span class="section-number-4">1.4.3.</span> Step 3：執行並取得公開網址</h4>
+<div id="outline-container-org1ec2c89" class="outline-4">
+<h4 id="org1ec2c89"><span class="section-number-4">1.4.3.</span> Step 3：執行並取得公開網址</h4>
 <div class="outline-text-4" id="text-1-4-3">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span>!streamlit run app.py <span class="org-operator">&amp;</span> npx localtunnel <span class="org-operator">--</span>port 8501
-</pre>
+<pre class="src src-python"><code><span class="linenr">1: </span>!streamlit run app.py <span class="org-operator">&amp;</span> npx localtunnel <span class="org-operator">--</span>port 8501
+</code></pre>
 </div>
 <p>
 執行後會產生一個 <code>xxx.loca.lt</code> 的網址，點擊即可開啟你的應用。<br />
@@ -462,8 +466,8 @@ Streamlit 是一個開源的 Python 函式庫，專為資料科學家、機器�
 注意：開啟網址後 localtunnel 會先出現一個確認頁面，要求輸入 tunnel password，這個密碼就是 Colab 主機的對外 IP。可以在 Colab 另開一個儲存格執行以下指令取得：<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span>!wget <span class="org-operator">-</span>q <span class="org-operator">-</span>O <span class="org-operator">-</span> ipv4.icanhazip.com
-</pre>
+<pre class="src src-python"><code><span class="linenr">1: </span>!wget <span class="org-operator">-</span>q <span class="org-operator">-</span>O <span class="org-operator">-</span> ipv4.icanhazip.com
+</code></pre>
 </div>
 <p>
 把顯示的 IP 貼到密碼欄位送出，就能看到你的 Streamlit 應用。<br />
@@ -480,14 +484,14 @@ Streamlit 是一個開源的 Python 函式庫，專為資料科學家、機器�
 </div>
 </div>
 </div>
-<div id="outline-container-org0b7d2a7" class="outline-3">
-<h3 id="org0b7d2a7"><span class="section-number-3">1.5.</span> 秀資料</h3>
+<div id="outline-container-orgc061cf1" class="outline-3">
+<h3 id="orgc061cf1"><span class="section-number-3">1.5.</span> 秀資料</h3>
 <div class="outline-text-3" id="text-1-5">
 <p>
 學生成績<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr"> 2: </span><span class="org-keyword">import</span> pandas <span class="org-keyword">as</span> pd
 <span class="linenr"> 3: </span>
 <span class="linenr"> 4: </span>st.title(<span class="org-string">'&#23416;&#29983;&#25104;&#32318;'</span>)
@@ -500,18 +504,18 @@ Streamlit 是一個開源的 Python 函式庫，專為資料科學家、機器�
 <span class="linenr">11: </span>
 <span class="linenr">12: </span><span class="org-comment-delimiter"># </span><span class="org-comment">&#30059;&#22294;
 <span class="linenr">13: </span></span>st.line_chart(df)
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org6777d4d" class="outline-3">
-<h3 id="org6777d4d"><span class="section-number-3">1.6.</span> 文字輸入與核取方塊</h3>
+<div id="outline-container-orgb0c6a8b" class="outline-3">
+<h3 id="orgb0c6a8b"><span class="section-number-3">1.6.</span> 文字輸入與核取方塊</h3>
 <div class="outline-text-3" id="text-1-6">
 <p>
 <code>st.text_input</code> 用來接收使用者輸入的文字，=st.checkbox= 則是一個簡單的開關：<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr"> 2: </span><span class="org-keyword">import</span> pandas <span class="org-keyword">as</span> pd
 <span class="linenr"> 3: </span>
 <span class="linenr"> 4: </span>st.title(<span class="org-string">'&#23416;&#29983;&#25104;&#32318;&#26597;&#35426;'</span>)
@@ -531,18 +535,18 @@ Streamlit 是一個開源的 Python 函式庫，專為資料科學家、機器�
 <span class="linenr">18: </span><span class="org-comment-delimiter"># </span><span class="org-comment">&#26680;&#21462;&#26041;&#22602;&#65306;&#39023;&#31034;/&#38577;&#34255;&#21407;&#22987;&#36039;&#26009;
 <span class="linenr">19: </span></span><span class="org-keyword">if</span> st.checkbox(<span class="org-string">'&#39023;&#31034;&#20840;&#37096;&#36039;&#26009;'</span>):
 <span class="linenr">20: </span>    st.dataframe(df)
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-orgec4b91e" class="outline-3">
-<h3 id="orgec4b91e"><span class="section-number-3">1.7.</span> 在 Streamlit 中使用 Matplotlib</h3>
+<div id="outline-container-orgb6dda0c" class="outline-3">
+<h3 id="orgb6dda0c"><span class="section-number-3">1.7.</span> 在 Streamlit 中使用 Matplotlib</h3>
 <div class="outline-text-3" id="text-1-7">
 <p>
 前面學過的 matplotlib 圖表，可以用 <code>st.pyplot(fig)</code> 直接放進 Streamlit。重點是要先建立 <code>fig</code> 物件，再丟給 =st.pyplot()=：<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr"> 2: </span><span class="org-keyword">import</span> pandas <span class="org-keyword">as</span> pd
 <span class="linenr"> 3: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
 <span class="linenr"> 4: </span>
@@ -563,18 +567,18 @@ Streamlit 是一個開源的 Python 函式庫，專為資料科學家、機器�
 <span class="linenr">19: </span>ax.set_ylabel(<span class="org-string">'&#20154;&#25976;'</span>)
 <span class="linenr">20: </span>ax.set_title(<span class="org-string">'&#22283;&#25991;&#25104;&#32318;&#20998;&#20296;'</span>)
 <span class="linenr">21: </span>st.pyplot(fig)
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org56311eb" class="outline-3">
-<h3 id="org56311eb"><span class="section-number-3">1.8.</span> 上傳檔案</h3>
+<div id="outline-container-org7f26854" class="outline-3">
+<h3 id="org7f26854"><span class="section-number-3">1.8.</span> 上傳檔案</h3>
 <div class="outline-text-3" id="text-1-8">
 <p>
 <code>st.file_uploader</code> 讓使用者上傳 CSV 檔案，搭配 pandas 就能做出「上傳資料→分析→視覺化」的完整流程：<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr"> 2: </span><span class="org-keyword">import</span> pandas <span class="org-keyword">as</span> pd
 <span class="linenr"> 3: </span>
 <span class="linenr"> 4: </span>st.title(<span class="org-string">'CSV &#36039;&#26009;&#20998;&#26512;&#22120;'</span>)
@@ -593,22 +597,22 @@ Streamlit 是一個開源的 Python 函式庫，專為資料科學家、機器�
 <span class="linenr">17: </span>        st.write(df[col].describe())
 <span class="linenr">18: </span><span class="org-keyword">else</span>:
 <span class="linenr">19: </span>    st.info(<span class="org-string">'&#35531;&#19978;&#20659;&#19968;&#20491; CSV &#27284;&#26696;'</span>)
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-orgc4b0a26" class="outline-3">
-<h3 id="orgc4b0a26"><span class="section-number-3">1.9.</span> 版面配置</h3>
+<div id="outline-container-org1bd3c66" class="outline-3">
+<h3 id="org1bd3c66"><span class="section-number-3">1.9.</span> 版面配置</h3>
 <div class="outline-text-3" id="text-1-9">
 <p>
 預設的 Streamlit 畫面是由上到下一條直線排列。用 <code>st.columns</code> 可以做出左右並排的版面，用 <code>st.tabs</code> 可以做出分頁效果：<br />
 </p>
 </div>
-<div id="outline-container-org40fb426" class="outline-4">
-<h4 id="org40fb426"><span class="section-number-4">1.9.1.</span> 左右並排 (columns)</h4>
+<div id="outline-container-orgbe41705" class="outline-4">
+<h4 id="orgbe41705"><span class="section-number-4">1.9.1.</span> 左右並排 (columns)</h4>
 <div class="outline-text-4" id="text-1-9-1">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr"> 2: </span><span class="org-keyword">import</span> pandas <span class="org-keyword">as</span> pd
 <span class="linenr"> 3: </span>
 <span class="linenr"> 4: </span>st.title(<span class="org-string">'&#29256;&#38754;&#31034;&#31684;'</span>)
@@ -628,15 +632,15 @@ Streamlit 是一個開源的 Python 函式庫，專為資料科學家、機器�
 <span class="linenr">18: </span><span class="org-keyword">with</span> col2:
 <span class="linenr">19: </span>    st.subheader(<span class="org-string">'&#25976;&#23416;&#25104;&#32318;'</span>)
 <span class="linenr">20: </span>    st.dataframe(df[[<span class="org-string">'&#25976;&#23416;'</span>]])
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org2228b9f" class="outline-4">
-<h4 id="org2228b9f"><span class="section-number-4">1.9.2.</span> 分頁 (tabs)</h4>
+<div id="outline-container-orgd8ac710" class="outline-4">
+<h4 id="orgd8ac710"><span class="section-number-4">1.9.2.</span> 分頁 (tabs)</h4>
 <div class="outline-text-4" id="text-1-9-2">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr"> 2: </span><span class="org-keyword">import</span> pandas <span class="org-keyword">as</span> pd
 <span class="linenr"> 3: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
 <span class="linenr"> 4: </span>
@@ -663,29 +667,29 @@ Streamlit 是一個開源的 Python 函式庫，專為資料科學家、機器�
 <span class="linenr">25: </span>    df.plot(kind<span class="org-operator">=</span><span class="org-string">'box'</span>, ax<span class="org-operator">=</span>ax)
 <span class="linenr">26: </span>    ax.set_title(<span class="org-string">'&#21508;&#31185;&#25104;&#32318;&#31665;&#24418;&#22294;'</span>)
 <span class="linenr">27: </span>    st.pyplot(fig)
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
 </div>
-<div id="outline-container-org93090f9" class="outline-3">
-<h3 id="org93090f9"><span class="section-number-3">1.10.</span> 顯示圖片</h3>
+<div id="outline-container-org18e9ef0" class="outline-3">
+<h3 id="org18e9ef0"><span class="section-number-3">1.10.</span> 顯示圖片</h3>
 <div class="outline-text-3" id="text-1-10">
 <p>
 <code>st.image</code> 可以顯示本機圖片或網路圖片：<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr">2: </span>
 <span class="linenr">3: </span><span class="org-comment-delimiter"># </span><span class="org-comment">&#39023;&#31034;&#32178;&#36335;&#22294;&#29255;
 <span class="linenr">4: </span></span>st.image(<span class="org-string">"https://www.python.org/static/img/python-logo.png"</span>,
 <span class="linenr">5: </span>         caption<span class="org-operator">=</span><span class="org-string">"Python Logo"</span>, width<span class="org-operator">=</span>300)
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org0b75049" class="outline-3">
-<h3 id="org0b75049"><span class="section-number-3">1.11.</span> 常用元件速查表</h3>
+<div id="outline-container-orgf711226" class="outline-3">
+<h3 id="orgf711226"><span class="section-number-3">1.11.</span> 常用元件速查表</h3>
 <div class="outline-text-3" id="text-1-11">
 <p>
 以下整理 Streamlit 常用元件，方便做專題時快速查找：<br />
@@ -765,7 +769,7 @@ Streamlit 是一個開源的 Python 函式庫，專為資料科學家、機器�
 <tr>
 <td class="org-left"><code>st.file_uploader</code></td>
 <td class="org-left">上傳檔案</td>
-<td class="org-left"><code>f = st.file_uploader('上傳', type</code>'csv')=</td>
+<td class="org-left"><code>f = st.file_uploader('上傳', type</code>&rsquo;csv&rsquo;)=</td>
 </tr>
 
 <tr>
@@ -825,15 +829,15 @@ Streamlit 是一個開源的 Python 函式庫，專為資料科學家、機器�
 </table>
 </div>
 </div>
-<div id="outline-container-org36ce6e4" class="outline-3">
-<h3 id="org36ce6e4"><span class="section-number-3">1.12.</span> 側邊欄 (Sidebar)</h3>
+<div id="outline-container-org4e3b4ff" class="outline-3">
+<h3 id="org4e3b4ff"><span class="section-number-3">1.12.</span> 側邊欄 (Sidebar)</h3>
 <div class="outline-text-3" id="text-1-12">
 </div>
-<div id="outline-container-org7e96344" class="outline-4">
-<h4 id="org7e96344"><span class="section-number-4">1.12.1.</span> 測試一下</h4>
+<div id="outline-container-org747fa4b" class="outline-4">
+<h4 id="org747fa4b"><span class="section-number-4">1.12.1.</span> 測試一下</h4>
 <div class="outline-text-4" id="text-1-12-1">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr"> 2: </span><span class="org-keyword">import</span> pandas <span class="org-keyword">as</span> pd
 <span class="linenr"> 3: </span>
 <span class="linenr"> 4: </span>st.title(<span class="org-string">'&#23416;&#29983;&#25104;&#32318;'</span>)
@@ -850,12 +854,12 @@ Streamlit 是一個開源的 Python 函式庫，專為資料科學家、機器�
 <span class="linenr">15: </span>    st.write(<span class="org-string">'&#36984;&#38917;3'</span>)
 <span class="linenr">16: </span>
 <span class="linenr">17: </span>df
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org31ff9fc" class="outline-4">
-<h4 id="org31ff9fc"><span class="section-number-4">1.12.2.</span> 練習</h4>
+<div id="outline-container-org75a9286" class="outline-4">
+<h4 id="org75a9286"><span class="section-number-4">1.12.2.</span> 練習</h4>
 <div class="outline-text-4" id="text-1-12-2">
 <ul class="org-ul">
 <li>請自行在sidebar和main area裡加入一些文字<br /></li>
@@ -864,15 +868,15 @@ Streamlit 是一個開源的 Python 函式庫，專為資料科學家、機器�
 </div>
 </div>
 </div>
-<div id="outline-container-org77b10b1" class="outline-3">
-<h3 id="org77b10b1"><span class="section-number-3">1.13.</span> 選單</h3>
+<div id="outline-container-org9db3d4b" class="outline-3">
+<h3 id="org9db3d4b"><span class="section-number-3">1.13.</span> 選單</h3>
 <div class="outline-text-3" id="text-1-13">
 </div>
-<div id="outline-container-org350660a" class="outline-4">
-<h4 id="org350660a"><span class="section-number-4">1.13.1.</span> 連結式選單</h4>
+<div id="outline-container-org87b7854" class="outline-4">
+<h4 id="org87b7854"><span class="section-number-4">1.13.1.</span> 連結式選單</h4>
 <div class="outline-text-4" id="text-1-13-1">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr"> 2: </span><span class="org-keyword">import</span> pandas <span class="org-keyword">as</span> pd
 <span class="linenr"> 3: </span>
 <span class="linenr"> 4: </span>st.title(<span class="org-string">'&#23416;&#29983;&#25104;&#32318;'</span>)
@@ -898,15 +902,15 @@ Streamlit 是一個開源的 Python 函式庫，專為資料科學家、機器�
 <span class="linenr">24: </span><span class="org-keyword">elif</span> page <span class="org-operator">==</span> <span class="org-string">'chart'</span>:
 <span class="linenr">25: </span>    st.write(<span class="org-string">'&#23416;&#29983;&#25104;&#32318;&#25240;&#32218;&#22294;'</span>)
 <span class="linenr">26: </span>    st.line_chart(df)
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org7a08c0f" class="outline-4">
-<h4 id="org7a08c0f"><span class="section-number-4">1.13.2.</span> 下拉式選單</h4>
+<div id="outline-container-org4fff57c" class="outline-4">
+<h4 id="org4fff57c"><span class="section-number-4">1.13.2.</span> 下拉式選單</h4>
 <div class="outline-text-4" id="text-1-13-2">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr"> 2: </span><span class="org-keyword">import</span> pandas <span class="org-keyword">as</span> pd
 <span class="linenr"> 3: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
 <span class="linenr"> 4: </span>
@@ -937,12 +941,12 @@ Streamlit 是一個開源的 Python 函式庫，專為資料科學家、機器�
 <span class="linenr">29: </span>    ax.set_xticks(<span class="org-builtin">range</span>(5))
 <span class="linenr">30: </span>    ax.set_xticklabels(<span class="org-builtin">range</span>(1, <span class="org-builtin">len</span>(df) <span class="org-operator">+</span> 1))
 <span class="linenr">31: </span>    st.pyplot(fig)
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-orga7644b0" class="outline-4">
-<h4 id="orga7644b0"><span class="section-number-4">1.13.3.</span> 課堂練習</h4>
+<div id="outline-container-orgae0d646" class="outline-4">
+<h4 id="orgae0d646"><span class="section-number-4">1.13.3.</span> 課堂練習</h4>
 <div class="outline-text-4" id="text-1-13-3">
 <p>
 請參考Google Classroom中的[實作練習7]更專業的資料處理工具: Pandas，新增三種選單功能<br />
@@ -958,22 +962,22 @@ Streamlit 是一個開源的 Python 函式庫，專為資料科學家、機器�
 完成結果參考下圖:<br />
 </p>
 
-<div id="orgef86c53" class="figure">
+<div id="org54575a0" class="figure">
 <p><img src="images/Streamlit/2024-08-08_16-05-46_2024-08-08_15-09-45 (1).gif" alt="2024-08-08_16-05-46_2024-08-08_15-09-45 (1).gif" width="500" /><br />
 </p>
 </div>
 </div>
 </div>
 </div>
-<div id="outline-container-org3da3c45" class="outline-3">
-<h3 id="org3da3c45"><span class="section-number-3">1.14.</span> 地圖</h3>
+<div id="outline-container-org2781cad" class="outline-3">
+<h3 id="org2781cad"><span class="section-number-3">1.14.</span> 地圖</h3>
 <div class="outline-text-3" id="text-1-14">
 </div>
-<div id="outline-container-orge2d1832" class="outline-4">
-<h4 id="orge2d1832"><span class="section-number-4">1.14.1.</span> 單一地標</h4>
+<div id="outline-container-org3379500" class="outline-4">
+<h4 id="org3379500"><span class="section-number-4">1.14.1.</span> 單一地標</h4>
 <div class="outline-text-4" id="text-1-14-1">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr"> 2: </span><span class="org-keyword">import</span> pandas <span class="org-keyword">as</span> pd
 <span class="linenr"> 3: </span>
 <span class="linenr"> 4: </span>st.title(<span class="org-string">'&#38642;&#26519;&#26234;&#24935;&#25945;&#32946;&#20013;&#24515;'</span>)
@@ -985,15 +989,15 @@ Streamlit 是一個開源的 Python 函式庫，專為資料科學家、機器�
 <span class="linenr">10: </span>})
 <span class="linenr">11: </span>
 <span class="linenr">12: </span>st.<span class="org-builtin">map</span>(data)
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-orgb7d7283" class="outline-4">
-<h4 id="orgb7d7283"><span class="section-number-4">1.14.2.</span> 兩個或以上地標</h4>
+<div id="outline-container-orgc35de7b" class="outline-4">
+<h4 id="orgc35de7b"><span class="section-number-4">1.14.2.</span> 兩個或以上地標</h4>
 <div class="outline-text-4" id="text-1-14-2">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr"> 2: </span><span class="org-keyword">import</span> pandas <span class="org-keyword">as</span> pd
 <span class="linenr"> 3: </span>
 <span class="linenr"> 4: </span>st.title(<span class="org-string">'&#38642;&#26519;'</span>)
@@ -1010,15 +1014,15 @@ Streamlit 是一個開源的 Python 函式庫，專為資料科學家、機器�
 <span class="linenr">15: </span>
 <span class="linenr">16: </span>st.<span class="org-builtin">map</span>(data)
 <span class="linenr">17: </span>
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-orgd3cb100" class="outline-4">
-<h4 id="orgd3cb100"><span class="section-number-4">1.14.3.</span> 加入選單</h4>
+<div id="outline-container-org0bb1264" class="outline-4">
+<h4 id="org0bb1264"><span class="section-number-4">1.14.3.</span> 加入選單</h4>
 <div class="outline-text-4" id="text-1-14-3">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr"> 2: </span><span class="org-keyword">import</span> pandas <span class="org-keyword">as</span> pd
 <span class="linenr"> 3: </span>
 <span class="linenr"> 4: </span>st.title(<span class="org-string">'&#38642;&#26519;&#26234;&#24935;&#25945;&#32946;&#20013;&#24515;'</span>)
@@ -1046,12 +1050,12 @@ Streamlit 是一個開源的 Python 函式庫，專為資料科學家、機器�
 <span class="linenr">26: </span>option
 <span class="linenr">27: </span>
 <span class="linenr">28: </span>st.<span class="org-builtin">map</span>(data)
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-orgd5bfaec" class="outline-4">
-<h4 id="orgd5bfaec"><span class="section-number-4">1.14.4.</span> 課堂練習</h4>
+<div id="outline-container-org3c0b689" class="outline-4">
+<h4 id="org3c0b689"><span class="section-number-4">1.14.4.</span> 課堂練習</h4>
 <div class="outline-text-4" id="text-1-14-4">
 <ul class="org-ul">
 <li>請加入你家的地圖<br /></li>
@@ -1060,11 +1064,11 @@ Streamlit 是一個開源的 Python 函式庫，專為資料科學家、機器�
 </div>
 </div>
 </div>
-<div id="outline-container-orgfdbb1dd" class="outline-3">
-<h3 id="orgfdbb1dd"><span class="section-number-3">1.15.</span> 照相</h3>
+<div id="outline-container-org52e3323" class="outline-3">
+<h3 id="org52e3323"><span class="section-number-3">1.15.</span> 照相</h3>
 <div class="outline-text-3" id="text-1-15">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr"> 2: </span>
 <span class="linenr"> 3: </span><span class="org-comment-delimiter"># </span><span class="org-comment">&#21462;&#24471;&#30001;&#30456;&#27231;&#36664;&#20837;&#30340;&#24433;&#20687;&#32233;&#34909;&#36039;&#26009;
 <span class="linenr"> 4: </span></span><span class="org-variable-name">imgBuffer</span> <span class="org-operator">=</span> st.camera_input(<span class="org-string">"&#25293;&#29031;"</span>)
@@ -1078,24 +1082,24 @@ Streamlit 是一個開源的 Python 函式庫，專為資料科學家、機器�
 <span class="linenr">12: </span>        f.write(imgData)
 <span class="linenr">13: </span>
 <span class="linenr">14: </span>    st.success(<span class="org-string">"&#24433;&#20687;&#25104;&#21151;&#20786;&#23384;!"</span>)
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-orgef4cacc" class="outline-3">
-<h3 id="orgef4cacc"><span class="section-number-3">1.16.</span> 部署應用程式 (Deploy your app)</h3>
+<div id="outline-container-org1319259" class="outline-3">
+<h3 id="org1319259"><span class="section-number-3">1.16.</span> 部署應用程式 (Deploy your app)</h3>
 <div class="outline-text-3" id="text-1-16">
 <p>
 做完專題後，你可以把 Streamlit 應用發佈到網路上，讓老師和同學都能直接用瀏覽器打開你的作品。這是交作業和展示成果的最佳方式。<br />
 </p>
 </div>
-<div id="outline-container-orgb9a21f6" class="outline-4">
-<h4 id="orgb9a21f6"><span class="section-number-4">1.16.1.</span> Step 1：準備檔案</h4>
+<div id="outline-container-org91558ca" class="outline-4">
+<h4 id="org91558ca"><span class="section-number-4">1.16.1.</span> Step 1：準備檔案</h4>
 <div class="outline-text-4" id="text-1-16-1">
 <p>
 你的專案資料夾至少需要兩個檔案：<br />
 </p>
-<pre class="example" id="org9775f1a">
+<pre class="example" id="org403d140">
 my-project/
 ├── app.py               ← 你的 Streamlit 主程式
 └── requirements.txt      ← 列出所需套件
@@ -1104,18 +1108,18 @@ my-project/
 <code>requirements.txt</code> 的內容就是你的程式有 import 的套件名稱，例如：<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-text"><span class="linenr">1: </span>streamlit
+<pre class="src src-text"><code><span class="linenr">1: </span>streamlit
 <span class="linenr">2: </span>pandas
 <span class="linenr">3: </span>matplotlib
-</pre>
+</code></pre>
 </div>
 <p>
 如果你的程式有用到 CSV 資料檔，也一起放進資料夾。<br />
 </p>
 </div>
 </div>
-<div id="outline-container-org1afd595" class="outline-4">
-<h4 id="org1afd595"><span class="section-number-4">1.16.2.</span> Step 2：上傳至 GitHub</h4>
+<div id="outline-container-orge3773c0" class="outline-4">
+<h4 id="orge3773c0"><span class="section-number-4">1.16.2.</span> Step 2：上傳至 GitHub</h4>
 <div class="outline-text-4" id="text-1-16-2">
 <ol class="org-ol">
 <li>登入 <a href="https://github.com/">GitHub</a>（沒有帳號的先註冊一個）<br /></li>
@@ -1124,8 +1128,8 @@ my-project/
 </ol>
 </div>
 </div>
-<div id="outline-container-org542c882" class="outline-4">
-<h4 id="org542c882"><span class="section-number-4">1.16.3.</span> Step 3：部署到 Streamlit Community Cloud</h4>
+<div id="outline-container-orgcaf0947" class="outline-4">
+<h4 id="orgcaf0947"><span class="section-number-4">1.16.3.</span> Step 3：部署到 Streamlit Community Cloud</h4>
 <div class="outline-text-4" id="text-1-16-3">
 <ol class="org-ol">
 <li>前往 <a href="https://share.streamlit.io/">Streamlit Community Cloud</a>，用 GitHub 帳號登入<br /></li>
@@ -1136,8 +1140,8 @@ my-project/
 </ol>
 </div>
 </div>
-<div id="outline-container-orgf5bd5f4" class="outline-4">
-<h4 id="orgf5bd5f4"><span class="section-number-4">1.16.4.</span> 注意事項</h4>
+<div id="outline-container-org774bd89" class="outline-4">
+<h4 id="org774bd89"><span class="section-number-4">1.16.4.</span> 注意事項</h4>
 <div class="outline-text-4" id="text-1-16-4">
 <ul class="org-ul">
 <li>Streamlit Community Cloud 是免費的，但每個帳號有數量限制<br /></li>
@@ -1147,27 +1151,27 @@ my-project/
 </div>
 </div>
 </div>
-<div id="outline-container-orga13a662" class="outline-3">
-<h3 id="orga13a662"><span class="section-number-3">1.17.</span> 研習用範例</h3>
+<div id="outline-container-org0e6f3b3" class="outline-3">
+<h3 id="org0e6f3b3"><span class="section-number-3">1.17.</span> 研習用範例</h3>
 <div class="outline-text-3" id="text-1-17">
 </div>
-<div id="outline-container-org1654bd6" class="outline-4">
-<h4 id="org1654bd6"><span class="section-number-4">1.17.1.</span> 需要先在本機端安裝的套件</h4>
+<div id="outline-container-orga249eea" class="outline-4">
+<h4 id="orga249eea"><span class="section-number-4">1.17.1.</span> 需要先在本機端安裝的套件</h4>
 <div class="outline-text-4" id="text-1-17-1">
 <div class="org-src-container">
-<pre class="src src-shell"><span class="linenr">1: </span>pip3 install pandas
+<pre class="src src-shell"><code><span class="linenr">1: </span>pip3 install pandas
 <span class="linenr">2: </span>pip3 install streamlit
 <span class="linenr">3: </span>pip3 install plotly
 <span class="linenr">4: </span>pip3 install scikit-learn
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-orgc284ac7" class="outline-4">
-<h4 id="orgc284ac7"><span class="section-number-4">1.17.2.</span> 範例程式</h4>
+<div id="outline-container-orgf331da1" class="outline-4">
+<h4 id="orgf331da1"><span class="section-number-4">1.17.2.</span> 範例程式</h4>
 <div class="outline-text-4" id="text-1-17-2">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> pandas <span class="org-keyword">as</span> pd
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> pandas <span class="org-keyword">as</span> pd
 <span class="linenr"> 2: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr"> 3: </span><span class="org-keyword">import</span> plotly.express <span class="org-keyword">as</span> px
 <span class="linenr"> 4: </span><span class="org-keyword">from</span> sklearn.cluster <span class="org-keyword">import</span> KMeans
@@ -1214,20 +1218,20 @@ my-project/
 <span class="linenr">45: </span><span class="org-comment-delimiter"># </span><span class="org-comment">&#20351;&#29992; Plotly &#32362;&#35069;&#32858;&#39006;&#32080;&#26524;&#30340;&#25955;&#40670;&#22294;
 <span class="linenr">46: </span></span><span class="org-variable-name">fig2</span> <span class="org-operator">=</span> px.scatter(test, x<span class="org-operator">=</span><span class="org-string">'&#22283;&#25991;'</span>, y<span class="org-operator">=</span><span class="org-string">'&#33521;&#25991;'</span>, color<span class="org-operator">=</span><span class="org-string">'&#32858;&#39006;'</span>, title<span class="org-operator">=</span><span class="org-string">'&#22283;&#25991;&#33287;&#33521;&#25991;&#20998;&#25976;&#30340;&#32858;&#39006;&#32080;&#26524;'</span>)
 <span class="linenr">47: </span>st.plotly_chart(fig2)
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
 </div>
-<div id="outline-container-org5190693" class="outline-3">
-<h3 id="org5190693"><span class="section-number-3">1.18.</span> 執行結果</h3>
+<div id="outline-container-orgb3eb70f" class="outline-3">
+<h3 id="orgb3eb70f"><span class="section-number-3">1.18.</span> 執行結果</h3>
 <div class="outline-text-3" id="text-1-18">
 <p>
 你也可以把你開發好的程式透過<a href="https://github.com/">Github</a>發佈到Streamlit的<a href="https://streamlit.io/">免費雲端平台</a>，<a href="https://playapp-letranger.streamlit.app/">像這樣</a><br />
 </p>
 
 
-<div id="orgd721482" class="figure">
+<div id="orgf5e248b" class="figure">
 <p><img src="images/Streamlit/Streamlit-Demo.gif" alt="Streamlit-Demo.gif" width="600" /><br />
 </p>
 <p><span class="figure-number">Figure 2: </span>Streamlit執行範例</p>
@@ -1235,8 +1239,8 @@ my-project/
 </div>
 </div>
 </div>
-<div id="outline-container-orgd6ea999" class="outline-2">
-<h2 id="orgd6ea999"><span class="section-number-2">2.</span> Gradio</h2>
+<div id="outline-container-orgdbf563e" class="outline-2">
+<h2 id="orgdbf563e"><span class="section-number-2">2.</span> Gradio</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 前面學了 Streamlit，這裡再介紹另一個 Web GUI 工具 Gradio。兩者的差異：<br />
@@ -1277,17 +1281,17 @@ my-project/
 <li><a href="https://github.com/gradio-app/gradio">Gradio github</a><br /></li>
 </ul>
 </div>
-<div id="outline-container-org57899da" class="outline-3">
-<h3 id="org57899da"><span class="section-number-3">2.1.</span> 安裝套件</h3>
+<div id="outline-container-orgbbe1ffc" class="outline-3">
+<h3 id="orgbbe1ffc"><span class="section-number-3">2.1.</span> 安裝套件</h3>
 <div class="outline-text-3" id="text-2-1">
 <div class="org-src-container">
-<pre class="src src-shell"><span class="linenr">1: </span>pip3 install gradio
-</pre>
+<pre class="src src-shell"><code><span class="linenr">1: </span>pip3 install gradio
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-orge260fd3" class="outline-3">
-<h3 id="orge260fd3"><span class="section-number-3">2.2.</span> Hello world<sup><a id="fnr.1" class="footref" href="#fn.1" role="doc-backlink">1</a></sup></h3>
+<div id="outline-container-org14c2739" class="outline-3">
+<h3 id="org14c2739"><span class="section-number-3">2.2.</span> Hello world<sup><a id="fnr.1" class="footref" href="#fn.1" role="doc-backlink">1</a></sup></h3>
 <div class="outline-text-3" id="text-2-2">
 <p>
 <code>gr.Interface</code> 是 Gradio 最核心的類別，把一個 Python 函式包裝成網頁介面：<br />
@@ -1338,10 +1342,10 @@ my-project/
 </table>
 
 <p>
-多個輸入/輸出用 list 傳入，例如 <code>inputs</code>["text", "number"]=。Gradio 支援 20 多種不同的元件型別，其中大部分都可以作為輸入/輸出元件，詳見官網文件<a href="https://gradio.app/docs/">gradio Docs</a><br />
+多個輸入/輸出用 list 傳入，例如 <code>inputs</code>[&ldquo;text&rdquo;, &ldquo;number&rdquo;]=。Gradio 支援 20 多種不同的元件型別，其中大部分都可以作為輸入/輸出元件，詳見官網文件<a href="https://gradio.app/docs/">gradio Docs</a><br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-keyword">import</span> gradio <span class="org-keyword">as</span> gr
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-keyword">import</span> gradio <span class="org-keyword">as</span> gr
 <span class="linenr">2: </span>
 <span class="linenr">3: </span><span class="org-keyword">def</span> <span class="org-function-name">greet</span>(name):
 <span class="linenr">4: </span>    <span class="org-keyword">return</span> <span class="org-string">"Hello "</span> <span class="org-operator">+</span> name <span class="org-operator">+</span> <span class="org-string">"!!"</span>
@@ -1349,19 +1353,19 @@ my-project/
 <span class="linenr">6: </span><span class="org-variable-name">demo</span> <span class="org-operator">=</span> gr.Interface(fn<span class="org-operator">=</span>greet, inputs<span class="org-operator">=</span><span class="org-string">"text"</span>, outputs<span class="org-operator">=</span><span class="org-string">"text"</span>)
 <span class="linenr">7: </span>
 <span class="linenr">8: </span>demo.launch()
-</pre>
+</code></pre>
 </div>
 
 
-<div id="org0476711" class="figure">
+<div id="org6e22797" class="figure">
 <p><img src="images/Gradio/2024-03-07_16-09-49_2024-03-07_16-09-26.png" alt="2024-03-07_16-09-49_2024-03-07_16-09-26.png" width="800" /><br />
 </p>
 <p><span class="figure-number">Figure 3: </span>執行畫面</p>
 </div>
 </div>
 </div>
-<div id="outline-container-org5e19ba2" class="outline-3">
-<h3 id="org5e19ba2"><span class="section-number-3">2.3.</span> 數字 I/O</h3>
+<div id="outline-container-org9ef86f4" class="outline-3">
+<h3 id="org9ef86f4"><span class="section-number-3">2.3.</span> 數字 I/O</h3>
 <div class="outline-text-3" id="text-2-3">
 <p>
 這裡用 <code>gr.Slider</code> 當作數字輸入元件，比起手動打數字方便多了：<br />
@@ -1412,7 +1416,7 @@ my-project/
 </table>
 
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> gradio <span class="org-keyword">as</span> gr
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> gradio <span class="org-keyword">as</span> gr
 <span class="linenr"> 2: </span>
 <span class="linenr"> 3: </span><span class="org-keyword">def</span> <span class="org-function-name">BMI</span>(h, w):
 <span class="linenr"> 4: </span>  <span class="org-variable-name">h</span> <span class="org-operator">/=</span> 100
@@ -1423,17 +1427,17 @@ my-project/
 <span class="linenr"> 9: </span>    outputs<span class="org-operator">=</span>[<span class="org-string">"text"</span>]
 <span class="linenr">10: </span>)
 <span class="linenr">11: </span>ui.launch(share<span class="org-operator">=</span><span class="org-constant">True</span>)
-</pre>
+</code></pre>
 </div>
 
-<div id="orgde4bc7a" class="figure">
+<div id="orge83b9d6" class="figure">
 <p><img src="images/Gradio/2024-03-07_16-41-11_2024-03-07_16-40-52.png" alt="2024-03-07_16-41-11_2024-03-07_16-40-52.png" width="700" /><br />
 </p>
 <p><span class="figure-number">Figure 4: </span>執行畫面</p>
 </div>
 </div>
-<div id="outline-container-org792239b" class="outline-4">
-<h4 id="org792239b"><span class="section-number-4">2.3.1.</span> [課堂練習]三角形面積&#xa0;&#xa0;&#xa0;<span class="tag"><span class="TNFSH">TNFSH</span></span></h4>
+<div id="outline-container-orge2417ea" class="outline-4">
+<h4 id="orge2417ea"><span class="section-number-4">2.3.1.</span> [課堂練習]三角形面積&nbsp;&nbsp;&nbsp<span class="tag"><span class="TNFSH">TNFSH</span></span></h4>
 <div class="outline-text-4" id="text-2-3-1">
 <p>
 輸入三角形三邊長(1..100)，輸出面積、周長<br />
@@ -1441,11 +1445,11 @@ my-project/
 </div>
 </div>
 </div>
-<div id="outline-container-org5b26164" class="outline-3">
-<h3 id="org5b26164"><span class="section-number-3">2.4.</span> 文字 I/O</h3>
+<div id="outline-container-org32357b1" class="outline-3">
+<h3 id="org32357b1"><span class="section-number-3">2.4.</span> 文字 I/O</h3>
 <div class="outline-text-3" id="text-2-4">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> gradio <span class="org-keyword">as</span> gr
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> gradio <span class="org-keyword">as</span> gr
 <span class="linenr"> 2: </span>
 <span class="linenr"> 3: </span><span class="org-keyword">def</span> <span class="org-function-name">greet</span>(name):
 <span class="linenr"> 4: </span>    <span class="org-keyword">return</span> <span class="org-string">"Hello "</span> <span class="org-operator">+</span> name <span class="org-operator">+</span> <span class="org-string">"!"</span>
@@ -1456,22 +1460,22 @@ my-project/
 <span class="linenr"> 9: </span>    outputs<span class="org-operator">=</span><span class="org-string">"text"</span>,
 <span class="linenr">10: </span>)
 <span class="linenr">11: </span>demo.launch(share<span class="org-operator">=</span><span class="org-constant">True</span>)
-</pre>
+</code></pre>
 </div>
 
 
-<div id="org77151bc" class="figure">
+<div id="orge408e98" class="figure">
 <p><img src="images/Gradio/2024-03-07_16-44-41_2024-03-07_16-44-28.png" alt="2024-03-07_16-44-41_2024-03-07_16-44-28.png" width="600" /><br />
 </p>
 <p><span class="figure-number">Figure 5: </span>執行畫面</p>
 </div>
 </div>
 </div>
-<div id="outline-container-org9721297" class="outline-3">
-<h3 id="org9721297"><span class="section-number-3">2.5.</span> 多資料 I/O</h3>
+<div id="outline-container-org6eb1656" class="outline-3">
+<h3 id="org6eb1656"><span class="section-number-3">2.5.</span> 多資料 I/O</h3>
 <div class="outline-text-3" id="text-2-5">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> gradio <span class="org-keyword">as</span> gr
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> gradio <span class="org-keyword">as</span> gr
 <span class="linenr"> 2: </span>
 <span class="linenr"> 3: </span><span class="org-keyword">def</span> <span class="org-function-name">greet</span>(name, is_morning, temperature):
 <span class="linenr"> 4: </span>    <span class="org-variable-name">salutation</span> <span class="org-operator">=</span> <span class="org-string">"Good morning"</span> <span class="org-keyword">if</span> is_morning <span class="org-keyword">else</span> <span class="org-string">"Good evening"</span>
@@ -1485,21 +1489,21 @@ my-project/
 <span class="linenr">12: </span>    outputs<span class="org-operator">=</span>[<span class="org-string">"text"</span>, <span class="org-string">"number"</span>],
 <span class="linenr">13: </span>)
 <span class="linenr">14: </span>demo.launch(share<span class="org-operator">=</span><span class="org-constant">True</span>)
-</pre>
+</code></pre>
 </div>
 
-<div id="org1d7595d" class="figure">
+<div id="orgd6e436a" class="figure">
 <p><img src="images/Gradio/2024-03-07_16-46-19_2024-03-07_16-46-06.png" alt="2024-03-07_16-46-19_2024-03-07_16-46-06.png" width="600" /><br />
 </p>
 <p><span class="figure-number">Figure 6: </span>執行畫面</p>
 </div>
 </div>
 </div>
-<div id="outline-container-orgc450f23" class="outline-3">
-<h3 id="orgc450f23"><span class="section-number-3">2.6.</span> 圖形 I/O</h3>
+<div id="outline-container-org9e3dc68" class="outline-3">
+<h3 id="org9e3dc68"><span class="section-number-3">2.6.</span> 圖形 I/O</h3>
 <div class="outline-text-3" id="text-2-6">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> gradio <span class="org-keyword">as</span> gr
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> gradio <span class="org-keyword">as</span> gr
 <span class="linenr"> 2: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
 <span class="linenr"> 3: </span><span class="org-keyword">import</span> numpy <span class="org-keyword">as</span> np
 <span class="linenr"> 4: </span><span class="org-keyword">def</span> <span class="org-function-name">curve</span>(a, b, c):
@@ -1518,18 +1522,18 @@ my-project/
 <span class="linenr">17: </span>    outputs<span class="org-operator">=</span>outputs,
 <span class="linenr">18: </span>    cache_examples<span class="org-operator">=</span><span class="org-constant">True</span>,)
 <span class="linenr">19: </span>demo.launch(share<span class="org-operator">=</span><span class="org-constant">True</span>)
-</pre>
+</code></pre>
 </div>
 
-<div id="org5ca6cd7" class="figure">
+<div id="org0b968be" class="figure">
 <p><img src="images/Gradio/2024-03-07_16-51-43_2024-03-07_16-51-32.png" alt="2024-03-07_16-51-43_2024-03-07_16-51-32.png" width="600" /><br />
 </p>
 <p><span class="figure-number">Figure 7: </span>執行畫面</p>
 </div>
 </div>
 </div>
-<div id="outline-container-org6471026" class="outline-3">
-<h3 id="org6471026"><span class="section-number-3">2.7.</span> 按鈕 (Button)</h3>
+<div id="outline-container-org033660d" class="outline-3">
+<h3 id="org033660d"><span class="section-number-3">2.7.</span> 按鈕 (Button)</h3>
 <div class="outline-text-3" id="text-2-7">
 <p>
 前面的 <code>gr.Interface</code> 適合「一進一出」的簡單情境，如果需要自訂版面配置（例如自己決定元件排列方式），就要用 =gr.Blocks=：<br />
@@ -1540,11 +1544,11 @@ my-project/
 <ul class="org-ul">
 <li>在 <code>with</code> 區塊裡面放元件，就會按順序排列<br /></li>
 <li>搭配 <code>gr.Row()</code>, <code>gr.Column()</code> 可以做水平/垂直排列<br /></li>
-<li>用 <code>btn.click(fn=函式, inputs</code>&#x2026;, outputs=&#x2026;)= 綁定按鈕事件<br /></li>
+<li>用 <code>btn.click(fn=函式, inputs</code>&hellip;, outputs=&hellip;)= 綁定按鈕事件<br /></li>
 </ul>
 
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> gradio <span class="org-keyword">as</span> gr
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> gradio <span class="org-keyword">as</span> gr
 <span class="linenr"> 2: </span>
 <span class="linenr"> 3: </span><span class="org-keyword">def</span> <span class="org-function-name">greet</span>(name):
 <span class="linenr"> 4: </span>    <span class="org-keyword">return</span> <span class="org-string">"Hello "</span> <span class="org-operator">+</span> name <span class="org-operator">+</span> <span class="org-string">"!"</span>
@@ -1556,21 +1560,21 @@ my-project/
 <span class="linenr">10: </span>    greet_btn.click(fn<span class="org-operator">=</span>greet, inputs<span class="org-operator">=</span>name, outputs<span class="org-operator">=</span>output)
 <span class="linenr">11: </span>
 <span class="linenr">12: </span>demo.launch(share<span class="org-operator">=</span><span class="org-constant">True</span>)
-</pre>
+</code></pre>
 </div>
 
-<div id="orge1473f3" class="figure">
+<div id="org567a604" class="figure">
 <p><img src="images/Gradio/2024-03-11_20-11-32_2024-03-11_20-10-15.gif" alt="2024-03-11_20-11-32_2024-03-11_20-10-15.gif" width="600" /><br />
 </p>
 <p><span class="figure-number">Figure 8: </span>執行畫面</p>
 </div>
 </div>
 </div>
-<div id="outline-container-orgaf5f529" class="outline-3">
-<h3 id="orgaf5f529"><span class="section-number-3">2.8.</span> Radio</h3>
+<div id="outline-container-orgcb7bac0" class="outline-3">
+<h3 id="orgcb7bac0"><span class="section-number-3">2.8.</span> Radio</h3>
 <div class="outline-text-3" id="text-2-8">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> gradio <span class="org-keyword">as</span> gr
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> gradio <span class="org-keyword">as</span> gr
 <span class="linenr"> 2: </span>
 <span class="linenr"> 3: </span><span class="org-keyword">def</span> <span class="org-function-name">greet</span>(gender, name):
 <span class="linenr"> 4: </span>    <span class="org-keyword">if</span> gender <span class="org-operator">==</span> <span class="org-string">"Male"</span>:
@@ -1585,24 +1589,24 @@ my-project/
 <span class="linenr">13: </span>    greet_btn.click(fn<span class="org-operator">=</span>greet, inputs<span class="org-operator">=</span>inputs, outputs<span class="org-operator">=</span>output)
 <span class="linenr">14: </span>
 <span class="linenr">15: </span>demo.launch(share<span class="org-operator">=</span><span class="org-constant">True</span>)
-</pre>
+</code></pre>
 </div>
 
-<div id="orgce5694e" class="figure">
+<div id="org3e81c31" class="figure">
 <p><img src="images/Gradio/2024-03-11_20-13-52_2024-03-11_20-13-00.gif" alt="2024-03-11_20-13-52_2024-03-11_20-13-00.gif" width="600" /><br />
 </p>
 <p><span class="figure-number">Figure 9: </span>執行畫面</p>
 </div>
 </div>
 </div>
-<div id="outline-container-orgec0d5d2" class="outline-3">
-<h3 id="orgec0d5d2"><span class="section-number-3">2.9.</span> Tab(分頁)</h3>
+<div id="outline-container-org96f3b17" class="outline-3">
+<h3 id="org96f3b17"><span class="section-number-3">2.9.</span> Tab(分頁)</h3>
 <div class="outline-text-3" id="text-2-9">
 <p>
 適合多功能的程式(靜態的多重輸入)<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> gradio <span class="org-keyword">as</span> gr
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> gradio <span class="org-keyword">as</span> gr
 <span class="linenr"> 2: </span>
 <span class="linenr"> 3: </span><span class="org-keyword">def</span> <span class="org-function-name">tri</span>(a, b, c):
 <span class="linenr"> 4: </span>    <span class="org-keyword">import</span> math
@@ -1633,10 +1637,10 @@ my-project/
 <span class="linenr">29: </span>gr.TabbedInterface(
 <span class="linenr">30: </span>    [area1, area2], [<span class="org-string">"&#19977;&#35282;&#24418;"</span>, <span class="org-string">"&#38263;&#26041;&#24418;"</span>]
 <span class="linenr">31: </span>).launch()
-</pre>
+</code></pre>
 </div>
 
-<div id="org9d7834b" class="figure">
+<div id="orgacfa0a9" class="figure">
 <p><img src="images/Gradio/2024-04-16_16-05-40_gradio-tabs.gif" alt="2024-04-16_16-05-40_gradio-tabs.gif" width="600" /><br />
 </p>
 <p><span class="figure-number">Figure 10: </span>分頁式的Gradio</p>
@@ -1644,18 +1648,18 @@ my-project/
 </div>
 </div>
 </div>
-<div id="outline-container-orga92c302" class="outline-2">
-<h2 id="orga92c302"><span class="section-number-2">3.</span> Flask</h2>
+<div id="outline-container-orgc5b6b80" class="outline-2">
+<h2 id="orgc5b6b80"><span class="section-number-2">3.</span> Flask</h2>
 <div class="outline-text-2" id="text-3">
 </div>
-<div id="outline-container-org863f804" class="outline-3">
-<h3 id="org863f804"><span class="section-number-3">3.1.</span> 按鈕 (Button)</h3>
+<div id="outline-container-orge3633b4" class="outline-3">
+<h3 id="orge3633b4"><span class="section-number-3">3.1.</span> 按鈕 (Button)</h3>
 <div class="outline-text-3" id="text-3-1">
 <p>
 Flask 用 <code>@app.route()</code> 裝飾器把 URL 路徑對應到 Python 函式：<br />
 </p>
 <p class="verse">
-<code>@app.route(rule, methods</code>['GET'])=<br />
+<code>@app.route(rule, methods</code>[&rsquo;GET&rsquo;])=<br />
 </p>
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
@@ -1674,7 +1678,7 @@ Flask 用 <code>@app.route()</code> 裝飾器把 URL 路徑對應到 Python 函�
 <tbody>
 <tr>
 <td class="org-left"><code>rule</code></td>
-<td class="org-left">URL 路徑，如 <code>"/"=、</code>"/page"=</td>
+<td class="org-left">URL 路徑，如 <code>"/"=、</code>&ldquo;/page&rdquo;=</td>
 </tr>
 
 <tr>
@@ -1689,7 +1693,7 @@ Flask 用 <code>@app.route()</code> 裝飾器把 URL 路徑對應到 Python 函�
 </p>
 
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">from</span> flask <span class="org-keyword">import</span> Flask
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">from</span> flask <span class="org-keyword">import</span> Flask
 <span class="linenr"> 2: </span><span class="org-variable-name">app</span> <span class="org-operator">=</span> Flask(<span class="org-builtin">__name__</span>)
 <span class="linenr"> 3: </span>
 <span class="linenr"> 4: </span><span class="org-type">@app.route</span>(<span class="org-string">"/"</span>)
@@ -1701,29 +1705,29 @@ Flask 用 <code>@app.route()</code> 裝飾器把 URL 路徑對應到 Python 函�
 <span class="linenr">10: </span>
 <span class="linenr">11: </span><span class="org-keyword">if</span> <span class="org-builtin">__name__</span> <span class="org-operator">==</span> <span class="org-string">"__main__"</span>:
 <span class="linenr">12: </span>    app.run()
-</pre>
+</code></pre>
 </div>
 
 
-<div id="org22ed87a" class="figure">
+<div id="orgc1fd35c" class="figure">
 <p><img src="images/FlashSite.jpg" alt="FlashSite.jpg" width="500" /><br />
 </p>
 <p><span class="figure-number">Figure 11: </span>Flask Web Site</p>
 </div>
 </div>
 </div>
-<div id="outline-container-orgdcc8d7b" class="outline-3">
-<h3 id="orgdcc8d7b"><span class="section-number-3">3.2.</span> 輸入表單 (Input form)<sup><a id="fnr.2" class="footref" href="#fn.2" role="doc-backlink">2</a></sup></h3>
+<div id="outline-container-orgdcf242b" class="outline-3">
+<h3 id="orgdcf242b"><span class="section-number-3">3.2.</span> 輸入表單 (Input form)<sup><a id="fnr.2" class="footref" href="#fn.2" role="doc-backlink">2</a></sup></h3>
 <div class="outline-text-3" id="text-3-2">
 
-<div id="org6740244" class="figure">
+<div id="org19f010c" class="figure">
 <p><img src="images/Flask/2024-03-11_21-44-56_2024-03-11_21-43-18.gif" alt="2024-03-11_21-44-56_2024-03-11_21-43-18.gif" width="700" /><br />
 </p>
 <p><span class="figure-number">Figure 12: </span>執行畫面</p>
 </div>
 </div>
-<div id="outline-container-orgbbf7b8f" class="outline-4">
-<h4 id="orgbbf7b8f"><span class="section-number-4">3.2.1.</span> Python</h4>
+<div id="outline-container-org2d1fede" class="outline-4">
+<h4 id="org2d1fede"><span class="section-number-4">3.2.1.</span> Python</h4>
 <div class="outline-text-4" id="text-3-2-1">
 <p>
 這個範例用到了 <code>render_template()</code> 來載入 HTML 模板：<br />
@@ -1767,7 +1771,7 @@ Flask 用 <code>@app.route()</code> 裝飾器把 URL 路徑對應到 Python 函�
 </ul>
 
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">Flask&#32178;&#31449;&#21069;&#24460;&#31471;&#20114;&#21205; 09 - &#36229;&#36899;&#32080;&#33287;&#22294;&#29255;
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">Flask&#32178;&#31449;&#21069;&#24460;&#31471;&#20114;&#21205; 09 - &#36229;&#36899;&#32080;&#33287;&#22294;&#29255;
 <span class="linenr"> 2: </span></span><span class="org-comment-delimiter"># </span><span class="org-comment">&#36617;&#20837;Flask&#12289;Request&#12289;render_template
 <span class="linenr"> 3: </span></span><span class="org-keyword">from</span> flask <span class="org-keyword">import</span> Flask, request, render_template
 <span class="linenr"> 4: </span>
@@ -1793,12 +1797,12 @@ Flask 用 <code>@app.route()</code> 裝飾器把 URL 路徑對應到 Python 函�
 <span class="linenr">24: </span><span class="org-keyword">if</span> <span class="org-builtin">__name__</span> <span class="org-operator">==</span> <span class="org-string">'__main__'</span>:
 <span class="linenr">25: </span>    app.<span class="org-variable-name">debug</span> <span class="org-operator">=</span> <span class="org-constant">True</span>  <span class="org-comment-delimiter"># </span><span class="org-comment">&#38283;&#30332;&#26178;&#26041;&#20415;&#38500;&#37679;&#65292;&#27491;&#24335;&#19978;&#32218;&#26178;&#35352;&#24471;&#38364;&#25481;
 <span class="linenr">26: </span></span>    app.run()
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org4e83033" class="outline-4">
-<h4 id="org4e83033"><span class="section-number-4">3.2.2.</span> templates</h4>
+<div id="outline-container-org20f1ad7" class="outline-4">
+<h4 id="org20f1ad7"><span class="section-number-4">3.2.2.</span> templates</h4>
 <div class="outline-text-4" id="text-3-2-2">
 <ol class="org-ol">
 <li>建立public資料夾，放入一個head.png圖檔<br /></li>
@@ -1806,11 +1810,11 @@ Flask 用 <code>@app.route()</code> 裝飾器把 URL 路徑對應到 Python 函�
 <li>以下兩個html檔要放在templates資料夾中<br /></li>
 </ol>
 </div>
-<div id="outline-container-orgec6b521" class="outline-5">
-<h5 id="orgec6b521"><span class="section-number-5">3.2.2.1.</span> index.html</h5>
+<div id="outline-container-org05cf9ba" class="outline-5">
+<h5 id="org05cf9ba"><span class="section-number-5">3.2.2.1.</span> index.html</h5>
 <div class="outline-text-5" id="text-3-2-2-1">
 <div class="org-src-container">
-<pre class="src src-html"><span class="linenr"> 1: </span>&lt;<span class="org-keyword">!DOCTYPE</span> html&gt;
+<pre class="src src-html"><code><span class="linenr"> 1: </span>&lt;<span class="org-keyword">!DOCTYPE</span> html&gt;
 <span class="linenr"> 2: </span>&lt;<span class="org-function-name">html</span> <span class="org-variable-name">lang</span>=<span class="org-string">"en"</span>&gt;
 <span class="linenr"> 3: </span>
 <span class="linenr"> 4: </span>&lt;<span class="org-function-name">head</span>&gt;
@@ -1829,15 +1833,15 @@ Flask 用 <code>@app.route()</code> 裝飾器把 URL 路徑對應到 Python 函�
 <span class="linenr">17: </span>&lt;/<span class="org-function-name">body</span>&gt;
 <span class="linenr">18: </span>
 <span class="linenr">19: </span>&lt;/<span class="org-function-name">html</span>&gt;
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org74bace0" class="outline-5">
-<h5 id="org74bace0"><span class="section-number-5">3.2.2.2.</span> page.html</h5>
+<div id="outline-container-org27fc1db" class="outline-5">
+<h5 id="org27fc1db"><span class="section-number-5">3.2.2.2.</span> page.html</h5>
 <div class="outline-text-5" id="text-3-2-2-2">
 <div class="org-src-container">
-<pre class="src src-html">&lt;<span class="org-keyword">!DOCTYPE</span> html&gt;
+<pre class="src src-html"><code>&lt;<span class="org-keyword">!DOCTYPE</span> html&gt;
 &lt;<span class="org-function-name">html</span> <span class="org-variable-name">lang</span>=<span class="org-string">"en"</span>&gt;
 
 &lt;<span class="org-function-name">head</span>&gt;
@@ -1853,14 +1857,14 @@ Flask 用 <code>@app.route()</code> 裝飾器把 URL 路徑對應到 Python 函�
 &lt;/<span class="org-function-name">body</span>&gt;
 
 &lt;/<span class="org-function-name">html</span>&gt;
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div id="outline-container-org2f85390" class="outline-3">
-<h3 id="org2f85390"><span class="section-number-3">3.3.</span> [課堂練習]Flask 自我介紹網站&#xa0;&#xa0;&#xa0;<span class="tag"><span class="TNFSH">TNFSH</span></span></h3>
+<div id="outline-container-org9ffca15" class="outline-3">
+<h3 id="org9ffca15"><span class="section-number-3">3.3.</span> [課堂練習]Flask 自我介紹網站&nbsp;&nbsp;&nbsp<span class="tag"><span class="TNFSH">TNFSH</span></span></h3>
 <div class="outline-text-3" id="text-3-3">
 <p>
 參考上面的 Input form 範例，製作一個簡易的自我介紹網站：<br />
@@ -1887,35 +1891,35 @@ Flask 用 <code>@app.route()</code> 裝飾器把 URL 路徑對應到 Python 函�
 </div>
 </div>
 </div>
-<div id="outline-container-org3130ddd" class="outline-2">
-<h2 id="org3130ddd"><span class="section-number-2">4.</span> tkinter</h2>
+<div id="outline-container-orgfaf7837" class="outline-2">
+<h2 id="orgfaf7837"><span class="section-number-2">4.</span> tkinter</h2>
 <div class="outline-text-2" id="text-4">
 </div>
-<div id="outline-container-org5825a5a" class="outline-3">
-<h3 id="org5825a5a"><span class="section-number-3">4.1.</span> 安裝</h3>
+<div id="outline-container-org2a1f941" class="outline-3">
+<h3 id="org2a1f941"><span class="section-number-3">4.1.</span> 安裝</h3>
 <div class="outline-text-3" id="text-4-1">
 </div>
-<div id="outline-container-org2208767" class="outline-4">
-<h4 id="org2208767"><span class="section-number-4">4.1.1.</span> MacOS</h4>
+<div id="outline-container-org967200f" class="outline-4">
+<h4 id="org967200f"><span class="section-number-4">4.1.1.</span> MacOS</h4>
 <div class="outline-text-4" id="text-4-1-1">
 <p>
 tkinter 是 Python 的內建模組，不需要（也不能）用 <code>pip install tk</code> 安裝（PyPI 上的 <code>tk</code> 套件與 tkinter 無關）。若在 macOS 上 <code>import tkinter</code> 出現錯誤，通常是 Homebrew 安裝的 Python 沒有附帶 Tk，此時於 PyCharm 的 terminal 下輸入 brew install python-tk@Python版本 即可。例如系統的預設 python 版本為 3.12，則輸入<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-shell"><span class="linenr">1: </span>brew install python-tk@3.12
-</pre>
+<pre class="src src-shell"><code><span class="linenr">1: </span>brew install python-tk@3.12
+</code></pre>
 </div>
 </div>
 </div>
 </div>
-<div id="outline-container-orgeed4bea" class="outline-3">
-<h3 id="orgeed4bea"><span class="section-number-3">4.2.</span> 範例 #1</h3>
+<div id="outline-container-org0118830" class="outline-3">
+<h3 id="org0118830"><span class="section-number-3">4.2.</span> 範例 #1</h3>
 <div class="outline-text-3" id="text-4-2">
 <p>
 tkinter 的 <code>tk.Button</code> 用來建立按鈕，最重要的是 <code>command</code> 參數：<br />
 </p>
 <p class="verse">
-<code>tk.Button(parent, text</code>'&#x2026;', command=callback)=<br />
+<code>tk.Button(parent, text</code>&rsquo;&hellip;&rsquo;, command=callback)=<br />
 </p>
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
@@ -1956,9 +1960,8 @@ tkinter 的 <code>tk.Button</code> 用來建立按鈕，最重要的是 <code>co
 command=lambda: calculate('+')
 </pre>
 
-
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">-*- coding: utf-8 -*-
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">-*- coding: utf-8 -*-
 <span class="linenr"> 2: </span></span><span class="org-keyword">import</span> tkinter <span class="org-keyword">as</span> tk
 <span class="linenr"> 3: </span><span class="org-keyword">from</span> tkinter <span class="org-keyword">import</span> messagebox
 <span class="linenr"> 4: </span><span class="org-comment-delimiter"># </span><span class="org-comment">&#25353;&#23436;button&#35201;&#20570;&#20160;&#40636;
@@ -1984,22 +1987,22 @@ command=lambda: calculate('+')
 <span class="linenr">24: </span>resultLabel.pack()
 <span class="linenr">25: </span>
 <span class="linenr">26: </span>root.mainloop()
-</pre>
+</code></pre>
 </div>
 
 
-<div id="orgd24e26a" class="figure">
+<div id="orge2bda80" class="figure">
 <p><img src="images/tkinter/2024-03-12_10-24-30_2024-03-12_10-24-05.png" alt="2024-03-12_10-24-30_2024-03-12_10-24-05.png" width="200" /><br />
 </p>
 <p><span class="figure-number">Figure 13: </span>執行畫面</p>
 </div>
 </div>
 </div>
-<div id="outline-container-orgd664244" class="outline-3">
-<h3 id="orgd664244"><span class="section-number-3">4.3.</span> 範例 #2</h3>
+<div id="outline-container-orgf4d3dcc" class="outline-3">
+<h3 id="orgf4d3dcc"><span class="section-number-3">4.3.</span> 範例 #2</h3>
 <div class="outline-text-3" id="text-4-3">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">-*- coding: utf-8 -*-
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">-*- coding: utf-8 -*-
 <span class="linenr"> 2: </span></span><span class="org-keyword">import</span> tkinter <span class="org-keyword">as</span> tk
 <span class="linenr"> 3: </span><span class="org-keyword">from</span> tkinter <span class="org-keyword">import</span> messagebox
 <span class="linenr"> 4: </span>
@@ -2027,11 +2030,11 @@ command=lambda: calculate('+')
 <span class="linenr">26: </span>mybutton.grid(row<span class="org-operator">=</span>1, column<span class="org-operator">=</span>1)
 <span class="linenr">27: </span>
 <span class="linenr">28: </span>root.mainloop()
-</pre>
+</code></pre>
 </div>
 
 
-<div id="org8205928" class="figure">
+<div id="orga2c17f0" class="figure">
 <p><img src="images/tkinter/2024-03-12_10-27-00_2024-03-12_10-25-57.gif" alt="2024-03-12_10-27-00_2024-03-12_10-25-57.gif" width="500" /><br />
 </p>
 <p><span class="figure-number">Figure 14: </span>執行畫面</p>
@@ -2042,8 +2045,8 @@ command=lambda: calculate('+')
 </ul>
 </div>
 </div>
-<div id="outline-container-orgf1bc812" class="outline-3">
-<h3 id="orgf1bc812"><span class="section-number-3">4.4.</span> [課堂練習]簡易計算機&#xa0;&#xa0;&#xa0;<span class="tag"><span class="TNFSH">TNFSH</span></span></h3>
+<div id="outline-container-org6d18be0" class="outline-3">
+<h3 id="org6d18be0"><span class="section-number-3">4.4.</span> [課堂練習]簡易計算機&nbsp;&nbsp;&nbsp<span class="tag"><span class="TNFSH">TNFSH</span></span></h3>
 <div class="outline-text-3" id="text-4-4">
 <p>
 參考範例 #1 和 #2，用 tkinter 製作一個簡易計算機，需包含：<br />
@@ -2060,7 +2063,7 @@ command=lambda: calculate('+')
 </p>
 <ul class="org-ul">
 <li>用 <code>tk.Entry</code> 取得輸入值，透過 <code>.get()</code> 讀取並用 <code>float()</code> 轉型<br /></li>
-<li>用 <code>tk.Button(root, text</code>'+', command=函式名)= 建立按鈕<br /></li>
+<li>用 <code>tk.Button(root, text</code>&rsquo;+&rsquo;, command=函式名)= 建立按鈕<br /></li>
 <li>用 <code>resultLabel.config(text=結果)</code> 更新 Label 文字<br /></li>
 </ul>
 
@@ -2076,25 +2079,25 @@ command=lambda: calculate('+')
 </div>
 </div>
 </div>
-<div id="outline-container-org56ff469" class="outline-2">
-<h2 id="org56ff469"><span class="section-number-2">5.</span> PyInstaller</h2>
+<div id="outline-container-orgc58c82b" class="outline-2">
+<h2 id="orgc58c82b"><span class="section-number-2">5.</span> PyInstaller</h2>
 <div class="outline-text-2" id="text-5">
 </div>
-<div id="outline-container-orgcb47ae2" class="outline-3">
-<h3 id="orgcb47ae2"><span class="section-number-3">5.1.</span> 安裝pyinstaller</h3>
+<div id="outline-container-org68ccbb8" class="outline-3">
+<h3 id="org68ccbb8"><span class="section-number-3">5.1.</span> 安裝pyinstaller</h3>
 <div class="outline-text-3" id="text-5-1">
 <div class="org-src-container">
-<pre class="src src-shell"><span class="linenr">1: </span>pip3 install pyinstaller
-</pre>
+<pre class="src src-shell"><code><span class="linenr">1: </span>pip3 install pyinstaller
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-orga42f831" class="outline-3">
-<h3 id="orga42f831"><span class="section-number-3">5.2.</span> 準備要打包的檔案</h3>
+<div id="outline-container-orgeb38877" class="outline-3">
+<h3 id="orgeb38877"><span class="section-number-3">5.2.</span> 準備要打包的檔案</h3>
 <div class="outline-text-3" id="text-5-2">
 </div>
-<div id="outline-container-orgc108296" class="outline-4">
-<h4 id="orgc108296"><span class="section-number-4">5.2.1.</span> 找一個喜歡的icon</h4>
+<div id="outline-container-orgfbc6b05" class="outline-4">
+<h4 id="orgfbc6b05"><span class="section-number-4">5.2.1.</span> 找一個喜歡的icon</h4>
 <div class="outline-text-4" id="text-5-2-1">
 <ul class="org-ul">
 <li><a href="https://www.iconarchive.com">https://www.iconarchive.com</a><br /></li>
@@ -2106,11 +2109,11 @@ command=lambda: calculate('+')
 </p>
 </div>
 </div>
-<div id="outline-container-orgf415276" class="outline-4">
-<h4 id="orgf415276"><span class="section-number-4">5.2.2.</span> 以前述tkinter demo#2為例，將下列程式命名為403qq.py</h4>
+<div id="outline-container-orgba2d721" class="outline-4">
+<h4 id="orgba2d721"><span class="section-number-4">5.2.2.</span> 以前述tkinter demo#2為例，將下列程式命名為403qq.py</h4>
 <div class="outline-text-4" id="text-5-2-2">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> tkinter <span class="org-keyword">as</span> tk
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> tkinter <span class="org-keyword">as</span> tk
 <span class="linenr"> 2: </span><span class="org-keyword">from</span> tkinter <span class="org-keyword">import</span> messagebox
 <span class="linenr"> 3: </span>
 <span class="linenr"> 4: </span><span class="org-keyword">def</span> <span class="org-function-name">button_event</span>():
@@ -2137,23 +2140,23 @@ command=lambda: calculate('+')
 <span class="linenr">25: </span>mybutton.grid(row<span class="org-operator">=</span>1, column<span class="org-operator">=</span>1)
 <span class="linenr">26: </span>
 <span class="linenr">27: </span>root.mainloop()
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
 </div>
-<div id="outline-container-org08e150c" class="outline-3">
-<h3 id="org08e150c"><span class="section-number-3">5.3.</span> 打包</h3>
+<div id="outline-container-org0e1e1f2" class="outline-3">
+<h3 id="org0e1e1f2"><span class="section-number-3">5.3.</span> 打包</h3>
 <div class="outline-text-3" id="text-5-3">
 <div class="org-src-container">
-<pre class="src src-shell"><span class="linenr">1: </span>pyinstaller --icon imac.icns --noconsole -n 403QQ 403qq.py
-</pre>
+<pre class="src src-shell"><code><span class="linenr">1: </span>pyinstaller --icon imac.icns --noconsole -n 403QQ 403qq.py
+</code></pre>
 </div>
 <p>
 成功執行後，會在同一資料夾中看到一個dist的資料夾，裡面有一支403QQ的應用程式，試著執行看看<br />
 </p>
 
-<div id="org4bd950e" class="figure">
+<div id="org8064536" class="figure">
 <p><img src="images/PySimpleGUI/2024-03-12_12-56-19_2024-03-12_12-55-49.png" alt="2024-03-12_12-56-19_2024-03-12_12-55-49.png" width="500" /><br />
 </p>
 <p><span class="figure-number">Figure 15: </span>編譯後的應用程式: 403QQ</p>
@@ -2161,8 +2164,8 @@ command=lambda: calculate('+')
 </div>
 </div>
 </div>
-<div id="outline-container-org0bf716f" class="outline-2">
-<h2 id="org0bf716f"><span class="section-number-2">6.</span> Resources</h2>
+<div id="outline-container-org6b3d58e" class="outline-2">
+<h2 id="org6b3d58e"><span class="section-number-2">6.</span> Resources</h2>
 <div class="outline-text-2" id="text-6">
 <ul class="org-ul">
 <li><a href="https://www.coderbridge.com/series/c471d97bb201460ab137c5e4955987df/posts/e1755ac2099b430291ffb7a8b61f169e">【Day01】用tkinter製作圖形視窗介面(GUI)</a><br /></li>
@@ -2190,8 +2193,7 @@ command=lambda: calculate('+')
 </div></div>
 <div id="postamble" class="status">
 <p class="author">Author: <a href="https://letranger.github.io/" rel="author">顏永進</a></p>
-<p class="date">Created: 2026-09-01 二 20:01</p>
-<p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
+<p class="date">Created: 2026-12-09 Wed 08:28</p>
 </div>
 </body>
 </html>

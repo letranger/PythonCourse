@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-09-01 二 20:01 -->
+<!-- 2026-12-08 Tue 15:59 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Crawler: 網路資料解析與爬蟲</title>
@@ -57,6 +57,7 @@
   pre.src-asymptote:before { content: 'Asymptote'; }
   pre.src-awk:before { content: 'Awk'; }
   pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
   pre.src-C:before { content: 'C'; }
   /* pre.src-C++ doesn't work in CSS */
   pre.src-clojure:before { content: 'Clojure'; }
@@ -71,7 +72,7 @@
   pre.src-haskell:before { content: 'Haskell'; }
   pre.src-hledger:before { content: 'hledger'; }
   pre.src-java:before { content: 'Java'; }
-  pre.src-js:before { content: 'Javascript'; }
+  pre.src-js:before { content: 'JavaScript'; }
   pre.src-latex:before { content: 'LaTeX'; }
   pre.src-ledger:before { content: 'Ledger'; }
   pre.src-lisp:before { content: 'Lisp'; }
@@ -194,6 +195,9 @@
   .org-svg { }
 </style>
 <link rel="stylesheet" type="text/css" href="../css/muse.css" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4EJ3V5BG0Z"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-4EJ3V5BG0Z', {cookie_domain: 'none'});</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "19668562332a4a18914824d1dca86d07"}'></script>
 <script src="../css/copy_code.js"></script>
 <script>
   window.MathJax = {
@@ -238,53 +242,53 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org57e613f">1. JSON</a>
+<li><a href="#org1763ae2">1. JSON</a>
 <ul>
-<li><a href="#org8d97311">1.1. 網路資料分析的兩種類型</a></li>
-<li><a href="#org16e94e3">1.2. JSON</a></li>
-<li><a href="#orgac30df6">1.3. JSON 實作範例</a></li>
-<li><a href="#org301985d">1.4. [課堂練習]線上 JSON 讀取&#xa0;&#xa0;&#xa0;<span class="tag"><span class="TNFSH">TNFSH</span></span></a></li>
-<li><a href="#org0301cb4">1.5. JSON 進階閱讀</a></li>
-<li><a href="#org1f0800e">1.6. [課堂練習]社團 JSON 資料處理&#xa0;&#xa0;&#xa0;<span class="tag"><span class="TNFSH">TNFSH</span></span></a></li>
+<li><a href="#org6edaf71">1.1. 網路資料分析的兩種類型</a></li>
+<li><a href="#orgeae836f">1.2. JSON</a></li>
+<li><a href="#orgfbcefaf">1.3. JSON 實作範例</a></li>
+<li><a href="#org9ffa3f8">1.4. [課堂練習]線上 JSON 讀取&nbsp;&nbsp;&nbsp<span class="tag"><span class="TNFSH">TNFSH</span></span></a></li>
+<li><a href="#org05b4d89">1.5. JSON 進階閱讀</a></li>
+<li><a href="#org44c8fe2">1.6. [課堂練習]社團 JSON 資料處理&nbsp;&nbsp;&nbsp<span class="tag"><span class="TNFSH">TNFSH</span></span></a></li>
 </ul>
 </li>
-<li><a href="#orgb95a8b9">2. HTML</a>
+<li><a href="#org5b3c86b">2. HTML</a>
 <ul>
-<li><a href="#org8799d37">2.1. HTML 是什麼</a></li>
-<li><a href="#orga3f569d">2.2. HTML 範例</a></li>
+<li><a href="#org72530c3">2.1. HTML 是什麼</a></li>
+<li><a href="#org4ef85dc">2.2. HTML 範例</a></li>
 </ul>
 </li>
-<li><a href="#org4438197">3. 網路爬蟲</a>
+<li><a href="#orgab0be63">3. 網路爬蟲</a>
 <ul>
-<li><a href="#org9a4cf8a">3.1. 先說我們最後到底想完成什麼</a></li>
-<li><a href="#org44ad5ba">3.2. 爬蟲精神：將程式模仿成一般 user</a></li>
-<li><a href="#org0532a35">3.3. BeautifulSoup</a></li>
-<li><a href="#org173714d">3.4. BeautifulSoup 的方法</a></li>
+<li><a href="#orgb7a2133">3.1. 先說我們最後到底想完成什麼</a></li>
+<li><a href="#org18d64e4">3.2. 爬蟲精神：將程式模仿成一般 user</a></li>
+<li><a href="#org668ce6f">3.3. BeautifulSoup</a></li>
+<li><a href="#org9c7851a">3.4. BeautifulSoup 的方法</a></li>
 </ul>
 </li>
-<li><a href="#orgcb65c0b">4. BS4:開始爬</a>
+<li><a href="#org7fa2440">4. BS4:開始爬</a>
 <ul>
-<li><a href="#orgfc8c3bb">4.1. Step 1：觀察目標在 HTML 中的位置</a></li>
-<li><a href="#orgfcdf2b2">4.2. Step 2：用 find() 找出「一個」標題</a></li>
-<li><a href="#orge6ec305">4.3. Step 3：從 tag 中取出文字和屬性</a></li>
-<li><a href="#orgc92b95c">4.4. Step 4：用 find_all() 找出「所有」標題</a></li>
-<li><a href="#org806270d">4.5. Step 5：用 try/except 處理被刪除的文章</a></li>
-<li><a href="#orga0ec8ac">4.6. 補充：find() 的其他搜尋方式</a></li>
-<li><a href="#org75fedab">4.7. 第四版：擷取所有主題</a></li>
-<li><a href="#org3eae128">4.8. [課堂練習]爬蟲實作&#xa0;&#xa0;&#xa0;<span class="tag"><span class="TNFSH">TNFSH</span></span></a></li>
-<li><a href="#org005d81d">4.9. 爬蟲進階閱讀</a></li>
+<li><a href="#orgd3c8ff4">4.1. Step 1：觀察目標在 HTML 中的位置</a></li>
+<li><a href="#orge3be157">4.2. Step 2：用 find() 找出「一個」標題</a></li>
+<li><a href="#org05f9366">4.3. Step 3：從 tag 中取出文字和屬性</a></li>
+<li><a href="#org95797af">4.4. Step 4：用 find_all() 找出「所有」標題</a></li>
+<li><a href="#orgacc369b">4.5. Step 5：用 try/except 處理被刪除的文章</a></li>
+<li><a href="#orgd61722f">4.6. 補充：find() 的其他搜尋方式</a></li>
+<li><a href="#org2573339">4.7. 第四版：擷取所有主題</a></li>
+<li><a href="#orgab46fea">4.8. [課堂練習]爬蟲實作&nbsp;&nbsp;&nbsp<span class="tag"><span class="TNFSH">TNFSH</span></span></a></li>
+<li><a href="#org82b8c03">4.9. 爬蟲進階閱讀</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
 <a href="https://hits.sh/letranger.github.io/PythonCourse/Crawler.html/"><img align="right" alt="Hits" src="https://hits.sh/letranger.github.io/PythonCourse/Crawler.html.svg"/></a>
-<div id="outline-container-org57e613f" class="outline-2">
-<h2 id="org57e613f"><span class="section-number-2">1.</span> JSON</h2>
+<div id="outline-container-org1763ae2" class="outline-2">
+<h2 id="org1763ae2"><span class="section-number-2">1.</span> JSON</h2>
 <div class="outline-text-2" id="text-1">
 </div>
-<div id="outline-container-org8d97311" class="outline-3">
-<h3 id="org8d97311"><span class="section-number-3">1.1.</span> 網路資料分析的兩種類型</h3>
+<div id="outline-container-org6edaf71" class="outline-3">
+<h3 id="org6edaf71"><span class="section-number-3">1.1.</span> 網路資料分析的兩種類型</h3>
 <div class="outline-text-3" id="text-1-1">
 <ul class="org-ul">
 <li>可直接下載的靜態結構化資料，如 CSV、JSON、XML<br /></li>
@@ -292,12 +296,12 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org16e94e3" class="outline-3">
-<h3 id="org16e94e3"><span class="section-number-3">1.2.</span> JSON</h3>
+<div id="outline-container-orgeae836f" class="outline-3">
+<h3 id="orgeae836f"><span class="section-number-3">1.2.</span> JSON</h3>
 <div class="outline-text-3" id="text-1-2">
 </div>
-<div id="outline-container-org15bfaca" class="outline-4">
-<h4 id="org15bfaca"><span class="section-number-4">1.2.1.</span> JSON 是什麼？</h4>
+<div id="outline-container-org7093fe5" class="outline-4">
+<h4 id="org7093fe5"><span class="section-number-4">1.2.1.</span> JSON 是什麼？</h4>
 <div class="outline-text-4" id="text-1-2-1">
 <ul class="org-ul">
 <li>JSON(JavaScript Object Notation，JavaScript 物件表示法)是個以純文字來描述資料的簡單結構，在 JSON 中可以透過特定的格式去儲存任何資料(字串,數字,陣列,物件)，也可以透過物件或陣列來傳送較複雜的資料。<sup><a id="fnr.1" class="footref" href="#fn.1" role="doc-backlink">1</a></sup><br /></li>
@@ -306,8 +310,8 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orgb536c32" class="outline-4">
-<h4 id="orgb536c32"><span class="section-number-4">1.2.2.</span> JSON 的優點</h4>
+<div id="outline-container-orgc59618b" class="outline-4">
+<h4 id="orgc59618b"><span class="section-number-4">1.2.2.</span> JSON 的優點</h4>
 <div class="outline-text-4" id="text-1-2-2">
 <ul class="org-ul">
 <li>相容性高<br /></li>
@@ -318,8 +322,8 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org9a5ce67" class="outline-4">
-<h4 id="org9a5ce67"><span class="section-number-4">1.2.3.</span> JSON 結構</h4>
+<div id="outline-container-org18b308a" class="outline-4">
+<h4 id="org18b308a"><span class="section-number-4">1.2.3.</span> JSON 結構</h4>
 <div class="outline-text-4" id="text-1-2-3">
 <ul class="org-ul">
 <li>物件: {}<br /></li>
@@ -327,65 +331,65 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orgb2dcec5" class="outline-4">
-<h4 id="orgb2dcec5"><span class="section-number-4">1.2.4.</span> JSON 支援的資料格式</h4>
+<div id="outline-container-orgf67f7a2" class="outline-4">
+<h4 id="orgf67f7a2"><span class="section-number-4">1.2.4.</span> JSON 支援的資料格式</h4>
 <div class="outline-text-4" id="text-1-2-4">
 <ul class="org-ul">
 <li>字串 (string)，要以雙引號括起來:<br />
 <ul class="org-ul">
-<li>{"name": "Mike"}<br /></li>
+<li>{&ldquo;name&rdquo;: &ldquo;Mike&rdquo;}<br /></li>
 </ul></li>
 <li>數值 (number)<br />
 <ul class="org-ul">
-<li>{"age": 25}<br /></li>
+<li>{&ldquo;age&rdquo;: 25}<br /></li>
 </ul></li>
 <li>布林值 (boolean)<br />
 <ul class="org-ul">
-<li>{"pass": true}<br /></li>
+<li>{&ldquo;pass&rdquo;: true}<br /></li>
 </ul></li>
 <li>空值 (null)<br />
 <ul class="org-ul">
-<li>{"middlename": null}<br /></li>
+<li>{&ldquo;middlename&rdquo;: null}<br /></li>
 </ul></li>
 <li>物件 (object)<br /></li>
 <li>陣列 (array)<br /></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org5f915fd" class="outline-4">
-<h4 id="org5f915fd"><span class="section-number-4">1.2.5.</span> JSON 物件</h4>
+<div id="outline-container-org82d49ee" class="outline-4">
+<h4 id="org82d49ee"><span class="section-number-4">1.2.5.</span> JSON 物件</h4>
 <div class="outline-text-4" id="text-1-2-5">
 <ul class="org-ul">
 <li>格式<br /></li>
 <li>key 只能是字串，也一定要加上雙引號<br /></li>
 </ul>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span>{
+<pre class="src src-python"><code><span class="linenr">1: </span>{
 <span class="linenr">2: </span>    <span class="org-string">"key1"</span>: value1,
 <span class="linenr">3: </span>    <span class="org-string">"key2"</span>: value2,
 <span class="linenr">4: </span>    ......
 <span class="linenr">5: </span>    <span class="org-string">"keyN"</span>: valueN
 <span class="linenr">6: </span>}
-</pre>
+</code></pre>
 </div>
 <ul class="org-ul">
 <li>範例 1<br /></li>
 </ul>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span>{
+<pre class="src src-python"><code><span class="linenr">1: </span>{
 <span class="linenr">2: </span>    <span class="org-string">"id"</span>: 1,
 <span class="linenr">3: </span>    <span class="org-string">"name"</span>: <span class="org-string">"James, Yen"</span>,
 <span class="linenr">4: </span>    <span class="org-string">"age"</span>: 19,
 <span class="linenr">5: </span>    <span class="org-string">"gender"</span>: <span class="org-string">"M"</span>,
 <span class="linenr">6: </span>    <span class="org-string">"hobby"</span>: [<span class="org-string">"music"</span>, <span class="org-string">"programming"</span>]
 <span class="linenr">7: </span>}
-</pre>
+</code></pre>
 </div>
 <ul class="org-ul">
 <li>範例 2<br /></li>
 </ul>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span>{
+<pre class="src src-python"><code><span class="linenr"> 1: </span>{
 <span class="linenr"> 2: </span>    <span class="org-string">"id"</span>: 382192,
 <span class="linenr"> 3: </span>    <span class="org-string">"name"</span>: <span class="org-string">"James, Yen"</span>,
 <span class="linenr"> 4: </span>    <span class="org-string">"age"</span>: 19,
@@ -404,36 +408,36 @@
 <span class="linenr">17: </span>    ],
 <span class="linenr">18: </span>    <span class="org-string">"hobby"</span>: [<span class="org-string">"music"</span>, <span class="org-string">"programming"</span>]
 <span class="linenr">19: </span>}
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-orgf4b5740" class="outline-4">
-<h4 id="orgf4b5740"><span class="section-number-4">1.2.6.</span> JSON 轉 PANDAS dataFrame</h4>
+<div id="outline-container-org187904e" class="outline-4">
+<h4 id="org187904e"><span class="section-number-4">1.2.6.</span> JSON 轉 PANDAS dataFrame</h4>
 <div class="outline-text-4" id="text-1-2-6">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-keyword">import</span> pandas <span class="org-keyword">as</span> pd
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-keyword">import</span> pandas <span class="org-keyword">as</span> pd
 <span class="linenr">2: </span>
 <span class="linenr">3: </span><span class="org-variable-name">df</span> <span class="org-operator">=</span> pd.json_normalize( <span class="org-builtin">list</span> of <span class="org-builtin">dict</span> )
 <span class="linenr">4: </span><span class="org-builtin">print</span>(df.head(3))
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
 </div>
-<div id="outline-container-orgac30df6" class="outline-3">
-<h3 id="orgac30df6"><span class="section-number-3">1.3.</span> JSON 實作範例</h3>
+<div id="outline-container-orgfbcefaf" class="outline-3">
+<h3 id="orgfbcefaf"><span class="section-number-3">1.3.</span> JSON 實作範例</h3>
 <div class="outline-text-3" id="text-1-3">
 </div>
-<div id="outline-container-org52767ed" class="outline-4">
-<h4 id="org52767ed"><span class="section-number-4">1.3.1.</span> 實作 1: <a href="https://data.gov.tw/dataset/31897">國際主要國家貨幣每月匯率概況</a></h4>
+<div id="outline-container-org507a9b6" class="outline-4">
+<h4 id="org507a9b6"><span class="section-number-4">1.3.1.</span> 實作 1: <a href="https://data.gov.tw/dataset/31897">國際主要國家貨幣每月匯率概況</a></h4>
 <div class="outline-text-4" id="text-1-3-1">
 </div>
-<div id="outline-container-org555e510" class="outline-5">
-<h5 id="org555e510"><span class="section-number-5">1.3.1.1.</span> 下載 JSON</h5>
+<div id="outline-container-org4b13fe6" class="outline-5">
+<h5 id="org4b13fe6"><span class="section-number-5">1.3.1.1.</span> 下載 JSON</h5>
 <div class="outline-text-5" id="text-1-3-1-1">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">-*- coding: utf-8 -*-
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">-*- coding: utf-8 -*-
 <span class="linenr"> 2: </span></span><span class="org-keyword">import</span> requests
 <span class="linenr"> 3: </span>
 <span class="linenr"> 4: </span><span class="org-variable-name">json_url</span> <span class="org-operator">=</span> <span class="org-string">'http://quality.data.gov.tw/dq_download_json.php?nid=31897&amp;md5_url=bf1f3b3e4a09f5c75ec9af665afbf7b3'</span>
@@ -445,7 +449,7 @@
 <span class="linenr">10: </span><span class="org-keyword">import</span> json
 <span class="linenr">11: </span><span class="org-builtin">print</span>(jsonRes[:1])
 <span class="linenr">12: </span><span class="org-builtin">print</span>(json.dumps(jsonRes[:2], indent <span class="org-operator">=</span> 4, ensure_ascii<span class="org-operator">=</span><span class="org-constant">False</span>))
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -453,14 +457,14 @@
 </p>
 </div>
 <ol class="org-ol">
-<li><a id="orgb2b7e0f"></a>requests.get() 常用參數<br />
+<li><a id="org97b3e4f"></a>requests.get() 常用參數<br />
 <div class="outline-text-6" id="text-1-3-1-1-1">
 <p>
 <code>requests.get()</code> 是用來發送 HTTP GET 請求的函式，完整寫法長這樣：<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span>requests.get(url, params<span class="org-operator">=</span><span class="org-constant">None</span>, headers<span class="org-operator">=</span><span class="org-constant">None</span>, timeout<span class="org-operator">=</span><span class="org-constant">None</span>, verify<span class="org-operator">=</span><span class="org-constant">True</span>)
-</pre>
+<pre class="src src-python"><code><span class="linenr">1: </span>requests.get(url, params<span class="org-operator">=</span><span class="org-constant">None</span>, headers<span class="org-operator">=</span><span class="org-constant">None</span>, timeout<span class="org-operator">=</span><span class="org-constant">None</span>, verify<span class="org-operator">=</span><span class="org-constant">True</span>)
+</code></pre>
 </div>
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
@@ -500,7 +504,7 @@
 </table>
 </div>
 </li>
-<li><a id="orgc6b4b69"></a>response 物件常用屬性<br />
+<li><a id="org8d6d535"></a>response 物件常用屬性<br />
 <div class="outline-text-6" id="text-1-3-1-1-2">
 <p>
 <code>requests.get()</code> 回傳的是一個 <code>Response</code> 物件，常用的屬性如下：<br />
@@ -532,7 +536,7 @@
 
 <tr>
 <td class="org-left"><code>response.json()</code></td>
-<td class="org-left">將 JSON 回應解析為 dict/list（等同 <code>json.loads(response.text)</code> ）</td>
+<td class="org-left">將 JSON 回應解析為 dict/list（等同 <code>json.loads(response.text)</code>）</td>
 </tr>
 
 <tr>
@@ -546,20 +550,20 @@
 實務上，發送請求後建議加上狀態碼檢查，確保請求成功：<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-variable-name">r</span> <span class="org-operator">=</span> requests.get(url, timeout<span class="org-operator">=</span>10)
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-variable-name">r</span> <span class="org-operator">=</span> requests.get(url, timeout<span class="org-operator">=</span>10)
 <span class="linenr">2: </span>r.raise_for_status()  <span class="org-comment-delimiter"># </span><span class="org-comment">&#22914;&#26524;&#29376;&#24907;&#30908;&#19981;&#26159; 2xx&#65292;&#26371;&#25291;&#20986; HTTPError</span>
-</pre>
+</code></pre>
 </div>
 </div>
 </li>
-<li><a id="org136cd11"></a>json.dumps() 常用參數<br />
+<li><a id="org4b63799"></a>json.dumps() 常用參數<br />
 <div class="outline-text-6" id="text-1-3-1-1-3">
 <p>
 <code>json.dumps()</code> 可以把 Python 物件轉成 JSON 格式的字串，完整寫法：<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span>json.dumps(obj, indent<span class="org-operator">=</span><span class="org-constant">None</span>, ensure_ascii<span class="org-operator">=</span><span class="org-constant">True</span>, sort_keys<span class="org-operator">=</span><span class="org-constant">False</span>)
-</pre>
+<pre class="src src-python"><code><span class="linenr">1: </span>json.dumps(obj, indent<span class="org-operator">=</span><span class="org-constant">None</span>, ensure_ascii<span class="org-operator">=</span><span class="org-constant">True</span>, sort_keys<span class="org-operator">=</span><span class="org-constant">False</span>)
+</code></pre>
 </div>
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
@@ -594,10 +598,10 @@
 </table>
 
 <p>
-如果你以上述程式碼執行，結果看到如下的錯誤訊息（請略過不重要的中間部分）留意「CERTIFICATE_VERIFY_FAILED」，表示你的 Python 環境無法驗證該網站的 SSL 憑證&#x2026;.QQ<br />
+如果你以上述程式碼執行，結果看到如下的錯誤訊息（請略過不重要的中間部分）留意「CERTIFICATE_VERIFY_FAILED」，表示你的 Python 環境無法驗證該網站的 SSL 憑證&hellip;.QQ<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-nil">Traceback (most recent call last):
+<pre class="src src-nil"><code>Traceback (most recent call last):
    ...... 中間省略......
 increment
     raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
@@ -612,14 +616,14 @@ Traceback (most recent call last):
     raise SSLError(e, request=request)
 requests.exceptions.SSLError: HTTPSConnectionPool(host='quality.data.gov.tw', port=443): Max retries exceeded with url: /dq_download_json.php?nid=31897&amp;md5_url=bf1f3b3e4a09f5c75ec9af665afbf7b3 (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Missing Subject Key Identifier (_ssl.c:1032)')))
 [ Babel evaluation exited with code 1 ]
-</pre>
+</code></pre>
 </div>
 
 <p>
 解決方法（注意：=verify=False= 只是暫時方案，正式環境中應該修復憑證問題而非跳過驗證）:<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> requests
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> requests
 <span class="linenr"> 2: </span><span class="org-keyword">import</span> urllib3
 <span class="linenr"> 3: </span>urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 <span class="linenr"> 4: </span><span class="org-comment-delimiter">## </span><span class="org-comment">&#26283;&#26178;&#38364;&#38281; SSL &#39511;&#35657;&#65288;&#20677;&#20379;&#32244;&#32722;&#20351;&#29992;&#65292;&#19981;&#24314;&#35696;&#29992;&#26044;&#27491;&#24335;&#29872;&#22659;&#65289;
@@ -635,10 +639,10 @@ requests.exceptions.SSLError: HTTPSConnectionPool(host='quality.data.gov.tw', po
 <span class="linenr">14: </span><span class="org-keyword">import</span> json
 <span class="linenr">15: </span><span class="org-builtin">print</span>(json.dumps(jsonRes[:2], indent<span class="org-operator">=</span>4, ensure_ascii<span class="org-operator">=</span><span class="org-constant">False</span>)) <span class="org-comment-delimiter">#</span><span class="org-comment">&#39023;&#31034;&#21069;&#20841;&#31558;&#36039;&#26009;
 <span class="linenr">16: </span></span>
-</pre>
+</code></pre>
 </div>
 
-<pre class="example" id="org68d3f9e">
+<pre class="example" id="org22265f5">
 200
 &lt;class 'list'&gt;
 [{'月別': '2024-03', '新台幣（匯率）': '31.990', '人民幣（匯率）': '7.2232', '日圓（匯率）': '151.34', '韓元（匯率）': '1347.2', '新加坡元（匯率）': '1.3494', '歐元（匯率）': '1.0769', '英鎊（匯率）': '1.2619', '澳幣（匯率）': '0.6509'}]
@@ -678,21 +682,21 @@ requests.exceptions.SSLError: HTTPSConnectionPool(host='quality.data.gov.tw', po
 </li>
 </ol>
 </div>
-<div id="outline-container-org1097d86" class="outline-5">
-<h5 id="org1097d86"><span class="section-number-5">1.3.1.2.</span> 輸出日期與匯率</h5>
+<div id="outline-container-org21289af" class="outline-5">
+<h5 id="org21289af"><span class="section-number-5">1.3.1.2.</span> 輸出日期與匯率</h5>
 <div class="outline-text-5" id="text-1-3-1-2">
 <p>
 我們可以使用一個簡單的迴圈來遍歷 JSON 陣列，並從每個物件中提取出「月別」和「新台幣（匯率）」這兩個欄位，然後將它們格式化輸出。<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-builtin">print</span>(<span class="org-string">'&#26085;    &#26399;'</span>, <span class="org-string">"</span><span class="org-constant">\t</span><span class="org-string">"</span>, <span class="org-string">'&#32654;&#20803;/&#26032;&#21488;&#24163;'</span>)
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-builtin">print</span>(<span class="org-string">'&#26085;    &#26399;'</span>, <span class="org-string">"</span><span class="org-constant">\t</span><span class="org-string">"</span>, <span class="org-string">'&#32654;&#20803;/&#26032;&#21488;&#24163;'</span>)
 <span class="linenr">2: </span><span class="org-builtin">print</span>(<span class="org-string">'======='</span>, <span class="org-string">"</span><span class="org-constant">\t</span><span class="org-string">"</span>, <span class="org-string">'==========='</span>)
 <span class="linenr">3: </span><span class="org-keyword">for</span> item <span class="org-keyword">in</span> jsonRes[:10]:
 <span class="linenr">4: </span>    <span class="org-builtin">print</span>(item[<span class="org-string">'&#26376;&#21029;'</span>], <span class="org-string">"</span><span class="org-constant">\t</span><span class="org-string">"</span>, item[<span class="org-string">'&#26032;&#21488;&#24163;&#65288;&#21295;&#29575;&#65289;'</span>])
-</pre>
+</code></pre>
 </div>
 
-<pre class="example" id="org5b0de88">
+<pre class="example" id="org62c30e7">
 日    期 	 美元/新台幣
 ======= 	 ===========
 2024-03 	 31.990
@@ -708,14 +712,14 @@ requests.exceptions.SSLError: HTTPSConnectionPool(host='quality.data.gov.tw', po
 </pre>
 </div>
 </div>
-<div id="outline-container-orga50c55d" class="outline-5">
-<h5 id="orga50c55d"><span class="section-number-5">1.3.1.3.</span> 製圖</h5>
+<div id="outline-container-org3dd4921" class="outline-5">
+<h5 id="org3dd4921"><span class="section-number-5">1.3.1.3.</span> 製圖</h5>
 <div class="outline-text-5" id="text-1-3-1-3">
 <p>
 有了日期和匯率的資料後，我們可以使用 Matplotlib 來繪製折線圖，展示美元/新台幣匯率的走勢。<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
 <span class="linenr"> 2: </span>
 <span class="linenr"> 3: </span>plt.<span class="org-variable-name">rcParams</span>[<span class="org-string">'font.sans-serif'</span>] <span class="org-operator">=</span> [<span class="org-string">'Arial Unicode MS'</span>]
 <span class="linenr"> 4: </span>plt.<span class="org-variable-name">rcParams</span>[<span class="org-string">'axes.unicode_minus'</span>] <span class="org-operator">=</span> <span class="org-constant">False</span>
@@ -745,11 +749,11 @@ requests.exceptions.SSLError: HTTPSConnectionPool(host='quality.data.gov.tw', po
 <span class="linenr">28: </span><span class="org-comment-delimiter"># </span><span class="org-comment">&#39023;&#31034;&#22294;&#24418;
 <span class="linenr">29: </span></span>plt.tight_layout()
 <span class="linenr">30: </span>plt.savefig(<span class="org-string">'images/json-plot.png'</span>, dpi<span class="org-operator">=</span>300)
-</pre>
+</code></pre>
 </div>
 
 
-<div id="org2da31fb" class="figure">
+<div id="org5349c73" class="figure">
 <p><img src="images/json-plot.png" alt="json-plot.png" width="800" /><br />
 </p>
 <p><span class="figure-number">Figure 1: </span>美元／新台幣匯率走勢</p>
@@ -761,11 +765,11 @@ requests.exceptions.SSLError: HTTPSConnectionPool(host='quality.data.gov.tw', po
 </div>
 </div>
 </div>
-<div id="outline-container-org6dca742" class="outline-4">
-<h4 id="org6dca742"><span class="section-number-4">1.3.2.</span> 實作 2: <a href="https://data.gov.tw/dataset/113063">澎湖生活博物館每月參觀人次統計資料</a></h4>
+<div id="outline-container-org3db8a0f" class="outline-4">
+<h4 id="org3db8a0f"><span class="section-number-4">1.3.2.</span> 實作 2: <a href="https://data.gov.tw/dataset/113063">澎湖生活博物館每月參觀人次統計資料</a></h4>
 <div class="outline-text-4" id="text-1-3-2">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> requests
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> requests
 <span class="linenr"> 2: </span><span class="org-keyword">import</span> matplotlib.pyplot <span class="org-keyword">as</span> plt
 <span class="linenr"> 3: </span><span class="org-keyword">from</span> datetime <span class="org-keyword">import</span> datetime
 <span class="linenr"> 4: </span>
@@ -793,10 +797,10 @@ requests.exceptions.SSLError: HTTPSConnectionPool(host='quality.data.gov.tw', po
 <span class="linenr">26: </span>plt.ylabel(<span class="org-string">'&#26085;&#26399;'</span>)
 <span class="linenr">27: </span>plt.title(<span class="org-string">'&#28558;&#28246;&#29983;&#27963;&#21338;&#29289;&#39208;&#27599;&#26376;&#21443;&#35264;&#20154;&#27425;'</span>)
 <span class="linenr">28: </span>plt.savefig(<span class="org-string">'images/jsonBar.png'</span>, dpi<span class="org-operator">=</span>300, bbox_inches<span class="org-operator">=</span><span class="org-string">'tight'</span>)
-</pre>
+</code></pre>
 </div>
 
-<div id="org19910d3" class="figure">
+<div id="org0ba3de4" class="figure">
 <p><img src="images/jsonBar.png" alt="jsonBar.png" width="800" /><br />
 </p>
 <p><span class="figure-number">Figure 2: </span>參觀人數</p>
@@ -804,8 +808,8 @@ requests.exceptions.SSLError: HTTPSConnectionPool(host='quality.data.gov.tw', po
 </div>
 </div>
 </div>
-<div id="outline-container-org301985d" class="outline-3">
-<h3 id="org301985d"><span class="section-number-3">1.4.</span> [課堂練習]線上 JSON 讀取&#xa0;&#xa0;&#xa0;<span class="tag"><span class="TNFSH">TNFSH</span></span></h3>
+<div id="outline-container-org9ffa3f8" class="outline-3">
+<h3 id="org9ffa3f8"><span class="section-number-3">1.4.</span> [課堂練習]線上 JSON 讀取&nbsp;&nbsp;&nbsp<span class="tag"><span class="TNFSH">TNFSH</span></span></h3>
 <div class="outline-text-3" id="text-1-4">
 <ul class="org-ul">
 <li>[注意]如果 JSON 資料下載時出現 <code>CERTIFICATE_VERIFY_FAILED</code> 之類的 SSL 憑證錯誤，請參考本章前面「實作 1」中關於 SSL 憑證錯誤的處理說明（先確認 Python 環境的憑證是否安裝正確；練習時可暫時加上 =verify=False=，但不要把 https 改成 http，那會讓資料以未加密的方式傳輸）<br /></li>
@@ -813,7 +817,7 @@ requests.exceptions.SSLError: HTTPSConnectionPool(host='quality.data.gov.tw', po
 請上網查詢台南市各區 WIFI 熱點數量，依行政區統計，繪製類似以下圖形，儘可能加上統計圖表所需元素並加以美化<br />
 </p>
 
-<div id="org466f4a9" class="figure">
+<div id="orgbb7d421" class="figure">
 <p><img src="images/wifis.png" alt="wifis.png" width="800" /><br />
 </p>
 <p><span class="figure-number">Figure 3: </span>台南市各區熱點分佈</p>
@@ -821,8 +825,8 @@ requests.exceptions.SSLError: HTTPSConnectionPool(host='quality.data.gov.tw', po
 </ul>
 </div>
 </div>
-<div id="outline-container-org0301cb4" class="outline-3">
-<h3 id="org0301cb4"><span class="section-number-3">1.5.</span> JSON 進階閱讀</h3>
+<div id="outline-container-org05b4d89" class="outline-3">
+<h3 id="org05b4d89"><span class="section-number-3">1.5.</span> JSON 進階閱讀</h3>
 <div class="outline-text-3" id="text-1-5">
 <ul class="org-ul">
 <li><a href="https://officeguide.cc/python-read-write-json-encode-decode-tutorial-examples/">Python 讀取、產生 JSON 格式資料教學與範例</a><br /></li>
@@ -833,8 +837,8 @@ requests.exceptions.SSLError: HTTPSConnectionPool(host='quality.data.gov.tw', po
 </ul>
 </div>
 </div>
-<div id="outline-container-org1f0800e" class="outline-3">
-<h3 id="org1f0800e"><span class="section-number-3">1.6.</span> [課堂練習]社團 JSON 資料處理&#xa0;&#xa0;&#xa0;<span class="tag"><span class="TNFSH">TNFSH</span></span></h3>
+<div id="outline-container-org44c8fe2" class="outline-3">
+<h3 id="org44c8fe2"><span class="section-number-3">1.6.</span> [課堂練習]社團 JSON 資料處理&nbsp;&nbsp;&nbsp<span class="tag"><span class="TNFSH">TNFSH</span></span></h3>
 <div class="outline-text-3" id="text-1-6">
 <p>
 以下是某校社團的 JSON 資料，請使用 Python 的 json 模組完成以下任務：<br />
@@ -847,7 +851,7 @@ requests.exceptions.SSLError: HTTPSConnectionPool(host='quality.data.gov.tw', po
 </ol>
 
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> json
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> json
 <span class="linenr"> 2: </span>
 <span class="linenr"> 3: </span><span class="org-variable-name">club_data</span> <span class="org-operator">=</span> <span class="org-string">'''
 <span class="linenr"> 4: </span>{
@@ -865,13 +869,13 @@ requests.exceptions.SSLError: HTTPSConnectionPool(host='quality.data.gov.tw', po
 <span class="linenr">16: </span>}
 <span class="linenr">17: </span>'''</span>
 <span class="linenr">18: </span><span class="org-variable-name">data</span> <span class="org-operator">=</span> json.loads(club_data)
-</pre>
+</code></pre>
 </div>
 
 <p>
 結果範例<br />
 </p>
-<pre class="example" id="orge435612">
+<pre class="example" id="org7059caf">
 === 台南一中社團資訊 ===
 社團總數: 8 個
 
@@ -901,12 +905,12 @@ requests.exceptions.SSLError: HTTPSConnectionPool(host='quality.data.gov.tw', po
 </div>
 </div>
 </div>
-<div id="outline-container-orgb95a8b9" class="outline-2">
-<h2 id="orgb95a8b9"><span class="section-number-2">2.</span> HTML</h2>
+<div id="outline-container-org5b3c86b" class="outline-2">
+<h2 id="org5b3c86b"><span class="section-number-2">2.</span> HTML</h2>
 <div class="outline-text-2" id="text-2">
 </div>
-<div id="outline-container-org8799d37" class="outline-3">
-<h3 id="org8799d37"><span class="section-number-3">2.1.</span> HTML 是什麼</h3>
+<div id="outline-container-org72530c3" class="outline-3">
+<h3 id="org72530c3"><span class="section-number-3">2.1.</span> HTML 是什麼</h3>
 <div class="outline-text-3" id="text-2-1">
 <ul class="org-ul">
 <li><a href="https://data.gov.tw/datasets/search?qs=tid%3A6410">政府資料開放平台</a><br /></li>
@@ -917,21 +921,21 @@ requests.exceptions.SSLError: HTTPSConnectionPool(host='quality.data.gov.tw', po
 <li>網頁就是由各式標籤 (tag) 所組成的階層式文件，例如:<br />
 <ul class="org-ul">
 <li>&lt;title&gt;我是網頁標題&lt;/title&gt;<br /></li>
-<li>&lt;h1 class="large"&gt;我是變色且置中的抬頭&lt;/h1&gt;<br /></li>
-<li>&lt;p id="p1"&gt;我是段落一&lt;/p&gt;<br /></li>
+<li>&lt;h1 class=&ldquo;large&rdquo;&gt;我是變色且置中的抬頭&lt;/h1&gt;<br /></li>
+<li>&lt;p id=&ldquo;p1&rdquo;&gt;我是段落一&lt;/p&gt;<br /></li>
 </ul></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orga3f569d" class="outline-3">
-<h3 id="orga3f569d"><span class="section-number-3">2.2.</span> HTML 範例</h3>
+<div id="outline-container-org4ef85dc" class="outline-3">
+<h3 id="org4ef85dc"><span class="section-number-3">2.2.</span> HTML 範例</h3>
 <div class="outline-text-3" id="text-2-2">
 </div>
-<div id="outline-container-org25e8099" class="outline-4">
-<h4 id="org25e8099"><span class="section-number-4">2.2.1.</span> HTML 程式碼</h4>
+<div id="outline-container-org1a4691b" class="outline-4">
+<h4 id="org1a4691b"><span class="section-number-4">2.2.1.</span> HTML 程式碼</h4>
 <div class="outline-text-4" id="text-2-2-1">
 <div class="org-src-container">
-<pre class="src src-html"><span class="linenr"> 1: </span>&lt;<span class="org-function-name">html</span>&gt;
+<pre class="src src-html"><code><span class="linenr"> 1: </span>&lt;<span class="org-function-name">html</span>&gt;
 <span class="linenr"> 2: </span>  &lt;<span class="org-function-name">head</span>&gt;
 <span class="linenr"> 3: </span>    &lt;<span class="org-function-name">title</span>&gt;<span class="org-underline"><span class="org-bold">&#25105;&#26159;&#32178;&#38913;&#27161;&#38988;</span></span>&lt;/<span class="org-function-name">title</span>&gt;
 <span class="linenr"> 4: </span>    &lt;<span class="org-function-name">style</span>&gt;
@@ -948,11 +952,11 @@ requests.exceptions.SSLError: HTTPSConnectionPool(host='quality.data.gov.tw', po
 <span class="linenr">15: </span>    &lt;<span class="org-function-name">div</span>&gt;&lt;<span class="org-function-name">a</span> <span class="org-variable-name">href</span>=<span class="org-string">'http://blog.castman.net'</span> <span class="org-variable-name">style</span>=<span class="org-string">"font-size:200%;"</span>&gt;&#25105;&#26159;&#25918;&#22823;&#30340;&#36229;&#36899;&#32080;&lt;/<span class="org-function-name">a</span>&gt;&lt;/<span class="org-function-name">div</span>&gt;
 <span class="linenr">16: </span>  &lt;/<span class="org-function-name">body</span>&gt;
 <span class="linenr">17: </span>&lt;/<span class="org-function-name">html</span>&gt;
-</pre>
+</code></pre>
 </div>
 </div>
-<div id="outline-container-org0a41a60" class="outline-5">
-<h5 id="org0a41a60"><span class="section-number-5">2.2.1.1.</span> 執行結果</h5>
+<div id="outline-container-org7007aec" class="outline-5">
+<h5 id="org7007aec"><span class="section-number-5">2.2.1.1.</span> 執行結果</h5>
 <div class="outline-text-5" id="text-2-2-1-1">
 <p>
 上述 html code 的執行結果如下<br />
@@ -977,11 +981,11 @@ requests.exceptions.SSLError: HTTPSConnectionPool(host='quality.data.gov.tw', po
 </div>
 </div>
 </div>
-<div id="outline-container-org7e2f790" class="outline-4">
-<h4 id="org7e2f790"><span class="section-number-4">2.2.2.</span> HTML tree</h4>
+<div id="outline-container-orgbdf7409" class="outline-4">
+<h4 id="orgbdf7409"><span class="section-number-4">2.2.2.</span> HTML tree</h4>
 <div class="outline-text-4" id="text-2-2-2">
 
-<div id="org009420a" class="figure">
+<div id="orga31c29f" class="figure">
 <p><img src="images/html-tree.png" alt="html-tree.png" width="500" /><br />
 </p>
 <p><span class="figure-number">Figure 4: </span>HTML tree</p>
@@ -992,11 +996,11 @@ requests.exceptions.SSLError: HTTPSConnectionPool(host='quality.data.gov.tw', po
 <li>&lt;div&gt;是 division 這個單字取前面三個字母來表示，division 是區分的意思，div 標籤主要的功能就是在形成一個個的區塊，方便網頁排版美化<sup><a id="fnr.3" class="footref" href="#fn.3" role="doc-backlink">3</a></sup>。例如:<br /></li>
 </ul>
 <div class="org-src-container">
-<pre class="src src-html"><span class="linenr">1: </span>&lt;<span class="org-function-name">div</span> <span class="org-variable-name">style</span>=<span class="org-string">"background-color:grey;"</span>&gt;
+<pre class="src src-html"><code><span class="linenr">1: </span>&lt;<span class="org-function-name">div</span> <span class="org-variable-name">style</span>=<span class="org-string">"background-color:grey;"</span>&gt;
 <span class="linenr">2: </span>    &lt;<span class="org-function-name">p</span>&gt;&#20170;&#22825;&#26159;&#31532;7&#22825;&#30340;&#20171;&#32057;&#65292;div&#31684;&#20363;&#31243;&#24335;&lt;/<span class="org-function-name">p</span>&gt;
 <span class="linenr">3: </span>    &lt;<span class="org-function-name">p</span>&gt;&#20170;&#22825;&#26159;&#31532;7&#22825;&#30340;&#20171;&#32057;&#65292;div&#31684;&#20363;&#31243;&#24335;&lt;/<span class="org-function-name">p</span>&gt;
 <span class="linenr">4: </span>&lt;/<span class="org-function-name">div</span>&gt;
-</pre>
+</code></pre>
 </div>
 <p>
 其結果為:<br />
@@ -1012,15 +1016,15 @@ requests.exceptions.SSLError: HTTPSConnectionPool(host='quality.data.gov.tw', po
 </div>
 </div>
 </div>
-<div id="outline-container-org4438197" class="outline-2">
-<h2 id="org4438197"><span class="section-number-2">3.</span> 網路爬蟲</h2>
+<div id="outline-container-orgab0be63" class="outline-2">
+<h2 id="orgab0be63"><span class="section-number-2">3.</span> 網路爬蟲</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 上述的 html 程式碼只能透過瀏覽器來解析並呈現結果，如果我們想跳過瀏覽器，直接以程式來抓取網頁上的資訊，就要透過爬蟲程式。<br />
 </p>
 </div>
-<div id="outline-container-org9a4cf8a" class="outline-3">
-<h3 id="org9a4cf8a"><span class="section-number-3">3.1.</span> 先說我們最後到底想完成什麼</h3>
+<div id="outline-container-orgb7a2133" class="outline-3">
+<h3 id="orgb7a2133"><span class="section-number-3">3.1.</span> 先說我們最後到底想完成什麼</h3>
 <div class="outline-text-3" id="text-3-1">
 <p>
 目標: 讓 Python 自己去抓取批踢踢 Japan_Travel 看板中所有文章的標題，並列出來。<br />
@@ -1031,7 +1035,7 @@ requests.exceptions.SSLError: HTTPSConnectionPool(host='quality.data.gov.tw', po
 </p>
 
 
-<div id="org280a643" class="figure">
+<div id="orgd4e0305" class="figure">
 <p><img src="images/2025-12-19_14-41-11.png" alt="2025-12-19_14-41-11.png" width="600" /><br />
 </p>
 <p><span class="figure-number">Figure 5: </span>2025-12-19的Japan_Travel看板</p>
@@ -1040,7 +1044,7 @@ requests.exceptions.SSLError: HTTPSConnectionPool(host='quality.data.gov.tw', po
 <p>
 我們想要的結果是像這樣:<br />
 </p>
-<pre class="example" id="org2bd0500">
+<pre class="example" id="org31b0054">
 第1則貼文::Fw: [食記] 喜一 福島喜多方 鮮味軟嫩叉燒喜多方拉麵
 第2則貼文::[資訊] JCB日本消費滿10萬回饋1萬
 第3則貼文::[遊記] 三保松原、富士山五湖、昇仙峽（前篇）
@@ -1050,16 +1054,16 @@ requests.exceptions.SSLError: HTTPSConnectionPool(host='quality.data.gov.tw', po
 </pre>
 
 <p>
-現在，我們就一步一步來完成這個目標吧！首先我們需要觀察 HTML 程式碼，發現每一篇文章的標題都在 <code>&lt;div class</code>"title"&gt;= 這個 tag 裡面。要從 HTML 字串中精準地取出這些標籤內容，就需要用到 BeautifulSoup 這個工具。但在此之前，我們先來學習如何用程式取得網頁的 HTML 原始碼。<br />
+現在，我們就一步一步來完成這個目標吧！首先我們需要觀察 HTML 程式碼，發現每一篇文章的標題都在 <code>&lt;div class</code>&ldquo;title&rdquo;&gt;= 這個 tag 裡面。要從 HTML 字串中精準地取出這些標籤內容，就需要用到 BeautifulSoup 這個工具。但在此之前，我們先來學習如何用程式取得網頁的 HTML 原始碼。<br />
 </p>
 </div>
 </div>
-<div id="outline-container-org44ad5ba" class="outline-3">
-<h3 id="org44ad5ba"><span class="section-number-3">3.2.</span> 爬蟲精神：將程式模仿成一般 user</h3>
+<div id="outline-container-org18d64e4" class="outline-3">
+<h3 id="org18d64e4"><span class="section-number-3">3.2.</span> 爬蟲精神：將程式模仿成一般 user</h3>
 <div class="outline-text-3" id="text-3-2">
 </div>
-<div id="outline-container-org7f32bf9" class="outline-4">
-<h4 id="org7f32bf9"><span class="section-number-4">3.2.1.</span> 原則</h4>
+<div id="outline-container-org55b0ee5" class="outline-4">
+<h4 id="org55b0ee5"><span class="section-number-4">3.2.1.</span> 原則</h4>
 <div class="outline-text-4" id="text-3-2-1">
 <ol class="org-ol">
 <li>要抓網路資料，就要先仔細觀察網頁內容<br /></li>
@@ -1067,47 +1071,47 @@ requests.exceptions.SSLError: HTTPSConnectionPool(host='quality.data.gov.tw', po
 </ol>
 </div>
 </div>
-<div id="outline-container-org8563cd1" class="outline-4">
-<h4 id="org8563cd1"><span class="section-number-4">3.2.2.</span> 實作範例: 取得 HTML 資料</h4>
+<div id="outline-container-orga67e43f" class="outline-4">
+<h4 id="orga67e43f"><span class="section-number-4">3.2.2.</span> 實作範例: 取得 HTML 資料</h4>
 <div class="outline-text-4" id="text-3-2-2">
 <p>
 網頁: <a href="https://www.ptt.cc/bbs/Japan_Travel/index.html">批踢踢實業坊›看板 Japan_Travel</a><br />
 </p>
 </div>
-<div id="outline-container-org009d4f0" class="outline-5">
-<h5 id="org009d4f0"><span class="section-number-5">3.2.2.1.</span> 第一版: 以 urllib 模組來抓取 HTML 資料</h5>
+<div id="outline-container-org013e2b5" class="outline-5">
+<h5 id="org013e2b5"><span class="section-number-5">3.2.2.1.</span> 第一版: 以 urllib 模組來抓取 HTML 資料</h5>
 <div class="outline-text-5" id="text-3-2-2-1">
 <p>
 urllib.request 是一個用來從 URLs (Uniform Resource Locators)取得資料的 Python 模組。它提供了一個非常簡單的介面能接受多種不同的協議(protocol, 如 http, ftp)， urlopen 函數。<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">&#25235;&#21462;PTT&#38651;&#24433;&#29256;header
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">&#25235;&#21462;PTT&#38651;&#24433;&#29256;header
 <span class="linenr">2: </span></span><span class="org-keyword">import</span> urllib.request <span class="org-keyword">as</span> req
 <span class="linenr">3: </span><span class="org-variable-name">url</span> <span class="org-operator">=</span> <span class="org-string">"https://www.ptt.cc/bbs/Movie/index.html"</span>
 <span class="linenr">4: </span>
 <span class="linenr">5: </span><span class="org-keyword">with</span> req.urlopen(url) <span class="org-keyword">as</span> response:
 <span class="linenr">6: </span>    <span class="org-variable-name">data</span> <span class="org-operator">=</span> response.read().decode(<span class="org-string">"utf-8"</span>)
 <span class="linenr">7: </span><span class="org-builtin">print</span>(data)
-</pre>
+</code></pre>
 </div>
 
 <p>
 結果得到如下錯誤訊息:<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-shell"><span class="linenr">1: </span>urllib.error.HTTPError: HTTP Error 403: Forbidden
-</pre>
+<pre class="src src-shell"><code><span class="linenr">1: </span>urllib.error.HTTPError: HTTP Error 403: Forbidden
+</code></pre>
 </div>
 <p>
 被拒絕原因：這隻程式的行為不像一般使用者，被網站伺服器拒絕。403 Forbidden 是 HTTP 協議中的一個 <a href="https://zh.wikipedia.org/zh-tw/HTTP%E7%8A%B6%E6%80%81%E7%A0%81">HTTP 狀態碼（Status Code）</a>。可以簡單的理解為沒有權限訪問此站，服務器收到請求但拒絕提供服務<sup><a id="fnr.5" class="footref" href="#fn.5" role="doc-backlink">5</a></sup>。<br />
 </p>
 </div>
 </div>
-<div id="outline-container-orgd0ba1b4" class="outline-5">
-<h5 id="orgd0ba1b4"><span class="section-number-5">3.2.2.2.</span> 第二版:加入 headers(純文字)</h5>
+<div id="outline-container-orga575d96" class="outline-5">
+<h5 id="orga575d96"><span class="section-number-5">3.2.2.2.</span> 第二版:加入 headers(純文字)</h5>
 <div class="outline-text-5" id="text-3-2-2-2">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> urllib.request <span class="org-keyword">as</span> req
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> urllib.request <span class="org-keyword">as</span> req
 <span class="linenr"> 2: </span><span class="org-variable-name">url</span> <span class="org-operator">=</span> <span class="org-string">"https://www.ptt.cc/bbs/Movie/index.html"</span>
 <span class="linenr"> 3: </span><span class="org-comment-delimiter"># </span><span class="org-comment">&#24171;request&#21152;&#19978;&#19968;&#20491;header
 <span class="linenr"> 4: </span></span><span class="org-variable-name">request</span> <span class="org-operator">=</span> req.Request(url, headers <span class="org-operator">=</span> {
@@ -1118,10 +1122,10 @@ urllib.request 是一個用來從 URLs (Uniform Resource Locators)取得資料�
 <span class="linenr"> 9: </span>    <span class="org-variable-name">data</span> <span class="org-operator">=</span> response.read().decode(<span class="org-string">"utf-8"</span>)
 <span class="linenr">10: </span><span class="org-builtin">print</span>(<span class="org-string">'&#25152;&#21462;&#24471;&#30340;&#36039;&#26009;&#22411;&#24907;&#65306;'</span>,<span class="org-builtin">type</span>(data))
 <span class="linenr">11: </span><span class="org-builtin">print</span>(<span class="org-string">'===&#24471;&#21040;&#30340;&#37096;&#20221;HTML&#20839;&#23481;===</span><span class="org-constant">\n</span><span class="org-string">'</span>, data[2651:3500])
-</pre>
+</code></pre>
 </div>
 
-<pre class="example" id="org52bee1f">
+<pre class="example" id="org41739f9">
 所取得的資料型態： &lt;class 'str'&gt;
 ===得到的部份HTML內容===
  		&lt;/div&gt;
@@ -1161,8 +1165,8 @@ urllib.request 是一個用來從 URLs (Uniform Resource Locators)取得資料�
 </div>
 </div>
 </div>
-<div id="outline-container-org0532a35" class="outline-3">
-<h3 id="org0532a35"><span class="section-number-3">3.3.</span> BeautifulSoup</h3>
+<div id="outline-container-org668ce6f" class="outline-3">
+<h3 id="org668ce6f"><span class="section-number-3">3.3.</span> BeautifulSoup</h3>
 <div class="outline-text-3" id="text-3-3">
 <p>
 BeautifulSoup 是一個可以從 HTML 或 XML 檔案中擷取資料的 Python 套件。它可以自動將不完整或格式錯誤的標記修正，並以 Python 物件的形式呈現文件結構，讓使用者能夠輕鬆地導航、搜尋和修改文件內容。<br />
@@ -1172,8 +1176,8 @@ BeautifulSoup 是一個可以從 HTML 或 XML 檔案中擷取資料的 Python �
 建立 BeautifulSoup 物件的基本語法：<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-variable-name">soup</span> <span class="org-operator">=</span> BeautifulSoup(markup, parser)
-</pre>
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-variable-name">soup</span> <span class="org-operator">=</span> BeautifulSoup(markup, parser)
+</code></pre>
 </div>
 <p>
 其中 <code>parser</code> 是用來解析 HTML 的解析器，常用的有：<br />
@@ -1214,34 +1218,34 @@ BeautifulSoup 是一個可以從 HTML 或 XML 檔案中擷取資料的 Python �
 一般來說用 <code>html.parser</code> 就可以了，除非你遇到什麼奇怪的網頁解析不了再考慮換別的。<br />
 </p>
 </div>
-<div id="outline-container-orgec70aa6" class="outline-4">
-<h4 id="orgec70aa6"><span class="section-number-4">3.3.1.</span> 實作：解析 HTML 資料內容</h4>
+<div id="outline-container-orgca48d22" class="outline-4">
+<h4 id="orgca48d22"><span class="section-number-4">3.3.1.</span> 實作：解析 HTML 資料內容</h4>
 <div class="outline-text-4" id="text-3-3-1">
 </div>
-<div id="outline-container-org3d64118" class="outline-5">
-<h5 id="org3d64118"><span class="section-number-5">3.3.1.1.</span> 安裝解析 HTML 所需套件(安裝套件名稱後面有 4)</h5>
+<div id="outline-container-org364f245" class="outline-5">
+<h5 id="org364f245"><span class="section-number-5">3.3.1.1.</span> 安裝解析 HTML 所需套件(安裝套件名稱後面有 4)</h5>
 <div class="outline-text-5" id="text-3-3-1-1">
 <p>
 如果尚未安裝 BeautifulSoup4，可以使用 pip 來安裝，在PyCharm裡你可以打開 Terminal 視窗，輸入以下指令安裝<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-shell"><span class="linenr">1: </span>pip install beautifulsoup4
-</pre>
+<pre class="src src-shell"><code><span class="linenr">1: </span>pip install beautifulsoup4
+</code></pre>
 </div>
 <p>
 如果你是使用Colab，可以在程式碼區塊輸入以下指令安裝<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span>!pip install beautifulsoup4
-</pre>
+<pre class="src src-python"><code><span class="linenr">1: </span>!pip install beautifulsoup4
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org6f59ee5" class="outline-5">
-<h5 id="org6f59ee5"><span class="section-number-5">3.3.1.2.</span> 第三版: 以 BS4 解析 HTML</h5>
+<div id="outline-container-org60d805e" class="outline-5">
+<h5 id="org60d805e"><span class="section-number-5">3.3.1.2.</span> 第三版: 以 BS4 解析 HTML</h5>
 <div class="outline-text-5" id="text-3-3-1-2">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> urllib.request <span class="org-keyword">as</span> req
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> urllib.request <span class="org-keyword">as</span> req
 <span class="linenr"> 2: </span><span class="org-variable-name">url</span> <span class="org-operator">=</span> <span class="org-string">"https://www.ptt.cc/bbs/Japan_Travel/index.html"</span>
 <span class="linenr"> 3: </span><span class="org-comment-delimiter"># </span><span class="org-comment">&#24171;request&#21152;&#19978;&#19968;&#20491;header
 <span class="linenr"> 4: </span></span><span class="org-variable-name">request</span> <span class="org-operator">=</span> req.Request(url, headers <span class="org-operator">=</span> {
@@ -1256,10 +1260,10 @@ BeautifulSoup 是一個可以從 HTML 或 XML 檔案中擷取資料的 Python �
 <span class="linenr">13: </span><span class="org-builtin">print</span>(<span class="org-builtin">type</span>(doc))
 <span class="linenr">14: </span><span class="org-builtin">print</span>(doc.prettify()[:4000])
 <span class="linenr">15: </span>
-</pre>
+</code></pre>
 </div>
 
-<pre class="example" id="org18ec3c1">
+<pre class="example" id="org76bc465">
 &lt;class 'bs4.BeautifulSoup'&gt;
 &lt;!DOCTYPE html&gt;
 &lt;html&gt;
@@ -1408,8 +1412,8 @@ BeautifulSoup 是一個可以從 HTML 或 XML 檔案中擷取資料的 Python �
 </div>
 </div>
 </div>
-<div id="outline-container-org173714d" class="outline-3">
-<h3 id="org173714d"><span class="section-number-3">3.4.</span> BeautifulSoup 的方法<sup><a id="fnr.6" class="footref" href="#fn.6" role="doc-backlink">6</a></sup></h3>
+<div id="outline-container-org9c7851a" class="outline-3">
+<h3 id="org9c7851a"><span class="section-number-3">3.4.</span> BeautifulSoup 的方法<sup><a id="fnr.6" class="footref" href="#fn.6" role="doc-backlink">6</a></sup></h3>
 <div class="outline-text-3" id="text-3-4">
 <p>
 當我們把原本亂七八糟的 HTML 程式從「字串」解析成 「BeautifulSoup 物件」後，接下來就可以利用 BeautifulSoup 所提供的方法來擷取我們想要的資料了。以下是常用的方法說明：<br />
@@ -1451,7 +1455,7 @@ BeautifulSoup 是一個可以從 HTML 或 XML 檔案中擷取資料的 Python �
 
 <tr>
 <td class="org-left">find_parent()</td>
-<td class="org-left">&#xa0;</td>
+<td class="org-left">&nbsp;</td>
 </tr>
 
 <tr>
@@ -1461,7 +1465,7 @@ BeautifulSoup 是一個可以從 HTML 或 XML 檔案中擷取資料的 Python �
 
 <tr>
 <td class="org-left">find_next_sibling()</td>
-<td class="org-left">&#xa0;</td>
+<td class="org-left">&nbsp;</td>
 </tr>
 
 <tr>
@@ -1471,7 +1475,7 @@ BeautifulSoup 是一個可以從 HTML 或 XML 檔案中擷取資料的 Python �
 
 <tr>
 <td class="org-left">find_previous_sibling()</td>
-<td class="org-left">&#xa0;</td>
+<td class="org-left">&nbsp;</td>
 </tr>
 
 <tr>
@@ -1481,7 +1485,7 @@ BeautifulSoup 是一個可以從 HTML 或 XML 檔案中擷取資料的 Python �
 
 <tr>
 <td class="org-left">find_next()</td>
-<td class="org-left">&#xa0;</td>
+<td class="org-left">&nbsp;</td>
 </tr>
 
 <tr>
@@ -1491,7 +1495,7 @@ BeautifulSoup 是一個可以從 HTML 或 XML 檔案中擷取資料的 Python �
 
 <tr>
 <td class="org-left">find_previous()</td>
-<td class="org-left">&#xa0;</td>
+<td class="org-left">&nbsp;</td>
 </tr>
 </tbody>
 </table>
@@ -1507,9 +1511,9 @@ BeautifulSoup 是一個可以從 HTML 或 XML 檔案中擷取資料的 Python �
 先看一下這兩個方法的完整參數：<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span>soup.find(name, attrs, string, <span class="org-operator">**</span>kwargs)       <span class="org-comment-delimiter"># </span><span class="org-comment">&#22238;&#20659;&#31532;&#19968;&#20491;&#31526;&#21512;&#30340; Tag
+<pre class="src src-python"><code><span class="linenr">1: </span>soup.find(name, attrs, string, <span class="org-operator">**</span>kwargs)       <span class="org-comment-delimiter"># </span><span class="org-comment">&#22238;&#20659;&#31532;&#19968;&#20491;&#31526;&#21512;&#30340; Tag
 <span class="linenr">2: </span></span>soup.find_all(name, attrs, string, limit, <span class="org-operator">**</span>kwargs)  <span class="org-comment-delimiter"># </span><span class="org-comment">&#22238;&#20659;&#25152;&#26377;&#31526;&#21512;&#30340; Tag&#65288;list&#65289;</span>
-</pre>
+</code></pre>
 </div>
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
@@ -1543,7 +1547,7 @@ BeautifulSoup 是一個可以從 HTML 或 XML 檔案中擷取資料的 Python �
 
 <tr>
 <td class="org-left"><code>limit</code></td>
-<td class="org-left">（僅 <code>find_all</code> ）限制回傳的最大數量</td>
+<td class="org-left">（僅 <code>find_all</code>）限制回傳的最大數量</td>
 </tr>
 </tbody>
 </table>
@@ -1552,36 +1556,36 @@ BeautifulSoup 是一個可以從 HTML 或 XML 檔案中擷取資料的 Python �
 有個方便的簡寫：可以直接用 <code>class_</code> 當參數名稱來篩選 class（因為 <code>class</code> 是 Python 保留字，所以要加底線），例如：<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">&#20197;&#19979;&#20841;&#31278;&#23531;&#27861;&#25928;&#26524;&#19968;&#27171;
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">&#20197;&#19979;&#20841;&#31278;&#23531;&#27861;&#25928;&#26524;&#19968;&#27171;
 <span class="linenr">2: </span></span>soup.find(<span class="org-string">'a'</span>, class_<span class="org-operator">=</span><span class="org-string">'link'</span>)
 <span class="linenr">3: </span>soup.find(<span class="org-string">'a'</span>, attrs<span class="org-operator">=</span>{<span class="org-string">'class'</span>: <span class="org-string">'link'</span>})
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
 </div>
-<div id="outline-container-orgcb65c0b" class="outline-2">
-<h2 id="orgcb65c0b"><span class="section-number-2">4.</span> BS4:開始爬</h2>
+<div id="outline-container-org7fa2440" class="outline-2">
+<h2 id="org7fa2440"><span class="section-number-2">4.</span> BS4:開始爬</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 在前面的「第三版」中，我們已經用 <code>bs4.BeautifulSoup()</code> 把下載的 HTML 字串解析成 BS4 物件 =doc=：<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="org-variable-name">doc</span> <span class="org-operator">=</span> bs4.BeautifulSoup(data,<span class="org-string">"html.parser"</span>)
-</pre>
+<pre class="src src-python"><code><span class="org-variable-name">doc</span> <span class="org-operator">=</span> bs4.BeautifulSoup(data,<span class="org-string">"html.parser"</span>)
+</code></pre>
 </div>
 <p>
 接下來的目標很明確：*從 <code>doc</code> 中把每一篇文章的標題文字抓出來*。<br />
 </p>
 </div>
-<div id="outline-container-orgfc8c3bb" class="outline-3">
-<h3 id="orgfc8c3bb"><span class="section-number-3">4.1.</span> Step 1：觀察目標在 HTML 中的位置</h3>
+<div id="outline-container-orgd3c8ff4" class="outline-3">
+<h3 id="orgd3c8ff4"><span class="section-number-3">4.1.</span> Step 1：觀察目標在 HTML 中的位置</h3>
 <div class="outline-text-3" id="text-4-1">
 <p>
-回頭看看第三版輸出的 HTML，可以發現每篇文章都包在一個 <code>&lt;div class</code>"r-ent"&gt;= 裡面，而我們要的標題就藏在裡面的 <code>&lt;div class</code>"title"&gt;= 中：<br />
+回頭看看第三版輸出的 HTML，可以發現每篇文章都包在一個 <code>&lt;div class</code>&ldquo;r-ent&rdquo;&gt;= 裡面，而我們要的標題就藏在裡面的 <code>&lt;div class</code>&ldquo;title&rdquo;&gt;= 中：<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-html"><span class="linenr"> 1: </span>&lt;<span class="org-function-name">div</span> <span class="org-variable-name">class</span>=<span class="org-string">"r-ent"</span>&gt;
+<pre class="src src-html"><code><span class="linenr"> 1: </span>&lt;<span class="org-function-name">div</span> <span class="org-variable-name">class</span>=<span class="org-string">"r-ent"</span>&gt;
 <span class="linenr"> 2: </span>  &lt;<span class="org-function-name">div</span> <span class="org-variable-name">class</span>=<span class="org-string">"nrec"</span>&gt;&lt;<span class="org-function-name">span</span> <span class="org-variable-name">class</span>=<span class="org-string">"hl f2"</span>&gt;9&lt;/<span class="org-function-name">span</span>&gt;&lt;/<span class="org-function-name">div</span>&gt;
 <span class="linenr"> 3: </span>  &lt;<span class="org-function-name">div</span> <span class="org-variable-name">class</span>=<span class="org-string">"title"</span>&gt;
 <span class="linenr"> 4: </span>    &lt;<span class="org-function-name">a</span> <span class="org-variable-name">href</span>=<span class="org-string">"/bbs/Japan_Travel/M.xxxxx.html"</span>&gt;[&#21839;&#38988;] &#20140;&#37117;&#20303;&#23487;&#35531;&#30410;&lt;/<span class="org-function-name">a</span>&gt;
@@ -1591,23 +1595,23 @@ BeautifulSoup 是一個可以從 HTML 或 XML 檔案中擷取資料的 Python �
 <span class="linenr"> 8: </span>    &lt;<span class="org-function-name">div</span> <span class="org-variable-name">class</span>=<span class="org-string">"date"</span>&gt; 3/06&lt;/<span class="org-function-name">div</span>&gt;
 <span class="linenr"> 9: </span>  &lt;/<span class="org-function-name">div</span>&gt;
 <span class="linenr">10: </span>&lt;/<span class="org-function-name">div</span>&gt;
-</pre>
+</code></pre>
 </div>
 <p>
-所以策略很簡單：找到 <code>&lt;div class</code>"title"&gt;=，再從裡面的 <code>&lt;a&gt;</code> 取出文字就好。<br />
+所以策略很簡單：找到 <code>&lt;div class</code>&ldquo;title&rdquo;&gt;=，再從裡面的 <code>&lt;a&gt;</code> 取出文字就好。<br />
 </p>
 </div>
 </div>
-<div id="outline-container-orgfcdf2b2" class="outline-3">
-<h3 id="orgfcdf2b2"><span class="section-number-3">4.2.</span> Step 2：用 find() 找出「一個」標題</h3>
+<div id="outline-container-orge3be157" class="outline-3">
+<h3 id="orge3be157"><span class="section-number-3">4.2.</span> Step 2：用 find() 找出「一個」標題</h3>
 <div class="outline-text-3" id="text-4-2">
 <p>
 BS4 的 <code>find()</code> 會回傳第一個符合條件的 tag。我們用它來找第一個 class 為 <code>"title"</code> 的 =&lt;div&gt;=：<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-variable-name">first_title</span> <span class="org-operator">=</span> doc.find(<span class="org-string">"div"</span>, class_<span class="org-operator">=</span><span class="org-string">"title"</span>)
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-variable-name">first_title</span> <span class="org-operator">=</span> doc.find(<span class="org-string">"div"</span>, class_<span class="org-operator">=</span><span class="org-string">"title"</span>)
 <span class="linenr">2: </span><span class="org-builtin">print</span>(first_title)
-</pre>
+</code></pre>
 </div>
 
 <pre class="example">
@@ -1615,23 +1619,22 @@ BS4 的 <code>find()</code> 會回傳第一個符合條件的 tag。我們用它
 &lt;a href="/bbs/Japan_Travel/M.1709715202.A.9ED.html"&gt;[問題] 京都住宿請益&lt;/a&gt;
 &lt;/div&gt;
 </pre>
-
 <p>
 找到了！但我們要的是裡面的純文字，不是整坨 HTML。<br />
 </p>
 </div>
 </div>
-<div id="outline-container-orge6ec305" class="outline-3">
-<h3 id="orge6ec305"><span class="section-number-3">4.3.</span> Step 3：從 tag 中取出文字和屬性</h3>
+<div id="outline-container-org05f9366" class="outline-3">
+<h3 id="org05f9366"><span class="section-number-3">4.3.</span> Step 3：從 tag 中取出文字和屬性</h3>
 <div class="outline-text-3" id="text-4-3">
 <p>
 找到的 <code>&lt;div&gt;</code> 裡面還有一個 <code>&lt;a&gt;</code> tag，我們可以用 <code>.a</code> 取得它，再用 <code>.text</code> 取出純文字：<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-builtin">print</span>(first_title.a)           <span class="org-comment-delimiter"># </span><span class="org-comment">&#21462;&#20986; &lt;a&gt; tag
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-builtin">print</span>(first_title.a)           <span class="org-comment-delimiter"># </span><span class="org-comment">&#21462;&#20986; &lt;a&gt; tag
 <span class="linenr">2: </span></span><span class="org-builtin">print</span>(first_title.a.text)      <span class="org-comment-delimiter"># </span><span class="org-comment">&#21462;&#20986; &lt;a&gt; &#35041;&#30340;&#32020;&#25991;&#23383;
 <span class="linenr">3: </span></span><span class="org-builtin">print</span>(first_title.a[<span class="org-string">'href'</span>])   <span class="org-comment-delimiter"># </span><span class="org-comment">&#21462;&#20986; &lt;a&gt; &#30340; href &#23660;&#24615;</span>
-</pre>
+</code></pre>
 </div>
 
 <pre class="example">
@@ -1639,28 +1642,27 @@ BS4 的 <code>find()</code> 會回傳第一個符合條件的 tag。我們用它
 [問題] 京都住宿請益
 /bbs/Japan_Travel/M.1709715202.A.9ED.html
 </pre>
-
 <p>
 成功拿到一篇文章的標題了！接下來，怎麼一次拿全部的？<br />
 </p>
 </div>
 </div>
-<div id="outline-container-orgc92b95c" class="outline-3">
-<h3 id="orgc92b95c"><span class="section-number-3">4.4.</span> Step 4：用 find_all() 找出「所有」標題</h3>
+<div id="outline-container-org95797af" class="outline-3">
+<h3 id="org95797af"><span class="section-number-3">4.4.</span> Step 4：用 find_all() 找出「所有」標題</h3>
 <div class="outline-text-3" id="text-4-4">
 <p>
 <code>find_all()</code> 的用法和 <code>find()</code> 一模一樣，差別只在於它會回傳一個 *list*，包含所有符合條件的 tag：<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-variable-name">all_titles</span> <span class="org-operator">=</span> doc.find_all(<span class="org-string">"div"</span>, class_<span class="org-operator">=</span><span class="org-string">"title"</span>)
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-variable-name">all_titles</span> <span class="org-operator">=</span> doc.find_all(<span class="org-string">"div"</span>, class_<span class="org-operator">=</span><span class="org-string">"title"</span>)
 <span class="linenr">2: </span><span class="org-builtin">print</span>(f<span class="org-string">"&#20849;&#25214;&#21040; </span>{<span class="org-builtin">len</span>(all_titles)}<span class="org-string"> &#20491;&#27161;&#38988;"</span>)
 <span class="linenr">3: </span>
 <span class="linenr">4: </span><span class="org-keyword">for</span> t <span class="org-keyword">in</span> all_titles:
 <span class="linenr">5: </span>    <span class="org-builtin">print</span>(t.a.text)
-</pre>
+</code></pre>
 </div>
 
-<pre class="example" id="org2a80176">
+<pre class="example" id="org2f0e8f8">
 共找到 10 個標題
 [問題] 京都住宿請益
 [問題] 沖繩親子遊首衝安排請益
@@ -1674,27 +1676,27 @@ Traceback (most recent call last):
 AttributeError: ‘NoneType’ object has no attribute ‘text’
 </pre>
 <p>
-出錯了！因為有些文章已經被刪除，該 <code>&lt;div class</code>"title"&gt;= 裡面沒有 <code>&lt;a&gt;</code> tag，所以 <code>t.a</code> 會是 <code>None=，呼叫 =.text</code> 就爆炸了。<br />
+出錯了！因為有些文章已經被刪除，該 <code>&lt;div class</code>&ldquo;title&rdquo;&gt;= 裡面沒有 <code>&lt;a&gt;</code> tag，所以 <code>t.a</code> 會是 <code>None=，呼叫 =.text</code> 就爆炸了。<br />
 </p>
 </div>
 </div>
-<div id="outline-container-org806270d" class="outline-3">
-<h3 id="org806270d"><span class="section-number-3">4.5.</span> Step 5：用 try/except 處理被刪除的文章</h3>
+<div id="outline-container-orgacc369b" class="outline-3">
+<h3 id="orgacc369b"><span class="section-number-3">4.5.</span> Step 5：用 try/except 處理被刪除的文章</h3>
 <div class="outline-text-3" id="text-4-5">
 <p>
 我們可以用 <code>try...except</code> 來跳過這些被刪除的文章：<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-variable-name">all_titles</span> <span class="org-operator">=</span> doc.find_all(<span class="org-string">"div"</span>, class_<span class="org-operator">=</span><span class="org-string">"title"</span>)
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-variable-name">all_titles</span> <span class="org-operator">=</span> doc.find_all(<span class="org-string">"div"</span>, class_<span class="org-operator">=</span><span class="org-string">"title"</span>)
 <span class="linenr">2: </span><span class="org-keyword">for</span> t <span class="org-keyword">in</span> all_titles:
 <span class="linenr">3: </span>    <span class="org-keyword">try</span>:
 <span class="linenr">4: </span>        <span class="org-builtin">print</span>(t.a.text)
 <span class="linenr">5: </span>    <span class="org-keyword">except</span> <span class="org-type">AttributeError</span>:
 <span class="linenr">6: </span>        <span class="org-keyword">pass</span>  <span class="org-comment-delimiter"># </span><span class="org-comment">&#24050;&#34987;&#21034;&#38500;&#30340;&#25991;&#31456;&#27794;&#26377; &lt;a&gt; &#27161;&#31844;&#65292;&#36339;&#36942;</span>
-</pre>
+</code></pre>
 </div>
 
-<pre class="example" id="orgf662c6b">
+<pre class="example" id="org53c6b02">
 [問題] 京都住宿請益
 [問題] 沖繩親子遊首衝安排請益
 Re: [問題] 請問最近札幌帝王蟹價格？
@@ -1711,20 +1713,20 @@ Re: [問題] 請問最近札幌帝王蟹價格？
 </p>
 </div>
 </div>
-<div id="outline-container-orga0ec8ac" class="outline-3">
-<h3 id="orga0ec8ac"><span class="section-number-3">4.6.</span> 補充：find() 的其他搜尋方式</h3>
+<div id="outline-container-orgd61722f" class="outline-3">
+<h3 id="orgd61722f"><span class="section-number-3">4.6.</span> 補充：find() 的其他搜尋方式</h3>
 <div class="outline-text-3" id="text-4-6">
 <p>
-上面我們只用了 <code>find("div", class_</code>"title")= 這種最常見的寫法，其實 <code>find()</code> 還支援其他搜尋方式，整理如下供日後參考：<br />
+上面我們只用了 <code>find("div", class_</code>&ldquo;title&rdquo;)= 這種最常見的寫法，其實 <code>find()</code> 還支援其他搜尋方式，整理如下供日後參考：<br />
 </p>
 </div>
-<div id="outline-container-org0aefbde" class="outline-4">
-<h4 id="org0aefbde"><span class="section-number-4">4.6.1.</span> 用 tag 名稱搜尋</h4>
+<div id="outline-container-orgb0a5524" class="outline-4">
+<h4 id="orgb0a5524"><span class="section-number-4">4.6.1.</span> 用 tag 名稱搜尋</h4>
 <div class="outline-text-4" id="text-4-6-1">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">&#25214;&#31532;&#19968;&#20491; &lt;a&gt; tag&#65288;&#31561;&#21516; doc.a&#65289;
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-comment-delimiter"># </span><span class="org-comment">&#25214;&#31532;&#19968;&#20491; &lt;a&gt; tag&#65288;&#31561;&#21516; doc.a&#65289;
 <span class="linenr">2: </span></span><span class="org-builtin">print</span>(doc.find(<span class="org-string">'a'</span>))
-</pre>
+</code></pre>
 </div>
 
 <pre class="example">
@@ -1732,12 +1734,12 @@ Re: [問題] 請問最近札幌帝王蟹價格？
 </pre>
 </div>
 </div>
-<div id="outline-container-orgbf09ebc" class="outline-4">
-<h4 id="orgbf09ebc"><span class="section-number-4">4.6.2.</span> 用 id 搜尋</h4>
+<div id="outline-container-orgf917090" class="outline-4">
+<h4 id="orgf917090"><span class="section-number-4">4.6.2.</span> 用 id 搜尋</h4>
 <div class="outline-text-4" id="text-4-6-2">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-builtin">print</span>(doc.find(<span class="org-builtin">id</span><span class="org-operator">=</span><span class="org-string">'topbar'</span>))
-</pre>
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-builtin">print</span>(doc.find(<span class="org-builtin">id</span><span class="org-operator">=</span><span class="org-string">'topbar'</span>))
+</code></pre>
 </div>
 
 <pre class="example">
@@ -1751,17 +1753,17 @@ Re: [問題] 請問最近札幌帝王蟹價格？
 </pre>
 </div>
 </div>
-<div id="outline-container-org9396e88" class="outline-4">
-<h4 id="org9396e88"><span class="section-number-4">4.6.3.</span> dot notation（點記法）</h4>
+<div id="outline-container-orgfdd09bb" class="outline-4">
+<h4 id="orgfdd09bb"><span class="section-number-4">4.6.3.</span> dot notation（點記法）</h4>
 <div class="outline-text-4" id="text-4-6-3">
 <p>
 BS4 也支援直接用 <code>doc.標籤名稱</code> 來取得第一個符合的 tag，但彈性較低，只能抓到第一個：<br />
 </p>
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr">1: </span><span class="org-builtin">print</span>(doc.title.text)    <span class="org-comment-delimiter"># </span><span class="org-comment">&#21462;&#24471;&#32178;&#38913;&#27161;&#38988;
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-builtin">print</span>(doc.title.text)    <span class="org-comment-delimiter"># </span><span class="org-comment">&#21462;&#24471;&#32178;&#38913;&#27161;&#38988;
 <span class="linenr">2: </span></span><span class="org-builtin">print</span>(doc.div.a.text)    <span class="org-comment-delimiter"># </span><span class="org-comment">&#21462;&#24471;&#31532;&#19968;&#20491; div &#35041;&#30340;&#31532;&#19968;&#20491; a &#30340;&#25991;&#23383;
 <span class="linenr">3: </span></span><span class="org-builtin">print</span>(doc.div.a[<span class="org-string">'href'</span>]) <span class="org-comment-delimiter"># </span><span class="org-comment">&#21462;&#24471;&#35442; a &#30340; href &#23660;&#24615;</span>
-</pre>
+</code></pre>
 </div>
 
 <pre class="example">
@@ -1772,11 +1774,11 @@ BS4 也支援直接用 <code>doc.標籤名稱</code> 來取得第一個符合的
 </div>
 </div>
 </div>
-<div id="outline-container-org75fedab" class="outline-3">
-<h3 id="org75fedab"><span class="section-number-3">4.7.</span> 第四版：擷取所有主題</h3>
+<div id="outline-container-org2573339" class="outline-3">
+<h3 id="org2573339"><span class="section-number-3">4.7.</span> 第四版：擷取所有主題</h3>
 <div class="outline-text-3" id="text-4-7">
 <div class="org-src-container">
-<pre class="src src-python"><span class="linenr"> 1: </span><span class="org-keyword">import</span> urllib.request <span class="org-keyword">as</span> req
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> urllib.request <span class="org-keyword">as</span> req
 <span class="linenr"> 2: </span><span class="org-variable-name">url</span> <span class="org-operator">=</span> <span class="org-string">"https://www.ptt.cc/bbs/Japan_Travel/index.html"</span>
 <span class="linenr"> 3: </span><span class="org-comment-delimiter"># </span><span class="org-comment">&#24171;request&#21152;&#19978;&#19968;&#20491;header
 <span class="linenr"> 4: </span></span><span class="org-variable-name">request</span> <span class="org-operator">=</span> req.Request(url, headers <span class="org-operator">=</span> {
@@ -1799,10 +1801,10 @@ BS4 也支援直接用 <code>doc.標籤名稱</code> 來取得第一個符合的
 <span class="linenr">21: </span>        <span class="org-variable-name">no</span> <span class="org-operator">+=</span> 1
 <span class="linenr">22: </span>    <span class="org-keyword">except</span> <span class="org-type">AttributeError</span>:
 <span class="linenr">23: </span>        <span class="org-keyword">pass</span>  <span class="org-comment-delimiter"># </span><span class="org-comment">&#24050;&#34987;&#21034;&#38500;&#30340;&#25991;&#31456;&#27794;&#26377; &lt;a&gt; &#27161;&#31844;&#65292;&#36339;&#36942;</span>
-</pre>
+</code></pre>
 </div>
 
-<pre class="example" id="org17ddbaa">
+<pre class="example" id="org0618f8d">
 第1則貼文::Fw: [食記] 喜一 福島喜多方 鮮味軟嫩叉燒喜多方拉麵
 第2則貼文::[資訊] JCB日本消費滿10萬回饋1萬
 第3則貼文::[遊記] 三保松原、富士山五湖、昇仙峽（前篇）
@@ -1823,8 +1825,8 @@ BS4 也支援直接用 <code>doc.標籤名稱</code> 來取得第一個符合的
 </pre>
 </div>
 </div>
-<div id="outline-container-org3eae128" class="outline-3">
-<h3 id="org3eae128"><span class="section-number-3">4.8.</span> [課堂練習]爬蟲實作&#xa0;&#xa0;&#xa0;<span class="tag"><span class="TNFSH">TNFSH</span></span></h3>
+<div id="outline-container-orgab46fea" class="outline-3">
+<h3 id="orgab46fea"><span class="section-number-3">4.8.</span> [課堂練習]爬蟲實作&nbsp;&nbsp;&nbsp<span class="tag"><span class="TNFSH">TNFSH</span></span></h3>
 <div class="outline-text-3" id="text-4-8">
 <p>
 Google 美食達人「壽司羊」，以爬蟲程式列出其網站最近五篇文章的標題以及文章發表日期。<br />
@@ -1838,8 +1840,8 @@ Google 美食達人「壽司羊」，以爬蟲程式列出其網站最近五篇�
 </pre>
 </div>
 </div>
-<div id="outline-container-org005d81d" class="outline-3">
-<h3 id="org005d81d"><span class="section-number-3">4.9.</span> 爬蟲進階閱讀</h3>
+<div id="outline-container-org82b8c03" class="outline-3">
+<h3 id="org82b8c03"><span class="section-number-3">4.9.</span> 爬蟲進階閱讀</h3>
 <div class="outline-text-3" id="text-4-9">
 <ul class="org-ul">
 <li><a href="https://liangyuh.neocities.org/python/2_Python_BS4">網路爬蟲：數據資料的爬取</a><br /></li>
@@ -1882,8 +1884,7 @@ Google 美食達人「壽司羊」，以爬蟲程式列出其網站最近五篇�
 </div></div>
 <div id="postamble" class="status">
 <p class="author">Author: <a href="https://letranger.github.io/" rel="author">顏永進</a></p>
-<p class="date">Created: 2026-09-01 二 20:01</p>
-<p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
+<p class="date">Created: 2026-12-08 Tue 15:59</p>
 </div>
 </body>
 </html>
