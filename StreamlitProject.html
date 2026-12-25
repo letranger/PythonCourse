@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-09 Wed 08:28 -->
+<!-- 2026-12-25 Fri 16:26 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Streamlit 專題入門：零用錢記帳本</title>
@@ -195,10 +195,10 @@
   .org-svg { }
 </style>
 <link rel="stylesheet" type="text/css" href="../css/muse.css" />
+<script src="../css/copy_code.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4EJ3V5BG0Z"></script>
 <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-4EJ3V5BG0Z', {cookie_domain: 'none'});</script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "19668562332a4a18914824d1dca86d07"}'></script>
-<script src="../css/copy_code.js"></script>
 </head>
 <body>
 <div id="content" class="content">
@@ -211,46 +211,39 @@
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
 <li><a href="#sp-goal">1. 這兩節課要做什麼</a></li>
-<li><a href="#sp-setup">2. 開始之前</a>
+<li><a href="#org50f4b8d">2. Step 1：第一個網頁</a></li>
+<li><a href="#sp-step2">3. Step 2：輸入欄位</a></li>
+<li><a href="#sp-step3">4. Step 3：資料怎麼不見了？</a></li>
+<li><a href="#sp-step4">5. Step 4：存進 JSON 檔</a>
 <ul>
-<li><a href="#orgf4a06ac">2.1. 執行方式</a></li>
-<li><a href="#org3529e74">2.2. 改程式不用重新執行</a></li>
-<li><a href="#sp-rerun">2.3. 最重要的觀念：整支程式會一直重跑</a></li>
+<li><a href="#org12550ac">5.1. JSON 是什麼</a></li>
+<li><a href="#org6eb08f4">5.2. 表單？那是什麼東西？</a></li>
 </ul>
 </li>
-<li><a href="#sp-step1">3. Step 1：第一個網頁</a></li>
-<li><a href="#sp-step2">4. Step 2：輸入欄位</a></li>
-<li><a href="#sp-step3">5. Step 3：按鈕──資料怎麼不見了？</a></li>
-<li><a href="#sp-step4">6. Step 4：存進 JSON 檔</a>
+<li><a href="#sp-step5">6. Step 5：算出收入、支出、餘額</a></li>
+<li><a href="#sp-step6">7. Step 6：用 matplotlib 畫圖</a></li>
+<li><a href="#sp-step7">8. Step 7：分頁與側邊欄（完成版）</a></li>
+<li><a href="#sp-step8">9. Step 8：延伸──刪除與下載備份</a></li>
+<li><a href="#sp-deploy">10. 第二節：註冊 GitHub，把 App 發佈到網路上</a>
 <ul>
-<li><a href="#org461d86c">6.1. JSON 是什麼</a></li>
-<li><a href="#orgb4a0f57">6.2. 用表單一次送出</a></li>
+<li><a href="#org9b5fd00">1. 準備要上傳的檔案</a></li>
+<li><a href="#orgaa6ad2d">2. 註冊 GitHub 帳號</a></li>
+<li><a href="#org8a8bc7a">3. 建立 repository，上傳程式</a></li>
+<li><a href="#org902d227">4. 部署到 Streamlit Community Cloud</a></li>
+<li><a href="#orga003e34">5. 測試你的網址</a></li>
+<li><a href="#orgea908d9">程式改了怎麼更新</a></li>
+<li><a href="#orgd5a6df9">部署常見問題</a></li>
 </ul>
 </li>
-<li><a href="#sp-step5">7. Step 5：算出收入、支出、餘額</a></li>
-<li><a href="#sp-step6">8. Step 6：用 matplotlib 畫圖</a></li>
-<li><a href="#sp-step7">9. Step 7：分頁與側邊欄（完成版）</a></li>
-<li><a href="#sp-step8">10. Step 8：延伸──刪除與下載備份</a></li>
-<li><a href="#sp-deploy">11. 第二節：註冊 GitHub，把 App 發佈到網路上</a>
+<li><a href="#sp-ai">11. 專題時間：和 AI 一起寫</a>
 <ul>
-<li><a href="#org096a0e3">11.1. 準備要上傳的檔案</a></li>
-<li><a href="#orgb938aa6">11.2. 部署 1：註冊 GitHub 帳號</a></li>
-<li><a href="#org90dd8b0">11.3. 部署 2：建立 repository，上傳程式</a></li>
-<li><a href="#org2482942">11.4. 部署 3：部署到 Streamlit Community Cloud</a></li>
-<li><a href="#org8ecc185">11.5. 部署 4：測試你的網址</a></li>
-<li><a href="#org65ff3f1">11.6. 程式改了怎麼更新</a></li>
-<li><a href="#orga26fa0b">11.7. 部署常見問題</a></li>
+<li><a href="#orgc760c65">11.1. 題目點子</a></li>
+<li><a href="#orgddf0a86">11.2. 怎麼跟 AI 說</a></li>
+<li><a href="#orgeafa73c">11.3. 好習慣</a></li>
+<li><a href="#org648c21d">11.4. 常見錯誤</a></li>
 </ul>
 </li>
-<li><a href="#sp-ai">12. 專題時間：和 AI 一起寫</a>
-<ul>
-<li><a href="#orgb663698">12.1. 題目點子</a></li>
-<li><a href="#orgc3992e3">12.2. 怎麼跟 AI 說</a></li>
-<li><a href="#org4ff556e">12.3. 好習慣</a></li>
-<li><a href="#orgcabfbfd">12.4. 常見錯誤</a></li>
-</ul>
-</li>
-<li><a href="#sp-cheatsheet">13. 元件速查表</a></li>
+<li><a href="#sp-cheatsheet">12. 元件速查表</a></li>
 </ul>
 </div>
 </div>
@@ -312,7 +305,7 @@ Streamlit 可以讓你 <code>只用 Python</code> 就做出一個網頁 App，�
 
 <tr>
 <td class="org-left">Step 3</td>
-<td class="org-left">按鈕（資料怎麼不見了？）</td>
+<td class="org-left">資料怎麼不見了？</td>
 <td class="org-left"><code>st.button</code></td>
 <td class="org-left">第一節</td>
 </tr>
@@ -362,79 +355,118 @@ Streamlit 可以讓你 <code>只用 Python</code> 就做出一個網頁 App，�
 </table>
 </div>
 </div>
-<div id="outline-container-sp-setup" class="outline-2">
-<h2 id="sp-setup"><span class="section-number-2">2.</span> 開始之前</h2>
-<div class="outline-text-2" id="text-sp-setup">
-</div>
-<div id="outline-container-orgf4a06ac" class="outline-3">
-<h3 id="orgf4a06ac"><span class="section-number-3">2.1.</span> 執行方式</h3>
-<div class="outline-text-3" id="text-2-1">
+<div id="outline-container-org50f4b8d" class="outline-2">
+<h2 id="org50f4b8d"><span class="section-number-2">2.</span> Step 1：第一個網頁</h2>
+<div class="outline-text-2" id="text-2">
 <ol class="org-ol">
-<li>新增一個資料夾（例如 <code>ledger=），在裡面新增檔案 =app.py</code><br /></li>
-<li>把程式碼貼進 <code>app.py</code> 並存檔<br /></li>
-<li>開啟終端機，切換到這個資料夾，輸入：<br /></li>
-</ol>
-<div class="org-src-container">
-<pre class="src src-shell"><code><span class="linenr">1: </span>python3 -m streamlit run app.py
-</code></pre>
-</div>
-<ol class="org-ol">
-<li>瀏覽器會自動打開你的 App（網址通常是 <code>http://localhost:8501</code>）<br /></li>
-<li>要結束程式，在終端機按 <code>Ctrl + C</code><br /></li>
-</ol>
+<li><p>
+以 PyCharm 新增一個新的 Project，專案命名為 <code>Ledger</code>，新增時勾選 <code>Create a welcome script</code>， <b>不要勾</b> <code>Create Git repository</code>：<br />
+</p>
 
+<div id="org9bba937" class="figure">
+<p><img src="Step_1：第一個網頁/2026-12-25_12-46-34.png" alt="2026-12-25_12-46-34.png" width="500" /><br />
+</p>
+</div>
 <blockquote>
 <p>
-為什麼不是直接打 <code>streamlit run app.py</code>？電腦教室的 <code>streamlit</code> 指令沒有加進系統路徑，直接打會出現 <code>command not found</code>，用 <code>python3 -m streamlit</code> 就一定找得到。<br />
+為什麼不勾 Git？這裡的 Git 是 <b>本機的 Git</b>：只在你這台電腦的資料夾裡記錄每次修改，不會上傳到任何地方。<br />
+第二節要用的 GitHub 是 <b>網站</b>，程式放上去，Streamlit 才能抓下來變成網頁。我們會在 GitHub 網頁上直接上傳檔案，用不到本機的 Git。<br />
+勾了反而會多出 Git 的按鈕和「Add File to Git?」的詢問，還容易誤以為在 PyCharm 按了 Commit 就上傳到 GitHub 了。<br />
 </p>
-</blockquote>
-</div>
-</div>
-<div id="outline-container-org3529e74" class="outline-3">
-<h3 id="org3529e74"><span class="section-number-3">2.2.</span> 改程式不用重新執行</h3>
-<div class="outline-text-3" id="text-2-2">
-<p>
-App 開著的時候，修改 <code>app.py</code> 並存檔，網頁右上角會出現 <code>Rerun</code> 按鈕，按下去就會套用新程式。選 <code>Always rerun</code> 的話，之後每次存檔都會自動更新。<br />
-</p>
-</div>
-</div>
-<div id="outline-container-sp-rerun" class="outline-3">
-<h3 id="sp-rerun"><span class="section-number-3">2.3.</span> 最重要的觀念：整支程式會一直重跑</h3>
-<div class="outline-text-3" id="text-sp-rerun">
-<p>
-Streamlit 和你之前寫的程式很不一樣： <code>每當使用者按一下按鈕、改一個輸入框，整支程式就會從第一行重新執行到最後一行</code>，然後重新畫出整個網頁。<br />
+</blockquote></li>
+<li><p>
+把main.py改名為 <code>app.py</code>：<br />
+點選螢幕上方的main.py，按右鍵改名<br />
 </p>
 
-<p>
-先記住這件事，Step 3 你就會親眼看到它造成的「怪事」。<br />
+<div id="orgd036f03" class="figure">
+<p><img src="Step_1：第一個網頁/2026-12-25_12-49-42.png" alt="2026-12-25_12-49-42.png" width="500" /><br />
 </p>
-</div>
-</div>
-</div>
-<div id="outline-container-sp-step1" class="outline-2">
-<h2 id="sp-step1"><span class="section-number-2">3.</span> Step 1：第一個網頁</h2>
-<div class="outline-text-2" id="text-sp-step1">
-<p>
-<code>st.title</code> 顯示大標題， <code>st.write</code> 什麼都能顯示（文字、數字、list、dict……）， <code>st.markdown</code> 可以用 Markdown 語法排版。<br />
+</div></li>
+<li><p>
+然後把下面的程式碼貼到app.py：<br />
 </p>
 <div class="org-src-container">
 <pre class="src src-python"><code><span class="linenr">1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
-<span class="linenr">2: </span>
-<span class="linenr">3: </span>st.title(<span class="org-string">'&#128176; &#25105;&#30340;&#38646;&#29992;&#37666;&#35352;&#24115;&#26412;'</span>)
-<span class="linenr">4: </span>st.write(<span class="org-string">'&#36889;&#26159;&#25105;&#29992; Python &#20570;&#30340;&#31532;&#19968;&#20491;&#32178;&#38913;&#65281;'</span>)
-<span class="linenr">5: </span>st.markdown(<span class="org-string">'&#20063;&#21487;&#20197;&#29992; **Markdown** &#35486;&#27861;&#23531;&#23383;&#65292;&#20363;&#22914; *&#26012;&#39636;*&#12289;`&#31243;&#24335;&#30908;`'</span>)
+<span class="linenr">2: </span><span class="org-comment-delimiter">#</span><span class="org-comment">st.title:  &#39023;&#31034;&#22823;&#27161;&#38988;
+<span class="linenr">3: </span></span>st.title(<span class="org-string">'&#128176; &#25105;&#30340;&#38646;&#29992;&#37666;&#35352;&#24115;&#26412;'</span>)
+<span class="linenr">4: </span><span class="org-comment-delimiter">#</span><span class="org-comment">st.write:  &#20160;&#40636;&#37117;&#33021;&#39023;&#31034;&#65288;&#25991;&#23383;&#12289;&#25976;&#23383;&#12289;list&#12289;dict&#8230;&#8230;&#65289;
+<span class="linenr">5: </span></span>st.write(<span class="org-string">'&#36889;&#26159;&#25105;&#29992; Python &#20570;&#30340;&#31532;&#19968;&#20491;&#32178;&#38913;&#65281;'</span>) 
+<span class="linenr">6: </span><span class="org-comment-delimiter">#</span><span class="org-comment">st.markdown: &#21487;&#20197;&#29992; Markdown &#35486;&#27861;&#25490;&#29256;
+<span class="linenr">7: </span></span>st.markdown(<span class="org-string">'&#20063;&#21487;&#20197;&#29992; **Markdown** &#35486;&#27861;&#23531;&#23383;&#65292;&#20363;&#22914; *&#26012;&#39636;*&#12289;`&#31243;&#24335;&#30908;`'</span>) 
+</code></pre>
+</div></li>
+<li><p>
+執行<br />
+</p>
+
+<p>
+以前我們的Python程式都是直接按PyCharm上方的綠色三角形執行，Streamlit的執行方式和以前不太一樣，要在 Terminal 裡輸入指令，接下來我們要先檢查一下 Streamlit 是否已經安裝好，如果沒有安裝，就要在 Terminal 裡輸入指令安裝，所以我們的第一步是先開個 Terminal 視窗。<br />
+</p>
+<ul class="org-ul">
+<li><p>
+點選 PyCharm 下方的 Terminal，就會出現類似以前PyCharm的 Run 視窗，這裡就是我們要輸入指令的地方：<br />
+</p>
+
+<div id="orgf9ce48d" class="figure">
+<p><img src="Step_1：第一個網頁/step1-terminal.png" alt="step1-terminal.png" width="500" /><br />
+</p>
+</div></li>
+
+<li><p>
+安裝streamlit: 接下來，檢查 Streamlit 是否已經安裝好，如果你的 <code>app.py</code> 在 <code>import streamlit as st</code> 這一行出現紅色波浪線，表示你的 Python 環境並沒有裝好 Streamlit<br />
+</p>
+
+<div id="org04710ca" class="figure">
+<p><img src="Step_1：第一個網頁/step1-import-error.png" alt="step1-import-error.png" width="500" /><br />
+</p>
+</div>
+
+<p>
+這時候就要在 Terminal 裡輸入指令安裝。Step 6 畫圖會用到的 numpy 和 matplotlib 也一起裝好：<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-shell"><code><span class="linenr">1: </span>pip install streamlit numpy matplotlib
 </code></pre>
 </div>
 <p>
-<code>試試看</code>：用 <code>st.write</code> 加一行自我介紹。<br />
+要在 PyCharm 下方的 Terminal 輸入，提示字元前面會有 <code>(.venv)</code>，套件才會裝進這個專案裡。在其他終端機視窗輸入，可能會出現 <code>externally-managed-environment</code> 的錯誤。<br />
+</p></li>
+<li><p>
+執行：搞定以上兩步後，就可以在 Terminal 裡輸入指令執行我們的 <code>app.py</code>：<br />
 </p>
+<div class="org-src-container">
+<pre class="src src-shell"><code><span class="linenr">1: </span>streamlit run app.py
+</code></pre>
+</div>
+<p>
+然後你就會看到瀏覽器自動開啟，出現我們的第一個網頁了！<br />
+</p></li>
+</ul></li>
+<li><code>試試看</code>：用 <code>st.write</code> 加一行自我介紹。改完程式後不用自己存檔（切換到別的視窗時，PyCharm 會自動存檔），直接切換到瀏覽器，按重新整理，就會看到網頁上出現你改的內容。<br /></li>
+</ol>
 </div>
 </div>
 <div id="outline-container-sp-step2" class="outline-2">
-<h2 id="sp-step2"><span class="section-number-2">4.</span> Step 2：輸入欄位</h2>
+<h2 id="sp-step2"><span class="section-number-2">3.</span> Step 2：輸入欄位</h2>
 <div class="outline-text-2" id="text-sp-step2">
 <p>
-記一筆帳需要五個欄位，剛好用到五種不同的輸入元件。每個元件都會 <code>回傳使用者輸入的值</code>，用變數接起來就能使用：<br />
+在之前學習 Python 時，我們使用input()函數來做為輸入資料的方式，例如：<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-variable-name">name</span> <span class="org-operator">=</span> <span class="org-builtin">input</span>(<span class="org-string">'&#35531;&#36664;&#20837;&#20320;&#30340;&#21517;&#23383;&#65306;'</span>)
+</code></pre>
+</div>
+<p>
+Streamlit也提供了許多輸入元件，讓使用者可以在網頁上輸入資料。這些元件包括日期選擇器、單選按鈕、下拉選單、文字輸入框和數字輸入框等。例如：<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-variable-name">newincome</span> <span class="org-operator">=</span> st.number_input(<span class="org-string">'&#35531;&#36664;&#20837;&#26412;&#26376;&#20837;&#24115;&#38646;&#29992;&#37666;&#65306;'</span>, min_value<span class="org-operator">=</span>0, step<span class="org-operator">=</span>10)
+</code></pre>
+</div>
+<p>
+後面的參數 <code>min_value=0</code> 表示不能輸入小於 0 的數字， <code>step=10</code> 表示每次按上下箭頭增加或減少 10 元。<br />
+在我們的 App 中，假設記一筆帳需要五個欄位，剛好用到五種不同的輸入元件。每個元件都會 <code>回傳使用者輸入的值</code>，用變數接起來就能使用：<br />
 </p>
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
@@ -500,15 +532,61 @@ Streamlit 和你之前寫的程式很不一樣： <code>每當使用者按一下
 </code></pre>
 </div>
 <p>
-<code>試試看</code>：改改看欄位的內容，觀察最下面那一行有沒有跟著變。這就是「整支程式重跑」：你每改一次，第 11 行就重新執行一次。<br />
+<code>試試看</code>：改改看欄位的內容， <b>不用按重新整理</b>，觀察最下面那一行是不是立刻跟著變。<br />
+</p>
+
+<p>
+這就是 Streamlit 和你之前寫的程式最不一樣的地方： <code>整支程式重跑</code>。以前的程式從第一行跑到最後一行就結束了；Streamlit 則是你每改一個欄位、按一下按鈕，整支程式就 <b>從第一行重新執行到最後一行</b>，再把整個網頁重新畫一次。所以你一改欄位，第 11 行的 <code>st.write</code> 就重新執行，顯示出新的值。<br />
+</p>
+
+<p>
+反過來，如果按了瀏覽器的重新整理，網頁會整個重新開始，所有欄位都會回到預設值。<br />
+</p>
+
+<p>
+先記住「整支程式重跑」這件事，後面好幾個步驟都和它有關，Step 3 你就會親眼看到它造成的「怪事」。<br />
 </p>
 </div>
 </div>
 <div id="outline-container-sp-step3" class="outline-2">
-<h2 id="sp-step3"><span class="section-number-2">5.</span> Step 3：按鈕──資料怎麼不見了？</h2>
+<h2 id="sp-step3"><span class="section-number-2">4.</span> Step 3：資料怎麼不見了？</h2>
 <div class="outline-text-2" id="text-sp-step3">
 <p>
-加一個「記下來」按鈕，按下去就把這筆資料用 dict 包起來，加進 <code>records</code> 這個 list：<br />
+做到這裡，你大概覺得這個零用錢管理網頁已經大功告成了吧？但，你有沒有發現一個問題：網頁只能顯示你 <b>現在</b> 輸入的這一筆，之前輸入的資料一筆都沒留下來。我們需要一個地方，把每一筆記錄都收集起來。<br />
+</p>
+
+<p>
+那麼，怎麼把資料存起來呢？<br />
+</p>
+
+<p>
+還記得我們在 Python 中學過 list 和 dict 吧？ 現在就讓我們學以致用，用這兩個資料結構來存我們的零用錢記帳資料。每一筆記錄是一個 dict，裡面有五個欄位：日期、收支、類別、項目、金額。所有的記錄再放進一個 list 裡。<br />
+</p>
+
+<p>
+這個 list 和 dict 的基本架構如下：<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr">1: </span><span class="org-variable-name">records</span> <span class="org-operator">=</span> [{<span class="org-string">'&#26085;&#26399;'</span>: <span class="org-string">'2026-11-19'</span>, <span class="org-string">'&#25910;&#25903;'</span>: <span class="org-string">'&#25910;&#20837;'</span>, <span class="org-string">'&#39006;&#21029;'</span>: <span class="org-string">'&#38646;&#29992;&#37666;'</span>, <span class="org-string">'&#38917;&#30446;'</span>: <span class="org-string">'&#36913;&#38646;&#29992;&#37666;'</span>, <span class="org-string">'&#37329;&#38989;'</span>: 2000},
+<span class="linenr">2: </span>           {<span class="org-string">'&#26085;&#26399;'</span>: <span class="org-string">'2026-11-20'</span>, <span class="org-string">'&#25910;&#25903;'</span>: <span class="org-string">'&#25903;&#20986;'</span>, <span class="org-string">'&#39006;&#21029;'</span>: <span class="org-string">'&#39154;&#39135;'</span>, <span class="org-string">'&#38917;&#30446;'</span>: <span class="org-string">'&#29645;&#22902;'</span>, <span class="org-string">'&#37329;&#38989;'</span>: 55}]
+</code></pre>
+</div>
+<p>
+list 裡的每個 dict 就是一筆記錄，裡面有五個欄位。這樣的資料結構就像一個小型的資料庫，方便我們做各種統計和分析。<br />
+</p>
+
+
+<div id="orgdb03a2e" class="figure">
+<p><img src="images/sp-records.png" alt="sp-records.png" width="500" /><br />
+</p>
+</div>
+
+<p>
+假如我們要取出第 2 筆記錄的金額，可以先用 <code>records[1]</code> 拿到那一筆 dict，再用 <code>records[1]['金額']</code> 拿到 55。<br />
+</p>
+
+<p>
+然後我們設計一個「記下來」的按鈕，把使用者輸入的資料存進 <code>records</code> 這個 list 裡，並用 <code>st.success</code> 告訴使用者「記好了！」，就像下面程式碼第 16 行那樣。<br />
 </p>
 <div class="org-src-container">
 <pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
@@ -581,7 +659,7 @@ Streamlit 和你之前寫的程式很不一樣： <code>每當使用者按一下
 </table>
 
 <p>
-後面的步驟會搭配 <code>if</code> 判斷使用：資料沒填好就用 <code>st.error</code> 提醒，記好了就用 <code>st.success</code> 告訴使用者。<br />
+做這種功能時要注意，使用者這種生物的行為是 <code>不可預測</code> 的，可能會輸入空白、零元、負數、亂七八糟的字串……所以我們要在程式裡加上檢查，避免存進去的資料有問題。在後面的步驟中我們可以搭配 <code>if</code> 判斷使用：如果資料沒填好就按了「記下來」，我們就用 <code>st.error</code> 提醒，記好了就用 <code>st.success</code> 告訴使用者。<br />
 </p>
 
 <p>
@@ -589,7 +667,7 @@ Streamlit 和你之前寫的程式很不一樣： <code>每當使用者按一下
 </p>
 
 <p>
-<code>原因</code>：按下按鈕時整支程式重跑，第 5 行 <code>records = []</code> 又把 list 清空了。程式結束時變數裡的資料就消失，就像你之前寫的程式，執行完變數就不見了一樣。<br />
+<code>原因</code>：還記得「整支程式重跑」嗎？按下按鈕時整支程式從第一行重新執行，第 5 行 <code>records = []</code> 又把 list 清空了。每次重跑都是重新執行一次完整的程式，上一次變數裡的資料不會留下來，就像你以前寫的程式，執行完變數就不見了一樣。<br />
 </p>
 
 <p>
@@ -598,24 +676,24 @@ Streamlit 和你之前寫的程式很不一樣： <code>每當使用者按一下
 </div>
 </div>
 <div id="outline-container-sp-step4" class="outline-2">
-<h2 id="sp-step4"><span class="section-number-2">6.</span> Step 4：存進 JSON 檔</h2>
+<h2 id="sp-step4"><span class="section-number-2">5.</span> Step 4：存進 JSON 檔</h2>
 <div class="outline-text-2" id="text-sp-step4">
 </div>
-<div id="outline-container-org461d86c" class="outline-3">
-<h3 id="org461d86c"><span class="section-number-3">6.1.</span> JSON 是什麼</h3>
-<div class="outline-text-3" id="text-6-1">
+<div id="outline-container-org12550ac" class="outline-3">
+<h3 id="org12550ac"><span class="section-number-3">5.1.</span> JSON 是什麼</h3>
+<div class="outline-text-3" id="text-5-1">
 <p>
 JSON 是一種很常見的資料檔格式，長得幾乎跟 Python 的 list 和 dict 一模一樣。我們的記帳資料存起來會像這樣：<br />
 </p>
 <div class="org-src-container">
 <pre class="src src-json"><code><span class="linenr">1: </span>[
-<span class="linenr">2: </span>  {"日期": "2026-11-19", "收支": "支出", "類別": "飲食", "項目": "珍奶", "金額": 55},
-<span class="linenr">3: </span>  {"日期": "2026-11-20", "收支": "收入", "類別": "零用錢", "項目": "週零用錢", "金額": 500}
+<span class="linenr">2: </span>  {"日期": "2026-11-19", "收支": "收入", "類別": "零用錢", "項目": "週零用錢", "金額": 2000},
+<span class="linenr">3: </span>  {"日期": "2026-11-20", "收支": "支出", "類別": "飲食", "項目": "珍奶", "金額": 55}
 <span class="linenr">4: </span>]
 </code></pre>
 </div>
 <p>
-Python 內建的 <code>json</code> 模組只要記兩個函式：<br />
+有關Python 內建的 <code>json</code> 模組，我們只要記兩個函式：<br />
 </p>
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
@@ -648,29 +726,98 @@ Python 內建的 <code>json</code> 模組只要記兩個函式：<br />
 <li><code>indent=2</code>：存檔時自動換行縮排，用記事本打開也看得懂<br /></li>
 <li>日期要先用 <code>str(date)</code> 轉成字串，因為 JSON 不認得 Python 的日期型別<br /></li>
 </ul>
-</div>
-</div>
-<div id="outline-container-orgb4a0f57" class="outline-3">
-<h3 id="orgb4a0f57"><span class="section-number-3">6.2.</span> 用表單一次送出</h3>
-<div class="outline-text-3" id="text-6-2">
+
 <p>
-<code>st.form</code> 會把裡面的欄位包成一張表單，按下 <code>st.form_submit_button</code> 才一起送出。 <code>clear_on_submit=True</code> 會在送出後清空欄位，方便記下一筆。<br />
+在這個例子中，如果我們想把 list 和 dict 存進 JSON 檔案，就可以這樣寫：<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> json
+<span class="linenr"> 2: </span><span class="org-comment-delimiter"># </span><span class="org-comment">&#36889;&#35041;&#25105;&#29992;&#36339;&#34892;&#26041;&#20415;&#38321;&#35712;&#65292;&#23526;&#38555;&#23531;&#31243;&#24335;&#26178;&#21487;&#20197;&#23531;&#25104;&#19968;&#34892;
+<span class="linenr"> 3: </span></span><span class="org-variable-name">records</span> <span class="org-operator">=</span> [{<span class="org-string">'&#26085;&#26399;'</span>: <span class="org-string">'2026-11-19'</span>,
+<span class="linenr"> 4: </span>            <span class="org-string">'&#25910;&#25903;'</span>: <span class="org-string">'&#25910;&#20837;'</span>,
+<span class="linenr"> 5: </span>            <span class="org-string">'&#39006;&#21029;'</span>: <span class="org-string">'&#38646;&#29992;&#37666;'</span>,
+<span class="linenr"> 6: </span>            <span class="org-string">'&#38917;&#30446;'</span>: <span class="org-string">'&#36913;&#38646;&#29992;&#37666;'</span>,
+<span class="linenr"> 7: </span>            <span class="org-string">'&#37329;&#38989;'</span>: 2000},
+<span class="linenr"> 8: </span>           {<span class="org-string">'&#26085;&#26399;'</span>: <span class="org-string">'2026-11-20'</span>,
+<span class="linenr"> 9: </span>            <span class="org-string">'&#25910;&#25903;'</span>: <span class="org-string">'&#25903;&#20986;'</span>,
+<span class="linenr">10: </span>            <span class="org-string">'&#39006;&#21029;'</span>: <span class="org-string">'&#39154;&#39135;'</span>,
+<span class="linenr">11: </span>            <span class="org-string">'&#38917;&#30446;'</span>: <span class="org-string">'&#29645;&#22902;'</span>,
+<span class="linenr">12: </span>            <span class="org-string">'&#37329;&#38989;'</span>: 55}]
+<span class="linenr">13: </span><span class="org-keyword">with</span> <span class="org-builtin">open</span>(<span class="org-string">'records.json'</span>, <span class="org-string">'w'</span>, encoding<span class="org-operator">=</span><span class="org-string">'utf-8'</span>) <span class="org-keyword">as</span> f:
+<span class="linenr">14: </span>    json.dump(records, f, ensure_ascii<span class="org-operator">=</span><span class="org-constant">False</span>, indent<span class="org-operator">=</span>2)
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org6eb08f4" class="outline-3">
+<h3 id="org6eb08f4"><span class="section-number-3">5.2.</span> 表單？那是什麼東西？</h3>
+<div class="outline-text-3" id="text-5-2">
+<p>
+接下來這一段要用到一個新東西： <code>表單</code>。<br />
+</p>
+
+<p>
+先想想在超商寄包裹：店員給你一張寄件單，你把姓名、地址、電話一欄一欄填好，最後 <b>整張交給店員</b>。店員不會在你每寫一格就收走一次。網頁上的表單也是這樣：先把好幾個欄位填完，按下「送出」或「儲存」，這些資料才一起交給程式處理。在每個要你填資料的網頁上都有表單的身影，例如訂票、訂餐、線上購物、線上報名……，只是你並不知道這東西的存在。<br />
+</p>
+
+<p>
+<b>為什麼 Streamlit 需要表單？</b> 還記得 Step 2 的「整支程式重跑」嗎？沒有表單時，你每改一個欄位（選日期、改金額），整支程式就重跑一次。記一筆帳要填五個欄位，就會重跑好幾次，畫面也一直跟著跳。<br />
+把五個欄位放進表單之後，填的過程中程式不會重跑；要等按下送出按鈕，程式才重跑一次，五個欄位的值也一起拿到。<br />
+</p>
+
+<p>
+寫法只有三個重點：<br />
+</p>
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">寫法</th>
+<th scope="col" class="org-left">作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><code>with st.form('add_form'):</code></td>
+<td class="org-left">底下縮排的欄位都放進同一張表單。 <code>'add_form'</code> 是表單的名字，隨便取，同一頁不能重複</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>st.form_submit_button('記下來')</code></td>
+<td class="org-left">表單的送出按鈕，按下去會回傳 <code>True</code>。每張表單都一定要有一個</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>clear_on_submit=True</code></td>
+<td class="org-left">送出後把欄位清空，方便接著記下一筆</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+要注意：表單只負責「填完再一起交」， <b>不會幫你檢查有沒有填對</b>。所以第 30 行還是要自己檢查：項目空白或金額是 0，就用 <code>st.error</code> 提醒，不存進去。<br />
 </p>
 <div class="org-src-container">
 <pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr"> 2: </span><span class="org-keyword">import</span> json
 <span class="linenr"> 3: </span><span class="org-keyword">import</span> os
 <span class="linenr"> 4: </span>
-<span class="linenr"> 5: </span><span class="org-variable-name">FILE</span> <span class="org-operator">=</span> <span class="org-string">'records.json'</span>
-<span class="linenr"> 6: </span>
-<span class="linenr"> 7: </span><span class="org-keyword">def</span> <span class="org-function-name">load_records</span>():
-<span class="linenr"> 8: </span>    <span class="org-keyword">if</span> <span class="org-keyword">not</span> os.path.exists(FILE):   <span class="org-comment-delimiter"># </span><span class="org-comment">&#31532;&#19968;&#27425;&#22519;&#34892;&#36996;&#27794;&#26377;&#27284;&#26696;
+<span class="linenr"> 5: </span><span class="org-variable-name">FILE</span> <span class="org-operator">=</span> <span class="org-string">'records.json'</span> <span class="org-comment-delimiter">#</span><span class="org-comment">&#36889;&#26159;&#23384;&#25918;&#36039;&#26009;&#30340;JSON&#27284;&#26696;&#21517;&#31281;
+<span class="linenr"> 6: </span></span>
+<span class="linenr"> 7: </span><span class="org-keyword">def</span> <span class="org-function-name">load_records</span>(): <span class="org-comment-delimiter">#</span><span class="org-comment">&#36889;&#26159;&#25105;&#20497;&#33258;&#24049;&#23531;&#30340;&#20989;&#24335;&#65292;&#36000;&#36012;&#24478;&#27284;&#26696;&#35712;&#36039;&#26009;&#36914;&#20358;
+<span class="linenr"> 8: </span></span>    <span class="org-keyword">if</span> <span class="org-keyword">not</span> os.path.exists(FILE):   <span class="org-comment-delimiter"># </span><span class="org-comment">&#22914;&#26524;&#26159;&#31532;&#19968;&#27425;&#22519;&#34892;&#65292;&#36889;&#20491;&#27284;&#26696;&#36996;&#19981;&#23384;&#22312;&#65292;&#23601;&#22238;&#20659;&#31354;&#30340; list
 <span class="linenr"> 9: </span></span>        <span class="org-keyword">return</span> []
 <span class="linenr">10: </span>    <span class="org-keyword">with</span> <span class="org-builtin">open</span>(FILE, <span class="org-string">'r'</span>, encoding<span class="org-operator">=</span><span class="org-string">'utf-8'</span>) <span class="org-keyword">as</span> f:
 <span class="linenr">11: </span>        <span class="org-keyword">return</span> json.load(f)
 <span class="linenr">12: </span>
-<span class="linenr">13: </span><span class="org-keyword">def</span> <span class="org-function-name">save_records</span>(records):
-<span class="linenr">14: </span>    <span class="org-keyword">with</span> <span class="org-builtin">open</span>(FILE, <span class="org-string">'w'</span>, encoding<span class="org-operator">=</span><span class="org-string">'utf-8'</span>) <span class="org-keyword">as</span> f:
+<span class="linenr">13: </span><span class="org-keyword">def</span> <span class="org-function-name">save_records</span>(records): <span class="org-comment-delimiter">#</span><span class="org-comment">&#36889;&#26159;&#25105;&#20497;&#33258;&#24049;&#23531;&#30340;&#20989;&#24335;&#65292;&#36000;&#36012;&#25226;&#36039;&#26009;&#23384;&#36914;&#27284;&#26696;
+<span class="linenr">14: </span></span>    <span class="org-keyword">with</span> <span class="org-builtin">open</span>(FILE, <span class="org-string">'w'</span>, encoding<span class="org-operator">=</span><span class="org-string">'utf-8'</span>) <span class="org-keyword">as</span> f:
 <span class="linenr">15: </span>        json.dump(records, f, ensure_ascii<span class="org-operator">=</span><span class="org-constant">False</span>, indent<span class="org-operator">=</span>2)
 <span class="linenr">16: </span>
 <span class="linenr">17: </span>st.title(<span class="org-string">'&#128176; &#25105;&#30340;&#38646;&#29992;&#37666;&#35352;&#24115;&#26412;'</span>)
@@ -686,12 +833,12 @@ Python 內建的 <code>json</code> 模組只要記兩個函式：<br />
 <span class="linenr">27: </span>    <span class="org-variable-name">submitted</span> <span class="org-operator">=</span> st.form_submit_button(<span class="org-string">'&#35352;&#19979;&#20358;'</span>)
 <span class="linenr">28: </span>
 <span class="linenr">29: </span><span class="org-keyword">if</span> submitted:
-<span class="linenr">30: </span>    <span class="org-keyword">if</span> item <span class="org-operator">==</span> <span class="org-string">''</span> <span class="org-keyword">or</span> amount <span class="org-operator">==</span> 0:
-<span class="linenr">31: </span>        st.error(<span class="org-string">'&#38917;&#30446;&#21644;&#37329;&#38989;&#37117;&#35201;&#22635;&#21908;&#65281;'</span>)
-<span class="linenr">32: </span>    <span class="org-keyword">else</span>:
-<span class="linenr">33: </span>        records.append({<span class="org-string">'&#26085;&#26399;'</span>: <span class="org-builtin">str</span>(date), <span class="org-string">'&#25910;&#25903;'</span>: kind, <span class="org-string">'&#39006;&#21029;'</span>: category,
+<span class="linenr">30: </span>    <span class="org-keyword">if</span> item <span class="org-operator">==</span> <span class="org-string">''</span> <span class="org-keyword">or</span> amount <span class="org-operator">==</span> 0: <span class="org-comment-delimiter">#</span><span class="org-comment">&#27298;&#26597;&#38917;&#30446;&#21644;&#37329;&#38989;&#26159;&#21542;&#26377;&#22635;
+<span class="linenr">31: </span></span>        st.error(<span class="org-string">'&#38917;&#30446;&#21644;&#37329;&#38989;&#37117;&#35201;&#22635;&#21908;&#65281;'</span>)
+<span class="linenr">32: </span>    <span class="org-keyword">else</span>: <span class="org-comment-delimiter">#</span><span class="org-comment">&#27298;&#26597;&#27794;&#21839;&#38988;&#23601;&#23384;&#36914; list&#65292;&#28982;&#24460;&#23384;&#36914;&#27284;&#26696;
+<span class="linenr">33: </span></span>        records.append({<span class="org-string">'&#26085;&#26399;'</span>: <span class="org-builtin">str</span>(date), <span class="org-string">'&#25910;&#25903;'</span>: kind, <span class="org-string">'&#39006;&#21029;'</span>: category,
 <span class="linenr">34: </span>                        <span class="org-string">'&#38917;&#30446;'</span>: item, <span class="org-string">'&#37329;&#38989;'</span>: amount})
-<span class="linenr">35: </span>        save_records(records)   <span class="org-comment-delimiter"># </span><span class="org-comment">&#19968;&#25913;&#23601;&#39340;&#19978;&#23384;&#27284;
+<span class="linenr">35: </span>        save_records(records)   <span class="org-comment-delimiter"># </span><span class="org-comment">&#21628;&#21483;&#25105;&#20497;&#33258;&#24049;&#23531;&#30340;&#20989;&#24335;&#65292;&#25226; list &#23384;&#36914;&#27284;&#26696;
 <span class="linenr">36: </span></span>        st.success(f<span class="org-string">'&#24050;&#35352;&#19979;&#65306;</span>{item}<span class="org-string"> </span>{amount}<span class="org-string"> &#20803;'</span>)
 <span class="linenr">37: </span>
 <span class="linenr">38: </span>st.write(<span class="org-string">'&#30446;&#21069;&#20849;&#26377;'</span>, <span class="org-builtin">len</span>(records), <span class="org-string">'&#31558;&#35352;&#37636;'</span>)
@@ -710,15 +857,23 @@ Python 內建的 <code>json</code> 模組只要記兩個函式：<br />
 </div>
 </div>
 <div id="outline-container-sp-step5" class="outline-2">
-<h2 id="sp-step5"><span class="section-number-2">7.</span> Step 5：算出收入、支出、餘額</h2>
+<h2 id="sp-step5"><span class="section-number-2">6.</span> Step 5：算出收入、支出、餘額</h2>
 <div class="outline-text-2" id="text-sp-step5">
 <p>
-資料都在 <code>records</code> 這個 list 裡，用 for 迴圈就能加總。<br />
+現在，我們已經可以記帳了，資料也不會隨著重新整理網頁而消失。但我們不能以此自滿，想像你就是使用者，你除了想記帳，還會想知道「我到底還剩多少錢？」、「我這個月花在飲食上是多少？」、「我如何才能省錢？」……所以我們要加上統計功能。<br />
+</p>
+
+<p>
+由於我們的資料結構是 list of dict，計算總收入、總支出、餘額就很簡單：用 for 迴圈把每一筆記錄的金額加起來，收入加到 income、支出加到 expense，最後餘額就是 income - expense。<br />
+</p>
+
+<p>
+為了讓畫面更好看，我們把這三個數字左右並排，還用大字顯示。這裡會用到三個新的 Streamlit 元件：前兩個用來並排顯示這三個數字，第三個用來顯示明細表格：<br />
 </p>
 <ul class="org-ul">
-<li><code>st.columns(3)</code>：切出三個並排的欄位<br /></li>
-<li><code>st.metric</code>：用大字顯示一個數字<br /></li>
-<li><code>st.dataframe</code>：把 list of dict 顯示成表格，點欄位名稱還可以排序<br /></li>
+<li><code>st.columns(3)</code>：把畫面分成三欄，底下縮排的元件會平均分配到三欄<br /></li>
+<li><code>st.metric</code>：顯示大字數字，還可以加上小字說明<br /></li>
+<li><code>st.dataframe</code>：顯示表格，還可以排序、搜尋、換頁<br /></li>
 </ul>
 <div class="org-src-container">
 <pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
@@ -761,20 +916,21 @@ Python 內建的 <code>json</code> 模組只要記兩個函式：<br />
 <span class="linenr">38: </span><span class="org-comment-delimiter"># </span><span class="org-comment">&#35336;&#31639;&#32317;&#25910;&#20837;&#12289;&#32317;&#25903;&#20986;
 <span class="linenr">39: </span></span><span class="org-variable-name">income</span> <span class="org-operator">=</span> 0
 <span class="linenr">40: </span><span class="org-variable-name">expense</span> <span class="org-operator">=</span> 0
-<span class="linenr">41: </span><span class="org-keyword">for</span> r <span class="org-keyword">in</span> records:
-<span class="linenr">42: </span>    <span class="org-keyword">if</span> r[<span class="org-string">'&#25910;&#25903;'</span>] <span class="org-operator">==</span> <span class="org-string">'&#25910;&#20837;'</span>:
-<span class="linenr">43: </span>        <span class="org-variable-name">income</span> <span class="org-operator">+=</span> r[<span class="org-string">'&#37329;&#38989;'</span>]
-<span class="linenr">44: </span>    <span class="org-keyword">else</span>:
-<span class="linenr">45: </span>        <span class="org-variable-name">expense</span> <span class="org-operator">+=</span> r[<span class="org-string">'&#37329;&#38989;'</span>]
-<span class="linenr">46: </span>
-<span class="linenr">47: </span><span class="org-comment-delimiter"># </span><span class="org-comment">&#19977;&#20491;&#25976;&#23383;&#24038;&#21491;&#20006;&#25490;
-<span class="linenr">48: </span></span><span class="org-variable-name">col1</span>, <span class="org-variable-name">col2</span>, <span class="org-variable-name">col3</span> <span class="org-operator">=</span> st.columns(3)
-<span class="linenr">49: </span>col1.metric(<span class="org-string">'&#32317;&#25910;&#20837;'</span>, f<span class="org-string">'</span>{income}<span class="org-string"> &#20803;'</span>)
-<span class="linenr">50: </span>col2.metric(<span class="org-string">'&#32317;&#25903;&#20986;'</span>, f<span class="org-string">'</span>{expense}<span class="org-string"> &#20803;'</span>)
-<span class="linenr">51: </span>col3.metric(<span class="org-string">'&#39192;&#38989;'</span>, f<span class="org-string">'</span>{income <span class="org-operator">-</span> expense}<span class="org-string"> &#20803;'</span>)
-<span class="linenr">52: </span>
-<span class="linenr">53: </span>st.subheader(<span class="org-string">'&#26126;&#32048;'</span>)
-<span class="linenr">54: </span>st.dataframe(records)
+<span class="linenr">41: </span><span class="org-comment-delimiter"># </span><span class="org-comment">&#36889;&#35041;&#30340; for &#36852;&#22280;&#23601;&#26159;&#25226;&#27599;&#19968;&#31558;&#35352;&#37636;&#30340;&#37329;&#38989;&#21152;&#36215;&#20358;&#65292;&#25910;&#20837;&#21152;&#21040; income&#12289;&#25903;&#20986;&#21152;&#21040; expense
+<span class="linenr">42: </span></span><span class="org-keyword">for</span> r <span class="org-keyword">in</span> records:
+<span class="linenr">43: </span>    <span class="org-keyword">if</span> r[<span class="org-string">'&#25910;&#25903;'</span>] <span class="org-operator">==</span> <span class="org-string">'&#25910;&#20837;'</span>:
+<span class="linenr">44: </span>        <span class="org-variable-name">income</span> <span class="org-operator">+=</span> r[<span class="org-string">'&#37329;&#38989;'</span>]
+<span class="linenr">45: </span>    <span class="org-keyword">else</span>:
+<span class="linenr">46: </span>        <span class="org-variable-name">expense</span> <span class="org-operator">+=</span> r[<span class="org-string">'&#37329;&#38989;'</span>]
+<span class="linenr">47: </span>
+<span class="linenr">48: </span><span class="org-comment-delimiter"># </span><span class="org-comment">&#19977;&#20491;&#25976;&#23383;&#24038;&#21491;&#20006;&#25490;
+<span class="linenr">49: </span></span><span class="org-variable-name">col1</span>, <span class="org-variable-name">col2</span>, <span class="org-variable-name">col3</span> <span class="org-operator">=</span> st.columns(3)
+<span class="linenr">50: </span>col1.metric(<span class="org-string">'&#32317;&#25910;&#20837;'</span>, f<span class="org-string">'</span>{income}<span class="org-string"> &#20803;'</span>)
+<span class="linenr">51: </span>col2.metric(<span class="org-string">'&#32317;&#25903;&#20986;'</span>, f<span class="org-string">'</span>{expense}<span class="org-string"> &#20803;'</span>)
+<span class="linenr">52: </span>col3.metric(<span class="org-string">'&#39192;&#38989;'</span>, f<span class="org-string">'</span>{income <span class="org-operator">-</span> expense}<span class="org-string"> &#20803;'</span>)
+<span class="linenr">53: </span>
+<span class="linenr">54: </span>st.subheader(<span class="org-string">'&#26126;&#32048;'</span>)
+<span class="linenr">55: </span>st.dataframe(records)
 </code></pre>
 </div>
 <p>
@@ -783,10 +939,14 @@ Python 內建的 <code>json</code> 模組只要記兩個函式：<br />
 </div>
 </div>
 <div id="outline-container-sp-step6" class="outline-2">
-<h2 id="sp-step6"><span class="section-number-2">8.</span> Step 6：用 matplotlib 畫圖</h2>
+<h2 id="sp-step6"><span class="section-number-2">7.</span> Step 6：用 matplotlib 畫圖</h2>
 <div class="outline-text-2" id="text-sp-step6">
 <p>
-你學過的 matplotlib 圖表，只要把最後的 <code>plt.show()</code> 換成 <code>st.pyplot(fig)</code>，就能放進網頁裡。<br />
+正所謂「發文不附圖，此風不可長」，要開發出一個專業的零用錢管理網頁，除了文字和數字，還要有圖表。這裡我們用 Python 的 <code>matplotlib</code> 套件畫圖，再用 <code>st.pyplot</code> 放進網頁裡。<br />
+</p>
+
+<p>
+我們使用你學過的 matplotlib 圖表，只要把最後的 <code>plt.show()</code> 換成 <code>st.pyplot(fig)</code>，就能放進網頁裡。<br />
 </p>
 <ul class="org-ul">
 <li><code>圓餅圖</code>：用 dict 統計每個類別花了多少錢<br /></li>
@@ -794,7 +954,7 @@ Python 內建的 <code>json</code> 模組只要記兩個函式：<br />
 </ul>
 
 <p>
-第 7～8 行設定中文字型，沒設定的話圖上的中文會變成方塊。清單裡的字型會依序嘗試，最後的 <code>'Noto Sans CJK JP'</code> 是給部署到雲端時用的（見<a href="#sp-deploy">第二節</a>）。<br />
+第 8～9 行設定中文字型，沒設定的話圖上的中文會變成方塊。清單裡的字型會依序嘗試，最後的 <code>'Noto Sans CJK JP'</code> 是給部署到雲端時用的（見<a href="#sp-deploy">第二節</a>）。<br />
 </p>
 <div class="org-src-container">
 <pre class="src src-python"><code><span class="linenr"> 1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
@@ -896,10 +1056,14 @@ Python 內建的 <code>json</code> 模組只要記兩個函式：<br />
 </div>
 </div>
 <div id="outline-container-sp-step7" class="outline-2">
-<h2 id="sp-step7"><span class="section-number-2">9.</span> Step 7：分頁與側邊欄（完成版）</h2>
+<h2 id="sp-step7"><span class="section-number-2">8.</span> Step 7：分頁與側邊欄（完成版）</h2>
 <div class="outline-text-2" id="text-sp-step7">
 <p>
-東西越來越多，一整頁往下拉很難找，我們把畫面整理一下：<br />
+隨著網頁功能越來越多，你會發現整個畫面變得很長，這樣使用者要找資料就很不方便。為了讓畫面更整齊，我們可以把畫面分成幾個分頁，還可以在左邊放一個側邊欄，讓使用者選擇要使用的功能或要看的資料。<br />
+</p>
+
+<p>
+這裡我們用到兩個新的 Streamlit 元件：<br />
 </p>
 <ul class="org-ul">
 <li><code>st.tabs</code>：分成「記一筆」「明細」「統計」三個分頁，程式寫在 <code>with tab1:</code> 底下就會出現在第一個分頁<br /></li>
@@ -909,6 +1073,67 @@ Python 內建的 <code>json</code> 模組只要記兩個函式：<br />
 <p>
 月份怎麼來？日期是 <code>'2026-11-19'</code> 這樣的字串，取前 7 個字 <code>r['日期'][:7]</code> 就是 <code>'2026-11'</code>。<br />
 </p>
+
+<p>
+<b>為什麼側邊欄的程式寫在分頁一和分頁二之間？</b> 程式寫在哪裡，和元件出現在畫面的哪裡，是兩回事：<br />
+</p>
+<ul class="org-ul">
+<li><code>畫面位置由元件決定</code>：用 <code>st.sidebar</code> 畫的東西一定出現在左邊的側邊欄，寫在 <code>with tab2:</code> 底下的一定出現在第二個分頁，跟它在程式裡的前後順序無關。<br /></li>
+<li><code>程式順序決定資料的先後</code>：還記得「整支程式重跑」嗎？按下「記下來」後，程式從第一行重新執行，而且三個分頁的程式 <b>每次都會全部執行</b>，不是點到哪個分頁才執行哪一段。<br /></li>
+</ul>
+
+<p>
+所以每次記一筆，程式是照這個順序跑的：<br />
+</p>
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-right" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-right">順序</th>
+<th scope="col" class="org-left">程式</th>
+<th scope="col" class="org-left">做什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-right">1</td>
+<td class="org-left">第 24 行</td>
+<td class="org-left">讀檔，這時 <code>records</code> 還沒有剛記的那筆</td>
+</tr>
+
+<tr>
+<td class="org-right">2</td>
+<td class="org-left">分頁一</td>
+<td class="org-left">把新的一筆加進 <code>records</code>，並存檔</td>
+</tr>
+
+<tr>
+<td class="org-right">3</td>
+<td class="org-left">側邊欄</td>
+<td class="org-left">用 <code>records</code> 列出月份，篩出要顯示的 <code>shown</code></td>
+</tr>
+
+<tr>
+<td class="org-right">4</td>
+<td class="org-left">分頁二、分頁三</td>
+<td class="org-left">用 <code>shown</code> 算總數、畫圖</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+如果把側邊欄移到分頁一前面，第 3 步就會跑在第 2 步之前：剛記的那筆不會出現在明細和統計裡，要等下一次重跑才看得到；如果是新月份的第一筆，月份選單裡也還不會有這個月。<br />
+側邊欄也不能放在分頁二後面，因為分頁二、三要用的 <code>shown</code> 是側邊欄算出來的。<br />
+</p>
+
 <div class="org-src-container">
 <pre class="src src-python"><code><span class="linenr">  1: </span><span class="org-keyword">import</span> streamlit <span class="org-keyword">as</span> st
 <span class="linenr">  2: </span><span class="org-keyword">import</span> json
@@ -937,8 +1162,8 @@ Python 內建的 <code>json</code> 模組只要記兩個函式：<br />
 <span class="linenr"> 25: </span>
 <span class="linenr"> 26: </span><span class="org-comment-delimiter"># </span><span class="org-comment">---- &#19977;&#20491;&#20998;&#38913; ----
 <span class="linenr"> 27: </span></span><span class="org-variable-name">tab1</span>, <span class="org-variable-name">tab2</span>, <span class="org-variable-name">tab3</span> <span class="org-operator">=</span> st.tabs([<span class="org-string">'&#9999;&#65039; &#35352;&#19968;&#31558;'</span>, <span class="org-string">'&#128203; &#26126;&#32048;'</span>, <span class="org-string">'&#128202; &#32113;&#35336;'</span>])
-<span class="linenr"> 28: </span>
-<span class="linenr"> 29: </span><span class="org-keyword">with</span> tab1:
+<span class="linenr"> 28: </span><span class="org-comment-delimiter">#</span><span class="org-comment">--- &#20998;&#38913;&#19968;&#65306;&#35352;&#19968;&#31558; ----
+<span class="linenr"> 29: </span></span><span class="org-keyword">with</span> tab1:
 <span class="linenr"> 30: </span>    <span class="org-keyword">with</span> st.form(<span class="org-string">'add_form'</span>, clear_on_submit<span class="org-operator">=</span><span class="org-constant">True</span>):
 <span class="linenr"> 31: </span>        <span class="org-variable-name">date</span> <span class="org-operator">=</span> st.date_input(<span class="org-string">'&#26085;&#26399;'</span>)
 <span class="linenr"> 32: </span>        <span class="org-variable-name">kind</span> <span class="org-operator">=</span> st.radio(<span class="org-string">'&#25910;&#20837;&#36996;&#26159;&#25903;&#20986;&#65311;'</span>, [<span class="org-string">'&#25903;&#20986;'</span>, <span class="org-string">'&#25910;&#20837;'</span>], horizontal<span class="org-operator">=</span><span class="org-constant">True</span>)
@@ -969,8 +1194,8 @@ Python 內建的 <code>json</code> 模組只要記兩個函式：<br />
 <span class="linenr"> 57: </span>    <span class="org-variable-name">shown</span> <span class="org-operator">=</span> records
 <span class="linenr"> 58: </span><span class="org-keyword">else</span>:
 <span class="linenr"> 59: </span>    <span class="org-variable-name">shown</span> <span class="org-operator">=</span> [r <span class="org-keyword">for</span> r <span class="org-keyword">in</span> records <span class="org-keyword">if</span> r[<span class="org-string">'&#26085;&#26399;'</span>][:7] <span class="org-operator">==</span> month]
-<span class="linenr"> 60: </span>
-<span class="linenr"> 61: </span><span class="org-keyword">with</span> tab2:
+<span class="linenr"> 60: </span><span class="org-comment-delimiter">#</span><span class="org-comment">--- &#20998;&#38913;&#20108;&#65306;&#26126;&#32048; ----
+<span class="linenr"> 61: </span></span><span class="org-keyword">with</span> tab2:
 <span class="linenr"> 62: </span>    <span class="org-variable-name">income</span> <span class="org-operator">=</span> 0
 <span class="linenr"> 63: </span>    <span class="org-variable-name">expense</span> <span class="org-operator">=</span> 0
 <span class="linenr"> 64: </span>    <span class="org-keyword">for</span> r <span class="org-keyword">in</span> shown:
@@ -985,8 +1210,8 @@ Python 內建的 <code>json</code> 模組只要記兩個函式：<br />
 <span class="linenr"> 73: </span>    col3.metric(<span class="org-string">'&#39192;&#38989;'</span>, f<span class="org-string">'</span>{income <span class="org-operator">-</span> expense}<span class="org-string"> &#20803;'</span>)
 <span class="linenr"> 74: </span>
 <span class="linenr"> 75: </span>    st.dataframe(shown)
-<span class="linenr"> 76: </span>
-<span class="linenr"> 77: </span><span class="org-keyword">with</span> tab3:
+<span class="linenr"> 76: </span><span class="org-comment-delimiter">#</span><span class="org-comment">-- &#20998;&#38913;&#19977;&#65306;&#32113;&#35336; ----
+<span class="linenr"> 77: </span></span><span class="org-keyword">with</span> tab3:
 <span class="linenr"> 78: </span>    st.subheader(<span class="org-string">'&#37666;&#37117;&#33457;&#21040;&#21738;&#35041;&#21435;&#20102;&#65311;'</span>)
 <span class="linenr"> 79: </span>    <span class="org-variable-name">totals</span> <span class="org-operator">=</span> {}
 <span class="linenr"> 80: </span>    <span class="org-keyword">for</span> r <span class="org-keyword">in</span> shown:
@@ -1025,10 +1250,14 @@ Python 內建的 <code>json</code> 模組只要記兩個函式：<br />
 </div>
 </div>
 <div id="outline-container-sp-step8" class="outline-2">
-<h2 id="sp-step8"><span class="section-number-2">10.</span> Step 8：延伸──刪除與下載備份</h2>
+<h2 id="sp-step8"><span class="section-number-2">9.</span> Step 8：延伸──刪除與下載備份</h2>
 <div class="outline-text-2" id="text-sp-step8">
 <p>
 記錯了想刪掉怎麼辦？用下拉選單選出要刪的那一筆， <code>records.pop(i)</code> 刪掉後存檔，再呼叫 <code>st.rerun()</code> 立刻重跑一次，畫面就會更新。<br />
+</p>
+
+<p>
+為什麼要 <code>st.rerun()</code>？程式是由上往下執行的，明細表格在刪除按鈕 <b>之前</b> 就已經畫好了。按下刪除時，表格上還是舊的資料；如果不馬上重跑一次，剛刪掉的那筆會繼續留在表格上，要等下一次操作才會消失。<br />
 </p>
 
 <p>
@@ -1112,8 +1341,8 @@ Python 內建的 <code>json</code> 模組只要記兩個函式：<br />
 <span class="linenr"> 75: </span>    st.dataframe(shown)
 <span class="linenr"> 76: </span>
 <span class="linenr"> 77: </span>    <span class="org-comment-delimiter"># </span><span class="org-comment">---- &#21034;&#38500;&#35352;&#37679;&#30340;&#37027;&#19968;&#31558; ----
-<span class="linenr"> 78: </span></span>    <span class="org-keyword">if</span> records:
-<span class="linenr"> 79: </span>        st.subheader(<span class="org-string">'&#21034;&#38500;&#19968;&#31558;'</span>)
+<span class="linenr"> 78: </span></span>    <span class="org-keyword">if</span> records: <span class="org-comment-delimiter">#</span><span class="org-comment">&#35201;&#20808;&#30906;&#35469;&#26377;&#36039;&#26009;&#65292;&#21542;&#21063;&#19979;&#25289;&#36984;&#21934;&#26371;&#20986;&#37679;
+<span class="linenr"> 79: </span></span>        st.subheader(<span class="org-string">'&#21034;&#38500;&#19968;&#31558;'</span>)
 <span class="linenr"> 80: </span>        <span class="org-variable-name">labels</span> <span class="org-operator">=</span> []
 <span class="linenr"> 81: </span>        <span class="org-keyword">for</span> r <span class="org-keyword">in</span> records:
 <span class="linenr"> 82: </span>            labels.append(f<span class="org-string">"</span>{r['&#26085;&#26399;']}<span class="org-string"> </span>{r['&#38917;&#30446;']}<span class="org-string"> </span>{r['&#37329;&#38989;']}<span class="org-string"> &#20803;"</span>)
@@ -1165,72 +1394,28 @@ Python 內建的 <code>json</code> 模組只要記兩個函式：<br />
 </div>
 </div>
 <div id="outline-container-sp-deploy" class="outline-2">
-<h2 id="sp-deploy"><span class="section-number-2">11.</span> 第二節：註冊 GitHub，把 App 發佈到網路上</h2>
+<h2 id="sp-deploy"><span class="section-number-2">10.</span> 第二節：註冊 GitHub，把 App 發佈到網路上</h2>
 <div class="outline-text-2" id="text-sp-deploy">
 <p>
-到目前為止，App 都跑在自己的電腦上（ <code>http://localhost:8501</code>），別人打不開。這一節我們把記帳本免費部署到 <a href="https://share.streamlit.io/">Streamlit Community Cloud</a>，部署完會得到一個 <code>https://xxx.streamlit.app</code> 的網址，任何人用電腦或手機都能打開。<br />
+完成了這麼偉大的作業，如果只能在自己的電腦上（ <code>http://localhost:8501</code>）執行，那就實在太可惜了。接下來我們要把程式部署到雲端，讓其他人也能使用。<br />
 </p>
 
 <p>
-課後的小組作業也要用同樣的方法部署，所以 <code>這一節每個步驟都要自己做過一次</code>。<br />
+我們接下來的步驟是：<br />
 </p>
-
-<p>
-整個流程是：<br />
-</p>
-<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-
-
-<colgroup>
-<col  class="org-right" />
-
-<col  class="org-left" />
-
-<col  class="org-left" />
-</colgroup>
-<thead>
-<tr>
-<th scope="col" class="org-right">步驟</th>
-<th scope="col" class="org-left">做什麼</th>
-<th scope="col" class="org-left">在哪裡</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="org-right">1</td>
-<td class="org-left">註冊 GitHub 帳號</td>
-<td class="org-left">github.com</td>
-</tr>
-
-<tr>
-<td class="org-right">2</td>
-<td class="org-left">建立 repository，上傳程式</td>
-<td class="org-left">github.com</td>
-</tr>
-
-<tr>
-<td class="org-right">3</td>
-<td class="org-left">用 GitHub 帳號登入 Streamlit，按 Deploy</td>
-<td class="org-left">share.streamlit.io</td>
-</tr>
-
-<tr>
-<td class="org-right">4</td>
-<td class="org-left">用手機打開網址測試</td>
-<td class="org-left">你的 <code>xxx.streamlit.app</code></td>
-</tr>
-</tbody>
-</table>
-
-<p>
-GitHub 是放程式碼的網站，Streamlit Community Cloud 會到你的 GitHub 抓程式下來執行，所以一定要先有 GitHub 帳號。<br />
-</p>
+<ol class="org-ol">
+<li>準備好要上傳到GitHub的檔案： <code>app.py</code>、 <code>requirements.txt</code>、 <code>packages.txt</code>。<br /></li>
+<li>註冊 GitHub 帳號: 把程式碼放到 GitHub 上，除了自己可以用，其他人也能看到，將來還能做版本控制，也可以在小組合作時互相協作。<br /></li>
+<li>建立 repository，上傳程式: 把程式碼放到 GitHub<br /></li>
+<li>用 GitHub 帳號登入 Streamlit，按 Deploy: Streamlit Community Cloud 會到你的 GitHub 抓程式下來執行，部署到雲端。<br /></li>
+<li>用手機打開網址測試: 用手機或電腦打開網址，測試程式在雲端能不能正常執行。<br /></li>
+</ol>
 </div>
-<div id="outline-container-org096a0e3" class="outline-3">
-<h3 id="org096a0e3"><span class="section-number-3">11.1.</span> 準備要上傳的檔案</h3>
-<div class="outline-text-3" id="text-11-1">
+<div id="outline-container-org9b5fd00" class="outline-3">
+<h3 id="org9b5fd00">1. 準備要上傳的檔案</h3>
+<div class="outline-text-3" id="text-org9b5fd00">
 <p>
-在電腦上的 <code>ledger</code> 資料夾準備好這三個檔案：<br />
+在電腦上的 <code>Ledger</code> 資料夾準備好這三個檔案：<br />
 </p>
 
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
@@ -1300,21 +1485,24 @@ GitHub 是放程式碼的網站，Streamlit Community Cloud 會到你的 GitHub 
 
 <blockquote>
 <p>
-為什麼要 <code>packages.txt</code>？Streamlit 的雲端主機是 Linux，裡面沒有 Mac / Windows 的中文字型。 <code>fonts-noto-cjk</code> 會幫主機裝上 Noto 中文字型，而 Step 6 程式第 8 行字型清單最後的 <code>'Noto Sans CJK JP'</code> 就是它的名字（JP 這個版本一樣能顯示繁體中文）。<br />
+為什麼要 <code>packages.txt</code>？Streamlit 的雲端主機上跑的是 Linux 作業系統，裡面沒有 Mac / Windows 的中文字型。 <code>fonts-noto-cjk</code> 會幫主機裝上 Noto 中文字型，而 Step 6 程式第 8 行字型清單最後的 <code>'Noto Sans CJK JP'</code> 就是它的名字（JP 這個版本一樣能顯示繁體中文）。<br />
 </p>
 </blockquote>
 </div>
 </div>
-<div id="outline-container-orgb938aa6" class="outline-3">
-<h3 id="orgb938aa6"><span class="section-number-3">11.2.</span> 部署 1：註冊 GitHub 帳號</h3>
-<div class="outline-text-3" id="text-11-2">
+<div id="outline-container-orgaa6ad2d" class="outline-3">
+<h3 id="orgaa6ad2d">2. 註冊 GitHub 帳號</h3>
+<div class="outline-text-3" id="text-orgaa6ad2d">
+<p>
+GitHub是很多程式設計師用來放程式碼的網站，它提供免費帳號，還能做版本控制、多人協作。Streamlit Community Cloud 會到你的 GitHub 抓程式下來執行，所以一定要先有 GitHub 帳號。<br />
+</p>
 <ol class="org-ol">
 <li>打開 <a href="https://github.com/signup">https://github.com/signup</a><br /></li>
 <li>依序填入：<br />
 <ul class="org-ul">
 <li><code>Email</code>：學校或自己的信箱都可以，要是你收得到信的信箱<br /></li>
 <li><code>Password</code>：至少 15 個字元；或至少 8 個字元並包含數字和小寫字母<br /></li>
-<li><code>Username</code>：只能用英文、數字和 <code>-</code>，會出現在網址裡，例如 <code>tnfsh-ming</code>。被用過的名字不能用，換一個就好<br /></li>
+<li><code>Username</code>：只能用英文、數字和 <code>-</code>，會出現在網址裡。建議用「T + 年份 + 班級 + 座號」，例如 <code>T202610301</code>：好打、不容易和別人重複，也不會露出真實姓名。之後分組合作時，組員要輸入彼此的帳號，名字好打就不容易打錯<br /></li>
 </ul></li>
 <li>按 <code>Continue</code>，完成畫面上的驗證（例如選出正確的圖片）<br /></li>
 <li>到信箱收 GitHub 寄來的 <code>驗證碼</code>，輸入後就註冊完成<br /></li>
@@ -1330,9 +1518,9 @@ GitHub 是放程式碼的網站，Streamlit Community Cloud 會到你的 GitHub 
 </blockquote>
 </div>
 </div>
-<div id="outline-container-org90dd8b0" class="outline-3">
-<h3 id="org90dd8b0"><span class="section-number-3">11.3.</span> 部署 2：建立 repository，上傳程式</h3>
-<div class="outline-text-3" id="text-11-3">
+<div id="outline-container-org8a8bc7a" class="outline-3">
+<h3 id="org8a8bc7a">3. 建立 repository，上傳程式</h3>
+<div class="outline-text-3" id="text-org8a8bc7a">
 <p>
 repository（簡稱 repo）就是 GitHub 上放一個專案的資料夾。<br />
 </p>
@@ -1353,14 +1541,17 @@ repository（簡稱 repo）就是 GitHub 上放一個專案的資料夾。<br />
 
 <blockquote>
 <p>
-檔案要直接放在 repo 的最外層。不要把整個 <code>ledger</code> 資料夾拖進去，否則檔案會跑到 <code>ledger/</code> 底下，下一步會找不到 <code>app.py</code>。<br />
+檔案要直接放在 repo 的最外層。不要把整個 <code>Ledger</code> 資料夾拖進去，否則檔案會跑到 <code>Ledger/</code> 底下，下一步會找不到 <code>app.py</code>。<br />
 </p>
 </blockquote>
 </div>
 </div>
-<div id="outline-container-org2482942" class="outline-3">
-<h3 id="org2482942"><span class="section-number-3">11.4.</span> 部署 3：部署到 Streamlit Community Cloud</h3>
-<div class="outline-text-3" id="text-11-4">
+<div id="outline-container-org902d227" class="outline-3">
+<h3 id="org902d227">4. 部署到 Streamlit Community Cloud</h3>
+<div class="outline-text-3" id="text-org902d227">
+<p>
+Streamlit Community Cloud 是 Streamlit 提供的免費雲端主機，會到你的 GitHub 抓程式下來執行，部署到雲端。部署完成後，你就會有一個網址，其他人也能用手機或電腦打開。<br />
+</p>
 <ol class="org-ol">
 <li>打開 <a href="https://share.streamlit.io/">https://share.streamlit.io/</a><br /></li>
 <li>按 <code>Continue with GitHub</code>，用剛剛的 GitHub 帳號登入，出現授權畫面時按 <code>Authorize</code><br /></li>
@@ -1368,10 +1559,10 @@ repository（簡稱 repo）就是 GitHub 上放一個專案的資料夾。<br />
 <li>按右上角的 <code>Create app</code>，選 <code>Deploy a public app from GitHub</code><br /></li>
 <li>填入：<br />
 <ul class="org-ul">
-<li><code>Repository</code>：選你的 repo，例如 <code>tnfsh-ming/ledger</code><br /></li>
+<li><code>Repository</code>：選你的 repo，例如 <code>T202610301/ledger</code><br /></li>
 <li><code>Branch</code>：維持 <code>main</code><br /></li>
 <li><code>Main file path</code>：維持 <code>app.py</code><br /></li>
-<li><code>App URL</code>：可以自己取網址，例如 <code>ming-ledger</code>，網址就會是 <code>https://ming-ledger.streamlit.app</code><br /></li>
+<li><code>App URL</code>：可以自己取網址，例如 <code>t202610301-ledger</code>（只能用小寫英文、數字和 <code>-</code>），網址就會是 <code>https://t202610301-ledger.streamlit.app</code><br /></li>
 </ul></li>
 <li>按 <code>Deploy</code><br /></li>
 </ol>
@@ -1381,9 +1572,9 @@ repository（簡稱 repo）就是 GitHub 上放一個專案的資料夾。<br />
 </p>
 </div>
 </div>
-<div id="outline-container-org8ecc185" class="outline-3">
-<h3 id="org8ecc185"><span class="section-number-3">11.5.</span> 部署 4：測試你的網址</h3>
-<div class="outline-text-3" id="text-11-5">
+<div id="outline-container-orga003e34" class="outline-3">
+<h3 id="orga003e34">5. 測試你的網址</h3>
+<div class="outline-text-3" id="text-orga003e34">
 <ul class="org-ul">
 <li>把網址傳到手機打開，確認 App 能正常使用、圖上的中文正常顯示。<br /></li>
 <li>用瀏覽器的 <code>無痕視窗</code> 打開也試一次，沒有登入也能用，才代表別人真的打得開。<br /></li>
@@ -1391,17 +1582,21 @@ repository（簡稱 repo）就是 GitHub 上放一個專案的資料夾。<br />
 </ul>
 </div>
 </div>
-<div id="outline-container-org65ff3f1" class="outline-3">
-<h3 id="org65ff3f1"><span class="section-number-3">11.6.</span> 程式改了怎麼更新</h3>
-<div class="outline-text-3" id="text-11-6">
+<div id="outline-container-orgea908d9" class="outline-3">
+<h3 id="orgea908d9">程式改了怎麼更新</h3>
+<div class="outline-text-3" id="text-orgea908d9">
+<p>
+正規的做法是利用 Git 版本控制，但目前我們用最簡單的方式：直接在 GitHub 上覆蓋舊檔。<br />
+</p>
+
 <p>
 在 GitHub 的 repo 頁面重新 <code>Add file</code> → <code>Upload files</code>，上傳同名的新 <code>app.py</code> 並 <code>Commit changes</code>，覆蓋舊檔。Streamlit 會自動抓到新程式，等一下重新整理網頁就是新版。<br />
 </p>
 </div>
 </div>
-<div id="outline-container-orga26fa0b" class="outline-3">
-<h3 id="orga26fa0b"><span class="section-number-3">11.7.</span> 部署常見問題</h3>
-<div class="outline-text-3" id="text-11-7">
+<div id="outline-container-orgd5a6df9" class="outline-3">
+<h3 id="orgd5a6df9">部署常見問題</h3>
+<div class="outline-text-3" id="text-orgd5a6df9">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -1453,24 +1648,25 @@ repository（簡稱 repo）就是 GitHub 上放一個專案的資料夾。<br />
 另外要注意兩件事：<br />
 </p>
 <ul class="org-ul">
-<li><code>雲端上的 JSON 檔不會永久保存</code>：App 重新啟動後， <code>records.json</code> 會回到你上傳時的樣子，記過的帳都會不見。正式的 App 會改用資料庫，做專題展示的話，用 Step 8 的下載備份就夠了。<br /></li>
+<li><code>雲端上的 JSON 檔不會永久保存</code>：App 重新啟動後（例如休眠後被叫醒、上傳了新程式）， <code>records.json</code> 會被清掉，記過的帳都會不見。正式的 App 會改用資料庫，做專題展示的話，用 Step 8 的下載備份就夠了。<br /></li>
+<li><code>所有人共用同一份資料</code>：在自己電腦上執行時，資料只有你看得到；部署後， <code>records.json</code> 存在雲端主機上，任何拿到網址的人記的帳都寫進 <b>同一個檔案</b>，也看得到、刪得掉別人記的帳。它不是每個人一本的記帳本。<br /></li>
 <li><code>別人也看得到</code>：部署後任何拿到網址的人都能使用，repo 是 Public 的話程式碼也看得到，不要在 App 或程式裡放個人資料。<br /></li>
 </ul>
 </div>
 </div>
 </div>
 <div id="outline-container-sp-ai" class="outline-2">
-<h2 id="sp-ai"><span class="section-number-2">12.</span> 專題時間：和 AI 一起寫</h2>
+<h2 id="sp-ai"><span class="section-number-2">11.</span> 專題時間：和 AI 一起寫</h2>
 <div class="outline-text-2" id="text-sp-ai">
 <p>
 接下來的課程，你要做出一個 <code>自己的 Streamlit App</code>。不會寫的地方可以請 AI 幫忙，但程式是你的，你要能說出每一段在做什麼。<br />
 </p>
 </div>
-<div id="outline-container-orgb663698" class="outline-3">
-<h3 id="orgb663698"><span class="section-number-3">12.1.</span> 題目點子</h3>
-<div class="outline-text-3" id="text-12-1">
+<div id="outline-container-orgc760c65" class="outline-3">
+<h3 id="orgc760c65"><span class="section-number-3">11.1.</span> 題目點子</h3>
+<div class="outline-text-3" id="text-11-1">
 <p>
-記帳本的骨架（輸入 → 存 JSON → 統計 → 畫圖）幾乎可以套到任何主題：<br />
+這節課中我們使用的記帳本骨架（輸入 → 存 JSON → 統計 → 畫圖）幾乎可以套到任何主題：<br />
 </p>
 <ul class="org-ul">
 <li>讀書時間記錄：每天讀了哪科、讀多久，畫出每週讀書時間<br /></li>
@@ -1483,13 +1679,13 @@ repository（簡稱 repo）就是 GitHub 上放一個專案的資料夾。<br />
 </ul>
 </div>
 </div>
-<div id="outline-container-orgc3992e3" class="outline-3">
-<h3 id="orgc3992e3"><span class="section-number-3">12.2.</span> 怎麼跟 AI 說</h3>
-<div class="outline-text-3" id="text-12-2">
+<div id="outline-container-orgddf0a86" class="outline-3">
+<h3 id="orgddf0a86"><span class="section-number-3">11.2.</span> 怎麼跟 AI 說</h3>
+<div class="outline-text-3" id="text-11-2">
 <p>
 AI 不知道你學過什麼、程式長什麼樣子，所以 <code>說得越清楚，它給的程式越好用</code>。可以參考這個範本：<br />
 </p>
-<pre class="example" id="org5dce87f">
+<pre class="example" id="org20daf54">
 我是高中生，正在用 Python 的 Streamlit 做一個「______」App，
 資料存在 records.json（格式是 list of dict）。
 我學過 numpy 和 matplotlib，請不要用 pandas。
@@ -1502,9 +1698,9 @@ AI 不知道你學過什麼、程式長什麼樣子，所以 <code>說得越清�
 </pre>
 </div>
 </div>
-<div id="outline-container-org4ff556e" class="outline-3">
-<h3 id="org4ff556e"><span class="section-number-3">12.3.</span> 好習慣</h3>
-<div class="outline-text-3" id="text-12-3">
+<div id="outline-container-orgeafa73c" class="outline-3">
+<h3 id="orgeafa73c"><span class="section-number-3">11.3.</span> 好習慣</h3>
+<div class="outline-text-3" id="text-11-3">
 <ul class="org-ul">
 <li><code>一次只加一個功能</code>：一次要求太多，出錯時你會不知道是哪裡壞掉<br /></li>
 <li><code>每次改完馬上執行</code>：確定能跑再加下一個功能<br /></li>
@@ -1514,9 +1710,9 @@ AI 不知道你學過什麼、程式長什麼樣子，所以 <code>說得越清�
 </ul>
 </div>
 </div>
-<div id="outline-container-orgcabfbfd" class="outline-3">
-<h3 id="orgcabfbfd"><span class="section-number-3">12.4.</span> 常見錯誤</h3>
-<div class="outline-text-3" id="text-12-4">
+<div id="outline-container-org648c21d" class="outline-3">
+<h3 id="org648c21d"><span class="section-number-3">11.4.</span> 常見錯誤</h3>
+<div class="outline-text-3" id="text-11-4">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -1534,7 +1730,7 @@ AI 不知道你學過什麼、程式長什麼樣子，所以 <code>說得越清�
 <tbody>
 <tr>
 <td class="org-left"><code>command not found: streamlit</code></td>
-<td class="org-left">改用 <code>python3 -m streamlit run app.py</code></td>
+<td class="org-left">要在 PyCharm 下方的 Terminal 執行（前面有 <code>(.venv)</code>）；還是不行就先 <code>pip install streamlit</code></td>
 </tr>
 
 <tr>
@@ -1577,7 +1773,7 @@ AI 不知道你學過什麼、程式長什麼樣子，所以 <code>說得越清�
 </div>
 </div>
 <div id="outline-container-sp-cheatsheet" class="outline-2">
-<h2 id="sp-cheatsheet"><span class="section-number-2">13.</span> 元件速查表</h2>
+<h2 id="sp-cheatsheet"><span class="section-number-2">12.</span> 元件速查表</h2>
 <div class="outline-text-2" id="text-sp-cheatsheet">
 <p>
 做專題時想找元件，可以先查這張表，更多元件見<a href="https://docs.streamlit.io/develop/api-reference">Streamlit 官方文件</a>，或<a href="Streamlit.html">Streamlit 元件介紹</a>。<br />
@@ -1750,7 +1946,7 @@ AI 不知道你學過什麼、程式長什麼樣子，所以 <code>說得越清�
 </div>
 <div id="postamble" class="status">
 <p class="author">Author: <a href="https://letranger.github.io/" rel="author">顏永進</a></p>
-<p class="date">Created: 2026-12-09 Wed 08:28</p>
+<p class="date">Created: 2026-12-25 Fri 16:26</p>
 </div>
 </body>
 </html>
