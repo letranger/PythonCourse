@@ -155,12 +155,13 @@ digraph round {
 
 *先等 PM 說「文件沒問題，可以開工」* 。文件還缺東西就叫 Codex 動手，它只會照著舊的做。
 
-聽到之後，在 Terminal 右邊按「＋」多開一個分頁（原本那個要留給 Codex），把最新的文件抓下來：
+聽到之後，在 Terminal 右邊按「＋」多開一個分頁（原本那個要留給 Codex），執行 git pull。
+
 #+begin_src sh
 git pull
 #+end_src
+欸...剛剛不是才 clone 過？對，但 PM 可能在那之後又補了文件，你電腦裡的還是舊的。如果出現 Already up to date.，代表 PM 沒有改東西，直接往下做，再回到 Codex 那個分頁，在對話畫面貼上：
 
-再回到 Codex 那個分頁，在對話畫面貼上：
 #+begin_example
 先讀 AGENTS.md、SPEC.md、TASKS.md，用兩三句話告訴我這輪要做哪一條，然後開始做。
 只做標「這輪做」的那一條，其他任務先不要做。
@@ -200,17 +201,21 @@ streamlit run app.py
 ** ③ 開發者：推上去
 *誰做* ：~2 開發者 ~2 。
 
-回到 Codex 那個分頁，貼上：
-#+begin_example
-推上去，推完告訴我現在是哪一版。
-#+end_example
-要傳到 GitHub 得連上網路，Codex 可能會停下來問你，選同意。如果它推不上去，就自己在另一個分頁推：
-#+begin_src sh
-git add .
-git commit -m "開發者：完成 T1"
-git push
-#+end_src
+把Codex生成的程式碼push回github，此時，你已經有兩種方式可以做到這件事了，一種是偷懶的方法，直接叫Codex幫你做；另一種是手動輸入指令。
 
+- 請Codex幫忙：回到 Codex 那個分頁，貼上：
+  #+begin_example
+  推上去，推完告訴我現在是哪一版。
+  #+end_example
+  要傳到 GitHub 得連上網路，Codex 可能會停下來問你，選同意。
+- 如果它推不上去，或是你享受輸入指令的感覺，就在PyCharm開一個新的終端機，貼上：
+  #+begin_src sh
+  git add .
+  git commit -m "開發者：完成 T1"
+  git push
+  #+end_src
+  其中的commit是註解說明，目前是讓你的組員了解你這次主要做了哪些工作。
+  
 推完到 GitHub 重新整理，要看得到 =app.py= 、 =menu.json= 、 =requirements.txt= 。如果看到 =.venv= 資料夾也跑上去了，跟 Codex 說「把 .venv 從 GitHub 移除，加進 .gitignore，再推一次」，那幾千個檔案沒有人想看。
 
 最後告訴組員兩件事：「 *推上去了* 」和「 *現在是 T1-1* 」。
@@ -231,7 +236,13 @@ git push
 3. 按 *Deploy* ，等幾分鐘。
 4. 打得開以後，把網址留言在 Padlet 本組「各組App網址」那張貼文。
 
-出現紅字也不用慌，十之八九第一次都會出包。PM 按右下角 *Manage app* ，把錯誤訊息整段複製給 ~2 開發者 ~2 ，開發者貼給 Codex：「部署到 Streamlit Cloud 出現這個錯誤，幫我修」，修好再推一次。
+出現紅字也不用慌，十之八九第一次都會出包。把錯誤交給開發者，用 GitHub 的 Issue 最方便：
+1. ~1 PM ~1 ：按右下角 *Manage app* ，複製整段錯誤訊息。
+2. ~1 PM ~1 ：打開 repo 網頁 → *Issues* → *New issue* ，標題寫「部署失敗」，內容貼上錯誤訊息，按 *Create* ，然後喊開發者一聲。貼文字，不要貼截圖，Codex 要讀的是字。
+3. ~2 開發者 ~2 ：打開那個 Issue，把錯誤訊息複製給 Codex：「部署到 Streamlit Cloud 出現這個錯誤，幫我修」，修好再推一次。
+4. ~1 PM ~1 ：網站打得開了，就回到 Issue 按 *Close issue* 。
+
+repo 是公開的話，Issue 也是公開的。貼之前看一眼，裡面不能有密碼或 API key。
 
 最常見的兇手是 =requirements.txt= 少寫了套件：你的電腦有裝，雲端那台沒有，它當然跑不起來。
 
