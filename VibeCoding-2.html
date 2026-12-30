@@ -1,0 +1,1069 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-TW" xml:lang="zh-TW">
+<head>
+<!-- 2026-12-30 Wed 13:58 -->
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vibe Coding 第 2 週：上線，然後被打臉</title>
+<meta name="author" content="顏永進" />
+<meta name="generator" content="Org Mode" />
+<style type="text/css">
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'JavaScript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
+</style>
+<link rel="stylesheet" type="text/css" href="../css/muse.css" />
+<script src="../css/copy_code.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4EJ3V5BG0Z"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-4EJ3V5BG0Z', {cookie_domain: 'none'});</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "19668562332a4a18914824d1dca86d07"}'></script>
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">Vibe Coding 第 2 週：上線，然後被打臉
+<br />
+<span class="subtitle">開發者做 T1 → PM 上線 → QA 實測 → 修 bug 或做 T2</span>
+</h1>
+<div id="table-of-contents" role="doc-toc">
+<h2>&#30446;&#37636;</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org499ac81">1. 上週留下什麼</a></li>
+<li><a href="#org3727682">2. 這週結束時，你能……</a></li>
+<li><a href="#orgaa3299f">3. 這週在做什麼</a></li>
+<li><a href="#orga5107b1">4. 開工準備（成果：每台電腦上的 drink-app、登入好的 Codex）</a>
+<ul>
+<li><a href="#org8b06298">4.1. ① 每個人：登入、把專案抓回來</a></li>
+<li><a href="#org130a0bd">4.2. ② PM：檢查上週的文件</a></li>
+<li><a href="#dev-setup">4.3. ③ 開發者：裝好環境、登入 Codex</a></li>
+</ul>
+</li>
+<li><a href="#orgab2f0b1">5. 第一輪：做出 T1（成果：上線App、BUGS.md）</a>
+<ul>
+<li><a href="#orgedd9079">5.1. ① 開發者：請 Codex 做 T1</a></li>
+<li><a href="#orgb52086a">5.2. 等 Codex 的時候，PM 和 QA 在幹嘛？</a></li>
+<li><a href="#orgd3d2749">5.3. ② 開發者：自己先跑一次</a></li>
+<li><a href="#org67b7e7d">5.4. ③ 開發者：推上去</a></li>
+<li><a href="#deploy">5.5. ④ PM：部署上線</a></li>
+<li><a href="#orgf3f0ac2">5.6. ⑤ QA：照測法測</a></li>
+<li><a href="#orgf372883">5.7. ⑥ QA：把結果寫進 BUGS.md</a></li>
+<li><a href="#org2352500">5.8. ⑦ PM：看結果，決定下一步</a></li>
+</ul>
+</li>
+<li><a href="#round-2">6. 第二輪：修 bug，或做 T2（成果：更新TASKS.md、BUGS.md）</a>
+<ul>
+<li><a href="#orgf92a37b">6.1. ① 開發者：照「這輪做」動手</a></li>
+<li><a href="#orgf0b473f">6.2. ② QA：測新的，也回頭測舊的</a></li>
+<li><a href="#orgbc3d7ad">6.3. ③ PM：更新狀態，再決定要不要跑下一圈</a></li>
+<li><a href="#org52b0ea3">6.4. 第二節第 40 分：不管做到哪，都停手</a></li>
+</ul>
+</li>
+<li><a href="#org95e4068">7. 下課前：確認下週能直接開工</a></li>
+<li><a href="#org79be4f2">8. 卡住了怎麼辦</a>
+<ul>
+<li><a href="#codex-relay">8.1. Codex 的額度用完了</a></li>
+</ul>
+</li>
+<li><a href="#bugs-example">9. 附錄：完整的 BUGS 範例</a></li>
+</ul>
+</div>
+</div>
+<a href="https://hits.sh/letranger.github.io/PythonCourse/VibeCoding-2.html/"><img align="right" alt="Hits" src="https://hits.sh/letranger.github.io/PythonCourse/VibeCoding-2.html.svg"/></a>
+<div id="outline-container-org499ac81" class="outline-2">
+<h2 id="org499ac81"><span class="section-number-2">1.</span> 上週留下什麼</h2>
+<div class="outline-text-2" id="text-1">
+<p>
+上週你們寫了一整週的文件，一行程式都沒有。有人大概已經在心裡罵：說好的 vibe coding 呢？
+</p>
+
+<p>
+來了，這週就讓 Codex 上工。它會先讀你們上週留下的三份文件，然後照著做：
+</p>
+<ul class="org-ul">
+<li><code>SPEC.md</code>：App 要做什麼、怎樣算做到。</li>
+<li><code>TASKS.md</code>：先做哪一條。T1 已經標好「這輪做」，QA 的測法也寫好了。</li>
+<li><code>AGENTS.md</code>：Codex 做事要守的規矩。</li>
+</ul>
+
+<p>
+這三份寫得清不清楚，等一下就會知道。Codex 不會讀心術，也不會客氣：你寫得含糊的地方，它就自己發揮，而且發揮得很有自信。
+</p>
+</div>
+</div>
+<div id="outline-container-org3727682" class="outline-2">
+<h2 id="org3727682"><span class="section-number-2">2.</span> 這週結束時，你能……</h2>
+<div class="outline-text-2" id="text-2">
+<ol class="org-ol">
+<li>指揮 Codex 一次只做一個任務，不讓它自由發揮。</li>
+<li>把做好的東西部署上線，之後每次推上去就自動更新。</li>
+<li>照著測法實測，寫出別人看了就能重現的 bug 紀錄。</li>
+<li>根據測試結果決定下一步，而不是憑感覺。</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-orgaa3299f" class="outline-2">
+<h2 id="orgaa3299f"><span class="section-number-2">3.</span> 這週在做什麼</h2>
+<div class="outline-text-2" id="text-3">
+
+<div id="org9f802e9" class="figure">
+<p><img src="images/vc-map-2.png" alt="vc-map-2.png" width="900" />
+</p>
+</div>
+
+<p>
+上次做專題，你是一口氣叫 ChatGPT 生出整個網站。這次我們一小圈一小圈地跑，每一圈叫做 <b>一輪</b>：開發者做一條，QA 測一條，PM 看結果決定下一條，然後再來一圈。
+</p>
+
+
+<div id="orgac59648" class="figure">
+<p><img src="images/vc-round.png" alt="vc-round.png" width="900" />
+</p>
+</div>
+
+<p>
+常常搞不清楚現在輪到誰？看檔案就知道：
+</p>
+<ul class="org-ul">
+<li><code>TASKS.md</code> 有一條「這輪做」，輪到 <span class="badge b2">開發者</span>。</li>
+<li>開發者推了新版、網站更新了，輪到 <span class="badge b3">QA</span>。</li>
+<li><code>BUGS.md</code> 多了新結果，輪到 <span class="badge b1">PM</span>。</li>
+</ul>
+
+<p>
+每個人只改自己的檔案，而且 <b>動手前先 <code>git pull</code></b>，這樣就不會改到舊版，也不會互相蓋掉。
+</p>
+</div>
+</div>
+<div id="outline-container-orga5107b1" class="outline-2">
+<h2 id="orga5107b1"><span class="section-number-2">4.</span> 開工準備（成果：每台電腦上的 drink-app、登入好的 Codex）</h2>
+<div class="outline-text-2" id="text-4">
+<p>
+學校電腦登出後，桌面就清空了，上週抓下來的專案也跟著人間蒸發。還好你們有推上 GitHub，現在再抓一次就好。這就是為什麼一直叫你推。
+</p>
+</div>
+<div id="outline-container-org8b06298" class="outline-3">
+<h3 id="org8b06298"><span class="section-number-3">4.1.</span> ① 每個人：登入、把專案抓回來</h3>
+<div class="outline-text-3" id="text-4-1">
+<p>
+<b>誰做</b>：每個人，在 <b>自己的</b> 電腦上各做一次。
+</p>
+
+<ol class="org-ol">
+<li>打開 iTerm，執行 <code>gh auth login</code>，選項和<a href="VibeCoding-1.html">上週</a>一樣。看清楚 <code>Logged in as</code> 後面 <b>是不是你自己</b>。</li>
+<li><p>
+一行一行輸入（「組長帳號」換成你們組長的）：
+</p>
+<div class="org-src-container">
+<pre class="src src-sh"><code><span class="org-type">cd</span> ~/Desktop
+<span class="org-type">git</span> clone https://github.com/&#32068;&#38263;&#24115;&#34399;/drink-app.git
+<span class="org-type">cd</span> drink-app
+<span class="org-type">git</span> config user.name <span class="org-string">"&#20320;&#30340; GitHub &#24115;&#34399;"</span>
+<span class="org-type">git</span> config user.email <span class="org-string">"&#20320; GitHub &#24115;&#34399;&#20351;&#29992;&#30340; email"</span>
+<span class="org-type">git</span> config pull.rebase true
+</code></pre>
+</div>
+<p>
+後面三行上週設過了，為什麼要再來一次？因為那是設在上週那個資料夾裡的，資料夾沒了，設定也沒了。如果你是在你自己的電腦上工作，這個動作只要做一次，之後你的電腦就會在你執行git時記住你的相關資訊。
+</p></li>
+<li>執行git clone後，github上的專案資料夾就會被下載到桌面上，接下來就是以PyCharm開啟這個資料夾，檢查內容：PyCharm → <b>Open</b> → 選 <code>~/Desktop/drink-app</code> → <b>Trust Project</b>。左邊看得到 <code>SPEC.md</code>、 <code>TASKS.md</code>、 <code>AGENTS.md</code>，就成功了。</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org130a0bd" class="outline-3">
+<h3 id="org130a0bd"><span class="section-number-3">4.2.</span> ② PM：檢查上週的文件</h3>
+<div class="outline-text-3" id="text-4-2">
+<p>
+<b>誰做</b>：<span class="badge b1">PM</span>。這一步和 ③ <b>同時進行</b>：開發者不用等你檢查完，先去裝環境。
+</p>
+
+<p>
+在 GitHub 打開 repo，看三份文件齊不齊。少了哪份，Codex 就少看哪份，然後開始自己編：
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">缺什麼</th>
+<th scope="col" class="org-left">怎麼補</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><code>SPEC.md</code></td>
+<td class="org-left">用<a href="VibeCoding-1.html#spec-example">起始規格</a>改成你們的</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>TASKS.md</code></td>
+<td class="org-left">用<a href="VibeCoding-1.html#tasks-example">TASKS 範例</a>改成你們的</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>AGENTS.md</code></td>
+<td class="org-left">用<a href="VibeCoding-1.html#agents-template">工作守則範本</a>補一份</td>
+</tr>
+
+<tr>
+<td class="org-left">沒有「這輪做」</td>
+<td class="org-left">問過 QA 和開發者，把 T1 標上去</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+缺的補完、推上去。檢查完 <b>一定要回報</b>，就算什麼都沒缺，也要對組員喊一聲：「 <b>文件沒問題，可以開工</b>」。開發者要聽到這句話，才能叫 Codex 動手。有補東西的話，組員各自 <code>git pull</code>。
+</p>
+</div>
+</div>
+<div id="outline-container-dev-setup" class="outline-3">
+<h3 id="dev-setup"><span class="section-number-3">4.3.</span> ③ 開發者：裝好環境、登入 Codex</h3>
+<div class="outline-text-3" id="text-dev-setup">
+<p>
+<b>誰做</b>：<span class="badge b2">開發者</span>，和 ② 同時進行，不用等 PM。建立Python的開發環境，只有這台電腦要跑程式，PM 和 QA 不用裝。
+</p>
+
+<ol class="org-ol">
+<li><p>
+在 PyCharm 下方的 Terminal 一行一行輸入：
+</p>
+<div class="org-src-container">
+<pre class="src src-sh"><code>python3 -m venv .venv
+<span class="org-builtin">source</span> .venv/bin/activate
+pip install streamlit
+</code></pre>
+</div>
+<p>
+前兩行是替這個專案建立並啟用 <b>虛擬環境</b>：套件裝在專案自己的 <code>.venv</code> 資料夾裡，不會跟別的專案混在一起。這跟你做 Streamlit 專題時 PyCharm 幫你準備的 <code>.venv</code> 是同一種東西。
+</p></li>
+<li>接下來，在同一個 Terminal 輸入 <code>codex</code>，選 <b>Sign in with ChatGPT</b>，在瀏覽器登入（可能要輸入手機收到的驗證碼）。</li>
+<li>看到登入成功後，回到 Terminal 按 Enter。它問你要不要信任這個資料夾，選同意。看到可以打字的對話畫面，就準備好了， <b>先不要關</b>。</li>
+</ol>
+</div>
+</div>
+</div>
+<div id="outline-container-orgab2f0b1" class="outline-2">
+<h2 id="orgab2f0b1"><span class="section-number-2">5.</span> 第一輪：做出 T1（成果：上線App、BUGS.md）</h2>
+<div class="outline-text-2" id="text-5">
+</div>
+<div id="outline-container-orgedd9079" class="outline-3">
+<h3 id="orgedd9079"><span class="section-number-3">5.1.</span> ① 開發者：請 Codex 做 T1</h3>
+<div class="outline-text-3" id="text-5-1">
+<p>
+<b>誰做</b>：<span class="badge b2">開發者</span>。PM 和 QA 有別的事要做，見下一小節。
+</p>
+
+<p>
+<b>先等 PM 說「文件沒問題，可以開工」</b>。文件還缺東西就叫 Codex 動手，它只會照著舊的做。
+</p>
+
+<p>
+聽到之後，在 Terminal 右邊按「＋」多開一個分頁（原本那個要留給 Codex），把最新的文件抓下來：
+</p>
+<div class="org-src-container">
+<pre class="src src-sh"><code><span class="org-type">git</span> pull
+</code></pre>
+</div>
+
+<p>
+再回到 Codex 那個分頁，在對話畫面貼上：
+</p>
+<pre class="example" id="org36b1215">
+先讀 AGENTS.md、SPEC.md、TASKS.md，用兩三句話告訴我這輪要做哪一條，然後開始做。
+只做標「這輪做」的那一條，其他任務先不要做。
+做完先不要推，列出改了哪些檔案、要怎麼試，等我試跑。
+</pre>
+
+<p>
+它動手前可能會問你能不能執行某個指令。 <b>看一眼再同意</b>，看不懂就問它「這個指令是做什麼的？」。一路按同意按到底的人，之後專案被改成什麼樣子，也只能說是自己同意的。
+</p>
+
+<p>
+等它回報完，先看它列出的內容： <b>它只做了 T1 嗎？</b> 如果它很貼心地連送出訂單都幫你做好了，就跟它說：
+</p>
+<pre class="example" id="org0eaaab7">
+你做了 T1 以外的東西。把多做的部分拿掉，只留 T1。
+</pre>
+<p>
+很可惜？不可惜。多做的東西沒有人寫測法、沒有人測，壞了也沒有人知道。
+</p>
+</div>
+</div>
+<div id="outline-container-orgb52086a" class="outline-3">
+<h3 id="orgb52086a"><span class="section-number-3">5.2.</span> 等 Codex 的時候，PM 和 QA 在幹嘛？</h3>
+<div class="outline-text-3" id="text-5-2">
+<p>
+不是滑手機。
+</p>
+<ul class="org-ul">
+<li><span class="badge b3">QA</span>：打開 <code>TASKS.md</code>，替 <b>T2</b> 想好測法，先寫在紙上或筆記裡。寫法和上週的 T1 一樣，一行一個動作，「做什麼 → 看到什麼」。想不出來就翻<a href="VibeCoding-1.html#tasks-example">上週的 TASKS 範例</a>，T2 的測法已經寫給你看了。</li>
+<li><span class="badge b1">PM</span>：先到 <a href="https://share.streamlit.io">share.streamlit.io</a> 用 GitHub 帳號登入，確認登得進去。等一下部署的人是你，不要到時候才發現忘記密碼。</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgd3d2749" class="outline-3">
+<h3 id="orgd3d2749"><span class="section-number-3">5.3.</span> ② 開發者：自己先跑一次</h3>
+<div class="outline-text-3" id="text-5-3">
+<p>
+<b>誰做</b>：<span class="badge b2">開發者</span>。
+</p>
+
+<p>
+切到剛才執行 <code>git pull</code> 的那個分頁。虛擬環境只在啟用它的那個分頁有效，所以這個分頁也要啟用一次，才能執行程式：
+</p>
+<div class="org-src-container">
+<pre class="src src-sh"><code><span class="org-builtin">source</span> .venv/bin/activate
+streamlit run app.py
+</code></pre>
+</div>
+<p>
+第一次執行如果停在 <code>Email:</code>，直接按 Enter 跳過。瀏覽器打開後，看三件事：
+</p>
+<ol class="org-ol">
+<li><b>沒有整頁紅字</b>。有的話，把紅字整段複製給 Codex：「跑起來出現這個錯誤，幫我修」。</li>
+<li><b>T1 做得到</b>。照 T1 的驗收條件自己點一次。</li>
+<li><b>畫面最下方有版本</b>。沒有就叫 Codex 補上，不要等 QA 來抓。</li>
+</ol>
+
+<p>
+三項都過了才往下。看完在 Terminal 按 <code>Ctrl + C</code> 結束。
+</p>
+
+<p>
+你可能會想：反正 QA 會測，我幹嘛先測？因為 QA 測一次，要等你推、等網站更新，來回好幾分鐘；你自己在電腦上點一下，只要十秒。連打都打不開的東西也敢推上去，QA 是會記仇的。
+</p>
+</div>
+</div>
+<div id="outline-container-org67b7e7d" class="outline-3">
+<h3 id="org67b7e7d"><span class="section-number-3">5.4.</span> ③ 開發者：推上去</h3>
+<div class="outline-text-3" id="text-5-4">
+<p>
+<b>誰做</b>：<span class="badge b2">開發者</span>。
+</p>
+
+<p>
+回到 Codex 那個分頁，貼上：
+</p>
+<pre class="example" id="orgf71cc35">
+推上去，推完告訴我現在是哪一版。
+</pre>
+<p>
+要傳到 GitHub 得連上網路，Codex 可能會停下來問你，選同意。如果它推不上去，就自己在另一個分頁推：
+</p>
+<div class="org-src-container">
+<pre class="src src-sh"><code><span class="org-type">git</span> add .
+<span class="org-type">git</span> commit -m <span class="org-string">"&#38283;&#30332;&#32773;&#65306;&#23436;&#25104; T1"</span>
+<span class="org-type">git</span> push
+</code></pre>
+</div>
+
+<p>
+推完到 GitHub 重新整理，要看得到 <code>app.py</code>、 <code>menu.json</code>、 <code>requirements.txt</code>。如果看到 <code>.venv</code> 資料夾也跑上去了，跟 Codex 說「把 .venv 從 GitHub 移除，加進 .gitignore，再推一次」，那幾千個檔案沒有人想看。
+</p>
+
+<p>
+最後告訴組員兩件事：「 <b>推上去了</b>」和「 <b>現在是 T1-1</b>」。
+</p>
+</div>
+</div>
+<div id="outline-container-deploy" class="outline-3">
+<h3 id="deploy"><span class="section-number-3">5.5.</span> ④ PM：部署上線</h3>
+<div class="outline-text-3" id="text-deploy">
+<p>
+<b>誰做</b>：<span class="badge b1">PM</span>。只有第一輪要做，之後每次推上去，網站會自己更新。
+</p>
+
+<p>
+為什麼是 PM？因為 repo 在你的帳號底下，用你的帳號部署，最不會遇到「選不到這個 repo」的問題。做法和你部署自己的專題一樣：
+</p>
+<ol class="org-ol">
+<li>在 <a href="https://share.streamlit.io">share.streamlit.io</a> 按右上角 <b>Create app</b> → <b>Deploy a public app from GitHub</b>。</li>
+<li>填這四格：
+<ul class="org-ul">
+<li><b>Repository</b>：你的帳號底下的 <code>drink-app</code></li>
+<li><b>Branch</b>： <code>main</code></li>
+<li><b>Main file path</b>： <code>app.py</code></li>
+<li><b>App URL</b>：用「你的帳號-drink」，例如 <code>t202610301-drink</code>。只能用小寫英文、數字和 <code>-</code>。</li>
+</ul></li>
+<li>按 <b>Deploy</b>，等幾分鐘。</li>
+<li>打得開以後，把網址留言在 Padlet 本組「各組App網址」那張貼文。</li>
+</ol>
+
+<p>
+出現紅字也不用慌，十之八九第一次都會出包。PM 按右下角 <b>Manage app</b>，把錯誤訊息整段複製給 <span class="badge b2">開發者</span>，開發者貼給 Codex：「部署到 Streamlit Cloud 出現這個錯誤，幫我修」，修好再推一次。
+</p>
+
+<p>
+最常見的兇手是 <code>requirements.txt</code> 少寫了套件：你的電腦有裝，雲端那台沒有，它當然跑不起來。
+</p>
+</div>
+</div>
+<div id="outline-container-orgf3f0ac2" class="outline-3">
+<h3 id="orgf3f0ac2"><span class="section-number-3">5.6.</span> ⑤ QA：照測法測</h3>
+<div class="outline-text-3" id="text-5-6">
+<p>
+<b>誰做</b>：<span class="badge b3">QA</span>，用自己的電腦或手機打開 <b>線上的網址</b>。
+</p>
+
+<p>
+終於輪到你了。打開 <code>TASKS.md</code> 裡 T1 的測法，一步一步照做：
+</p>
+<ol class="org-ol">
+<li>先看畫面最下方的版本，是不是開發者說的那一版。不是的話，等一兩分鐘再重新整理。</li>
+<li>照測法一行一行做， <b>寫什麼就做什麼</b>，不要自己腦補。</li>
+<li>全部過了，再使壞一次：順序倒過來選、連續切換好幾次，看它會不會精神錯亂。</li>
+</ol>
+
+<p>
+測的時候， <b>不要去看 <code>app.py</code></b>，也不要問開發者「這裡是不是要按那個？」。開發者可以站在旁邊看，但不可以出聲。以後別人打開你們的網站，你也不會蹲在他旁邊解說吧？
+</p>
+</div>
+</div>
+<div id="outline-container-orgf372883" class="outline-3">
+<h3 id="orgf372883"><span class="section-number-3">5.7.</span> ⑥ QA：把結果寫進 BUGS.md</h3>
+<div class="outline-text-3" id="text-5-7">
+<p>
+<b>誰做</b>：<span class="badge b3">QA</span>。
+</p>
+
+<p>
+測完不要只用喊的。你喊一聲「壞了！」，開發者聽到了，Codex 沒聽到，五分鐘後連你自己都忘了是哪裡壞。所以結果要寫下來：
+</p>
+<ol class="org-ol">
+<li>在 PyCharm 的 Terminal 執行 <code>git pull</code>。</li>
+<li>在左邊的專案名稱上按右鍵 → <b>New</b> → <b>File</b>，檔名 <code>BUGS.md</code>。跳出「Add File to Git?」，按 <b>Cancel</b>。</li>
+<li><p>
+照結果寫一段。過了，這樣寫：
+</p>
+<pre class="example" id="org6a6f450">
+# 測試紀錄
+
+## T1（版本 T1-1）：通過
+- A1：先選紅茶看到 30 元，改選珍奶看到 50 元
+</pre>
+<p>
+沒過，就給這個 bug 一個編號，寫清楚三件事：
+</p>
+<pre class="example" id="org56be3fd">
+# 測試紀錄
+
+## T1（版本 T1-1）：沒過
+### B1 換飲料，價格不會跟著變（A1）
+- 我做了什麼：先選紅茶，再改選珍奶
+- 應該看到：50 元
+- 實際看到：還是 30 元
+- 狀態：待修
+</pre></li>
+<li><p>
+存檔，推上去：
+</p>
+<div class="org-src-container">
+<pre class="src src-sh"><code><span class="org-type">git</span> add BUGS.md
+<span class="org-type">git</span> commit -m <span class="org-string">"QA&#65306;T1 &#28204;&#35430;&#32080;&#26524;"</span>
+<span class="org-type">git</span> push
+</code></pre>
+</div></li>
+<li>告訴 PM：「T1 過了」或「T1 沒過，看 B1」。</li>
+</ol>
+
+<p>
+為什麼 bug 一定要寫三件事？比一比就知道：
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">這樣寫</th>
+<th scope="col" class="org-left">開發者看了</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">價格怪怪的</td>
+<td class="org-left">哪裡怪？你才怪，你全家都怪</td>
+</tr>
+
+<tr>
+<td class="org-left">珍奶價格錯了</td>
+<td class="org-left">錯成多少？怎麼按的？</td>
+</tr>
+
+<tr>
+<td class="org-left">先選紅茶再改珍奶，還是 30 元</td>
+<td class="org-left">照做一次就看到，馬上能修</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+<b>開發者照著做，能讓同樣的錯誤再出現一次</b>，這個 bug 才算寫清楚。做不到的話，不只開發者會煩，Codex 也只能用猜的，然後順手改壞三個別的地方。
+</p>
+</div>
+</div>
+<div id="outline-container-org2352500" class="outline-3">
+<h3 id="org2352500"><span class="section-number-3">5.8.</span> ⑦ PM：看結果，決定下一步</h3>
+<div class="outline-text-3" id="text-5-8">
+<p>
+<b>誰做</b>：<span class="badge b1">PM</span>。
+</p>
+
+<ol class="org-ol">
+<li>執行 <code>git pull</code>，打開 <code>BUGS.md</code> 看結果。</li>
+<li><p>
+打開 <code>TASKS.md</code>，照下表改「狀態」那一行：
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">QA 的結果</th>
+<th scope="col" class="org-left">T1 的狀態</th>
+<th scope="col" class="org-left">T2 的狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">通過</td>
+<td class="org-left">完成</td>
+<td class="org-left">這輪做</td>
+</tr>
+
+<tr>
+<td class="org-left">沒過</td>
+<td class="org-left">這輪做（修 B1）</td>
+<td class="org-left">待做</td>
+</tr>
+</tbody>
+</table></li>
+
+<li>要做 T2 的話，跟 QA 拿剛才寫好的測法，打進 T2 的「測法（QA）」底下，再問開發者：「這條一輪做得完嗎？」</li>
+<li><p>
+推上去：
+</p>
+<div class="org-src-container">
+<pre class="src src-sh"><code><span class="org-type">git</span> add TASKS.md
+<span class="org-type">git</span> commit -m <span class="org-string">"PM&#65306;&#27770;&#23450;&#19979;&#19968;&#36650;"</span>
+<span class="org-type">git</span> push
+</code></pre>
+</div></li>
+<li>告訴開發者：「可以拉了，這輪做＿＿。」</li>
+</ol>
+
+<p>
+「完成」這兩個字很值錢，只有 QA 說通過，PM 才能寫上去。開發者說「我覺得可以了啊」，不算。
+</p>
+
+<p>
+那可不可以先做 T2，bug 等一下再修？可以，如果你喜歡在歪掉的一樓上面蓋二樓。 <b>有 bug 先修</b>，新功能等得起。
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-round-2" class="outline-2">
+<h2 id="round-2"><span class="section-number-2">6.</span> 第二輪：修 bug，或做 T2（成果：更新TASKS.md、BUGS.md）</h2>
+<div class="outline-text-2" id="text-round-2">
+<p>
+恭喜，你們已經完整跑過一圈了。第二輪的順序一模一樣，但可以省略部署那一步，因為推上去GitHub後，網站就會自己更新。
+</p>
+</div>
+<div id="outline-container-orgf92a37b" class="outline-3">
+<h3 id="orgf92a37b"><span class="section-number-3">6.1.</span> ① 開發者：照「這輪做」動手</h3>
+<div class="outline-text-3" id="text-6-1">
+<p>
+<b>誰做</b>：<span class="badge b2">開發者</span>。
+</p>
+
+<p>
+先 <code>git pull</code>，打開 <code>TASKS.md</code> 看這輪做什麼，也許在第一輪中，<span class="badge b3">QA</span>沒發現什麼T1有關的BUG，那你就依 <span class="badge b1">PM</span>的指示直接做新任務T2，否則就是請Codex繼續幫你修T1的問題。例如
+</p>
+
+<ul class="org-ul">
+<li><p>
+<b>修 B1</b>：
+</p>
+<pre class="example" id="org195653e">
+讀 BUGS.md 的 B1，先照「我做了什麼」重現問題，告訴我原因，再修好。
+只改跟 B1 有關的地方。做完先不要推，等我試跑。
+</pre></li>
+<li><p>
+或， <b>做 T2</b>：
+</p>
+<pre class="example" id="org0d0d233">
+重新讀 TASKS.md，只做標「這輪做」的那一條，SPEC.md 沒寫的不要做。
+存訂單的檔案不要傳上 GitHub，加進 .gitignore；檔案不存在時，程式要能自己建立。
+做完先不要推，列出改了哪些檔案、要怎麼試，等我試跑。
+</pre></li>
+</ul>
+
+<p>
+接下來你都會了：自己先跑一次 → 沒問題再說「推上去，推完告訴我現在是哪一版」→ 告訴組員版本號。
+</p>
+
+<p>
+修 bug 的話，試跑時要照 B1 的「我做了什麼」原封不動做一次。Codex 說「已修好」的時候，語氣一向很肯定，跟它上次說「已完成」的時候一樣肯定。
+</p>
+</div>
+</div>
+<div id="outline-container-orgf0b473f" class="outline-3">
+<h3 id="orgf0b473f"><span class="section-number-3">6.2.</span> ② QA：測新的，也回頭測舊的</h3>
+<div class="outline-text-3" id="text-6-2">
+<p>
+<b>誰做</b>：<span class="badge b3">QA</span>。
+</p>
+
+<p>
+等網站的版本變成開發者說的那一版，再開始測：
+</p>
+<ul class="org-ul">
+<li><b>這輪修 B1</b>：照 B1 的「我做了什麼」再做一次。修好了，就把 <code>BUGS.md</code> 裡 B1 的狀態改成「已修好（T1-2）」，括號裡寫你測的版本。不要把 B1 刪掉，那是你們的戰績。</li>
+<li><b>這輪做 T2</b>：照 T2 的測法測，在 <code>BUGS.md</code> 最下面加一段 <code>## T2（版本 T2-1）</code>。新的 bug 接著編 B2、B3。</li>
+</ul>
+
+<p>
+不管這輪做什麼， <b>最後都要把 T1 的測法再跑一次</b>。為什麼？因為 <code>AI 改新功能的時候，很容易順手弄壞舊功能，而且它不會告訴你</code>。
+</p>
+
+<p>
+T2 的測法要送出訂單，記得 <b>先記下現在有幾筆、總共多少，再送出</b>。全班都打得開這個網址，清單裡本來就可能有別人的訂單。如果訂單突然全部不見，先別急著記 bug：網站重新啟動時，存在上面的資料可能會被清掉，回去看看 <code>SPEC.md</code> 第 3 節寫資料要保留多久，再決定這算不算問題。
+</p>
+
+<p>
+寫完推上去，告訴 PM 結果。
+</p>
+</div>
+</div>
+<div id="outline-container-orgbc3d7ad" class="outline-3">
+<h3 id="orgbc3d7ad"><span class="section-number-3">6.3.</span> ③ PM：更新狀態，再決定要不要跑下一圈</h3>
+<div class="outline-text-3" id="text-6-3">
+<p>
+<b>誰做</b>：<span class="badge b1">PM</span>。
+</p>
+
+<p>
+做法和第一輪的最後一步一樣：看 <code>BUGS.md</code>，改 <code>TASKS.md</code>，推上去。
+</p>
+
+<p>
+還有時間，就回到 ① 再跑一圈。沒時間了也沒關係，第三週還有一節課可以繼續。兩輪扎扎實實地做完、測完，比五輪都「差不多了啦」有用。
+</p>
+</div>
+</div>
+<div id="outline-container-org52b0ea3" class="outline-3">
+<h3 id="org52b0ea3"><span class="section-number-3">6.4.</span> 第二節第 40 分：不管做到哪，都停手</h3>
+<div class="outline-text-3" id="text-6-4">
+<p>
+<b>誰做</b>：三個人都停下來，各自收尾。
+</p>
+
+<ul class="org-ul">
+<li><span class="badge b2">開發者</span>：能跑的就推上去。改到一半、跑不起來的，跟 Codex 說「還沒推的修改全部丟掉，回到上一版」。</li>
+<li><span class="badge b3">QA</span>：還沒測到的，在 <code>BUGS.md</code> 寫「T2：還沒測」，推上去。</li>
+<li><span class="badge b1">PM</span>：把 <code>TASKS.md</code> 的狀態改成 <b>實際的情況</b>，推上去。沒做完就是沒做完，寫「完成」騙的是下週的自己。</li>
+</ul>
+
+<p>
+為什麼不能把改到一半的東西先推上去，下週再繼續？因為推上去，網站就更新了。你會得到一個壞掉一整個禮拜的網站，而且網址還貼在 Padlet 上給全班看。
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org95e4068" class="outline-2">
+<h2 id="org95e4068"><span class="section-number-2">7.</span> 下課前：確認下週能直接開工</h2>
+<div class="outline-text-2" id="text-7">
+<p>
+<b>誰做</b>：每個人。每一項由表格最右欄的人負責確認。
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">要確認的事</th>
+<th scope="col" class="org-left">在哪裡看</th>
+<th scope="col" class="org-left">誰負責</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">網站打得開</td>
+<td class="org-left">用手機打開 Padlet 上的網址</td>
+<td class="org-left"><span class="badge b1">PM</span></td>
+</tr>
+
+<tr>
+<td class="org-left">狀態是真的</td>
+<td class="org-left"><code>TASKS.md</code> 的「完成」都測過了</td>
+<td class="org-left"><span class="badge b1">PM</span></td>
+</tr>
+
+<tr>
+<td class="org-left">下週知道做什麼</td>
+<td class="org-left">只有一條「這輪做」</td>
+<td class="org-left"><span class="badge b1">PM</span></td>
+</tr>
+
+<tr>
+<td class="org-left">程式都推了</td>
+<td class="org-left">GitHub 的 <code>app.py</code> 是最新版</td>
+<td class="org-left"><span class="badge b2">開發者</span></td>
+</tr>
+
+<tr>
+<td class="org-left">版本對得上</td>
+<td class="org-left">網站最下方是最後推的那一版</td>
+<td class="org-left"><span class="badge b2">開發者</span></td>
+</tr>
+
+<tr>
+<td class="org-left">測試有紀錄</td>
+<td class="org-left"><code>BUGS.md</code> 有每一輪的結果</td>
+<td class="org-left"><span class="badge b3">QA</span></td>
+</tr>
+</tbody>
+</table>
+
+<p>
+沒完成的項目，PM 留言在 Padlet 本組那張貼文，寫清楚卡在哪一步，下週開場先補。
+</p>
+
+<p>
+最後，登出！每個人執行 <code>gh auth logout</code>，再到瀏覽器登出 GitHub 和 ChatGPT。 <span class="badge b2">開發者</span>多一個： <code>codex logout</code>，不然下一節課的同學會很感謝你請他用額度。
+</p>
+
+<p>
+下週，別組會拿著你們的 <code>SPEC.md</code>，打開你們的網站，一條一條驗。他們不認識你，也不會手下留情。
+</p>
+</div>
+</div>
+<div id="outline-container-org79be4f2" class="outline-2">
+<h2 id="org79be4f2"><span class="section-number-2">8.</span> 卡住了怎麼辦</h2>
+<div class="outline-text-2" id="text-8">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">狀況</th>
+<th scope="col" class="org-left">怎麼辦</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">clone 時說 <code>already exists</code></td>
+<td class="org-left">資料夾還在，進去 <code>git pull</code> 就好</td>
+</tr>
+
+<tr>
+<td class="org-left">push 被 <code>rejected</code></td>
+<td class="org-left">先 <code>git pull</code> 再 <code>git push</code></td>
+</tr>
+
+<tr>
+<td class="org-left">pull 說 <code>unstaged changes</code></td>
+<td class="org-left">你有改到一半的，先 add、commit 再 pull</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>command not found: streamlit</code></td>
+<td class="org-left">先 <code>source .venv/bin/activate</code></td>
+</tr>
+
+<tr>
+<td class="org-left">Codex 一次做了兩條任務</td>
+<td class="org-left">「只留這輪做的那一條，其他拿掉」</td>
+</tr>
+
+<tr>
+<td class="org-left">Codex 改了 <code>TASKS.md</code> 或 <code>BUGS.md</code></td>
+<td class="org-left">「把這個檔案還原，那是別人的」</td>
+</tr>
+
+<tr>
+<td class="org-left">網站一直是舊版</td>
+<td class="org-left"><b>Manage app</b> → <b>Reboot app</b></td>
+</tr>
+
+<tr>
+<td class="org-left">網站說 <code>gone to sleep</code></td>
+<td class="org-left">按畫面上的按鈕叫醒它</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="outline-container-codex-relay" class="outline-3">
+<h3 id="codex-relay"><span class="section-number-3">8.1.</span> Codex 的額度用完了</h3>
+<div class="outline-text-3" id="text-codex-relay">
+<p>
+PM 和 QA 的帳號可以接力，還是由開發者來指揮 Codex：
+</p>
+<ol class="org-ol">
+<li><span class="badge b2">開發者</span>執行 <code>codex logout</code>，再輸入 <code>codex</code>，選 <b>Sign in with ChatGPT</b>。</li>
+<li>組員 <b>自己</b> 在瀏覽器登入他的 ChatGPT 帳號，密碼和驗證碼都自己打。</li>
+<li>換了帳號，Codex 就忘了剛才的對話。重新貼一次這輪的指令就好，反正該知道的都寫在檔案裡。</li>
+</ol>
+
+<p>
+看到了嗎？這就是上週寫那些文件的好處：AI 失憶了，你們的專案沒有。
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-bugs-example" class="outline-2">
+<h2 id="bugs-example"><span class="section-number-2">9.</span> 附錄：完整的 BUGS 範例</h2>
+<div class="outline-text-2" id="text-bugs-example">
+<p>
+這份是照<a href="VibeCoding-1.html#tasks-example">上週的 TASKS 範例</a>跑了三輪之後的樣子：第一輪 T1 沒過，第二輪修好，第三輪做 T2 又抓到一個 bug。
+</p>
+<pre class="example" id="org601eb85">
+# 測試紀錄
+
+## T1（版本 T1-1）：沒過
+### B1 換飲料，價格不會跟著變（A1）
+- 我做了什麼：先選紅茶，再改選珍奶
+- 應該看到：50 元
+- 實際看到：還是 30 元
+- 狀態：已修好（T1-2）
+
+## T1（版本 T1-2）：通過
+- A1：先選紅茶看到 30 元，改選珍奶看到 50 元
+
+## T2（版本 T2-1）：沒過
+- A2：送出小明的紅茶，清單從 3 筆變 4 筆，資料都對
+- A5：用另一支手機打開，看得到小明那一筆
+- 重測 T1：通過
+### B2 沒填姓名也送得出去（A3）
+- 我做了什麼：姓名留空，選紅茶，按送出
+- 應該看到：要填姓名的提示，清單還是 4 筆
+- 實際看到：沒有提示，清單變成 5 筆
+- 狀態：待修
+</pre>
+
+<p>
+這時候 PM 會怎麼改 <code>TASKS.md</code>？T1「完成」，T2 維持「這輪做（修 B2）」。T2 的三條 A 過了兩條，還是不算完成，因為「全部通過」就是全部通過。
+</p>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="author">&#20316;&#32773;: <a href="https://letranger.github.io/" rel="author">顏永進</a></p>
+<p class="date">Created: 2026-12-30 Wed 13:58</p>
+</div>
+</body>
+</html>

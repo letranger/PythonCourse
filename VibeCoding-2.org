@@ -1,0 +1,440 @@
+#+TITLE: Vibe Coding 第 2 週：上線，然後被打臉
+#+AUTHOR: 顏永進
+#+SUBTITLE: 開發者做 T1 → PM 上線 → QA 實測 → 修 bug 或做 T2
+#+LANGUAGE: zh-TW
+#+OPTIONS: toc:2 ^:nil num:t
+#+WRAP_TABLES: 40
+#+PROPERTY: header-args :eval never-export
+#+HTML_HEAD: <link rel="stylesheet" type="text/css" href="../css/muse.css" />
+#+HTML_HEAD_EXTRA: <script src="../css/copy_code.js"></script>
+#+INCLUDE: ../analytics.org
+#+begin_export html
+<a href="https://hits.sh/letranger.github.io/PythonCourse/VibeCoding-2.html/"><img align="right" alt="Hits" src="https://hits.sh/letranger.github.io/PythonCourse/VibeCoding-2.html.svg"/></a>
+#+end_export
+
+* 老師用：兩節課怎麼帶 :noexport:
+| 節次 | 分鐘  | 活動                                 | 巡視時看什麼                          |
+|------+-------+--------------------------------------+---------------------------------------|
+| 一   | 0–10  | 全組登入、clone；PM 查三份文件，     | 先到 Padlet 有「沒完成」留言的組；    |
+|      |       | 同時開發者裝環境、登入 Codex         | 缺件的組翻第一週附錄                  |
+| 一   | 10–25 | PM 說「文件沒問題」後，開發者請      | 開發者有先 pull；Codex 沒有偷做 T2；  |
+|      |       | Codex 做 T1、本機試跑、推；          | 等待的人手上有事做                    |
+|      |       | QA 寫 T2 測法、PM 開好部署頁         |                                       |
+| 一   | 25–35 | PM 首次部署，網址貼 Padlet           | QA 用自己的手機或電腦打得開           |
+| 一   | 35–50 | QA 實測、推 BUGS.md；PM 改 TASKS、   | bug 寫得出操作、預期、實際；          |
+|      |       | 選下一步                             | 只有一條「這輪做」                    |
+| 二   | 0–40  | 第二輪：修 bug 或做 T2；快的組第三輪 | 做 T2 的組有回頭重測 T1               |
+| 二   | 40–50 | 停手、檢查表、登出                   | 抽一組一項請學生指出來；每人都登出，  |
+|      |       |                                      | 開發者多一個 =codex logout=           |
+
+課前：
+- 逐組打開 repo，核對 SPEC、TASKS、AGENTS 三份都在、只有一條「這輪做」，記下缺件的組。
+- 提醒開發者 *帶手機* ，登入 Codex 可能要簡訊驗證；確認 Codex 額度夠。
+- 先用一台學生電腦照「③ 開發者」走一遍，確認 =python3 -m venv= 和 =pip install streamlit= 裝得起來、要多久。
+- 先試一次對 Codex 說「推上去」，看它會不會要求連網同意。
+
+退路：
+- 部署一直失敗，或 PM 請假：先在開發者的電腦上測本機畫面，BUGS.md 註明「本機」，之後再補部署。
+- 第 1 節 25 分 T1 還跑不起來：請 PM 把 T1 再改小，只留菜單和價格。
+- 1 人組由夥伴組的 QA 測，提醒他們測完要回自己的組。
+
+* 上週留下什麼
+上週你們寫了一整週的文件，一行程式都沒有。有人大概已經在心裡罵：說好的 vibe coding 呢？
+
+來了，這週就讓 Codex 上工。它會先讀你們上週留下的三份文件，然後照著做：
+- =SPEC.md= ：App 要做什麼、怎樣算做到。
+- =TASKS.md= ：先做哪一條。T1 已經標好「這輪做」，QA 的測法也寫好了。
+- =AGENTS.md= ：Codex 做事要守的規矩。
+
+這三份寫得清不清楚，等一下就會知道。Codex 不會讀心術，也不會客氣：你寫得含糊的地方，它就自己發揮，而且發揮得很有自信。
+
+* 這週結束時，你能……
+1. 指揮 Codex 一次只做一個任務，不讓它自由發揮。
+2. 把做好的東西部署上線，之後每次推上去就自動更新。
+3. 照著測法實測，寫出別人看了就能重現的 bug 紀錄。
+4. 根據測試結果決定下一步，而不是憑感覺。
+
+* 這週在做什麼
+#+begin_src dot :file images/vc-map-2.png :exports results
+digraph map {
+  rankdir=LR; bgcolor="transparent"; dpi=150; nodesep=0.2; ranksep=0.25;
+  node [shape=box, style="rounded,filled", fontname="Noto Sans CJK TC", fontsize=11, margin="0.12,0.06"];
+  edge [color="#bbbbbb", penwidth=1.2, arrowsize=0.6];
+  w1 [label=<<B>第 1 週・先想清楚</B><BR/>建 repo → AI 訪談 → SPEC、AGENTS、TASKS>, fillcolor="#e8f2ec", color="#7fb08f", fontcolor="#1b5e3a"];
+  w2 [label=<<B>第 2 週・第一輪開發</B><BR/>做 T1 → 上線 → 實測 → 第二輪>, fillcolor="#1b5e3a", color="#1b5e3a", fontcolor="white", penwidth=2];
+  w3 [label=<<B>第 3 週・讓別人來驗</B><BR/>再一輪 → 交叉驗收 → 回頭比一比>, fillcolor="#f2f2f2", color="#bbbbbb", fontcolor="#888888"];
+  w1 -> w2 -> w3;
+}
+#+end_src
+
+#+ATTR_HTML: :width 900
+#+RESULTS:
+[[file:images/vc-map-2.png]]
+
+上次做專題，你是一口氣叫 ChatGPT 生出整個網站。這次我們一小圈一小圈地跑，每一圈叫做 *一輪* ：開發者做一條，QA 測一條，PM 看結果決定下一條，然後再來一圈。
+
+#+begin_src dot :file images/vc-round.png :exports results
+digraph round {
+  rankdir=LR; bgcolor="transparent"; dpi=150; nodesep=0.35; ranksep=0.4;
+  node [shape=box, style="rounded,filled", penwidth=1.5, fontname="Noto Sans CJK TC", fontsize=12, margin="0.15,0.08"];
+  edge [color="#1b5e3a", penwidth=1.5, fontname="Noto Sans CJK TC", fontsize=11, fontcolor="#1b5e3a"];
+  pm  [label="PM\n選一條「這輪做」", fillcolor="#e6eef8", color="#2a5a8c"];
+  dev [label="開發者\n叫 Codex 做 → 試跑 → 推", fillcolor="#e8f2ec", color="#1b5e3a"];
+  dep [label="上線\n第一輪由 PM 部署\n之後自動更新", shape=ellipse, fillcolor="#f2f2f2", color="#888888", fontsize=11];
+  qa  [label="QA\n到網址上照測法測", fillcolor="#fff6e0", color="#a06a00"];
+  pm -> dev [label="TASKS.md"];
+  dev -> dep [label="app.py"];
+  dep -> qa [label="網址"];
+  qa -> pm [label="BUGS.md", constraint=false];
+}
+#+end_src
+
+#+ATTR_HTML: :width 900
+#+RESULTS:
+[[file:images/vc-round.png]]
+
+常常搞不清楚現在輪到誰？看檔案就知道：
+- =TASKS.md= 有一條「這輪做」，輪到 ~2 開發者 ~2 。
+- 開發者推了新版、網站更新了，輪到 ~3 QA ~3 。
+- =BUGS.md= 多了新結果，輪到 ~1 PM ~1 。
+
+每個人只改自己的檔案，而且 *動手前先 =git pull=* ，這樣就不會改到舊版，也不會互相蓋掉。
+
+* 開工準備（成果：每台電腦上的 drink-app、登入好的 Codex）
+學校電腦登出後，桌面就清空了，上週抓下來的專案也跟著人間蒸發。還好你們有推上 GitHub，現在再抓一次就好。這就是為什麼一直叫你推。
+
+** ① 每個人：登入、把專案抓回來
+*誰做* ：每個人，在 *自己的* 電腦上各做一次。
+
+1. 打開 iTerm，執行 =gh auth login= ，選項和[[file:VibeCoding-1.org][上週]]一樣。看清楚 =Logged in as= 後面 *是不是你自己* 。
+2. 一行一行輸入（「組長帳號」換成你們組長的）：
+   #+begin_src sh
+   cd ~/Desktop
+   git clone https://github.com/組長帳號/drink-app.git
+   cd drink-app
+   git config user.name "你的 GitHub 帳號"
+   git config user.email "你 GitHub 帳號使用的 email"
+   git config pull.rebase true
+   #+end_src
+   後面三行上週設過了，為什麼要再來一次？因為那是設在上週那個資料夾裡的，資料夾沒了，設定也沒了。如果你是在你自己的電腦上工作，這個動作只要做一次，之後你的電腦就會在你執行git時記住你的相關資訊。
+3. 執行git clone後，github上的專案資料夾就會被下載到桌面上，接下來就是以PyCharm開啟這個資料夾，檢查內容：PyCharm → *Open* → 選 =~/Desktop/drink-app= → *Trust Project* 。左邊看得到 =SPEC.md= 、 =TASKS.md= 、 =AGENTS.md= ，就成功了。
+
+** ② PM：檢查上週的文件
+*誰做* ：~1 PM ~1 。這一步和 ③ *同時進行* ：開發者不用等你檢查完，先去裝環境。
+
+在 GitHub 打開 repo，看三份文件齊不齊。少了哪份，Codex 就少看哪份，然後開始自己編：
+
+| 缺什麼         | 怎麼補                         |
+|----------------+--------------------------------|
+| =SPEC.md=      | 用[[file:VibeCoding-1.org::#spec-example][起始規格]]改成你們的           |
+| =TASKS.md=     | 用[[file:VibeCoding-1.org::#tasks-example][TASKS 範例]]改成你們的         |
+| =AGENTS.md=    | 用[[file:VibeCoding-1.org::#agents-template][工作守則範本]]補一份           |
+| 沒有「這輪做」 | 問過 QA 和開發者，把 T1 標上去 |
+
+缺的補完、推上去。檢查完 *一定要回報* ，就算什麼都沒缺，也要對組員喊一聲：「 *文件沒問題，可以開工* 」。開發者要聽到這句話，才能叫 Codex 動手。有補東西的話，組員各自 =git pull= 。
+
+** ③ 開發者：裝好環境、登入 Codex
+:PROPERTIES:
+:CUSTOM_ID: dev-setup
+:END:
+*誰做* ：~2 開發者 ~2 ，和 ② 同時進行，不用等 PM。建立Python的開發環境，只有這台電腦要跑程式，PM 和 QA 不用裝。
+
+1. 在 PyCharm 下方的 Terminal 一行一行輸入：
+   #+begin_src sh
+   python3 -m venv .venv
+   source .venv/bin/activate
+   pip install streamlit
+   #+end_src
+   前兩行是替這個專案建立並啟用 *虛擬環境* ：套件裝在專案自己的 =.venv= 資料夾裡，不會跟別的專案混在一起。這跟你做 Streamlit 專題時 PyCharm 幫你準備的 =.venv= 是同一種東西。
+2. 接下來，在同一個 Terminal 輸入 =codex= ，選 *Sign in with ChatGPT* ，在瀏覽器登入（可能要輸入手機收到的驗證碼）。
+3. 看到登入成功後，回到 Terminal 按 Enter。它問你要不要信任這個資料夾，選同意。看到可以打字的對話畫面，就準備好了， *先不要關* 。
+
+* 第一輪：做出 T1（成果：上線App、BUGS.md）
+** ① 開發者：請 Codex 做 T1
+*誰做* ：~2 開發者 ~2 。PM 和 QA 有別的事要做，見下一小節。
+
+*先等 PM 說「文件沒問題，可以開工」* 。文件還缺東西就叫 Codex 動手，它只會照著舊的做。
+
+聽到之後，在 Terminal 右邊按「＋」多開一個分頁（原本那個要留給 Codex），把最新的文件抓下來：
+#+begin_src sh
+git pull
+#+end_src
+
+再回到 Codex 那個分頁，在對話畫面貼上：
+#+begin_example
+先讀 AGENTS.md、SPEC.md、TASKS.md，用兩三句話告訴我這輪要做哪一條，然後開始做。
+只做標「這輪做」的那一條，其他任務先不要做。
+做完先不要推，列出改了哪些檔案、要怎麼試，等我試跑。
+#+end_example
+
+它動手前可能會問你能不能執行某個指令。 *看一眼再同意* ，看不懂就問它「這個指令是做什麼的？」。一路按同意按到底的人，之後專案被改成什麼樣子，也只能說是自己同意的。
+
+等它回報完，先看它列出的內容： *它只做了 T1 嗎？* 如果它很貼心地連送出訂單都幫你做好了，就跟它說：
+#+begin_example
+你做了 T1 以外的東西。把多做的部分拿掉，只留 T1。
+#+end_example
+很可惜？不可惜。多做的東西沒有人寫測法、沒有人測，壞了也沒有人知道。
+
+** 等 Codex 的時候，PM 和 QA 在幹嘛？
+不是滑手機。
+- ~3 QA ~3 ：打開 =TASKS.md= ，替 *T2* 想好測法，先寫在紙上或筆記裡。寫法和上週的 T1 一樣，一行一個動作，「做什麼 → 看到什麼」。想不出來就翻[[file:VibeCoding-1.org::#tasks-example][上週的 TASKS 範例]]，T2 的測法已經寫給你看了。
+- ~1 PM ~1 ：先到 [[https://share.streamlit.io][share.streamlit.io]] 用 GitHub 帳號登入，確認登得進去。等一下部署的人是你，不要到時候才發現忘記密碼。
+
+** ② 開發者：自己先跑一次
+*誰做* ：~2 開發者 ~2 。
+
+切到剛才執行 =git pull= 的那個分頁。虛擬環境只在啟用它的那個分頁有效，所以這個分頁也要啟用一次，才能執行程式：
+#+begin_src sh
+source .venv/bin/activate
+streamlit run app.py
+#+end_src
+第一次執行如果停在 =Email:= ，直接按 Enter 跳過。瀏覽器打開後，看三件事：
+1. *沒有整頁紅字* 。有的話，把紅字整段複製給 Codex：「跑起來出現這個錯誤，幫我修」。
+2. *T1 做得到* 。照 T1 的驗收條件自己點一次。
+3. *畫面最下方有版本* 。沒有就叫 Codex 補上，不要等 QA 來抓。
+
+三項都過了才往下。看完在 Terminal 按 =Ctrl + C= 結束。
+
+你可能會想：反正 QA 會測，我幹嘛先測？因為 QA 測一次，要等你推、等網站更新，來回好幾分鐘；你自己在電腦上點一下，只要十秒。連打都打不開的東西也敢推上去，QA 是會記仇的。
+
+** ③ 開發者：推上去
+*誰做* ：~2 開發者 ~2 。
+
+回到 Codex 那個分頁，貼上：
+#+begin_example
+推上去，推完告訴我現在是哪一版。
+#+end_example
+要傳到 GitHub 得連上網路，Codex 可能會停下來問你，選同意。如果它推不上去，就自己在另一個分頁推：
+#+begin_src sh
+git add .
+git commit -m "開發者：完成 T1"
+git push
+#+end_src
+
+推完到 GitHub 重新整理，要看得到 =app.py= 、 =menu.json= 、 =requirements.txt= 。如果看到 =.venv= 資料夾也跑上去了，跟 Codex 說「把 .venv 從 GitHub 移除，加進 .gitignore，再推一次」，那幾千個檔案沒有人想看。
+
+最後告訴組員兩件事：「 *推上去了* 」和「 *現在是 T1-1* 」。
+
+** ④ PM：部署上線
+:PROPERTIES:
+:CUSTOM_ID: deploy
+:END:
+*誰做* ：~1 PM ~1 。只有第一輪要做，之後每次推上去，網站會自己更新。
+
+為什麼是 PM？因為 repo 在你的帳號底下，用你的帳號部署，最不會遇到「選不到這個 repo」的問題。做法和你部署自己的專題一樣：
+1. 在 [[https://share.streamlit.io][share.streamlit.io]] 按右上角 *Create app* → *Deploy a public app from GitHub* 。
+2. 填這四格：
+   - *Repository* ：你的帳號底下的 =drink-app=
+   - *Branch* ： =main=
+   - *Main file path* ： =app.py=
+   - *App URL* ：用「你的帳號-drink」，例如 =t202610301-drink= 。只能用小寫英文、數字和 =-= 。
+3. 按 *Deploy* ，等幾分鐘。
+4. 打得開以後，把網址留言在 Padlet 本組「各組App網址」那張貼文。
+
+出現紅字也不用慌，十之八九第一次都會出包。PM 按右下角 *Manage app* ，把錯誤訊息整段複製給 ~2 開發者 ~2 ，開發者貼給 Codex：「部署到 Streamlit Cloud 出現這個錯誤，幫我修」，修好再推一次。
+
+最常見的兇手是 =requirements.txt= 少寫了套件：你的電腦有裝，雲端那台沒有，它當然跑不起來。
+
+** ⑤ QA：照測法測
+*誰做* ：~3 QA ~3 ，用自己的電腦或手機打開 *線上的網址* 。
+
+終於輪到你了。打開 =TASKS.md= 裡 T1 的測法，一步一步照做：
+1. 先看畫面最下方的版本，是不是開發者說的那一版。不是的話，等一兩分鐘再重新整理。
+2. 照測法一行一行做， *寫什麼就做什麼* ，不要自己腦補。
+3. 全部過了，再使壞一次：順序倒過來選、連續切換好幾次，看它會不會精神錯亂。
+
+測的時候， *不要去看 =app.py=* ，也不要問開發者「這裡是不是要按那個？」。開發者可以站在旁邊看，但不可以出聲。以後別人打開你們的網站，你也不會蹲在他旁邊解說吧？
+
+** ⑥ QA：把結果寫進 BUGS.md
+*誰做* ：~3 QA ~3 。
+
+測完不要只用喊的。你喊一聲「壞了！」，開發者聽到了，Codex 沒聽到，五分鐘後連你自己都忘了是哪裡壞。所以結果要寫下來：
+1. 在 PyCharm 的 Terminal 執行 =git pull= 。
+2. 在左邊的專案名稱上按右鍵 → *New* → *File* ，檔名 =BUGS.md= 。跳出「Add File to Git?」，按 *Cancel* 。
+3. 照結果寫一段。過了，這樣寫：
+   #+begin_example
+   # 測試紀錄
+
+   ## T1（版本 T1-1）：通過
+   - A1：先選紅茶看到 30 元，改選珍奶看到 50 元
+   #+end_example
+   沒過，就給這個 bug 一個編號，寫清楚三件事：
+   #+begin_example
+   # 測試紀錄
+
+   ## T1（版本 T1-1）：沒過
+   ### B1 換飲料，價格不會跟著變（A1）
+   - 我做了什麼：先選紅茶，再改選珍奶
+   - 應該看到：50 元
+   - 實際看到：還是 30 元
+   - 狀態：待修
+   #+end_example
+4. 存檔，推上去：
+   #+begin_src sh
+   git add BUGS.md
+   git commit -m "QA：T1 測試結果"
+   git push
+   #+end_src
+5. 告訴 PM：「T1 過了」或「T1 沒過，看 B1」。
+
+為什麼 bug 一定要寫三件事？比一比就知道：
+
+| 這樣寫                       | 開發者看了                 |
+|------------------------------+----------------------------|
+| 價格怪怪的                   | 哪裡怪？你才怪，你全家都怪 |
+| 珍奶價格錯了                 | 錯成多少？怎麼按的？       |
+| 先選紅茶再改珍奶，還是 30 元 | 照做一次就看到，馬上能修   |
+
+*開發者照著做，能讓同樣的錯誤再出現一次* ，這個 bug 才算寫清楚。做不到的話，不只開發者會煩，Codex 也只能用猜的，然後順手改壞三個別的地方。
+
+** ⑦ PM：看結果，決定下一步
+*誰做* ：~1 PM ~1 。
+
+1. 執行 =git pull= ，打開 =BUGS.md= 看結果。
+2. 打開 =TASKS.md= ，照下表改「狀態」那一行：
+
+   | QA 的結果 | T1 的狀態       | T2 的狀態 |
+   |-----------+-----------------+-----------|
+   | 通過      | 完成            | 這輪做    |
+   | 沒過      | 這輪做（修 B1） | 待做      |
+
+3. 要做 T2 的話，跟 QA 拿剛才寫好的測法，打進 T2 的「測法（QA）」底下，再問開發者：「這條一輪做得完嗎？」
+4. 推上去：
+   #+begin_src sh
+   git add TASKS.md
+   git commit -m "PM：決定下一輪"
+   git push
+   #+end_src
+5. 告訴開發者：「可以拉了，這輪做＿＿。」
+
+「完成」這兩個字很值錢，只有 QA 說通過，PM 才能寫上去。開發者說「我覺得可以了啊」，不算。
+
+那可不可以先做 T2，bug 等一下再修？可以，如果你喜歡在歪掉的一樓上面蓋二樓。 *有 bug 先修* ，新功能等得起。
+
+* 第二輪：修 bug，或做 T2（成果：更新TASKS.md、BUGS.md）
+:PROPERTIES:
+:CUSTOM_ID: round-2
+:END:
+恭喜，你們已經完整跑過一圈了。第二輪的順序一模一樣，但可以省略部署那一步，因為推上去GitHub後，網站就會自己更新。
+
+** ① 開發者：照「這輪做」動手
+*誰做* ：~2 開發者 ~2 。
+
+先 =git pull= ，打開 =TASKS.md= 看這輪做什麼，也許在第一輪中，~3 QA ~3 沒發現什麼T1有關的BUG，那你就依 ~1 PM ~1的指示直接做新任務T2，否則就是請Codex繼續幫你修T1的問題。例如
+
+- *修 B1* ：
+  #+begin_example
+  讀 BUGS.md 的 B1，先照「我做了什麼」重現問題，告訴我原因，再修好。
+  只改跟 B1 有關的地方。做完先不要推，等我試跑。
+  #+end_example
+- 或， *做 T2* ：
+  #+begin_example
+  重新讀 TASKS.md，只做標「這輪做」的那一條，SPEC.md 沒寫的不要做。
+  存訂單的檔案不要傳上 GitHub，加進 .gitignore；檔案不存在時，程式要能自己建立。
+  做完先不要推，列出改了哪些檔案、要怎麼試，等我試跑。
+  #+end_example
+
+接下來你都會了：自己先跑一次 → 沒問題再說「推上去，推完告訴我現在是哪一版」→ 告訴組員版本號。
+
+修 bug 的話，試跑時要照 B1 的「我做了什麼」原封不動做一次。Codex 說「已修好」的時候，語氣一向很肯定，跟它上次說「已完成」的時候一樣肯定。
+
+** ② QA：測新的，也回頭測舊的
+*誰做* ：~3 QA ~3 。
+
+等網站的版本變成開發者說的那一版，再開始測：
+- *這輪修 B1* ：照 B1 的「我做了什麼」再做一次。修好了，就把 =BUGS.md= 裡 B1 的狀態改成「已修好（T1-2）」，括號裡寫你測的版本。不要把 B1 刪掉，那是你們的戰績。
+- *這輪做 T2* ：照 T2 的測法測，在 =BUGS.md= 最下面加一段 =## T2（版本 T2-1）= 。新的 bug 接著編 B2、B3。
+
+不管這輪做什麼， *最後都要把 T1 的測法再跑一次* 。為什麼？因為 ~AI 改新功能的時候，很容易順手弄壞舊功能，而且它不會告訴你~ 。
+
+T2 的測法要送出訂單，記得 *先記下現在有幾筆、總共多少，再送出* 。全班都打得開這個網址，清單裡本來就可能有別人的訂單。如果訂單突然全部不見，先別急著記 bug：網站重新啟動時，存在上面的資料可能會被清掉，回去看看 =SPEC.md= 第 3 節寫資料要保留多久，再決定這算不算問題。
+
+寫完推上去，告訴 PM 結果。
+
+** ③ PM：更新狀態，再決定要不要跑下一圈
+*誰做* ：~1 PM ~1 。
+
+做法和第一輪的最後一步一樣：看 =BUGS.md= ，改 =TASKS.md= ，推上去。
+
+還有時間，就回到 ① 再跑一圈。沒時間了也沒關係，第三週還有一節課可以繼續。兩輪扎扎實實地做完、測完，比五輪都「差不多了啦」有用。
+
+** 第二節第 40 分：不管做到哪，都停手
+*誰做* ：三個人都停下來，各自收尾。
+
+- ~2 開發者 ~2 ：能跑的就推上去。改到一半、跑不起來的，跟 Codex 說「還沒推的修改全部丟掉，回到上一版」。
+- ~3 QA ~3 ：還沒測到的，在 =BUGS.md= 寫「T2：還沒測」，推上去。
+- ~1 PM ~1 ：把 =TASKS.md= 的狀態改成 *實際的情況* ，推上去。沒做完就是沒做完，寫「完成」騙的是下週的自己。
+
+為什麼不能把改到一半的東西先推上去，下週再繼續？因為推上去，網站就更新了。你會得到一個壞掉一整個禮拜的網站，而且網址還貼在 Padlet 上給全班看。
+
+* 下課前：確認下週能直接開工
+*誰做* ：每個人。每一項由表格最右欄的人負責確認。
+
+| 要確認的事     | 在哪裡看                      | 誰負責       |
+|----------------+-------------------------------+--------------|
+| 網站打得開     | 用手機打開 Padlet 上的網址    | ~1 PM ~1     |
+| 狀態是真的     | =TASKS.md= 的「完成」都測過了 | ~1 PM ~1     |
+| 下週知道做什麼 | 只有一條「這輪做」            | ~1 PM ~1     |
+| 程式都推了     | GitHub 的 =app.py= 是最新版   | ~2 開發者 ~2 |
+| 版本對得上     | 網站最下方是最後推的那一版    | ~2 開發者 ~2 |
+| 測試有紀錄     | =BUGS.md= 有每一輪的結果      | ~3 QA ~3     |
+
+沒完成的項目，PM 留言在 Padlet 本組那張貼文，寫清楚卡在哪一步，下週開場先補。
+
+最後，登出！每個人執行 =gh auth logout= ，再到瀏覽器登出 GitHub 和 ChatGPT。 ~2 開發者 ~2 多一個： =codex logout= ，不然下一節課的同學會很感謝你請他用額度。
+
+下週，別組會拿著你們的 =SPEC.md= ，打開你們的網站，一條一條驗。他們不認識你，也不會手下留情。
+
+* 卡住了怎麼辦
+| 狀況                               | 怎麼辦                                 |
+|------------------------------------+----------------------------------------|
+| clone 時說 =already exists=        | 資料夾還在，進去 =git pull= 就好       |
+| push 被 =rejected=                 | 先 =git pull= 再 =git push=            |
+| pull 說 =unstaged changes=         | 你有改到一半的，先 add、commit 再 pull |
+| =command not found: streamlit=     | 先 =source .venv/bin/activate=         |
+| Codex 一次做了兩條任務             | 「只留這輪做的那一條，其他拿掉」       |
+| Codex 改了 =TASKS.md= 或 =BUGS.md= | 「把這個檔案還原，那是別人的」         |
+| 網站一直是舊版                     | *Manage app* → *Reboot app*           |
+| 網站說 =gone to sleep=             | 按畫面上的按鈕叫醒它                   |
+
+** Codex 的額度用完了
+:PROPERTIES:
+:CUSTOM_ID: codex-relay
+:END:
+PM 和 QA 的帳號可以接力，還是由開發者來指揮 Codex：
+1. ~2 開發者 ~2 執行 =codex logout= ，再輸入 =codex= ，選 *Sign in with ChatGPT* 。
+2. 組員 *自己* 在瀏覽器登入他的 ChatGPT 帳號，密碼和驗證碼都自己打。
+3. 換了帳號，Codex 就忘了剛才的對話。重新貼一次這輪的指令就好，反正該知道的都寫在檔案裡。
+
+看到了嗎？這就是上週寫那些文件的好處：AI 失憶了，你們的專案沒有。
+
+* 附錄：完整的 BUGS 範例
+:PROPERTIES:
+:CUSTOM_ID: bugs-example
+:END:
+這份是照[[file:VibeCoding-1.org::#tasks-example][上週的 TASKS 範例]]跑了三輪之後的樣子：第一輪 T1 沒過，第二輪修好，第三輪做 T2 又抓到一個 bug。
+#+begin_example
+# 測試紀錄
+
+## T1（版本 T1-1）：沒過
+### B1 換飲料，價格不會跟著變（A1）
+- 我做了什麼：先選紅茶，再改選珍奶
+- 應該看到：50 元
+- 實際看到：還是 30 元
+- 狀態：已修好（T1-2）
+
+## T1（版本 T1-2）：通過
+- A1：先選紅茶看到 30 元，改選珍奶看到 50 元
+
+## T2（版本 T2-1）：沒過
+- A2：送出小明的紅茶，清單從 3 筆變 4 筆，資料都對
+- A5：用另一支手機打開，看得到小明那一筆
+- 重測 T1：通過
+### B2 沒填姓名也送得出去（A3）
+- 我做了什麼：姓名留空，選紅茶，按送出
+- 應該看到：要填姓名的提示，清單還是 4 筆
+- 實際看到：沒有提示，清單變成 5 筆
+- 狀態：待修
+#+end_example
+
+這時候 PM 會怎麼改 =TASKS.md= ？T1「完成」，T2 維持「這輪做（修 B2）」。T2 的三條 A 過了兩條，還是不算完成，因為「全部通過」就是全部通過。
